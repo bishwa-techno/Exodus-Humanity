@@ -1,0 +1,79 @@
+{
+  "status": "RUNNING",
+  "secure_context": true,
+  "mode": "js",
+  "triangles_per_body": 32768,
+  "total_triangles": 262144,
+  "orbit_line_segments": 1792,
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "ampere",
+    "description": "",
+    "backend": "not exposed by browser"
+  },
+  "features": [
+    "depth32float-stencil8",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "texture-formats-tier1",
+    "texture-compression-bc",
+    "dual-source-blending",
+    "core-features-and-limits",
+    "float32-filterable",
+    "indirect-first-instance",
+    "float32-blendable",
+    "atomic-vec2u-min-max",
+    "subgroup-size-control",
+    "texture-compression-unaligned",
+    "depth-clip-control",
+    "texture-compression-bc-sliced-3d",
+    "texture-formats-tier2",
+    "shader-f16",
+    "timestamp-query",
+    "clip-distances",
+    "primitive-index",
+    "texture-component-swizzle",
+    "subgroups"
+  ],
+  "limits": {
+    "maxTextureDimension2D": 16384,
+    "maxBufferSize": 2147483648
+  },
+  "rendered_frames": 86,
+  "quality": "medium",
+  "seed": 42,
+  "bodies": 8,
+  "resolution": [
+    900,
+    600
+  ],
+  "dpr": 1,
+  "texture_sizes": [
+    {
+      "name": "depth",
+      "width": 900,
+      "height": 600,
+      "format": "depth24plus"
+    }
+  ],
+  "warmup_s": 30,
+  "measurement_s": 0,
+  "required_measurement_s": 300,
+  "benchmark_status": "NOT RUN",
+  "cadence": null,
+  "early": null,
+  "late": null,
+  "metric_source": "requestAnimationFrame cadence; not GPU timestamps or touch-to-photon",
+  "input_to_next_callback_ms": [
+    3.299999952316284,
+    0.40000009536743164,
+    0.09999990463256836
+  ],
+  "memory_bytes": null,
+  "memory_source": null,
+  "thermal_trend": null,
+  "device_model": null,
+  "os_version": null,
+  "power_conditions": null,
+  "build_type": "development"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "test": "headless render smoke only",
+  "probe": {
+    "status": "RUNNING",
+    "secure_context": true,
+    "mode": "wasm",
+    "triangles_per_body": 32768,
+    "total_triangles": 262144,
+    "orbit_line_segments": 1792,
+    "adapter": {
+      "backend": "BrowserWebGpu",
+      "device_type": "Other",
+      "triangles_per_body": 32768,
+      "features": "Features { features_wgpu: FeaturesWGPU(0x0), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_BC | TEXTURE_COMPRESSION_BC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | SHADER_F16 | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE | DUAL_SOURCE_BLENDING | CLIP_DISTANCES) }",
+      "max_texture_dimension_2d": 16384
+    },
+    "wasm_called": true,
+    "rendered_frames": 42
+  },
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "secure_context": true,
+  "resolution": [
+    900,
+    600
+  ],
+  "dpr": 1,
+  "build_type": "development",
+  "benchmark": false
+}

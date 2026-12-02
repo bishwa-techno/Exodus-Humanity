@@ -19,4 +19,12 @@ The reference documents are preserved as supplied. References within them to the
 - `src/`: application source code.
 - `tests/`: project tests.
 
-Initial repository structure only; implementation has not started.
+Production implementation has not started. Disposable environment and platform probes live under `prototypes/`; they do not select the final technology stack.
+
+## Feasibility handoff
+
+- [Environment setup](docs/genesis/technical-research/00_Environment_Setup.md)
+- [Platform feasibility report](docs/genesis/technical-research/00_Platform_Feasibility_Report.md)
+- [Test matrix](docs/genesis/technical-research/00_Test_Matrix.md)
+- [Technology recommendations](docs/genesis/decisions/00_Technology_Recommendations.md)
+- [Prompt 00 handoff](docs/genesis/development-plan/00_Codex_Handoff.md)

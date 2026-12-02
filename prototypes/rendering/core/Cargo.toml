@@ -1,0 +1,21 @@
+[package]
+name = "genesis-render-core"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "metal", "webgpu", "web"] }
+bytemuck = { version = "=1.24.0", features = ["derive"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+winit = "=0.30.12"
+pollster = "=0.4.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.127"
+wasm-bindgen-futures = "=0.4.77"
+web-sys = { version = "=0.3.104", features = ["HtmlCanvasElement"] }

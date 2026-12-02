@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-02",
+  "environment": "Windows AMD64",
+  "suite": "science",
+  "checks": [
+    {
+      "id": "S1-fmt",
+      "command": "cargo +stable fmt --check",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.3075474000070244,
+      "expected": "exit 0",
+      "observed": ""
+    },
+    {
+      "id": "S1-clippy",
+      "command": "cargo +stable clippy --locked --all-targets -- -D warnings",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.3896244000643492,
+      "expected": "exit 0",
+      "observed": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s\n"
+    },
+    {
+      "id": "S1-test",
+      "command": "cargo +stable test --locked",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.23419500002637506,
+      "expected": "exit 0",
+      "observed": "\nrunning 2 tests\ntest tests::invalid_requests ... ok\ntest tests::convergence_conservation_repeatability ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s\n     Running unittests src\\main.rs (<repo>\\.local\\target-science\\debug\\deps\\genesis_science_smoke-dbd318c17e3c8fb4.exe)\n"
+    },
+    {
+      "id": "S1-release",
+      "command": "cargo +stable build --release --locked",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.12221239996142685,
+      "expected": "exit 0",
+      "observed": "    Finished `release` profile [optimized] target(s) in 0.06s\n"
+    },
+    {
+      "id": "S1-pip-check",
+      "command": "<repo>\\prototypes\\platform-feasibility\\science\\.venv\\Scripts\\python.exe -m pip check",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.0723282000981271,
+      "expected": "exit 0",
+      "observed": "No broken requirements found.\n"
+    },
+    {
+      "id": "S1-pytest",
+      "command": "<repo>\\prototypes\\platform-feasibility\\science\\.venv\\Scripts\\python.exe -m pytest -q",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.8214663001708686,
+      "expected": "exit 0",
+      "observed": ".                                                                        [100%]\n1 passed in 1.09s\n"
+    },
+    {
+      "id": "S1-reference",
+      "command": "<repo>\\prototypes\\platform-feasibility\\science\\.venv\\Scripts\\python.exe reference.py --worker <repo>\\.local\\target-science\\release\\genesis-science-smoke.exe --output <repo>\\docs\\genesis\\technical-research\\evidence\\s1-results.json",
+      "cwd": "prototypes\\platform-feasibility\\science",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.0251551000401378,
+      "expected": "exit 0",
+      "observed": "PASS\n"
+    }
+  ]
+}

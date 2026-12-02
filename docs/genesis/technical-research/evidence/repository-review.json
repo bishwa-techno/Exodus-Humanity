@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-02",
+  "head": "e2b7b4a6b0ec109f5bf3d594a5dc68c4237a5ac4",
+  "branch": "feasibility/00-platform",
+  "status_porcelain": [
+    " M .gitignore",
+    " M README.md",
+    " M prototypes/rendering/README.md",
+    "?? docs/genesis/architecture/Genesis_Architecture_Baseline.md",
+    "?? docs/genesis/decisions/00_Technology_Recommendations.md",
+    "?? docs/genesis/development-plan/00_Codex_Handoff.md",
+    "?? docs/genesis/development-plan/handoffs/",
+    "?? docs/genesis/development-plan/prompts/",
+    "?? docs/genesis/technical-research/00_Environment_Setup.md",
+    "?? docs/genesis/technical-research/00_Platform_Feasibility_Report.md",
+    "?? docs/genesis/technical-research/00_Test_Matrix.md",
+    "?? docs/genesis/technical-research/evidence/",
+    "?? prototypes/platform-feasibility/",
+    "?? prototypes/rendering/core/",
+    "?? prototypes/rendering/shared/",
+    "?? prototypes/rendering/web/",
+    "?? prototypes/rust-toolchain.toml",
+    "?? scripts/"
+  ],
+  "tracked_diff_stat": [
+    " .gitignore                     | 33 +++++++++++++++++++++++++++++++++",
+    " README.md                      | 10 +++++++++-",
+    " prototypes/rendering/README.md | 20 ++++++++++++++++++++",
+    " 3 files changed, 62 insertions(+), 1 deletion(-)"
+  ],
+  "visible_source_and_evidence_files": [
+    ".gitignore",
+    "AGENTS.md",
+    "README.md",
+    "docs/exodus/Master_Vision.md",
+    "docs/future-products/README.md",
+    "docs/genesis/Architecture_Kickoff.md",
+    "docs/genesis/Product_Baseline.md",
+    "docs/genesis/architecture/Genesis_Architecture_Baseline.md",
+    "docs/genesis/architecture/README.md",
+    "docs/genesis/decisions/00_Technology_Recommendations.md",
+    "docs/genesis/decisions/README.md",
+    "docs/genesis/development-plan/00_Codex_Handoff.md",
+    "docs/genesis/development-plan/README.md",
+    "docs/genesis/development-plan/handoffs/00_Codex_Handoff.md",
+    "docs/genesis/development-plan/handoffs/00_Session_Checkpoint.md",
+    "docs/genesis/development-plan/handoffs/README.md",
+    "docs/genesis/development-plan/prompts/00_Environment_Setup_and_Platform_Feasibility.md",
+    "docs/genesis/development-plan/prompts/Next_Session_Resume.md",
+    "docs/genesis/development-plan/prompts/README.md",
+    "docs/genesis/scientific-models/README.md",
+    "docs/genesis/technical-research/00_Environment_Setup.md",
+    "docs/genesis/technical-research/00_Platform_Feasibility_Report.md",
+    "docs/genesis/technical-research/00_Test_Matrix.md",
+    "docs/genesis/technical-research/README.md",
+    "docs/genesis/technical-research/evidence/README.md",
+    "docs/genesis/technical-research/evidence/candidate-metadata.json",
+    "docs/genesis/technical-research/evidence/dependency-licenses.json",
+    "docs/genesis/technical-research/evidence/device-runs.csv",
+    "docs/genesis/technical-research/evidence/environment.json",
+    "docs/genesis/technical-research/evidence/host-commands.json",
+    "docs/genesis/technical-research/evidence/host-initial-commands.json",
+    "docs/genesis/technical-research/evidence/native-commands.json",
+    "docs/genesis/technical-research/evidence/native-initial-commands.json",
+    "docs/genesis/technical-research/evidence/r1-js-export.json",
+    "docs/genesis/technical-research/evidence/r1-js.json",
+    "docs/genesis/technical-research/evidence/r1-js.png",
+    "docs/genesis/technical-research/evidence/r1-wasm-export.json",
+    "docs/genesis/technical-research/evidence/r1-wasm.json",
+    "docs/genesis/technical-research/evidence/r1-wasm.png",
+    "docs/genesis/technical-research/evidence/repository-review.json",
+    "docs/genesis/technical-research/evidence/s1-results.json",
+    "docs/genesis/technical-research/evidence/s2-results.json",
+    "docs/genesis/technical-research/evidence/science-commands.json",
+    "docs/genesis/technical-research/evidence/web-commands.json",
+    "docs/genesis/technical-research/evidence/web-initial-commands.json",
+    "docs/genesis/technical-research/evidence/web-integration-commands.json",
+    "prototypes/orbital-mechanics/README.md",
+    "prototypes/planetary-evolution/README.md",
+    "prototypes/platform-feasibility/Prompt_00_Platform_Feasibility.md",
+    "prototypes/platform-feasibility/README.md",
+    "prototypes/platform-feasibility/host/HostSmoke.csproj",
+    "prototypes/platform-feasibility/host/Program.cs",
+    "prototypes/platform-feasibility/host/global.json",
+    "prototypes/platform-feasibility/host/packages.lock.json",
+    "prototypes/platform-feasibility/host/test_host.py",
+    "prototypes/platform-feasibility/science/Cargo.lock",
+    "prototypes/platform-feasibility/science/Cargo.toml",
+    "prototypes/platform-feasibility/science/reference.py",
+    "prototypes/platform-feasibility/science/requirements-lock.txt",
+    "prototypes/platform-feasibility/science/requirements.txt",
+    "prototypes/platform-feasibility/science/src/main.rs",
+    "prototypes/platform-feasibility/science/test_reference.py",
+    "prototypes/rendering/README.md",
+    "prototypes/rendering/core/Cargo.lock",
+    "prototypes/rendering/core/Cargo.toml",
+    "prototypes/rendering/core/src/lib.rs",
+    "prototypes/rendering/shared/scene.wgsl",
+    "prototypes/rendering/web/index.html",
+    "prototypes/rendering/web/package-lock.json",
+    "prototypes/rendering/web/package.json",
+    "prototypes/rendering/web/playwright.config.mjs",
+    "prototypes/rendering/web/src/main.tsx",
+    "prototypes/rendering/web/src/scene.mjs",
+    "prototypes/rendering/web/src/style.css",
+    "prototypes/rendering/web/src/vite-env.d.ts",
+    "prototypes/rendering/web/tests/browser.spec.mjs",
+    "prototypes/rendering/web/tests/scene.test.mjs",
+    "prototypes/rendering/web/tsconfig.json",
+    "prototypes/rust-toolchain.toml",
+    "scripts/feasibility/README.md",
+    "scripts/feasibility/audit.py",
+    "scripts/feasibility/inventory.py",
+    "scripts/feasibility/review.py",
+    "scripts/feasibility/run.py",
+    "scripts/feasibility/setup.ps1",
+    "src/README.md",
+    "tests/README.md"
+  ],
+  "reference_copies": [
+    {
+      "file": "docs/exodus/Master_Vision.md",
+      "identical_to_supplied_original": true,
+      "sha256": "9024f79deece496fd0ec6d7ef48b475f2118b9991566215003782dcd8fc78829"
+    },
+    {
+      "file": "docs/genesis/Product_Baseline.md",
+      "identical_to_supplied_original": true,
+      "sha256": "affee9c9b772f3382c87fea8e9bd2df65ec8e691af18a2b2c8caebce465107a9"
+    },
+    {
+      "file": "docs/genesis/Architecture_Kickoff.md",
+      "identical_to_supplied_original": true,
+      "sha256": "644095f956811815e973b3167ed4fbe0f133b6b3981cd6e8306b2246be21b6c2"
+    }
+  ],
+  "broken_local_markdown_links": [],
+  "final_command_checks": [
+    {
+      "suite": "science",
+      "id": "S1-fmt",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-clippy",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-test",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-release",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-pip-check",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-pytest",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "science",
+      "id": "S1-reference",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R2-fmt",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R2-clippy",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R2-test",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R2-release",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R1-wasm-bindings",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "native",
+      "id": "R2-desktop",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "web",
+      "id": "R1-locked-install",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "web",
+      "id": "R1-typecheck",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "web",
+      "id": "R1-test",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "web",
+      "id": "R1-build",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "web",
+      "id": "R1-test:browser",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "host",
+      "id": "S2-build",
+      "status": "PASS",
+      "exit_code": 0
+    },
+    {
+      "suite": "host",
+      "id": "S2-boundary",
+      "status": "PASS",
+      "exit_code": 0
+    }
+  ],
+  "all_final_commands_pass": true
+}

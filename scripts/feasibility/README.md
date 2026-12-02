@@ -1,0 +1,7 @@
+# Feasibility scripts
+
+Run from repository root. `setup.ps1` defaults to dry-run; `-InstallProjectDependencies` opts into only probe-local Python/JS packages. Toolchain/SDK installers and license acceptance are manual approved steps. `inventory.py` records sanitized read-only tools plus separately labeled historical starting-host observations. `run.py --suite science|native|web|host|all` runs bounded checks and writes exact commands, exit codes, stdout/stderr and statuses under `docs/genesis/technical-research/evidence/`. A failed or blocked command makes the suite nonzero. `all` runs science, native (including WASM), web, then host, continuing independent suites after a failure.
+
+`audit.py` must run with the science venv Python to collect installed scientific package license metadata; it reads both locked Cargo dependency graphs and npm lock metadata. It writes `dependency-licenses.json`. This is an inventory, not approval to distribute. Logs redact repository/user-home prefixes. Generated binaries, caches, SDK-local paths and signing files stay ignored; lockfiles and small sanitized evidence remain tracked.
+
+No script automatically elevates, installs SDKs, buys services, changes repository settings, commits, pushes or deploys. The web check uses npm ci (local dependencies) and installed Chrome; wasm-pack check mode forbids missing-tool installation. Environment setup must precede check scripts. Native windows and GPU access require an appropriate local graphical session; Linux server scientific/host results must be measured independently.

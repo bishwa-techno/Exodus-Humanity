@@ -1,0 +1,70 @@
+# Codex Prompt 00 — Environment setup and platform feasibility
+Repository: bishwa-techno/Exodus-Humanity | 2 December 2026
+
+## Mission and boundaries
+Act as a hands-on feasibility engineer. Prepare a reproducible development environment and minimal executable technology probes for Genesis Mode A. Gather evidence to choose a stack; do not start production development or finalize scientific models. Read root AGENTS.md, README.md, docs/exodus/Master_Vision.md, docs/genesis/Product_Baseline.md, docs/genesis/Architecture_Kickoff.md and docs/genesis/architecture/Genesis_Architecture_Baseline.md. Preserve original documents. If the last document is missing, report it and proceed with the supplied kickoff and baseline. Godot excluded, Unity deferred. Do not create production services, database schema, auth, cloud deployments, full game or complete orbital/planetary POCs.
+
+## 1. Repository and environment inventory
+- Run git status, git remote -v, git branch --show-current, git rev-parse HEAD, git ls-files. Preserve unrelated changes; never reset, force push or overwrite existing POCs. Use a dedicated branch such as feasibility/00-platform if safe; do not push or merge without user direction. Record starting commit.
+- Inspect host OS/architecture, available RAM/disk, GPU/driver, browser versions, virtualization, network and install permissions. Detect local vs sandbox/CI. Assume Windows is likely, but verify; provide PowerShell instructions plus relevant Linux/macOS equivalents. Never record secrets, usernames or machine identifiers unnecessarily.
+- Locate earlier React/WebGPU and Python/Ursina POCs only in supplied/authorized locations. If absent, report not supplied and create a minimal independent probe; do not invent prior code or search unrelated folders.
+- Audit current supported stable versions, compatibility matrices, licenses (including transitive dependencies and distribution implications), maintenance, minimum OS and hardware for each candidate. Cite official URLs and access dates. Pin tested versions; do not assume newest versions are mutually compatible. Flag unresolved licensing or version conflicts.
+
+## 2. Setup and installation
+First inventory, then install missing project-required tools using official sources and least privilege where permitted. Before system-wide changes, elevation, SDK license acceptance, large downloads, driver changes or paid services, request user approval. No bypassing office policy or security. Keep an installation log with before/after versions, commands, exit codes and manual steps. Do not require Docker, PostgreSQL or cloud accounts for this phase.
+
+| Tool | Purpose / verification |
+|---|---|
+| Git | git --version; repository checkout |
+| Rust stable via rustup, Cargo, rustfmt, clippy | rustup show; rustc -Vv; cargo --version; compile and test |
+| Host C/C++ linker/build tools (MSVC + Windows SDK on Windows) | verify via successful Rust native link; install only missing workloads |
+| wasm32-unknown-unknown, wasm-bindgen tooling / bundler | rustup target list --installed; build and load real WASM |
+| Node compatible LTS, npm, React/TypeScript/Vite or existing POC tooling | node -v; npm -v; locked install and build |
+| Python supported version, isolated venv, NumPy/SciPy/REBOUND/pytest | python --version; import/version test; pip check; pytest |
+| .NET supported SDK (prefer existing if supported) | dotnet --info; optional API/process smoke test |
+| Android SDK command line tools, JDK compatible with RN/Gradle, platform-tools, NDK and Gradle wrapper as needed | java -version; adb version; sdkmanager --list_installed; build APK and enumerate devices |
+| Rust Android target matching device ABI, NDK linker configuration | at minimum arm64 Android build if hardware available |
+| macOS/Xcode and Rust iOS targets | xcodebuild -version on macOS only; document signing and device steps |
+
+Use Android Studio only if required or approved; CLI setup is acceptable. Native iOS build requires macOS/Xcode; Windows cannot establish that build/run path locally. Emulator/simulator and CI compile results do not establish real-device graphics performance. A Mac/cloud runner and physical iOS device are separate prerequisites. Do not buy/rent access. Provide idempotent setup/check scripts with dry-run or explicit install opt-in, clear errors and no automatic admin escalation. Pin Rust toolchain, JS lockfile, Python requirements and Gradle wrapper as applicable. Preserve existing project files; improve empty .gitignore for target/, node_modules/, dist/, .venv/, caches, local SDK paths, signing files, secrets and large generated artifacts; never ignore lockfiles or sanitized benchmark summaries.
+
+## 3. Platform probes — isolated, disposable code
+Use `prototypes/rendering/` for rendering and `prototypes/platform-feasibility/` for cross-stack smoke tests if needed. Put automated tests beside prototypes or in `tests/` as appropriate. Do not put experimental code into production src/.
+
+### R1 — Browser WebGPU baseline
+Reuse prior React POC if supplied, otherwise minimal React/TS app. Detect secure context, navigator.gpu, adapter/device, feature and limit availability; log backend when exposed, failures and device loss. Render a deterministic procedural sphere (fixed seed), orbiting objects, orbit lines, directional lighting, atmosphere-like shader, camera drag/pinch/zoom and simple overlay. This is illustrative, not scientific. Provide quality presets and fixed workload (e.g. 8 bodies with a sphere mesh of ~32k triangles for target planet; report actual counts, resolution, DPR and texture sizes). Run JS WebGPU baseline and Rust/WASM wgpu variant with comparable workload; prove actual WASM call and rendering, not merely a JS canvas next to WASM. Expose FPS/frame times and export sanitized JSON results. Handle resize, orientation, background/foreground and device loss with visible status. Do not silently switch to WebGL or CPU and call it WebGPU success. Use HTTPS for phone access or a supported secure local context; do not disable browser security.
+
+### R2 — Native wgpu portability
+Separate platform-neutral rendering core (scene inputs, meshes, WGSL, pipelines) from surface, lifecycle and input adapters. Compile/run desktop native smoke first. Attempt Android native surface with Vulkan where available, using same core and shader assets. Build for target ABI; verify GPU adapter, swapchain/surface, actual rendered frame, input, resize/rotation and pause/resume. If using a standalone native shell, label that as native proof only; it is not RN integration proof. On macOS if available, attempt iOS Metal compile/run and record signing/device constraints. If no Mac, mark blocked and write exact next steps. Report core reuse vs platform-specific code.
+
+### R3 — React Native integration options
+Investigate native RN view hosting Rust/wgpu using minimal Kotlin/JNI or Swift/ObjC bridge and documented lifecycle; prefer a development build, not assumptions about Expo Go. If feasible, make Android RN host show the same rendered scene and route touch events. Compare with a minimal maintained Dawn-based React Native WebGPU sample (if compatible) and assess embedded WebView path using documented and measured capability; do not build all full variants if blocked. A Dawn sample does not prove Rust core reuse; browser success does not prove WebView support. Report architecture, native build requirements, integration/maintenance effort and actual build/run status per option. Keep JS-to-native traffic low; no frame-by-frame state transfer required for rendering. If time/toolchain constraints block a candidate, document the precise failure and remediation, continue other probes.
+
+### S1 — Scientific runtime/toolchain smoke
+Create tiny headless Rust CLI and Python reference program implementing the same seeded two-body fixture, e.g. circular orbit with explicit SI constants, initial state, duration, and analytic period. Use a simple documented integration method in Rust (disposable); Python REBOUND or SciPy reference with documented tolerances. Compare position, period, relative energy/angular momentum drift, finite values, deterministic repeats and runtime. Include a deliberately invalid input test. Report timestep sensitivity (step, half step), release-mode timings, fixture and tolerances. Do not infer 5 Gyr feasibility from this. Add optional bounded synthetic CPU workload with 8/32/64 bodies only as throughput measurement, label nonphysical if applicable. No full encounter/intervention engine yet.
+
+### S2 — Host/runtime boundary smoke
+If toolchains available, test local ASP.NET Core and/or Axum minimal health endpoint plus a Rust CLI worker invocation (JSON stdin/stdout, bounded timeout, exit codes, cancellation cleanup, malformed input). Measure startup/round-trip overhead and record failure handling. Do not implement production API or both stacks beyond tiny probes. Compare process isolation vs FFI conceptually, including ABI and deployment complexity. Linux compile/run via available local environment or CI is desirable; do not require Docker or install WSL without permission. Do not expose test endpoint publicly; bind loopback unless user explicitly needs LAN access.
+
+## 4. Test methodology and gates
+Automate Rust fmt check, clippy, cargo test, release build; JS locked install, typecheck, build and unit tests; Python pytest/pip check; optional dotnet build/test; native Android assemble and device tests if supported. Test scripts must return nonzero for actual failures and clearly separate skipped/blocked tests. Browser automation (e.g. Playwright) may test UI and capability; a headless software GPU is not performance evidence. If CI added, keep jobs bounded, no secrets or paid services, use appropriate OS and pin dependencies. Do not alter repository settings. Capture commands, exit codes and sanitized logs. Run from clean checkout when possible.
+
+Manual physical-device matrix: desktop Windows Chrome/Edge, Android midrange phone, Android high-end/tablet if available, iPhone/iPad Safari and native if available. Record device model/OS, browser/app version, GPU/backend, resolution, quality, build type and power/thermal conditions. For rendering use 30 s warmup, 5 min measurement, 3 repetitions where practical; record median FPS, p95 frame time, memory metric and source (RSS/PSS/browser estimate), frame drops, input latency measurement method and thermal trend. Compare same scene and render resolution. Use Android adb/logcat/dumpsys or profiler when authorized; iOS Instruments on Mac if available. Do not claim true touch-to-photon latency from JS event timestamps; label proxy. No simulated metrics. Test camera, resize/orientation, background/resume, device loss or documented simulation, unsupported GPU graceful error. Save screenshots and JSON/CSV evidence; exclude large raw recordings from Git.
+
+Provisional discussion targets: midrange sustained 30 FPS (33.3 ms frame budget), high-end up to 60 FPS, response <200 ms, memory <500 MB. Define measured pass criteria explicitly (e.g. median FPS >=30 and p95 <=50 ms for midrange probe, no unrecovered failures); mark as proposed probe thresholds, not approved product requirements. Report thermal degradation between early/late windows. For S1 use analytic/reference tolerances defined before running and justified by integrator/step; report measured values even on failure. 5 Gyr <10 s is a future aggregate-model hypothesis, not a gate for this smoke test. No production green light based on a single machine.
+
+For every test use status PASS / FAIL / BLOCKED / NOT RUN; include evidence path, command, environment, expected and observed result, limitations, next action. Distinguish documented capability, compile success, run success and benchmark success. A skipped platform cannot pass.
+
+## 5. Required handoff artifacts
+Use existing structure; do not rename reference files. Suggested paths:
+- `docs/genesis/technical-research/00_Environment_Setup.md` (inventory, pinned versions, install and uninstall/rollback steps, permissions, setup commands).
+- `docs/genesis/technical-research/00_Platform_Feasibility_Report.md` (executive result, comparison matrix for web/native/RN/Dawn/WebView and server options, official sources/licenses, risk/blocked items, evidence links, recommendation).
+- `docs/genesis/technical-research/00_Test_Matrix.md` (test IDs, steps, expected/observed/status, owner, evidence; separate manual device checklist).
+- `docs/genesis/decisions/00_Technology_Recommendations.md` (accepted product constraints vs proposed decisions and alternatives, decision gates; no unilateral approval).
+- `docs/genesis/development-plan/00_Codex_Handoff.md` (starting/current commit, changed files, exact setup/run/test commands, tests actually run, blockers and user tasks, next POC proposal).
+- Prototype README files, scripts under `scripts/feasibility/` or alongside prototypes, sanitized small results under `docs/genesis/technical-research/evidence/`.
+
+## 6. Ownership and completion
+Codex: inventory, permitted installs, project-local dependencies, reproducible scripts, probes, automated tests, evidence and recommendations. User: grant needed install permissions, supply prior POCs if available, connect physical Android/iOS devices, enable debugging/signing where appropriate, perform manual tests guided by checklist and approve technology choices. ChatGPT architecture thread: review committed evidence, resolve tradeoffs and approve subsequent POCs with user.
+
+Execute available tasks now; do not return only a plan. Continue independent tests when one is blocked. At end show repository status/diff summary, commands to reproduce, result matrix, unresolved blockers and prioritized next actions. Do not commit unless requested or explicitly authorized by repository workflow; do not push/merge without direction. Stop after feasibility report; no production implementation. Success for this task means reproducible evidence and honest gap reporting, not every platform passing.
