@@ -1,0 +1,8 @@
+{
+  "recorded_utc": "2026-12-05T14:26:05.157976+00:00",
+  "command": "node --test tests/scene.test.mjs",
+  "status": "PASS",
+  "exit_code": 0,
+  "output": "\u2714 skips are not submissions and reconfiguration is tracked separately (1.4873ms)\n\u2714 fixed mesh bounds, normals and workload (22.6199ms)\n\u2714 percentile and empty report (0.2568ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 261.946\n",
+  "scope": "Built-in Node only; no TypeScript/compiler/npm package execution"
+}

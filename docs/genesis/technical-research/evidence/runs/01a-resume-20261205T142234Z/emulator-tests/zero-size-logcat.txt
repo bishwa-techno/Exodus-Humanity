@@ -1,0 +1,49 @@
+--------- beginning of main
+12-05 20:21:37.149  2589  2589 I us.genesisprobe: Late-enabling -Xcheck:jni
+12-05 20:21:37.213  2589  2589 I us.genesisprobe: Using CollectorTypeCMC GC.
+12-05 20:21:37.217  2589  2589 W us.genesisprobe: Unexpected CPU variant for x86: x86_64.
+12-05 20:21:37.217  2589  2589 W us.genesisprobe: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-05 20:21:37.222  2589  2589 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-05 20:21:37.442  2589  2589 D nativeloader: Configuring clns-9 for other apk /data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/lib/x86_64:/data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/org.exodus.genesisprobe
+12-05 20:21:37.460  2589  2589 I us.genesisprobe: AssetManager2(0x71dd1d2271d8) locale list changing from [] to [en-US]
+12-05 20:21:37.538  2589  2589 V GraphicsEnvironment: Currently set values for:
+12-05 20:21:37.539  2589  2589 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-05 20:21:37.539  2589  2589 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-05 20:21:37.539  2589  2589 V GraphicsEnvironment: org.exodus.genesisprobe is not listed in per-application setting
+12-05 20:21:37.539  2589  2589 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-05 20:21:37.539  2589  2589 V GraphicsEnvironment: org.exodus.genesisprobe is not listed in ANGLE allowlist or settings, returning default
+12-05 20:21:37.540  2589  2589 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+--------- beginning of system
+12-05 20:21:37.580  2589  2589 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package org.exodus.genesisprobe
+12-05 20:21:37.583  2589  2589 I us.genesisprobe: AssetManager2(0x71dd1d224618) locale list changing from [] to [en-US]
+12-05 20:21:37.588  2589  2617 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-05 20:21:37.596  2589  2589 I us.genesisprobe: AssetManager2(0x71dd1d22e258) locale list changing from [] to [en-US]
+12-05 20:21:37.606  2589  2589 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-05 20:21:37.622  2589  2617 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-05 20:21:37.623  2589  2617 I EGL_emulation: Opening libGLESv2_emulation.so
+12-05 20:21:37.630  2589  2617 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-05 20:21:37.630  2589  2617 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-05 20:21:37.640  2589  2589 D nativeloader: Load /data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/base.apk!/lib/x86_64/libgenesis_android_probe.so using class loader ns clns-9 (caller=/data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/base.apk!classes2.dex): ok
+12-05 20:21:37.760  2589  2589 D CompatChangeReporter: Compat change id reported: 377864165; UID 10216; state: ENABLED
+12-05 20:21:37.767  2589  2589 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-05 20:21:37.802  2589  2589 D CompatChangeReporter: Compat change id reported: 376561342; UID 10216; state: ENABLED
+12-05 20:21:37.857  2589  2589 W HWUI    : Unknown dataspace 0
+12-05 20:21:37.937  2589  2589 I us.genesisprobe: Using smaps_rollup for pss collection
+12-05 20:21:38.150  2589  2619 W libc    : Access denied finding property "vendor.mesa.log"
+12-05 20:21:38.150  2589  2619 W libc    : Access denied finding property "vendor.mesa.log.file"
+12-05 20:21:38.151  2589  2619 E MESA    : Failed to open rendernode: No such file or directory
+12-05 20:21:38.170  2589  2619 D vulkan  : searching for layers in '/data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/lib/x86_64'
+12-05 20:21:38.171  2589  2619 D vulkan  : searching for layers in '/data/app/~~6L-wIhHWXngpQ2SQ1X1T9w==/org.exodus.genesisprobe-k987l57vRbKB6-5wj_56Pg==/base.apk!/lib/x86_64'
+12-05 20:21:38.184  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:21:38.184  2589  2619 W libc    : Access denied finding property "vendor.mesa.gallium.print.optio"
+12-05 20:21:38.184  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:21:38.190  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:21:39.137  2589  2589 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+12-05 20:21:39.234  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:21:39.234  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:21:39.237  2589  2619 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:21:39.857  2589  2589 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:21:39.857  2589  2589 I ImeTracker: org.exodus.genesisprobe:7ca53ab3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:21:47.392  2589  2602 I us.genesisprobe: Compiler allocated 5042KB to compile void android.view.ViewRootImpl.performTraversals()
+12-05 20:22:06.180  2589  2603 I us.genesisprobe: Background concurrent mark compact GC freed 1902KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 1964KB/3929KB, paused 920us,20.201ms total 61.128ms
+12-05 20:24:34.271  2589  2589 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false

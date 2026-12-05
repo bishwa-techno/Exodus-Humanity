@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-05",
+  "status": "BLOCKED",
+  "reason": "User reports Malware-gen Trojan alert; flagged file/path/action not available. Further Android tool execution, downloads and device installation are on hold. Do not remove this guard or restore/exclude files automatically.",
+  "device": "User reports phone connected; not re-enumerated or installed after alert."
+}

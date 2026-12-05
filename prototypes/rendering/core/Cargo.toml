@@ -11,7 +11,7 @@ crate-type = ["cdylib", "rlib"]
 wgpu = { version = "=30.0.2", default-features = false, features = ["std", "wgsl", "dx12", "vulkan", "metal", "webgpu", "web"] }
 bytemuck = { version = "=1.24.0", features = ["derive"] }
 
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+[target.'cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))'.dependencies]
 winit = "=0.30.12"
 pollster = "=0.4.0"
 

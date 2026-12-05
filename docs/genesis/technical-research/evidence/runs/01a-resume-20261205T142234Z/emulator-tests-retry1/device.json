@@ -1,0 +1,7 @@
+{
+  "model": "sdk_gphone64_x86_64",
+  "android_version": "16",
+  "api": "36",
+  "abi": "x86_64",
+  "hardware": "ranchu"
+}

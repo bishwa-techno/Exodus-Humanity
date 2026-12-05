@@ -1,0 +1,58 @@
+{
+  "run_id": "validation",
+  "recorded_utc": "2026-12-05T14:01:32.743302+00:00",
+  "environment": "Windows AMD64",
+  "suite": "web",
+  "checks": [
+    {
+      "id": "R1-locked-install",
+      "command": "npm.cmd ci --ignore-scripts",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "FAIL",
+      "exit_code": 4294963219,
+      "elapsed_s": 5.160016600000745,
+      "expected": "exit 0",
+      "observed": "npm error code ECONNRESET\nnpm error syscall read\nnpm error errno -4077\nnpm error network read ECONNRESET\nnpm error network This is a problem related to network connectivity.\nnpm error network In most cases you are behind a proxy or have bad network settings.\nnpm error network\nnpm error network If you are behind a proxy, please make sure that the\nnpm error network 'proxy' config is set properly.  See: 'npm help config'\nnpm notice\nnpm notice New minor version of npm available! 11.6.2 -> 11.21.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3\nnpm notice To update run: npm install -g npm@11.21.3\nnpm notice\nnpm error A complete log of this run can be found in: <repo>\\.local\\npm-cache\\_logs\\2026-12-05T14_01_24_423Z-debug-0.log\n"
+    },
+    {
+      "id": "R1-typecheck",
+      "command": "npm.cmd run typecheck",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.9851100999994742,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 typecheck\n> tsc --noEmit\n\n'tsc' is not recognized as an internal or external command,\noperable program or batch file.\n"
+    },
+    {
+      "id": "R1-test",
+      "command": "npm.cmd run test",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.1145048000007591,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 test\n> node --test tests/*.test.mjs\n\n\u2714 skips are not submissions and reconfiguration is tracked separately (1.3915ms)\n\u2714 fixed mesh bounds, normals and workload (21.8538ms)\n\u2714 percentile and empty report (0.3271ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 234.376\n"
+    },
+    {
+      "id": "R1-build",
+      "command": "npm.cmd run build",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.7734378999994078,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 build\n> tsc --noEmit && vite build\n\n'tsc' is not recognized as an internal or external command,\noperable program or batch file.\n"
+    },
+    {
+      "id": "R1-test:browser",
+      "command": "npm.cmd run test:browser",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.8294700000005832,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 test:browser\n> playwright test\n\n'playwright' is not recognized as an internal or external command,\noperable program or batch file.\n"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "date": "2026-12-05",
+  "permissions": "user approved <=3GB downloads / <=8GB disk, local tools and SDK licenses; device POC install/run and sanitized diagnostics also approved",
+  "pins": {
+    "schema_version": 1,
+    "access_date": "2026-12-05",
+    "agp": "8.13.2",
+    "gradle": "8.13",
+    "gradle_sha256": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+    "jdk_runtime": "21.0.9",
+    "java_source": 17,
+    "compile_sdk": 36,
+    "target_sdk": 36,
+    "min_sdk": 26,
+    "ndk": "30.0.16248370",
+    "rust": "1.91.1",
+    "target": "aarch64-linux-android",
+    "packages": [
+      {
+        "path": "cmdline-tools;24.0",
+        "description": "Android SDK Command-line Tools",
+        "size": 148405829,
+        "url": "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip",
+        "checksum": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+        "checksum_type": "sha1",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "platforms;android-36",
+        "description": "Android SDK Platform 36",
+        "size": 65878410,
+        "url": "https://dl.google.com/android/repository/platform-36_r02.zip",
+        "checksum": "2c1a80dd4d9f7d0e6dd336ec603d9b5c55a6f576",
+        "checksum_type": "sha1",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "build-tools;36.0.0",
+        "description": "Android SDK Build-Tools 36",
+        "size": 58699878,
+        "url": "https://dl.google.com/android/repository/build-tools_r36_windows.zip",
+        "checksum": "f16ccffd34de8790dede813a6c7d8e2c11a27b50",
+        "checksum_type": "sha1",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "ndk;30.0.16248370",
+        "description": "NDK (Side by side) 30.0.16248370",
+        "size": 727980788,
+        "url": "https://dl.google.com/android/repository/android-ndk-r30-windows.zip",
+        "checksum": "9bf167a1985fa7d4a036186b78f702eab9179408",
+        "checksum_type": "sha1",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "platform-tools",
+        "description": "Android SDK Platform-Tools",
+        "size": 8188601,
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip",
+        "checksum": "7fea85bc18d0480bc81d3603952d666f49496e5a",
+        "checksum_type": "sha1",
+        "license": "android-sdk-license"
+      }
+    ],
+    "approved_download_budget_bytes": 3000000000,
+    "approved_disk_budget_bytes": 8000000000
+  },
+  "initial_free_bytes": 30637400064,
+  "current_free_bytes": 30436028416,
+  "steps": [
+    {
+      "id": "download-android-cli-24.0.zip",
+      "source": "https://dl.google.com/android/repository/commandlinetools-win-17093898_latest.zip",
+      "size_bytes": 148405829,
+      "algorithm": "sha1",
+      "expected": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+      "observed": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+      "status": "PASS"
+    },
+    {
+      "id": "sdk-install",
+      "command": "<repo>\\.local\\android-sdk\\cmdline-tools\\24.0\\bin\\sdkmanager.bat --sdk_root=<repo>\\.local\\android-sdk platforms;android-36 build-tools;36.0.0 ndk;30.0.16248370 platform-tools",
+      "exit_code": 0,
+      "elapsed_s": 14.125,
+      "output": "Package platforms not found.\nPackage android-36 not found.\nPackage build-tools not found.\nPackage 36.0.0 not found.\nPackage ndk not found.\nPackage 30.0.16248370 not found.\n...//dl.google.com/android/repository/platform-tools_r37.0.3-win.zip [##########] 100% (   7.8 MB/   7.8 MB) ETA: ----- \nUnzipping platform-tools... [###################################################] 100% (  17.0 MB/  17.0 MB) ETA: ----- \nWARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.\nThe 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.\nTo learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n\nDownloading Android CLI...\nUnpacking embedded installation...\n\nTerms of Service and License Agreement for the Android Software Development Kit\n\nhttps://developer.android.com/studio/terms\n\nGoogle collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.\n\nhttps://policies.google.com/privacy\n\nDisable Android CLI metrics collection by using the --no-metrics flag.\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n"
+    },
+    {
+      "id": "sdk-inventory",
+      "command": "<repo>\\.local\\android-sdk\\cmdline-tools\\24.0\\bin\\sdkmanager.bat --sdk_root=<repo>\\.local\\android-sdk --list_installed",
+      "exit_code": 0,
+      "elapsed_s": 3.2030000000004293,
+      "output": "Installed packages:\n  cmdline-tools/24.0         unknown   ->        24.0.0  Android SDK Command-line Tools\n  platform-tools             37.0.3                      Android SDK Platform-Tools    \nWARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.\nThe 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.\nTo learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n\n"
+    },
+    {
+      "id": "rust-android-target",
+      "command": "rustup target add aarch64-linux-android --toolchain stable",
+      "exit_code": 0,
+      "elapsed_s": 19.5,
+      "output": "info: downloading component 'rust-std' for 'aarch64-linux-android'\ninfo: installing component 'rust-std' for 'aarch64-linux-android'\n"
+    },
+    {
+      "id": "download-gradle-8.13-bin.zip",
+      "source": "https://services.gradle.org/distributions/gradle-8.13-bin.zip",
+      "size_bytes": 136983045,
+      "algorithm": "sha256",
+      "expected": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "observed": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "status": "PASS"
+    },
+    {
+      "id": "wrapper-generation",
+      "command": "<repo>\\.local\\gradle-8.13\\bin\\gradle.bat --no-daemon wrapper --gradle-version 8.13 --distribution-type bin --gradle-distribution-sha256-sum 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "exit_code": 1,
+      "elapsed_s": 16.96900000000005,
+      "output": "\n<repo>\\.local\\wrapper-bootstrap>if \"Windows_NT\" == \"Windows_NT\" setlocal\n\n<repo>\\.local\\wrapper-bootstrap>set DIRNAME=<repo>\\.local\\gradle-8.13\\bin\\ \n\n<repo>\\.local\\wrapper-bootstrap>if \"<repo>\\.local\\gradle-8.13\\bin\\\" == \"\" set DIRNAME=. \n\n<repo>\\.local\\wrapper-bootstrap>set APP_BASE_NAME=gradle \n\n<repo>\\.local\\wrapper-bootstrap>set APP_HOME=<repo>\\.local\\gradle-8.13\\bin\\.. \n\n<repo>\\.local\\wrapper-bootstrap>for %i in (\"<repo>\\.local\\gradle-8.13\\bin\\..\") do set APP_HOME=%~fi \n\n<repo>\\.local\\wrapper-bootstrap>set APP_HOME=<repo>\\.local\\gradle-8.13 \n\n<repo>\\.local\\wrapper-bootstrap>set DEFAULT_JVM_OPTS=\"-Xmx64m\" \"-Xms64m\" \"-javaagent:<repo>\\.local\\gradle-8.13/lib/agents/gradle-instrumentation-agent-8.13.jar\" \n\n<repo>\\.local\\wrapper-bootstrap>if defined JAVA_HOME goto findJavaFromJavaHome \n\n<repo>\\.local\\wrapper-bootstrap>set JAVA_EXE=java.exe \n\n<repo>\\.local\\wrapper-bootstrap>java.exe -version  1>NUL 2>&1 \n\n<repo>\\.local\\wrapper-bootstrap>if 0 EQU 0 goto execute \n\n<repo>\\.local\\wrapper-bootstrap>set CLASSPATH=<repo>\\.local\\gradle-8.13\\lib\\gradle-gradle-cli-main-8.13.jar \n\n<repo>\\.local\\wrapper-bootstrap>\"java.exe\" \"-Xmx64m\" \"-Xms64m\" \"-javaagent:<repo>\\.local\\gradle-8.13/lib/agents/gradle-instrumentation-agent-8.13.jar\"   \"-Dorg.gradle.appname=gradle\" -classpath \"<repo>\\.local\\gradle-8.13\\lib\\gradle-gradle-cli-main-8.13.jar\" org.gradle.launcher.GradleMain --no-daemon wrapper --gradle-version 8.13 --distribution-type bin --gradle-distribution-sha256-sum 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78 \n\nWelcome to Gradle 8.13!\n\nHere are the highlights of this release:\n - Daemon JVM auto-provisioning\n - Enhancements for Scala plugin and JUnit testing\n - Improvements for build authors and plugin developers\n\nFor more details see https://docs.gradle.org/8.13/release-notes.html\n\nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :wrapper FAILED\n1 actionable task: 1 executed\n\n<repo>\\.local\\wrapper-bootstrap>if 1 EQU 0 goto mainEnd \n\n<repo>\\.local\\wrapper-bootstrap>rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of \n\n<repo>\\.local\\wrapper-bootstrap>rem the _cmd.exe /c_ return code! \n\n<repo>\\.local\\wrapper-bootstrap>set EXIT_CODE=1 \n\n<repo>\\.local\\wrapper-bootstrap>if 1 EQU 0 set EXIT_CODE=1 \n\n<repo>\\.local\\wrapper-bootstrap>if not \"\" == \"\" exit 1 \n\n<repo>\\.local\\wrapper-bootstrap>exit /b 1 \n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':wrapper'.\n> Test of distribution url https://services.gradle.org/distributions/gradle-8.13-bin.zip failed. Please check the values set with --gradle-distribution-url and --gradle-version.\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 16s\n"
+    },
+    {
+      "id": "setup-error",
+      "status": "FAIL",
+      "error": "wrapper-generation failed; inspect installation.json"
+    },
+    {
+      "id": "sdk-install",
+      "command": "<repo>\\.local\\android-sdk\\cmdline-tools\\24.0\\bin\\sdkmanager.bat --sdk_root=<repo>\\.local\\android-sdk platforms;android-36 build-tools;36.0.0 ndk;30.0.16248370 platform-tools",
+      "exit_code": 0,
+      "elapsed_s": 2.9530000000004293,
+      "output": "Package platforms not found.\nPackage android-36 not found.\nPackage build-tools not found.\nPackage 36.0.0 not found.\nPackage ndk not found.\nPackage 30.0.16248370 not found.\nWARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.\nThe 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.\nTo learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "sdk-inventory",
+      "command": "<repo>\\.local\\android-sdk\\cmdline-tools\\24.0\\bin\\sdkmanager.bat --sdk_root=<repo>\\.local\\android-sdk --list_installed",
+      "exit_code": 0,
+      "elapsed_s": 2.82799999999952,
+      "output": "Installed packages:\n  cmdline-tools/24.0         unknown   ->        24.0.0  Android SDK Command-line Tools\n  platform-tools             37.0.3                      Android SDK Platform-Tools    \nWARNING: The SDK Manager CLI tool (sdkmanager) is deprecated. Android CLI will be used instead.\nThe 'android' binary can also be found in the cmdline-tools directory, and 'android sdk' is the replacement for 'sdkmanager'.\nTo learn more about the Android CLI and how to use it, see the documentation (https://d.android.com/tools/agents/android-cli)\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "rust-android-target",
+      "command": "rustup target add aarch64-linux-android --toolchain stable",
+      "exit_code": 0,
+      "elapsed_s": 0.14099999999962165,
+      "output": "info: component 'rust-std' for target 'aarch64-linux-android' is up to date\n"
+    },
+    {
+      "id": "wrapper-generation",
+      "command": "<repo>\\.local\\gradle-8.13\\bin\\gradle.bat --no-daemon wrapper --gradle-version 8.13 --distribution-type bin --gradle-distribution-sha256-sum 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "exit_code": 0,
+      "elapsed_s": 8.0,
+      "output": "\n<repo>\\.local\\wrapper-bootstrap>if \"Windows_NT\" == \"Windows_NT\" setlocal\n\n<repo>\\.local\\wrapper-bootstrap>set DIRNAME=<repo>\\.local\\gradle-8.13\\bin\\ \n\n<repo>\\.local\\wrapper-bootstrap>if \"<repo>\\.local\\gradle-8.13\\bin\\\" == \"\" set DIRNAME=. \n\n<repo>\\.local\\wrapper-bootstrap>set APP_BASE_NAME=gradle \n\n<repo>\\.local\\wrapper-bootstrap>set APP_HOME=<repo>\\.local\\gradle-8.13\\bin\\.. \n\n<repo>\\.local\\wrapper-bootstrap>for %i in (\"<repo>\\.local\\gradle-8.13\\bin\\..\") do set APP_HOME=%~fi \n\n<repo>\\.local\\wrapper-bootstrap>set APP_HOME=<repo>\\.local\\gradle-8.13 \n\n<repo>\\.local\\wrapper-bootstrap>set DEFAULT_JVM_OPTS=\"-Xmx64m\" \"-Xms64m\" \"-javaagent:<repo>\\.local\\gradle-8.13/lib/agents/gradle-instrumentation-agent-8.13.jar\" \n\n<repo>\\.local\\wrapper-bootstrap>if defined JAVA_HOME goto findJavaFromJavaHome \n\n<repo>\\.local\\wrapper-bootstrap>set JAVA_EXE=java.exe \n\n<repo>\\.local\\wrapper-bootstrap>java.exe -version  1>NUL 2>&1 \n\n<repo>\\.local\\wrapper-bootstrap>if 0 EQU 0 goto execute \n\n<repo>\\.local\\wrapper-bootstrap>set CLASSPATH=<repo>\\.local\\gradle-8.13\\lib\\gradle-gradle-cli-main-8.13.jar \n\n<repo>\\.local\\wrapper-bootstrap>\"java.exe\" \"-Xmx64m\" \"-Xms64m\" \"-javaagent:<repo>\\.local\\gradle-8.13/lib/agents/gradle-instrumentation-agent-8.13.jar\"   \"-Dorg.gradle.appname=gradle\" -classpath \"<repo>\\.local\\gradle-8.13\\lib\\gradle-gradle-cli-main-8.13.jar\" org.gradle.launcher.GradleMain --no-daemon wrapper --gradle-version 8.13 --distribution-type bin --gradle-distribution-sha256-sum 20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78 \nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :wrapper\n\nBUILD SUCCESSFUL in 7s\n1 actionable task: 1 executed\n\n<repo>\\.local\\wrapper-bootstrap>if 0 EQU 0 goto mainEnd \n\n<repo>\\.local\\wrapper-bootstrap>if \"Windows_NT\" == \"Windows_NT\" endlocal\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "gradle-version",
+      "command": "<repo>\\prototypes\\rendering\\android\\gradlew.bat --version",
+      "exit_code": 0,
+      "elapsed_s": 28.34400000000005,
+      "output": "\n<repo>\\prototypes\\rendering\\android>if \"Windows_NT\" == \"Windows_NT\" setlocal\n\n<repo>\\prototypes\\rendering\\android>set DIRNAME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>if \"<repo>\\prototypes\\rendering\\android\\\" == \"\" set DIRNAME=. \n\n<repo>\\prototypes\\rendering\\android>set APP_BASE_NAME=gradlew \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>for %i in (\"<repo>\\prototypes\\rendering\\android\\\") do set APP_HOME=%~fi \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>set DEFAULT_JVM_OPTS=\"-Xmx64m\" \"-Xms64m\" \n\n<repo>\\prototypes\\rendering\\android>if defined JAVA_HOME goto findJavaFromJavaHome \n\n<repo>\\prototypes\\rendering\\android>set JAVA_EXE=java.exe \n\n<repo>\\prototypes\\rendering\\android>java.exe -version  1>NUL 2>&1 \n\n<repo>\\prototypes\\rendering\\android>if 0 EQU 0 goto execute \n\n<repo>\\prototypes\\rendering\\android>set CLASSPATH=<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar \n\n<repo>\\prototypes\\rendering\\android>\"java.exe\" \"-Xmx64m\" \"-Xms64m\"   \"-Dorg.gradle.appname=gradlew\" -classpath \"<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar\" org.gradle.wrapper.GradleWrapperMain --version \nDownloading https://services.gradle.org/distributions/gradle-8.13-bin.zip\n.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%\n\n------------------------------------------------------------\nGradle 8.13\n------------------------------------------------------------\n\nBuild time:    2025-02-25 09:22:14 UTC\nRevision:      073314332697ba45c16c0a0ce1891fa6794179ff\n\nKotlin:        2.0.21\nGroovy:        3.0.22\nAnt:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024\nLauncher JVM:  21.0.9 (Oracle Corporation 21.0.9+7-LTS-338)\nDaemon JVM:    C:\\Program Files\\Java\\jdk-21 (no JDK specified, using current Java home)\nOS:            Windows 11 10.0 amd64\n\n\n<repo>\\prototypes\\rendering\\android>if 0 EQU 0 goto mainEnd \n\n<repo>\\prototypes\\rendering\\android>if \"Windows_NT\" == \"Windows_NT\" endlocal\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "adb-version",
+      "command": "<repo>\\.local\\android-sdk\\platform-tools\\adb.exe version",
+      "exit_code": 0,
+      "elapsed_s": 0.03099999999994907,
+      "output": "Android Debug Bridge version 1.0.41\nVersion 37.0.3-16887417\nInstalled as <repo>\\.local\\android-sdk\\platform-tools\\adb.exe\nRunning on Windows 10.0.26300\n"
+    },
+    {
+      "id": "installed-disk-growth",
+      "bytes": 201371648,
+      "note": "Includes concurrent project builds/cache changes; upper bound, not isolated package footprint"
+    }
+  ]
+}

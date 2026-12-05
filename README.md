@@ -28,3 +28,9 @@ Production implementation has not started. Disposable environment and platform p
 - [Test matrix](docs/genesis/technical-research/00_Test_Matrix.md)
 - [Technology recommendations](docs/genesis/decisions/00_Technology_Recommendations.md)
 - [Prompt 00 handoff](docs/genesis/development-plan/00_Codex_Handoff.md)
+- [Prompt 01A Android build and emulator feasibility](docs/genesis/technical-research/01A_Android_Feasibility_Report.md)
+- [Latest 01A handoff](docs/genesis/development-plan/handoffs/01A_Codex_Handoff.md)
+
+- [Architecture feasibility coverage and remaining gates](docs/genesis/technical-research/01_Feasibility_Coverage_Review.md)
+- [5 December session checkpoint](docs/genesis/development-plan/handoffs/01A_Session_Checkpoint_2026-12-05.md)
+- [Interactive local/Android visual-testing commands](prototypes/platform-feasibility/README.md)

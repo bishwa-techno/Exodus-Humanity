@@ -2,6 +2,51 @@
 use std::sync::{Arc, Mutex};
 use wgpu::util::DeviceExt;
 const SHADER: &str = include_str!("../../shared/scene.wgsl");
+/// A queue submission is not proof that a frame was displayed by the compositor.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(u32)]
+pub enum FrameOutcome {
+    Submitted = 1,
+    SubmittedReconfigured = 2,
+    SkippedTimeout = 3,
+    SkippedOccluded = 4,
+    Reconfigured = 5,
+    SkippedZeroSize = 6,
+    SurfaceLost = 7,
+}
+impl FrameOutcome {
+    pub fn submitted(self) -> bool {
+        matches!(self, Self::Submitted | Self::SubmittedReconfigured)
+    }
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Acquisition {
+    Success,
+    Suboptimal,
+    Timeout,
+    Occluded,
+    Outdated,
+    Lost,
+}
+#[derive(Debug, PartialEq, Eq)]
+pub struct FramePlan {
+    pub outcome: FrameOutcome,
+    pub reconfigure_after_release: bool,
+}
+pub fn plan_frame(acquisition: Acquisition) -> FramePlan {
+    use Acquisition::*;
+    FramePlan {
+        outcome: match acquisition {
+            Success => FrameOutcome::Submitted,
+            Suboptimal => FrameOutcome::SubmittedReconfigured,
+            Timeout => FrameOutcome::SkippedTimeout,
+            Occluded => FrameOutcome::SkippedOccluded,
+            Outdated => FrameOutcome::Reconfigured,
+            Lost => FrameOutcome::SurfaceLost,
+        },
+        reconfigure_after_release: matches!(acquisition, Suboptimal | Outdated),
+    }
+}
 pub fn sphere(lon: u32, lat: u32) -> (Vec<[f32; 6]>, Vec<u32>) {
     let mut vertices = Vec::new();
     let mut indices = Vec::new();
@@ -38,6 +83,7 @@ pub struct Renderer {
     count: u32,
     info: String,
     error: Arc<Mutex<Option<String>>>,
+    drawable: bool,
 }
 impl Renderer {
     pub async fn new(
@@ -194,6 +240,7 @@ impl Renderer {
             count: indices.len() as u32,
             info,
             error,
+            drawable: width > 0 && height > 0,
         })
     }
     fn depth(device: &wgpu::Device, config: &wgpu::SurfaceConfiguration) -> wgpu::Texture {
@@ -213,6 +260,7 @@ impl Renderer {
         })
     }
     pub fn resize(&mut self, width: u32, height: u32) {
+        self.drawable = width > 0 && height > 0;
         if width == 0 || height == 0 {
             return;
         }
@@ -235,24 +283,30 @@ impl Renderer {
         yaw: f32,
         pitch: f32,
         distance: f32,
-    ) -> Result<(), String> {
+    ) -> Result<FrameOutcome, String> {
         if let Some(error) = self.error.lock().unwrap().clone() {
             return Err(error);
         }
-        let frame = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(frame) => frame,
+        if !self.drawable {
+            return Ok(FrameOutcome::SkippedZeroSize);
+        }
+        let (frame, acquisition) = match self.surface.get_current_texture() {
+            wgpu::CurrentSurfaceTexture::Success(frame) => (Some(frame), Acquisition::Success),
             wgpu::CurrentSurfaceTexture::Suboptimal(frame) => {
-                self.surface.configure(&self.device, &self.config);
-                frame
+                (Some(frame), Acquisition::Suboptimal)
             }
-            wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
-                return Ok(())
-            }
-            wgpu::CurrentSurfaceTexture::Outdated | wgpu::CurrentSurfaceTexture::Lost => {
-                self.surface.configure(&self.device, &self.config);
-                return Ok(());
-            }
+            wgpu::CurrentSurfaceTexture::Timeout => (None, Acquisition::Timeout),
+            wgpu::CurrentSurfaceTexture::Occluded => (None, Acquisition::Occluded),
+            wgpu::CurrentSurfaceTexture::Outdated => (None, Acquisition::Outdated),
+            wgpu::CurrentSurfaceTexture::Lost => (None, Acquisition::Lost),
             other => return Err(format!("surface acquisition failure: {other:?}")),
+        };
+        let plan = plan_frame(acquisition);
+        let Some(frame) = frame else {
+            if plan.reconfigure_after_release {
+                self.surface.configure(&self.device, &self.config);
+            }
+            return Ok(plan.outcome);
         };
         self.queue.write_buffer(
             &self.uniform,
@@ -301,8 +355,13 @@ impl Renderer {
             pass.draw(0..512, 0..7);
         }
         self.queue.submit([encoder.finish()]);
+        drop(view);
         self.queue.present(frame);
-        Ok(())
+        // present consumes the acquired SurfaceTexture; configure must come afterwards.
+        if plan.reconfigure_after_release {
+            self.surface.configure(&self.device, &self.config);
+        }
+        Ok(plan.outcome)
     }
 }
 
@@ -314,9 +373,10 @@ mod browser {
     pub struct BrowserRenderer(Renderer);
     #[wasm_bindgen]
     impl BrowserRenderer {
-        pub fn frame(&mut self, t: f32, a: f32, y: f32, p: f32, d: f32) -> Result<(), JsValue> {
+        pub fn frame(&mut self, t: f32, a: f32, y: f32, p: f32, d: f32) -> Result<u32, JsValue> {
             self.0
                 .frame(t, a, y, p, d)
+                .map(|outcome| outcome as u32)
                 .map_err(|e| JsValue::from_str(&e))
         }
         pub fn resize(&mut self, w: u32, h: u32) {
@@ -352,6 +412,24 @@ mod browser {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn acquisition_outcomes_do_not_count_skips_as_submissions() {
+        use Acquisition::*;
+        let inputs = [Success, Suboptimal, Timeout, Occluded, Outdated, Lost];
+        let plans: Vec<_> = inputs.into_iter().map(plan_frame).collect();
+        assert_eq!(plans.iter().filter(|p| p.outcome.submitted()).count(), 2);
+        assert_eq!(
+            plans
+                .iter()
+                .map(|p| p.reconfigure_after_release)
+                .collect::<Vec<_>>(),
+            vec![false, true, false, false, true, false]
+        );
+        assert_eq!(plans[2].outcome, FrameOutcome::SkippedTimeout);
+        assert_eq!(plans[3].outcome, FrameOutcome::SkippedOccluded);
+        assert_eq!(plans[5].outcome, FrameOutcome::SurfaceLost);
+        assert!(!FrameOutcome::SkippedZeroSize.submitted());
+    }
     #[test]
     fn mesh_counts_indices_and_normals() {
         let (v, i) = sphere(128, 128);

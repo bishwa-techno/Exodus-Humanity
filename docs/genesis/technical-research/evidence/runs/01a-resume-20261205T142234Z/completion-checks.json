@@ -1,0 +1,102 @@
+{
+  "recorded_utc": "2026-12-05T15:03:22.713149+00:00",
+  "checks": [
+    {
+      "id": "python-syntax",
+      "status": "PASS"
+    },
+    {
+      "id": "current-document-links",
+      "status": "PASS",
+      "broken": []
+    },
+    {
+      "id": "legacy-evidence-preserved",
+      "status": "PASS",
+      "files": [
+        {
+          "file": "candidate-metadata.json",
+          "unchanged": true
+        },
+        {
+          "file": "dependency-licenses.json",
+          "unchanged": true
+        },
+        {
+          "file": "environment.json",
+          "unchanged": true
+        },
+        {
+          "file": "host-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "host-initial-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "native-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "native-initial-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "r1-js-export.json",
+          "unchanged": true
+        },
+        {
+          "file": "r1-js.json",
+          "unchanged": true
+        },
+        {
+          "file": "r1-wasm-export.json",
+          "unchanged": true
+        },
+        {
+          "file": "r1-wasm.json",
+          "unchanged": true
+        },
+        {
+          "file": "repository-review.json",
+          "unchanged": true
+        },
+        {
+          "file": "s1-results.json",
+          "unchanged": true
+        },
+        {
+          "file": "s2-results.json",
+          "unchanged": true
+        },
+        {
+          "file": "science-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "web-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "web-initial-commands.json",
+          "unchanged": true
+        },
+        {
+          "file": "web-integration-commands.json",
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "id": "git-diff-whitespace",
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "id": "emulator-functional",
+      "status": "PASS",
+      "assertions": 32
+    }
+  ]
+}

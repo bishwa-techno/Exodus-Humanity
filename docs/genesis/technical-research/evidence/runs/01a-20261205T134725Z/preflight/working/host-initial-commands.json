@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "environment": "Windows AMD64",
+  "suite": "host",
+  "checks": [
+    {
+      "id": "S2-build",
+      "command": "dotnet build -c Release --locked-mode --nologo",
+      "cwd": "prototypes\\platform-feasibility\\host",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.2395418998785317,
+      "expected": "exit 0",
+      "observed": "MSBUILD : error MSB1001: Unknown switch.\n    Full command line: 'C:\\Program Files\\dotnet\\sdk\\10.0.401\\MSBuild.exe -maxcpucount --verbosity:m -tlp:default=auto --property:Configuration=Release --property:NuGetInteractive=false --restoreProperty:Configuration=Release --restoreProperty:NuGetInteractive=false --restoreProperty:EnableDefaultCompileItems=false --restoreProperty:EnableDefaultEmbeddedResourceItems=false --restoreProperty:EnableDefaultNoneItems=false --nologo --locked-mode -consoleloggerparameters:Summary -restore'\n  Switches appended by response files:\nSwitch: --locked-mode\n\nFor switch syntax, type \"MSBuild -help\"\n"
+    },
+    {
+      "id": "S2-boundary",
+      "command": "\"<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" <repo>\\prototypes\\platform-feasibility\\host\\test_host.py --worker <repo>\\.local\\target-science\\release\\genesis-science-smoke.exe --output <repo>\\docs\\genesis\\technical-research\\evidence\\s2-results.json",
+      "cwd": "prototypes\\platform-feasibility\\host",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 5.74136590003036,
+      "expected": "exit 0",
+      "observed": "PASS\n"
+    }
+  ]
+}

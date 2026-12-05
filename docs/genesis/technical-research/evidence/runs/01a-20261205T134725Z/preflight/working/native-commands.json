@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "environment": "Windows AMD64",
+  "suite": "native",
+  "checks": [
+    {
+      "id": "R2-fmt",
+      "command": "cargo +stable fmt --check",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.2082723000000044,
+      "expected": "exit 0",
+      "observed": ""
+    },
+    {
+      "id": "R2-clippy",
+      "command": "cargo +stable clippy --locked --all-targets -- -D warnings",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.9774880000000223,
+      "expected": "exit 0",
+      "observed": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.79s\n"
+    },
+    {
+      "id": "R2-test",
+      "command": "cargo +stable test --locked",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.753192800000022,
+      "expected": "exit 0",
+      "observed": "\nrunning 1 test\ntest tests::mesh_counts_indices_and_normals ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.47s\n     Running unittests src\\lib.rs (<repo>\\.local\\target-rendering\\debug\\deps\\genesis_render_core-62f6b9c07bb4623c.exe)\n     Running unittests src\\bin\\desktop.rs (<repo>\\.local\\target-rendering\\debug\\deps\\desktop-591a8f02a956d6c3.exe)\n   Doc-tests genesis_render_core\n"
+    },
+    {
+      "id": "R2-release",
+      "command": "cargo +stable build --release --locked",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.4065219000000013,
+      "expected": "exit 0",
+      "observed": "    Finished `release` profile [optimized] target(s) in 0.35s\n"
+    },
+    {
+      "id": "R1-wasm-bindings",
+      "command": "wasm-pack build --mode no-install --target web --release --no-opt --out-dir ../web/src/wasm -- --locked",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 2.4883901999999978,
+      "expected": "exit 0",
+      "observed": "[INFO]: Checking for the Wasm target...\n[INFO]: Compiling to Wasm...\n    Finished `release` profile [optimized] target(s) in 0.44s\n[INFO]: Installing wasm-bindgen...\n[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended\n[INFO]: :-) Done in 1.57s\n[INFO]: :-) Your wasm pkg is ready to publish at <repo>\\prototypes\\rendering\\web\\src\\wasm.\n"
+    },
+    {
+      "id": "R2-desktop",
+      "command": "cargo +stable run --release --locked --bin desktop -- --smoke",
+      "cwd": "prototypes\\rendering\\core",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 2.775549600000005,
+      "expected": "exit 0",
+      "observed": "{\"backend\":\"Vulkan\",\"device_type\":\"DiscreteGpu\",\"triangles_per_body\":32768,\"features\":\"Features { features_wgpu: FeaturesWGPU(SHADER_FLOAT32_ATOMIC | TEXTURE_FORMAT_16BIT_NORM | TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES | PIPELINE_STATISTICS_QUERY | TIMESTAMP_QUERY_INSIDE_ENCODERS | TIMESTAMP_QUERY_INSIDE_PASSES | MAPPABLE_PRIMARY_BUFFERS | TEXTURE_BINDING_ARRAY | BUFFER_BINDING_ARRAY | STORAGE_RESOURCE_BINDING_ARRAY | SAMPLED_TEXTURE_AND_STORAGE_BUFFER_ARRAY_NON_UNIFORM_INDEXING | STORAGE_TEXTURE_ARRAY_NON_UNIFORM_INDEXING | PARTIALLY_BOUND_BINDING_ARRAY | MULTI_DRAW_INDIRECT_COUNT | ADDRESS_MODE_CLAMP_TO_ZERO | ADDRESS_MODE_CLAMP_TO_BORDER | POLYGON_MODE_LINE | POLYGON_MODE_POINT | CONSERVATIVE_RASTERIZATION | VERTEX_WRITABLE_STORAGE | CLEAR_TEXTURE | MULTIVIEW | TEXTURE_ATOMIC | TEXTURE_FORMAT_NV12 | TEXTURE_FORMAT_P010 | EXPERIMENTAL_RAY_QUERY | SHADER_F64 | SHADER_I16 | SHADER_EARLY_DEPTH_TEST | SHADER_INT64 | SUBGROUP | SUBGROUP_VERTEX | SUBGROUP_BARRIER | PIPELINE_CACHE | SHADER_INT64_ATOMIC_MIN_MAX | SHADER_INT64_ATOMIC_ALL_OPS | VULKAN_EXTERNAL_MEMORY_WIN32 | TEXTURE_INT64_ATOMIC | EXPERIMENTAL_MESH_SHADER | EXPERIMENTAL_RAY_HIT_VERTEX_RETURN | EXPERIMENTAL_MESH_SHADER_MULTIVIEW | EXTENDED_ACCELERATION_STRUCTURE_VERTEX_FORMATS | PASSTHROUGH_SHADERS | SHADER_BARYCENTRICS | SELECTIVE_MULTIVIEW | EXPERIMENTAL_MESH_SHADER_POINTS | MULTISAMPLE_ARRAY | EXPERIMENTAL_COOPERATIVE_MATRIX | SHADER_PER_VERTEX | SHADER_DRAW_INDEX | ACCELERATION_STRUCTURE_BINDING_ARRAY | MEMORY_DECORATION_COHERENT | MEMORY_DECORATION_VOLATILE | EXPERIMENTAL_RAY_TRACING_PIPELINES), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_BC | TEXTURE_COMPRESSION_BC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | SHADER_F16 | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE | DUAL_SOURCE_BLENDING | CLIP_DISTANCES | IMMEDIATES | PRIMITIVE_INDEX) }\",\"max_texture_dimension_2d\":32768}\n{\"status\":\"PASS\",\"rendered_frames\":60,\"benchmark\":false}\n    Finished `release` profile [optimized] target(s) in 0.40s\n     Running `<repo>\\.local\\target-rendering\\release\\desktop.exe --smoke`\n"
+    }
+  ]
+}

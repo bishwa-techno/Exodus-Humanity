@@ -1,0 +1,49 @@
+{
+  "run_id": "01a-session-review-20261205T165834Z",
+  "recorded_utc": "2026-12-05T16:58:34.668449+00:00",
+  "session_date_local": "2026-12-05",
+  "kind": "documentation/evidence review; not new benchmark execution",
+  "branch": "feasibility/01a-android",
+  "head": "272624f7e0ff578b853261be8c8b68fbd002a133",
+  "inputs": [
+    {
+      "path": "docs/genesis/Architecture_Kickoff.md",
+      "sha256": "644095f956811815e973b3167ed4fbe0f133b6b3981cd6e8306b2246be21b6c2"
+    },
+    {
+      "path": "docs/genesis/Product_Baseline.md",
+      "sha256": "affee9c9b772f3382c87fea8e9bd2df65ec8e691af18a2b2c8caebce465107a9"
+    },
+    {
+      "path": "docs/genesis/architecture/Genesis_Architecture_Baseline.md",
+      "sha256": "01d0d590b712818a49e58ac05575b4857ea46d27f362eaaff51bd3252c6d8081"
+    },
+    {
+      "path": "docs/genesis/decisions/00_Technology_Recommendations.md",
+      "sha256": "91ad0f41b36df17d23eda429169ffb3a2800451a716673a2c3497e174cf6ff9f"
+    },
+    {
+      "path": "docs/genesis/decisions/01A_Android_Review_Gate.md",
+      "sha256": "2e0ce0cbf9b3e59bce8bd1ce7fe9d5c98a26b5522ce38236485df47273ffeb9e"
+    },
+    {
+      "path": "docs/genesis/technical-research/01A_Android_Feasibility_Report.md",
+      "sha256": "1689fca2a599e27fe06909ec9c8dd0bedba4cfcceac6547f701b31df19149fe6"
+    },
+    {
+      "path": "docs/genesis/technical-research/01A_Test_Matrix.md",
+      "sha256": "9408191a22bb358e7b9db937c71b74d120dd2dec10ad529eb7b96943172ae851"
+    },
+    {
+      "path": "docs/genesis/development-plan/handoffs/01A_Codex_Handoff.md",
+      "sha256": "31233bcea42b1db5241150d8b5eae9c1b05b1d0e2492f9e9171a960acf8b47f4"
+    },
+    {
+      "path": "docs/genesis/development-plan/prompts/Next_Session_Resume.md",
+      "sha256": "0e1601ec82e21ef2a0549ae18962aebcc7ecd94ef3bf65a21055b07b1bdbdc41"
+    }
+  ],
+  "archive_link_base": "pre-review-docs retain original docs/genesis relative bases; archives are historical inputs",
+  "physical_smoke": "user report only",
+  "production_approval": false
+}

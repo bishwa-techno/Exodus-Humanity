@@ -1,0 +1,1065 @@
+{
+  "adapter": {
+    "backend": "Vulkan",
+    "device_type": "DiscreteGpu",
+    "features": "Features { features_wgpu: FeaturesWGPU(TEXTURE_FORMAT_16BIT_NORM | TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES | PIPELINE_STATISTICS_QUERY | TIMESTAMP_QUERY_INSIDE_ENCODERS | TIMESTAMP_QUERY_INSIDE_PASSES | MAPPABLE_PRIMARY_BUFFERS | ADDRESS_MODE_CLAMP_TO_ZERO | ADDRESS_MODE_CLAMP_TO_BORDER | POLYGON_MODE_LINE | POLYGON_MODE_POINT | VERTEX_WRITABLE_STORAGE | CLEAR_TEXTURE | MULTIVIEW | TEXTURE_ATOMIC | TEXTURE_FORMAT_NV12 | TEXTURE_FORMAT_P010 | SHADER_F64 | SHADER_EARLY_DEPTH_TEST | SHADER_INT64 | SUBGROUP | SUBGROUP_VERTEX | SUBGROUP_BARRIER | PIPELINE_CACHE | SHADER_INT64_ATOMIC_MIN_MAX | SHADER_INT64_ATOMIC_ALL_OPS | PASSTHROUGH_SHADERS | SELECTIVE_MULTIVIEW | MULTISAMPLE_ARRAY | SHADER_DRAW_INDEX | MEMORY_DECORATION_COHERENT | MEMORY_DECORATION_VOLATILE), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_BC | TEXTURE_COMPRESSION_BC_SLICED_3D | TEXTURE_COMPRESSION_ETC2 | TEXTURE_COMPRESSION_ASTC | TEXTURE_COMPRESSION_ASTC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE | DUAL_SOURCE_BLENDING | CLIP_DISTANCES | IMMEDIATES | PRIMITIVE_INDEX) }",
+    "max_texture_dimension_2d": 32768,
+    "triangles_per_body": 32768
+  },
+  "benchmark_status": "INVALID_INTERRUPTED",
+  "bodies": 8,
+  "cadence": {
+    "frame_drops_over_50ms": 11,
+    "median_fps": 56.23980653506551,
+    "p95_frame_ms": 22.3049,
+    "samples": 5141
+  },
+  "early": {
+    "frame_drops_over_50ms": 2,
+    "median_fps": 56.2714534916437,
+    "p95_frame_ms": 22.0943,
+    "samples": 2791
+  },
+  "frame_pacing": "native loop ~16.667ms minimum start interval plus Vulkan FIFO; no displayed-frame claim",
+  "frames": {
+    "callbacks": 6791,
+    "displayed_frames": null,
+    "reconfigured_frames": 0,
+    "skipped_frames": 43,
+    "submitted_frames": 6748,
+    "zero_size_skips": 43
+  },
+  "input_to_next_native_callback_ms": [
+    1.4731,
+    2.2144,
+    5.236,
+    4.921799999999999,
+    6.2374,
+    7.7059,
+    8.640699999999999,
+    10.7502,
+    11.4127,
+    12.407100000000002,
+    12.4531,
+    14.706900000000001,
+    12.7986,
+    0.7279,
+    3.0438,
+    3.2967999999999997,
+    6.3017,
+    5.2297,
+    5.8125,
+    4.8338
+  ],
+  "late": null,
+  "lifecycle": {
+    "attach": 13,
+    "detach": 13,
+    "failures": 1,
+    "live_native_windows": 1,
+    "pause_transitions": 34,
+    "resize": 21,
+    "surface_recreations": 0
+  },
+  "measurement_s": 118.71044520000001,
+  "metric_source": "native worker callback cadence, not GPU/display or touch-to-photon",
+  "quality": 1,
+  "required_measurement_s": 300,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "seed": 42,
+  "status": "READY",
+  "texture_sizes": [
+    {
+      "format": "depth24plus",
+      "height": 1920,
+      "width": 1080
+    }
+  ],
+  "thermal_temperature_c": null,
+  "triangles_per_body": 32768,
+  "warmup_s": 30,
+  "system_samples": [
+    {
+      "elapsed_realtime_ms": 542715,
+      "pss_bytes": 28946432,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 543913,
+      "pss_bytes": 47774720,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 544942,
+      "pss_bytes": 49792000,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 545969,
+      "pss_bytes": 58679296,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 546981,
+      "pss_bytes": 51800064,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 547990,
+      "pss_bytes": 51606528,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 549003,
+      "pss_bytes": 52136960,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 550023,
+      "pss_bytes": 53883904,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 551039,
+      "pss_bytes": 52381696,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 552055,
+      "pss_bytes": 53175296,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 553073,
+      "pss_bytes": 51900416,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 554082,
+      "pss_bytes": 51941376,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 555102,
+      "pss_bytes": 52683776,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 556114,
+      "pss_bytes": 52088832,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 557126,
+      "pss_bytes": 52113408,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 558150,
+      "pss_bytes": 52847616,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 559156,
+      "pss_bytes": 52896768,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 560164,
+      "pss_bytes": 52921344,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 561172,
+      "pss_bytes": 52331520,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 562184,
+      "pss_bytes": 52360192,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 563199,
+      "pss_bytes": 53117952,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 564207,
+      "pss_bytes": 52515840,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 565219,
+      "pss_bytes": 52548608,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 566236,
+      "pss_bytes": 53310464,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 567243,
+      "pss_bytes": 54486016,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 568259,
+      "pss_bytes": 54510592,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 569272,
+      "pss_bytes": 54539264,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 570284,
+      "pss_bytes": 53983232,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 571294,
+      "pss_bytes": 53232640,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 572317,
+      "pss_bytes": 53809152,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 574701,
+      "pss_bytes": 54093824,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 575723,
+      "pss_bytes": 54179840,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 576732,
+      "pss_bytes": 54179840,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 577740,
+      "pss_bytes": 54649856,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 578753,
+      "pss_bytes": 54782976,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 579764,
+      "pss_bytes": 54807552,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 580771,
+      "pss_bytes": 54234112,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 581780,
+      "pss_bytes": 54258688,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 582802,
+      "pss_bytes": 55000064,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 584677,
+      "pss_bytes": 54649856,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 585694,
+      "pss_bytes": 54653952,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 586706,
+      "pss_bytes": 54690816,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 587720,
+      "pss_bytes": 54915072,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 588747,
+      "pss_bytes": 55037952,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 589756,
+      "pss_bytes": 55074816,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 590766,
+      "pss_bytes": 54483968,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 591774,
+      "pss_bytes": 54508544,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 592793,
+      "pss_bytes": 55255040,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 594639,
+      "pss_bytes": 54532096,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 595650,
+      "pss_bytes": 54601728,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 596656,
+      "pss_bytes": 54573056,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 597669,
+      "pss_bytes": 54831104,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 598682,
+      "pss_bytes": 54953984,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 599688,
+      "pss_bytes": 54978560,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 600696,
+      "pss_bytes": 54396928,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 601704,
+      "pss_bytes": 54425600,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 602722,
+      "pss_bytes": 55085056,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 604571,
+      "pss_bytes": 54551552,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 605587,
+      "pss_bytes": 54677504,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 606598,
+      "pss_bytes": 54702080,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 607606,
+      "pss_bytes": 54923264,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 608617,
+      "pss_bytes": 54991872,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 609626,
+      "pss_bytes": 55020544,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 610634,
+      "pss_bytes": 54460416,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 611643,
+      "pss_bytes": 54534144,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 612655,
+      "pss_bytes": 55254016,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 614505,
+      "pss_bytes": 54544384,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 615517,
+      "pss_bytes": 54631424,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 616522,
+      "pss_bytes": 54656000,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 617532,
+      "pss_bytes": 54955008,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 618539,
+      "pss_bytes": 55069696,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 619550,
+      "pss_bytes": 55135232,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 620557,
+      "pss_bytes": 54562816,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 621568,
+      "pss_bytes": 54591488,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 622585,
+      "pss_bytes": 55372800,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 624418,
+      "pss_bytes": 54738944,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 625428,
+      "pss_bytes": 54801408,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 626437,
+      "pss_bytes": 54825984,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 627444,
+      "pss_bytes": 55096320,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 628453,
+      "pss_bytes": 55217152,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 629461,
+      "pss_bytes": 55241728,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 630469,
+      "pss_bytes": 54671360,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 631477,
+      "pss_bytes": 54695936,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 632501,
+      "pss_bytes": 55454720,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 634347,
+      "pss_bytes": 54892544,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 635356,
+      "pss_bytes": 54950912,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 636368,
+      "pss_bytes": 55028736,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 637787,
+      "pss_bytes": 55180288,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 638818,
+      "pss_bytes": 55344128,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 639827,
+      "pss_bytes": 55372800,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 640838,
+      "pss_bytes": 54803456,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 641846,
+      "pss_bytes": 54828032,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 642856,
+      "pss_bytes": 55516160,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 644844,
+      "pss_bytes": 55003136,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 645853,
+      "pss_bytes": 55061504,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 646866,
+      "pss_bytes": 55094272,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 647873,
+      "pss_bytes": 55262208,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 648898,
+      "pss_bytes": 55389184,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 649916,
+      "pss_bytes": 55413760,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 650923,
+      "pss_bytes": 54847488,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 651935,
+      "pss_bytes": 54876160,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 652955,
+      "pss_bytes": 55647232,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 654846,
+      "pss_bytes": 55072768,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 655861,
+      "pss_bytes": 55139328,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 656868,
+      "pss_bytes": 55162880,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 657877,
+      "pss_bytes": 55339008,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 658891,
+      "pss_bytes": 55465984,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 659906,
+      "pss_bytes": 55490560,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 660920,
+      "pss_bytes": 54923264,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 661928,
+      "pss_bytes": 54947840,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 662939,
+      "pss_bytes": 54635520,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 664926,
+      "pss_bytes": 55141376,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 665934,
+      "pss_bytes": 55203840,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 666943,
+      "pss_bytes": 55232512,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 667951,
+      "pss_bytes": 55425024,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 668957,
+      "pss_bytes": 55560192,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 669968,
+      "pss_bytes": 55592960,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 670973,
+      "pss_bytes": 55025664,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 671981,
+      "pss_bytes": 55054336,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 672992,
+      "pss_bytes": 55674880,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 674017,
+      "pss_bytes": 55579648,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 675026,
+      "pss_bytes": 55324672,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 676035,
+      "pss_bytes": 55349248,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 677057,
+      "pss_bytes": 56016896,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 678068,
+      "pss_bytes": 56049664,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 679074,
+      "pss_bytes": 56082432,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 680082,
+      "pss_bytes": 55504896,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 681089,
+      "pss_bytes": 55541760,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 682096,
+      "pss_bytes": 56368128,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 683112,
+      "pss_bytes": 55815168,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 684121,
+      "pss_bytes": 55848960,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 685262,
+      "pss_bytes": 56560640,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 686269,
+      "pss_bytes": 56637440,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 687278,
+      "pss_bytes": 56670208,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 688285,
+      "pss_bytes": 56391680,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 689294,
+      "pss_bytes": 56131584,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 690302,
+      "pss_bytes": 56160256,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 691310,
+      "pss_bytes": 56853504,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    }
+  ],
+  "memory_peak_sampled_pss_bytes": 58679296,
+  "memory_source": "android.os.Debug.getPss, sampled ~1Hz; not instantaneous peak RSS",
+  "device_model": "Google sdk_gphone64_x86_64",
+  "android_version": "16",
+  "android_api": 36,
+  "hardware": "ranchu",
+  "is_emulator_hint": true,
+  "app_version": "0.0.1-feasibility",
+  "build_type": "debug APK; Rust release library",
+  "render_scale": 1,
+  "ambient_temperature_c": null,
+  "recorded_utc": "2026-12-05T15:01:07.384629Z",
+  "run_id": "android-2026-12-05T15:01:07.400817Z"
+}

@@ -1,0 +1,10 @@
+{
+  "source": "prototypes\\rendering\\web",
+  "runtime_dependencies": {
+    "vite": "8.4.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "typescript_typecheck": false,
+  "source_sha256": "3d358fc2b91bd02dfbf2ccf437023b77d3c3b5398419bb4b116e4afb9502b98e"
+}

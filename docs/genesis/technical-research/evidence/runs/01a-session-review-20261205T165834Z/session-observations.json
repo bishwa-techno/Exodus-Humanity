@@ -1,0 +1,48 @@
+{
+  "session_date_local": "2026-12-05",
+  "timezone": "Asia/Calcutta",
+  "observations": [
+    {
+      "id": "physical-phone-smoke",
+      "source": "user message in this conversation",
+      "status": "USER_REPORTED",
+      "statement": "User transferred debug APK through WhatsApp, installed it on Android and reports it is working.",
+      "unmeasured": [
+        "model",
+        "Android version",
+        "GPU/ABI",
+        "APK hash on phone",
+        "lifecycle stress",
+        "FPS/p95",
+        "thermal",
+        "PSS",
+        "input latency"
+      ]
+    },
+    {
+      "id": "browser-stop-fix",
+      "source": "assistant tool-run output in this conversation; not a physical test",
+      "status": "PASS_RECORDED_IN_SESSION",
+      "checks": [
+        "live selection page",
+        "unauthenticated stop returned 403",
+        "registered stop command ended controlled server with exit 0 within timeout",
+        "session metadata removed"
+      ],
+      "limitations": "Ctrl+C wait changed to timed polling; actual keyboard Ctrl+C not independently exercised by the shutdown harness."
+    },
+    {
+      "id": "stuck-server-cleanup",
+      "source": "read-only Win32 command-line inspection followed by targeted stop in this conversation",
+      "status": "COMPLETED",
+      "statement": "Two verified Exodus browser_visual.py servers stopped; no unrelated Node, Chrome or emulator processes terminated."
+    },
+    {
+      "id": "browser-unit-tests",
+      "source": "batch launcher tool output in this conversation",
+      "status": "PASS",
+      "tests": 3,
+      "limitations": "No complete TypeScript/Playwright suite rerun."
+    }
+  ]
+}

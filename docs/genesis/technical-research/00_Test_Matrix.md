@@ -1,5 +1,7 @@
 # Prompt 00 — Test matrix
 
+Historical matrix. Current 01A source/evidence status is in [01A_Test_Matrix.md](01A_Test_Matrix.md); do not treat the historical PASS rows below as final-source validation after 01A changes.
+
 2 December 2026. Status vocabulary: PASS = stated bounded assertion observed; FAIL = assertion/command failed; BLOCKED = prerequisite absent; NOT RUN = not attempted. Compile, execution and sustained benchmark are separate. All automated rows below are owned by Codex and run on the Windows x64 host described in [environment.json](evidence/environment.json). Exact working directories, commands, output, exits and elapsed times are retained in the linked command files. No clean-checkout run was claimed: existing user changes were preserved and no commit was requested.
 
 ## Automated checks actually run

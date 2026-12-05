@@ -1,0 +1,32 @@
+[
+  {
+    "id": "AndroidGradlePluginVersion",
+    "severity": "Warning",
+    "message": "A newer version of Gradle than 8.13 is available: 8.14.8"
+  },
+  {
+    "id": "DataExtractionRules",
+    "severity": "Warning",
+    "message": "The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+  },
+  {
+    "id": "MissingApplicationIcon",
+    "severity": "Warning",
+    "message": "Should explicitly set `android:icon`, there is no default"
+  },
+  {
+    "id": "SetTextI18n",
+    "severity": "Warning",
+    "message": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+  },
+  {
+    "id": "SetTextI18n",
+    "severity": "Warning",
+    "message": "String literal in `setText` can not be translated. Use Android resources instead."
+  },
+  {
+    "id": "SetTextI18n",
+    "severity": "Warning",
+    "message": "String literal in `setText` can not be translated. Use Android resources instead."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "recorded_utc": "2026-12-05T14:51:09.005206+00:00",
+  "scope": "User-approved emulator functional testing only; <=3GB extra downloads, <=12GB disk; no driver/Windows-feature/AV changes",
+  "commands": [
+    {
+      "id": "emulator-packages",
+      "command": "<repo>\\.local\\android-sdk\\cmdline-tools\\24.0\\bin\\android.exe --no-metrics --sdk=<repo>\\.local\\android-sdk sdk install emulator system-images/android-36/google_apis/x86_64",
+      "exit_code": 0,
+      "output": "...l.google.com/android/repository/emulator-windows_x64-16970787.zip [##########] 100% ( 435.5 MB/ 435.5 MB) ETA: ----- \n...ogle.com/android/repository/sys-img/google_apis/x86_64-36_r07.zip [##########] 100% (   1.8 GB/   1.8 GB) ETA: ----- \nUnzipping emulator... [#########################################################] 100% (   1.1 GB/   1.1 GB) ETA: ----- \nUnzipping system-images/android-36/google_apis/x86_64... [######################] 100% (   4.3 GB/   4.3 GB) ETA: ----- \nDownloading Android CLI...\nUnpacking embedded installation...\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n\nTerms of Service and License Agreement for the Android Software Development Kit\n\nhttps://developer.android.com/studio/terms\n\nGoogle collects usage data for the Android CLI, such as commands, sub-commands, and flags used. This data does not include custom parameters or identifiable information. This information helps improve the tool and is collected in accordance with Google's Privacy Policy.\n\nhttps://policies.google.com/privacy\n\nDisable Android CLI metrics collection by using the --no-metrics flag.\n\nTip: For the best experience using Android CLI with agents, we strongly recommend running android init to install the necessary skills and resources.\n"
+    },
+    {
+      "id": "rust-x86_64-target",
+      "command": "rustup target add x86_64-linux-android --toolchain stable",
+      "exit_code": 0,
+      "output": "info: component 'rust-std' for target 'x86_64-linux-android' is up to date\n"
+    },
+    {
+      "id": "acceleration-check",
+      "command": "<repo>\\.local\\android-sdk\\emulator\\emulator.exe -accel-check",
+      "exit_code": 0,
+      "output": "accel:\n0\nWHPX(10.0.26300) is installed and usable.\naccel\n"
+    },
+    {
+      "id": "emulator-launch",
+      "command": "<repo>\\.local\\android-sdk\\emulator\\emulator.exe -avd Genesis_01A_API36 -gpu host -no-snapshot -no-audio -no-boot-anim -camera-back none -camera-front none",
+      "status": "STARTED",
+      "note": "Interactive emulator window requested by user; no no-sandbox or security-disabling flags."
+    },
+    {
+      "id": "boot",
+      "status": "PASS",
+      "elapsed_s": 162.21900000000005,
+      "performance_evidence": false
+    }
+  ]
+}

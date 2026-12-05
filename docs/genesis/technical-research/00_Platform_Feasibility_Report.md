@@ -2,6 +2,8 @@
 
 2 December 2026. Experimental evidence only; no final stack or production approval.
 
+5 December evidence note: this is a historical Prompt 00 report. Timing prose below describes the originally reported run; later committed and local JSON contain other executions. Do not interpret legacy filenames as immutable run identities. [01A evidence index](01A_Evidence_Index.md) preserves/reconciles those sources, and the [01A report](01A_Android_Feasibility_Report.md) records subsequent Android/emulator evidence, user-reported phone smoke and the unresolved npm quarantine. Read the [current coverage review](01_Feasibility_Coverage_Review.md) before interpreting historical unresolved gates below.
+
 ## Executive result
 
 The headless Rust/SciPy fixture, native Windows Vulkan rendering and local ASP.NET/Rust process boundary pass their bounded smoke checks. JS WebGPU and actual Rust/WASM wgpu use the same illustrative WGSL scene. Browser smoke evidence and exact build outcomes are in [the test matrix](00_Test_Matrix.md) and [command logs](evidence/). No physical-device sustained-performance result exists. Native Android, iOS, React Native, Dawn-in-RN, WebView and Linux server execution are unresolved gates, not inferred successes.
@@ -29,7 +31,7 @@ Core reuse currently means the same Rust mesh generation, buffer layouts, shader
 
 Fixed SI fixture, seed 42, one analytic period 31,558,196.018241078 s. Rust velocity-Verlet at 4096/8192 steps has relative endpoint errors 4.92831e−6 / 1.23208e−6: approximately 4× reduction. Maximum sampled energy drift is 1.37615e−12 / 9.28543e−14; angular momentum drift 6.95734e−15 / 3.47867e−15. DOP853 endpoint error relative to the analytic return is 1.99957e−12. Deterministic repeats, finite values, invalid and malformed input rejection pass. Equations, predeclared limits and interpretation are in the [prototype README](../../../prototypes/platform-feasibility/README.md); raw results are in [s1-results.json](evidence/s1-results.json).
 
-Measured Rust release compute samples span 0.2784–0.3014 ms (4096 steps) and 0.4922–0.5502 ms (8192); SciPy reference is 14.5792 ms in that run. Rust subprocess round trips are roughly 18–22 ms after an observed first 859 ms sample; retain that outlier, do not attribute its cause without evidence. Host startup-to-health is 655.26 ms; one valid HTTP/job round trip is 57.55 ms. Timeout returns 504 after 2046.77 ms; disconnect cleanup leaves zero fixture workers. [s2-results.json](evidence/s2-results.json) contains all observations. These are short, local, nonisolated samples, not service throughput or cloud cost forecasts. No synthetic many-body throughput workload was run.
+Originally reported timing prose: Rust release compute 0.2784–0.3014 ms (4096 steps), 0.4922–0.5502 ms (8192); SciPy 14.5792 ms; subprocess round trips roughly 18–22 ms after an observed first 859 ms sample; host startup 655.26 ms, valid HTTP/job 57.55 ms, timeout 2046.77 ms. These historical values do not match the later JSON currently at the legacy filenames. The exact originating JSON for this prose was not identified in the 01A preflight snapshots; retain the prose as historical reporting, not independently verified current metrics. See the [run/source reconciliation](01A_Evidence_Index.md) for preserved committed/local JSON and measured values from those files. These are short, local, nonisolated samples, not service throughput or cloud cost forecasts. No synthetic many-body throughput workload was run.
 
 ## RN/mobile investigation and next implementation steps
 

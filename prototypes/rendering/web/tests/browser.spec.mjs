@@ -1,16 +1,18 @@
 import {test,expect} from '@playwright/test';
-import {writeFileSync} from 'node:fs';
-const evidence=new URL('../../../../docs/genesis/technical-research/evidence/',import.meta.url);
+import {writeFileSync,mkdirSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const evidence=process.env.GENESIS_EVIDENCE_DIR?pathToFileURL(process.env.GENESIS_EVIDENCE_DIR.replaceAll('\\','/')+'/'):new URL('../../../../docs/genesis/technical-research/evidence/',import.meta.url);
+mkdirSync(evidence,{recursive:true});
 for(const mode of ['js','wasm'])test(`${mode}: actual frames, resize, input and loss`,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(`/?mode=${mode}`);
- await expect.poll(()=>page.evaluate(()=>window.probe?.rendered_frames??0)).toBeGreaterThan(10);
+ await expect.poll(()=>page.evaluate(()=>window.probe?.frames?.submitted_frames??0)).toBeGreaterThan(10);
  const before=await page.evaluate(()=>({w:document.querySelector('canvas').width,h:document.querySelector('canvas').height,probe:window.probe}));
  if(mode==='wasm')expect(before.probe.wasm_called).toBe(true);
  await page.mouse.move(800,450);await page.mouse.down();await page.mouse.move(900,480);await page.mouse.up();await page.mouse.wheel(0,100);
  await page.setViewportSize({width:900,height:600});
  await expect.poll(()=>page.evaluate(()=>document.querySelector('canvas').width)).toBe(900);
- await expect.poll(()=>page.evaluate(()=>window.probe.rendered_frames)).toBeGreaterThan(before.probe.rendered_frames);
+ await expect.poll(()=>page.evaluate(()=>window.probe.frames.submitted_frames)).toBeGreaterThan(before.probe.frames.submitted_frames);
  await page.screenshot({path:new URL(`r1-${mode}.png`,evidence).pathname.replace(/^\/([A-Za-z]:)/,'$1')});
  const report=await page.evaluate(()=>({status:'PASS',test:'headless render smoke only',probe:window.probe,browser:navigator.userAgent,secure_context:isSecureContext,resolution:[document.querySelector('canvas').width,document.querySelector('canvas').height],dpr:devicePixelRatio,build_type:'development',benchmark:false}));
  writeFileSync(new URL(`r1-${mode}.json`,evidence),JSON.stringify(report,null,2)+'\n');
@@ -22,7 +24,7 @@ for(const mode of ['js','wasm'])test(`${mode}: actual frames, resize, input and 
  writeFileSync(new URL(`r1-${mode}-export.json`,evidence),JSON.stringify(metrics,null,2)+'\n');
  await page.getByRole('button',{name:'Simulate device loss'}).click();
  await expect(page.getByRole('status')).toContainText('FAIL');
- await page.reload();await expect.poll(()=>page.evaluate(()=>window.probe?.rendered_frames??0)).toBeGreaterThan(10);
+ await page.reload();await expect.poll(()=>page.evaluate(()=>window.probe?.frames?.submitted_frames??0)).toBeGreaterThan(10);
 });
 test('unsupported GPU has a visible error and no fallback',async({page})=>{
  await page.addInitScript(()=>Object.defineProperty(navigator,'gpu',{value:undefined}));await page.goto('/');

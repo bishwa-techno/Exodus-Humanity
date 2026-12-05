@@ -1,0 +1,121 @@
+--------- beginning of main
+12-05 20:29:10.341  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:29:10.347  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:29:10.745  4758  4996 E FrameEvents: addRelease: Did not find frame.
+12-05 20:29:10.907  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:10.907  4758  4758 I ImeTracker: org.exodus.genesisprobe:21e4fe02: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:13.037  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d22f1f8) locale list changing from [] to [en-US]
+12-05 20:29:13.471  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:13.471  4758  4758 I ImeTracker: org.exodus.genesisprobe:7a8f7294: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:14.608  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:14.608  4758  4758 I ImeTracker: org.exodus.genesisprobe:dff4bc55: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:20.043  4758  4785 I us.genesisprobe: Waiting for a blocking GC ProfileSaver
+12-05 20:29:20.084  4758  4785 I us.genesisprobe: WaitForGcToComplete blocked ProfileSaver on CollectorTransition for 41.114ms
+12-05 20:29:20.395  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:29:20.395  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:29:20.402  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:29:20.819  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:20.820  4758  4758 I ImeTracker: org.exodus.genesisprobe:d77d074: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:22.950  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d233398) locale list changing from [] to [en-US]
+12-05 20:29:23.373  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:23.374  4758  4758 I ImeTracker: org.exodus.genesisprobe:3bfb3820: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:24.729  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:24.732  4758  4758 I ImeTracker: org.exodus.genesisprobe:763f409b: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:29.920  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:29:30.268  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:29:30.323  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:29:30.324  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:29:30.327  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:29:30.759  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:30.759  4758  4758 I ImeTracker: org.exodus.genesisprobe:2601ee5: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:32.887  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d235918) locale list changing from [] to [en-US]
+12-05 20:29:33.291  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:33.291  4758  4758 I ImeTracker: org.exodus.genesisprobe:f4942341: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:34.487  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:34.487  4758  4758 I ImeTracker: org.exodus.genesisprobe:11658409: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:39.871  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:29:40.200  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:29:40.287  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:29:40.287  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:29:40.290  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:29:40.711  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:40.718  4758  4758 I ImeTracker: org.exodus.genesisprobe:142fed30: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:42.839  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d240e58) locale list changing from [] to [en-US]
+12-05 20:29:43.225  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:43.226  4758  4758 I ImeTracker: org.exodus.genesisprobe:59814245: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:44.421  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:44.423  4758  4758 I ImeTracker: org.exodus.genesisprobe:8617ef8f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:49.805  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:29:50.119  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:29:50.198  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:29:50.198  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:29:50.206  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:29:50.636  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:50.636  4758  4758 I ImeTracker: org.exodus.genesisprobe:924004d7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:52.724  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d224938) locale list changing from [] to [en-US]
+12-05 20:29:53.124  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:53.124  4758  4758 I ImeTracker: org.exodus.genesisprobe:d1fbe963: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:29:54.358  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:29:54.365  4758  4758 I ImeTracker: org.exodus.genesisprobe:96b77ca5: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:00.141  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:30:00.141  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:30:00.145  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:30:00.544  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:00.544  4758  4758 I ImeTracker: org.exodus.genesisprobe:7994047f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:02.655  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d2384d8) locale list changing from [] to [en-US]
+12-05 20:30:03.060  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:03.065  4758  4758 I ImeTracker: org.exodus.genesisprobe:a9c5b0f2: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:04.192  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:04.192  4758  4758 I ImeTracker: org.exodus.genesisprobe:c60b24: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:09.622  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:30:09.984  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:30:10.053  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:30:10.053  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:30:10.058  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:30:10.475  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:10.475  4758  4758 I ImeTracker: org.exodus.genesisprobe:9885103f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:12.589  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d23c038) locale list changing from [] to [en-US]
+12-05 20:30:13.861  4758  4776 I HWUI    : Davey! duration=1068ms; Flags=0, FrameTimelineVsyncId=130987, IntendedVsync=636707889176, Vsync=636741222508, InputEventId=0, HandleInputStart=636745545200, AnimationStart=636745562600, PerformTraversalsStart=636745591200, DrawStart=636745723500, FrameDeadline=636741222508, FrameStartTime=636745532800, FrameInterval=16666666, WorkloadTarget=16666666, SyncQueued=636745791200, SyncStart=636746111000, IssueDrawCommandsStart=636750140000, SwapBuffers=636751201400, FrameCompleted=637776789300, DequeueBufferDuration=21713000, QueueBufferDuration=1025600, GpuCompleted=637754973900, SwapBuffersCompleted=637776789300, DisplayPresentTime=0, CommandSubmissionCompleted=636751201400, 
+12-05 20:30:14.042  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:14.042  4758  4758 I ImeTracker: org.exodus.genesisprobe:74647052: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:14.755  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:14.760  4758  4758 I ImeTracker: org.exodus.genesisprobe:481bb73d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:20.126  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:30:20.469  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:30:20.540  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:30:20.540  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:30:20.559  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:30:21.000  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:21.000  4758  4758 I ImeTracker: org.exodus.genesisprobe:72af1a3f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:23.070  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d22bcd8) locale list changing from [] to [en-US]
+12-05 20:30:23.510  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:23.510  4758  4758 I ImeTracker: org.exodus.genesisprobe:5119bb9f: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:24.847  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:24.848  4758  4758 I ImeTracker: org.exodus.genesisprobe:c039e0da: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:30.105  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:30:30.431  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:30:30.501  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:30:30.501  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:30:30.509  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:30:31.027  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:31.029  4758  4758 I ImeTracker: org.exodus.genesisprobe:bc4f2d0e: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:33.182  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d23b6d8) locale list changing from [] to [en-US]
+12-05 20:30:33.668  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:33.668  4758  4758 I ImeTracker: org.exodus.genesisprobe:15a274b1: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:34.887  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:34.893  4758  4758 I ImeTracker: org.exodus.genesisprobe:b8310c9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:40.172  4758  4758 D VRI[MainActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-05 20:30:40.491  4758  4758 D ViewRootImpl: Skipping stats log for color mode
+12-05 20:30:40.569  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:30:40.569  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:30:40.573  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"
+12-05 20:30:41.061  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:41.064  4758  4758 I ImeTracker: org.exodus.genesisprobe:9d6f8dc7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:43.172  4758  4758 I us.genesisprobe: AssetManager2(0x71dd1d22ad38) locale list changing from [] to [en-US]
+12-05 20:30:43.651  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:43.651  4758  4758 I ImeTracker: org.exodus.genesisprobe:7ae0a135: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:30:44.867  4758  4758 D InsetsController: hide(ime(), fromIme=false)
+12-05 20:30:44.868  4758  4758 I ImeTracker: org.exodus.genesisprobe:c0d40f02: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-05 20:31:01.028  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.per.submit"
+12-05 20:31:01.028  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.trace.frame"
+12-05 20:31:01.032  4758  4797 W libc    : Access denied finding property "vendor.mesa.vk.wsi.headless.swa"

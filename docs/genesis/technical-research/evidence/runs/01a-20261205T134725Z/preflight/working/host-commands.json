@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-02",
+  "environment": "Windows AMD64",
+  "suite": "host",
+  "checks": [
+    {
+      "id": "S2-build",
+      "command": "dotnet build -c Release -p:RestoreLockedMode=true --nologo",
+      "cwd": "prototypes\\platform-feasibility\\host",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 6.694460399999997,
+      "expected": "exit 0",
+      "observed": "  Determining projects to restore...\n  Restored <repo>\\prototypes\\platform-feasibility\\host\\HostSmoke.csproj (in 141 ms).\n  HostSmoke -> <repo>\\prototypes\\platform-feasibility\\host\\bin\\Release\\net10.0\\HostSmoke.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:06.04\n"
+    },
+    {
+      "id": "S2-boundary",
+      "command": "\"<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe\" <repo>\\prototypes\\platform-feasibility\\host\\test_host.py --worker <repo>\\.local\\target-science\\release\\genesis-science-smoke.exe --output <repo>\\docs\\genesis\\technical-research\\evidence\\s2-results.json",
+      "cwd": "prototypes\\platform-feasibility\\host",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 6.401875799999999,
+      "expected": "exit 0",
+      "observed": "PASS\n"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "run_id": "01a-resume-20261205T142234Z",
+  "recorded_utc": "2026-12-05T14:31:33.022826+00:00",
+  "checks": [
+    {
+      "id": "android-fmt",
+      "command": "cargo +stable fmt --check",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.23399999999946886,
+      "output": ""
+    },
+    {
+      "id": "android-host-tests",
+      "command": "cargo +stable test --locked",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.2970000000004802,
+      "output": "\nrunning 3 tests\ntest metrics::tests::skips_and_submissions_are_distinct ... ok\ntest metrics::tests::measurement_window_and_interruption ... ok\ntest metrics::tests::bounded_samples_and_percentiles ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s\n     Running unittests src\\lib.rs (<repo>\\.local\\target-android\\debug\\deps\\genesis_android_probe-f9c005dfb4754ee8.exe)\n   Doc-tests genesis_android_probe\n"
+    },
+    {
+      "id": "android-host-clippy",
+      "command": "cargo +stable clippy --locked --all-targets -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.46900000000005093,
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s\n"
+    },
+    {
+      "id": "android-arm64-clippy",
+      "command": "cargo +stable clippy --locked --lib --target aarch64-linux-android -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.6559999999999491,
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.45s\n"
+    },
+    {
+      "id": "android-arm64-release",
+      "command": "cargo +stable build --locked --release --lib --target aarch64-linux-android",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.7030000000004293,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.64s\n"
+    },
+    {
+      "id": "local-debug-key",
+      "command": "\"C:\\Program Files\\Java\\jdk-21\\bin\\keytool.exe\" -genkeypair -keystore <repo>\\.local\\android-debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -dname \"CN=Android Debug,O=Exodus,C=US\"",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.1720000000004802,
+      "output": "Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\nGenerating 2,048 bit RSA key pair and self-signed certificate (SHA384withRSA) with a validity of 3,650 days\n\tfor: CN=Android Debug, O=Exodus, C=US\n"
+    },
+    {
+      "id": "android-apk-and-lint",
+      "command": "<repo>\\prototypes\\rendering\\android\\gradlew.bat --no-daemon --console=plain --write-locks --write-verification-metadata sha256 :app:assembleDebug :app:lintDebug",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 140.51499999999942,
+      "output": "\n<repo>\\prototypes\\rendering\\android>if \"Windows_NT\" == \"Windows_NT\" setlocal\n\n<repo>\\prototypes\\rendering\\android>set DIRNAME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>if \"<repo>\\prototypes\\rendering\\android\\\" == \"\" set DIRNAME=. \n\n<repo>\\prototypes\\rendering\\android>set APP_BASE_NAME=gradlew \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>for %i in (\"<repo>\\prototypes\\rendering\\android\\\") do set APP_HOME=%~fi \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>set DEFAULT_JVM_OPTS=\"-Xmx64m\" \"-Xms64m\" \n\n<repo>\\prototypes\\rendering\\android>if defined JAVA_HOME goto findJavaFromJavaHome \n\n<repo>\\prototypes\\rendering\\android>set JAVA_EXE=java.exe \n\n<repo>\\prototypes\\rendering\\android>java.exe -version  1>NUL 2>&1 \n\n<repo>\\prototypes\\rendering\\android>if 0 EQU 0 goto execute \n\n<repo>\\prototypes\\rendering\\android>set CLASSPATH=<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar \n\n<repo>\\prototypes\\rendering\\android>\"java.exe\" \"-Xmx64m\" \"-Xms64m\"   \"-Dorg.gradle.appname=gradlew\" -classpath \"<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar\" org.gradle.wrapper.GradleWrapperMain --no-daemon --console=plain --write-locks --write-verification-metadata sha256 :app:assembleDebug :app:lintDebug \nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :app:preBuild UP-TO-DATE\n> Task :app:preDebugBuild UP-TO-DATE\n> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE\n> Task :app:javaPreCompileDebug\n> Task :app:checkDebugAarMetadata\n> Task :app:processDebugNavigationResources\n> Task :app:generateDebugResValues\n> Task :app:compileDebugNavigationResources\n> Task :app:mapDebugSourceSetPaths\n> Task :app:generateDebugResources\n> Task :app:mergeDebugResources\n> Task :app:packageDebugResources\n> Task :app:createDebugCompatibleScreenManifests\n> Task :app:extractDeepLinksDebug\n> Task :app:parseDebugLocalResources\n> Task :app:processDebugMainManifest\n> Task :app:processDebugManifest\n> Task :app:mergeDebugShaders\n> Task :app:processDebugManifestForPackage\n> Task :app:compileDebugShaders NO-SOURCE\n> Task :app:generateDebugAssets UP-TO-DATE\n> Task :app:mergeDebugAssets\n> Task :app:compressDebugAssets\n> Task :app:desugarDebugFileDependencies\n> Task :app:processDebugJavaRes NO-SOURCE\n> Task :app:checkDebugDuplicateClasses\n> Task :app:mergeDebugJniLibFolders\n> Task :app:mergeDebugJavaResource\n> Task :app:mergeExtDexDebug\n> Task :app:validateSigningDebug\n> Task :app:mergeLibDexDebug\n> Task :app:writeDebugAppMetadata\n> Task :app:mergeDebugNativeLibs\n> Task :app:writeDebugSigningConfigVersions\n> Task :app:preDebugAndroidTestBuild SKIPPED\n> Task :app:generateDebugAndroidTestResValues\n> Task :app:extractProguardFiles\n> Task :app:preDebugUnitTestBuild UP-TO-DATE\n> Task :app:processDebugResources\n> Task :app:stripDebugDebugSymbols\n\n> Task :app:compileDebugJavaWithJavac\n\n> Task :app:dexBuilderDebug\n> Task :app:mergeDebugGlobalSynthetics\n> Task :app:bundleDebugClassesToCompileJar\n> Task :app:mergeProjectDexDebug\n> Task :app:generateDebugLintReportModel\n> Task :app:generateDebugAndroidTestLintModel\n> Task :app:generateDebugUnitTestLintModel\n> Task :app:packageDebug\n> Task :app:createDebugApkListingFileRedirect\n> Task :app:assembleDebug\n> Task :app:lintAnalyzeDebugUnitTest\n> Task :app:lintAnalyzeDebugAndroidTest\n> Task :app:lintAnalyzeDebug\n\n> Task :app:lintReportDebug\nWrote HTML report to file:///<repo>/prototypes/rendering/android/app/build/reports/lint-results-debug.html\nLint found 1 error and 7 warnings. First failure:\n<repo>\\prototypes\\rendering\\android\\local.properties:1: Error: Windows file separators (\\) and drive letter separators (':') must be escaped (\\\\) in property files; use D\\:/Exodus/Exodus-Humanity/.local/android-sdk\\r [PropertyEscape]\nsdk.dir=<repo>/.local/android-sdk\n         ~\n\n\n> Task :app:lintDebug FAILED\nLint found 1 error, 7 warnings. First failure:\n\n<repo>\\prototypes\\rendering\\android\\local.properties:1: Error: Windows file separators (\\) and drive letter separators (':') must be escaped (\\\\) in property files; use D\\:/Exodus/Exodus-Humanity/.local/android-sdk\\r [PropertyEscape]\n\nThe full lint text report is located at:\n  <repo>\\prototypes\\rendering\\android\\app\\build\\intermediates\\lint_intermediate_text_report\\debug\\lintReportDebug\\lint-results-debug.txt\n\n[Incubating] Problems report is available at: file:///<repo>/prototypes/rendering/android/build/reports/problems/problems-report.html\n\nDeprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.\n\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n\nFor more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n47 actionable tasks: 47 executed\n\n<repo>\\prototypes\\rendering\\android>if 1 EQU 0 goto mainEnd \n\n<repo>\\prototypes\\rendering\\android>rem Set variable GRADLE_EXIT_CONSOLE if you need the _script_ return code instead of \n\n<repo>\\prototypes\\rendering\\android>rem the _cmd.exe /c_ return code! \n\n<repo>\\prototypes\\rendering\\android>set EXIT_CODE=1 \n\n<repo>\\prototypes\\rendering\\android>if 1 EQU 0 set EXIT_CODE=1 \n\n<repo>\\prototypes\\rendering\\android>if not \"\" == \"\" exit 1 \n\n<repo>\\prototypes\\rendering\\android>exit /b 1 \nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\nWarning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n\nNote: <repo>\\prototypes\\rendering\\android\\app\\src\\main\\java\\org\\exodus\\genesisprobe\\MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':app:lintDebug'.\n> Lint found errors in the project; aborting build.\n  \n  Fix the issues identified by lint, or create a baseline to see only new errors.\n  To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:\n  ```\n  android {\n      lint {\n          baseline = file(\"lint-baseline.xml\")\n      }\n  }\n  ```\n  For more details, see https://developer.android.com/studio/write/lint#snapshot\n  \n  Lint found 1 error, 7 warnings. First failure:\n  \n  <repo>\\prototypes\\rendering\\android\\local.properties:1: Error: Windows file separators (\\) and drive letter separators (':') must be escaped (\\\\) in property files; use D\\:/Exodus/Exodus-Humanity/.local/android-sdk\\r [PropertyEscape]\n  \n  The full lint text report is located at:\n    <repo>\\prototypes\\rendering\\android\\app\\build\\intermediates\\lint_intermediate_text_report\\debug\\lintReportDebug\\lint-results-debug.txt\n\n* Try:\n> Run with --stacktrace option to get the stack trace.\n> Run with --info or --debug option to get more log output.\n> Run with --scan to get full insights.\n> Get more help at https://help.gradle.org.\n\nBUILD FAILED in 2m 19s\n"
+    }
+  ]
+}

@@ -9,9 +9,9 @@
       "cwd": "prototypes\\platform-feasibility\\host",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 1.6855460000224411,
+      "elapsed_s": 6.694460399999997,
       "expected": "exit 0",
-      "observed": "  Determining projects to restore...\n  All projects are up-to-date for restore.\n  HostSmoke -> <repo>\\prototypes\\platform-feasibility\\host\\bin\\Release\\net10.0\\HostSmoke.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.41\n"
+      "observed": "  Determining projects to restore...\n  Restored <repo>\\prototypes\\platform-feasibility\\host\\HostSmoke.csproj (in 141 ms).\n  HostSmoke -> <repo>\\prototypes\\platform-feasibility\\host\\bin\\Release\\net10.0\\HostSmoke.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:06.04\n"
     },
     {
       "id": "S2-boundary",
@@ -19,7 +19,7 @@
       "cwd": "prototypes\\platform-feasibility\\host",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 3.889386900002137,
+      "elapsed_s": 6.401875799999999,
       "expected": "exit 0",
       "observed": "PASS\n"
     }

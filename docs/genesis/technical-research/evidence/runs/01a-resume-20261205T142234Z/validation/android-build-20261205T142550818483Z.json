@@ -1,0 +1,54 @@
+{
+  "run_id": "01a-resume-20261205T142234Z",
+  "recorded_utc": "2026-12-05T14:26:00.788795+00:00",
+  "checks": [
+    {
+      "id": "android-fmt",
+      "command": "cargo +stable fmt --check",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.25,
+      "output": ""
+    },
+    {
+      "id": "android-host-tests",
+      "command": "cargo +stable test --locked",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 2.155999999999949,
+      "output": "\nrunning 3 tests\ntest metrics::tests::skips_and_submissions_are_distinct ... ok\ntest metrics::tests::measurement_window_and_interruption ... ok\ntest metrics::tests::bounded_samples_and_percentiles ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling genesis-android-probe v0.0.0 (<repo>\\prototypes\\rendering\\android\\native)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.90s\n     Running unittests src\\lib.rs (<repo>\\.local\\target-android\\debug\\deps\\genesis_android_probe-f9c005dfb4754ee8.exe)\n   Doc-tests genesis_android_probe\n"
+    },
+    {
+      "id": "android-host-clippy",
+      "command": "cargo +stable clippy --locked --all-targets -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.6089999999994689,
+      "output": "    Checking genesis-android-probe v0.0.0 (<repo>\\prototypes\\rendering\\android\\native)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s\n"
+    },
+    {
+      "id": "android-arm64-clippy",
+      "command": "cargo +stable clippy --locked --lib --target aarch64-linux-android -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.75,
+      "output": "    Checking genesis-render-core v0.0.0 (<repo>\\prototypes\\rendering\\core)\n    Checking genesis-android-probe v0.0.0 (<repo>\\prototypes\\rendering\\android\\native)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.55s\n"
+    },
+    {
+      "id": "android-arm64-release",
+      "command": "cargo +stable build --locked --release --lib --target aarch64-linux-android",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 5.125,
+      "output": "   Compiling genesis-render-core v0.0.0 (<repo>\\prototypes\\rendering\\core)\n   Compiling genesis-android-probe v0.0.0 (<repo>\\prototypes\\rendering\\android\\native)\n    Finished `release` profile [optimized] target(s) in 5.06s\n"
+    },
+    {
+      "id": "local-debug-key",
+      "command": "keytool -genkeypair -keystore <repo>\\.local\\android-debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3650 -dname \"CN=Android Debug,O=Exodus,C=US\"",
+      "status": "BLOCKED",
+      "exit_code": null,
+      "elapsed_s": 0.03099999999994907,
+      "output": "[WinError 2] The system cannot find the file specified"
+    }
+  ]
+}

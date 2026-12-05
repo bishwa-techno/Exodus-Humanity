@@ -1,0 +1,4 @@
+{
+  "original_local_run": "android-visual-20261205T165257Z-2d5773",
+  "evidence_kind": "build/verify/install/launch; visual mode skips automated tests and lint"
+}

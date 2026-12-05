@@ -1,0 +1,16 @@
+{
+  "run_id": "01a-20261205T134725Z",
+  "started_utc": "2026-12-05T13:47:26.703079+00:00",
+  "head": "272624f7e0ff578b853261be8c8b68fbd002a133",
+  "status": [
+    " M docs/genesis/technical-research/evidence/host-commands.json",
+    " M docs/genesis/technical-research/evidence/native-commands.json",
+    " M docs/genesis/technical-research/evidence/s1-results.json",
+    " M docs/genesis/technical-research/evidence/s2-results.json",
+    " M docs/genesis/technical-research/evidence/science-commands.json",
+    " M docs/genesis/technical-research/evidence/web-commands.json",
+    "?? docs/genesis/technical-research/evidence/runs/"
+  ],
+  "free_disk_gib": 29.1,
+  "source": "working files and HEAD preserved separately; filenames/dates in legacy evidence do not uniquely identify executions"
+}

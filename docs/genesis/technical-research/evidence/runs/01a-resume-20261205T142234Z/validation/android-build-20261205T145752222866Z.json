@@ -1,0 +1,86 @@
+{
+  "run_id": "01a-resume-20261205T142234Z",
+  "recorded_utc": "2026-12-05T14:58:26.325750+00:00",
+  "checks": [
+    {
+      "id": "android-fmt",
+      "command": "cargo +stable fmt --check",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.21899999999914144,
+      "output": ""
+    },
+    {
+      "id": "android-host-tests",
+      "command": "cargo +stable test --locked",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.5309999999990396,
+      "output": "\nrunning 3 tests\ntest metrics::tests::skips_and_submissions_are_distinct ... ok\ntest metrics::tests::measurement_window_and_interruption ... ok\ntest metrics::tests::bounded_samples_and_percentiles ... ok\n\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s\n     Running unittests src\\lib.rs (<repo>\\.local\\target-android\\debug\\deps\\genesis_android_probe-f9c005dfb4754ee8.exe)\n   Doc-tests genesis_android_probe\n"
+    },
+    {
+      "id": "android-host-clippy",
+      "command": "cargo +stable clippy --locked --all-targets -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.48400000000037835,
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s\n"
+    },
+    {
+      "id": "android-x86_64-clippy",
+      "command": "cargo +stable clippy --locked --lib --target x86_64-linux-android -- -D warnings",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.7819999999992433,
+      "output": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s\n"
+    },
+    {
+      "id": "android-x86_64-release",
+      "command": "cargo +stable build --locked --release --lib --target x86_64-linux-android",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.6400000000012369,
+      "output": "    Finished `release` profile [optimized] target(s) in 0.57s\n"
+    },
+    {
+      "id": "android-apk-and-lint",
+      "command": "<repo>\\prototypes\\rendering\\android\\gradlew.bat --no-daemon --console=plain :app:assembleDebug :app:lintDebug",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 30.54700000000048,
+      "output": "\n<repo>\\prototypes\\rendering\\android>if \"Windows_NT\" == \"Windows_NT\" setlocal\n\n<repo>\\prototypes\\rendering\\android>set DIRNAME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>if \"<repo>\\prototypes\\rendering\\android\\\" == \"\" set DIRNAME=. \n\n<repo>\\prototypes\\rendering\\android>set APP_BASE_NAME=gradlew \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>for %i in (\"<repo>\\prototypes\\rendering\\android\\\") do set APP_HOME=%~fi \n\n<repo>\\prototypes\\rendering\\android>set APP_HOME=<repo>\\prototypes\\rendering\\android\\ \n\n<repo>\\prototypes\\rendering\\android>set DEFAULT_JVM_OPTS=\"-Xmx64m\" \"-Xms64m\" \n\n<repo>\\prototypes\\rendering\\android>if defined JAVA_HOME goto findJavaFromJavaHome \n\n<repo>\\prototypes\\rendering\\android>set JAVA_EXE=java.exe \n\n<repo>\\prototypes\\rendering\\android>java.exe -version  1>NUL 2>&1 \n\n<repo>\\prototypes\\rendering\\android>if 0 EQU 0 goto execute \n\n<repo>\\prototypes\\rendering\\android>set CLASSPATH=<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar \n\n<repo>\\prototypes\\rendering\\android>\"java.exe\" \"-Xmx64m\" \"-Xms64m\"   \"-Dorg.gradle.appname=gradlew\" -classpath \"<repo>\\prototypes\\rendering\\android\\\\gradle\\wrapper\\gradle-wrapper.jar\" org.gradle.wrapper.GradleWrapperMain --no-daemon --console=plain :app:assembleDebug :app:lintDebug \nTo honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.\nDaemon will be stopped at the end of the build \n> Task :app:preBuild UP-TO-DATE\n> Task :app:preDebugBuild UP-TO-DATE\n> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE\n> Task :app:javaPreCompileDebug UP-TO-DATE\n> Task :app:checkDebugAarMetadata UP-TO-DATE\n> Task :app:processDebugNavigationResources UP-TO-DATE\n> Task :app:compileDebugNavigationResources UP-TO-DATE\n> Task :app:generateDebugResValues UP-TO-DATE\n> Task :app:mapDebugSourceSetPaths UP-TO-DATE\n> Task :app:generateDebugResources UP-TO-DATE\n> Task :app:mergeDebugResources UP-TO-DATE\n> Task :app:packageDebugResources UP-TO-DATE\n> Task :app:parseDebugLocalResources UP-TO-DATE\n> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE\n> Task :app:extractDeepLinksDebug UP-TO-DATE\n> Task :app:processDebugMainManifest UP-TO-DATE\n> Task :app:processDebugManifest UP-TO-DATE\n> Task :app:processDebugManifestForPackage UP-TO-DATE\n> Task :app:processDebugResources UP-TO-DATE\n\n> Task :app:compileDebugJavaWithJavac\n\n> Task :app:mergeDebugShaders UP-TO-DATE\n> Task :app:compileDebugShaders NO-SOURCE\n> Task :app:generateDebugAssets UP-TO-DATE\n> Task :app:mergeDebugAssets UP-TO-DATE\n> Task :app:compressDebugAssets UP-TO-DATE\n> Task :app:desugarDebugFileDependencies UP-TO-DATE\n> Task :app:dexBuilderDebug\n> Task :app:mergeDebugGlobalSynthetics UP-TO-DATE\n> Task :app:processDebugJavaRes NO-SOURCE\n> Task :app:mergeDebugJavaResource UP-TO-DATE\n> Task :app:checkDebugDuplicateClasses UP-TO-DATE\n> Task :app:mergeExtDexDebug UP-TO-DATE\n> Task :app:mergeLibDexDebug UP-TO-DATE\n> Task :app:mergeDebugJniLibFolders UP-TO-DATE\n> Task :app:mergeDebugNativeLibs UP-TO-DATE\n> Task :app:stripDebugDebugSymbols UP-TO-DATE\n> Task :app:validateSigningDebug UP-TO-DATE\n> Task :app:writeDebugAppMetadata UP-TO-DATE\n> Task :app:writeDebugSigningConfigVersions UP-TO-DATE\n> Task :app:preDebugAndroidTestBuild SKIPPED\n> Task :app:generateDebugAndroidTestResValues UP-TO-DATE\n> Task :app:extractProguardFiles UP-TO-DATE\n> Task :app:bundleDebugClassesToCompileJar\n> Task :app:generateDebugLintReportModel\n> Task :app:mergeProjectDexDebug\n> Task :app:generateDebugAndroidTestLintModel\n> Task :app:preDebugUnitTestBuild UP-TO-DATE\n> Task :app:generateDebugUnitTestLintModel\n> Task :app:packageDebug\n> Task :app:createDebugApkListingFileRedirect UP-TO-DATE\n> Task :app:assembleDebug\n> Task :app:lintAnalyzeDebugAndroidTest\n> Task :app:lintAnalyzeDebugUnitTest\n> Task :app:lintAnalyzeDebug\n> Task :app:lintReportDebug UP-TO-DATE\n> Task :app:lintDebug\n\n[Incubating] Problems report is available at: file:///<repo>/prototypes/rendering/android/build/reports/problems/problems-report.html\n\nDeprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.\n\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n\nFor more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n\nBUILD SUCCESSFUL in 30s\n47 actionable tasks: 12 executed, 35 up-to-date\n\n<repo>\\prototypes\\rendering\\android>if 0 EQU 0 goto mainEnd \n\n<repo>\\prototypes\\rendering\\android>if \"Windows_NT\" == \"Windows_NT\" endlocal\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\nWarning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.\nNote: <repo>\\prototypes\\rendering\\android\\app\\src\\main\\java\\org\\exodus\\genesisprobe\\MainActivity.java uses or overrides a deprecated API.\nNote: Recompile with -Xlint:deprecation for details.\n"
+    },
+    {
+      "id": "apk-zipalign16k",
+      "command": "<repo>\\.local\\android-sdk\\build-tools\\36.0.0\\zipalign.exe -c -P 16 4 <repo>\\prototypes\\rendering\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.030999999999039574,
+      "output": ""
+    },
+    {
+      "id": "apk-signature",
+      "command": "<repo>\\.local\\android-sdk\\build-tools\\36.0.0\\apksigner.bat verify --verbose <repo>\\prototypes\\rendering\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.7810000000008586,
+      "output": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "native-load-segments",
+      "command": "<repo>\\.local\\android-sdk\\ndk\\30.0.16248370\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-readelf.exe -l <repo>\\.local\\target-android\\x86_64-linux-android\\release\\libgenesis_android_probe.so",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.0319999999992433,
+      "output": "\nElf file type is DYN (Shared object file)\nEntry point 0x0\nThere are 9 program headers, starting at offset 64\n\nProgram Headers:\n  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align\n  PHDR           0x000040 0x0000000000000040 0x0000000000000040 0x0001f8 0x0001f8 R   0x8\n  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x543fa0 0x543fa0 R E 0x4000\n  LOAD           0x543fa0 0x0000000000547fa0 0x0000000000547fa0 0x03d8f8 0x03e060 RW  0x4000\n  LOAD           0x581898 0x0000000000589898 0x0000000000589898 0x000a88 0x0013e8 RW  0x4000\n  DYNAMIC        0x57e588 0x0000000000582588 0x0000000000582588 0x000190 0x000190 RW  0x8\n  GNU_RELRO      0x543fa0 0x0000000000547fa0 0x0000000000547fa0 0x03d8f8 0x03e060 R   0x1\n  GNU_EH_FRAME   0x0f98d4 0x00000000000f98d4 0x00000000000f98d4 0x00f614 0x00f614 R   0x4\n  GNU_STACK      0x000000 0x0000000000000000 0x0000000000000000 0x000000 0x000000 RW  0x0\n  NOTE           0x000238 0x0000000000000238 0x0000000000000238 0x000098 0x000098 R   0x4\n\n Section to Segment mapping:\n  Segment Sections...\n   00     \n   01     .note.android.ident .dynsym .gnu.version .gnu.version_r .gnu.hash .dynstr .rela.dyn .rela.plt .gcc_except_table .rodata .eh_frame_hdr .eh_frame .text .plt \n   02     .data.rel.ro .fini_array .dynamic .got .got.plt .relro_padding \n   03     .data .bss \n   04     .dynamic \n   05     .data.rel.ro .fini_array .dynamic .got .got.plt .relro_padding \n   06     .eh_frame_hdr \n   07     \n   08     .note.android.ident \n   None   .comment .symtab .shstrtab .strtab \n"
+    },
+    {
+      "id": "native-needed-libraries",
+      "command": "<repo>\\.local\\android-sdk\\ndk\\30.0.16248370\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-readelf.exe -d <repo>\\.local\\target-android\\x86_64-linux-android\\release\\libgenesis_android_probe.so",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 0.014999999999417923,
+      "output": "Dynamic section at offset 0x57e588 contains 25 entries:\n  Tag                Type           Name/Value\n  0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libm.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libc.so]\n  0x000000000000001e (FLAGS)        BIND_NOW \n  0x000000006ffffffb (FLAGS_1)      NOW \n  0x0000000000000007 (RELA)         0x1408\n  0x0000000000000008 (RELASZ)       307824 (bytes)\n  0x0000000000000009 (RELAENT)      24 (bytes)\n  0x000000006ffffff9 (RELACOUNT)    12738\n  0x0000000000000017 (JMPREL)       0x4c678\n  0x0000000000000002 (PLTRELSZ)     312 (bytes)\n  0x0000000000000003 (PLTGOT)       0x585818\n  0x0000000000000014 (PLTREL)       RELA\n  0x0000000000000006 (SYMTAB)       0x2d0\n  0x000000000000000b (SYMENT)       24 (bytes)\n  0x0000000000000005 (STRTAB)       0xe74\n  0x000000000000000a (STRSZ)        1421 (bytes)\n  0x000000006ffffef5 (GNU_HASH)     0xe10\n  0x000000000000001a (FINI_ARRAY)   0x582578\n  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)\n  0x000000006ffffff0 (VERSYM)       0xcd8\n  0x000000006ffffffe (VERNEED)      0xdb0\n  0x000000006fffffff (VERNEEDNUM)   3\n  0x0000000000000000 (NULL)         0x0\n"
+    }
+  ]
+}

@@ -16,3 +16,11 @@ export function summarize(values){
   return {frames:values.length,median_fps:1000/median,p95_frame_ms:sorted[Math.ceil(sorted.length*.95)-1],
     frame_drops_over_50ms:values.filter(x=>x>50).length};
 }
+export function newFrameCounters(){return {callbacks:0,submitted_frames:0,skipped_frames:0,reconfigured_frames:0,surface_lost_frames:0,displayed_frames:null};}
+export function recordFrame(counters,outcome){
+  if(!Number.isInteger(outcome)||outcome<1||outcome>7)throw Error(`Unknown frame outcome: ${outcome}`);
+  counters.callbacks++;
+  if(outcome===1||outcome===2)counters.submitted_frames++;else counters.skipped_frames++;
+  if(outcome===2||outcome===5)counters.reconfigured_frames++;
+  if(outcome===7)counters.surface_lost_frames++;
+}

@@ -1,0 +1,47 @@
+{
+  "http_checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 1250,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/poc/?mode=js",
+      "status": 200,
+      "bytes": 341,
+      "content_type": "text/html"
+    },
+    {
+      "path": "/poc/?mode=wasm",
+      "status": 200,
+      "bytes": 341,
+      "content_type": "text/html"
+    },
+    {
+      "path": "/poc/assets/genesis_render_core-ZY0pWwWH.js",
+      "status": 200,
+      "bytes": 30337,
+      "content_type": "application/javascript"
+    },
+    {
+      "path": "/poc/assets/genesis_render_core_bg-Df9zltGt.wasm",
+      "status": 200,
+      "bytes": 297190,
+      "content_type": "application/wasm"
+    },
+    {
+      "path": "/poc/assets/index-C-n93-0w.css",
+      "status": 200,
+      "bytes": 432,
+      "content_type": "text/css"
+    },
+    {
+      "path": "/poc/assets/index-OMAgA_Mv.js",
+      "status": 200,
+      "bytes": 232233,
+      "content_type": "application/javascript"
+    }
+  ],
+  "typescript_present": false
+}

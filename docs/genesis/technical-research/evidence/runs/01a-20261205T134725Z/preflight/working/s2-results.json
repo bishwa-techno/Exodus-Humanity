@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "host": "ASP.NET Core net10.0",
+  "bind": "127.0.0.1:5087",
+  "startup_to_health_ms": 1673.8003000000106,
+  "checks": [
+    {
+      "id": "health",
+      "expected_http": 200,
+      "observed_http": 200,
+      "elapsed_ms": 17.510199999975384,
+      "status": "PASS"
+    },
+    {
+      "id": "valid",
+      "expected_http": 200,
+      "observed_http": 200,
+      "elapsed_ms": 39.61889999999357,
+      "status": "PASS"
+    },
+    {
+      "id": "malformed",
+      "expected_http": 400,
+      "observed_http": 400,
+      "elapsed_ms": 29.925600000012764,
+      "status": "PASS"
+    },
+    {
+      "id": "invalid",
+      "expected_http": 400,
+      "observed_http": 400,
+      "elapsed_ms": 66.94849999999519,
+      "status": "PASS"
+    },
+    {
+      "id": "oversized",
+      "expected_http": 413,
+      "observed_http": 413,
+      "elapsed_ms": 3.61920000000282,
+      "status": "PASS"
+    },
+    {
+      "id": "timeout",
+      "expected_http": 504,
+      "observed_http": 504,
+      "elapsed_ms": 2047.6734000000079,
+      "status": "PASS"
+    },
+    {
+      "id": "after-timeout-health",
+      "expected_http": 200,
+      "observed_http": 200,
+      "elapsed_ms": 1.4043999999842072,
+      "status": "PASS"
+    },
+    {
+      "id": "cancellation-worker-cleanup",
+      "expected_workers": 0,
+      "observed_workers": 0,
+      "status": "PASS"
+    }
+  ],
+  "limitations": "Local smoke; no network/service scalability inference. Cancellation is disconnect-to-worker-exit, not checkpoint publication."
+}

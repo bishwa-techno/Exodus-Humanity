@@ -1,5 +1,21 @@
 # Feasibility scripts
 
+`android-visual.bat` runs the complete interactive emulator workflow: build both native ABIs/debug APK, verify, start/reuse the named AVD, wait for boot, install and open the scene. `android-visual.bat --reuse-apk` skips rebuilding for repeat viewing. It uses `android_visual.py` and existing helpers; `android_build.py --visual-build` skips tests/clippy/lint without changing the default full checks. No SDK installs or physical-device selection. Results go into unique ignored `.local/android-visual-*` directories; the app/emulator remains open for manual testing.
+
+Windows browser entry points (double-click or run from any working directory):
+
+- `browser-stop.bat`: gracefully stop this repository's registered visual servers. The selection screen also has a Stop visual server button; Ctrl+C uses a short timed wait on Windows.
+
+- `browser-visual.bat`: complete interactive workflow: prepare isolated pinned Vite/React tools, rebuild current WASM/web source, start a local server on an available port and open a browser selection screen.
+- `browser-js.bat`: same complete workflow, opening the JS WebGPU scene directly.
+- `browser-wasm.bat`: same complete workflow, opening the Rust/WASM scene directly.
+- `browser-unit-tests.bat`: run the three dependency-free Node scene/counter tests.
+- `browser-tests.bat`: rebuild WASM, typecheck, unit-test, build and run Chrome visual tests; evidence goes to a unique ignored `.local/browser-tests-*` directory.
+
+The visual launchers use `browser_visual.py`, keep the server in the console and show errors on failure. First use installs only an isolated Vite/React runtime under `.local/browser-visual`, verifies direct package versions/integrities against the existing lockfile, and excludes TypeScript/Playwright. They do not run typechecking or automated tests. Chrome/default browser opens after the current scenes have built. Stop with Ctrl+C before another session rebuilds the same output. Existing Rust/WASM tools build offline with wasm-pack's no-install mode. No system tools, browser binaries, antivirus changes or quarantine restores.
+
+Automated/unit launchers use `browser-runner.bat`, pause on completion/errors and accept `--no-pause`. Full automated browser tests still require the original frontend dependencies and port 5173; that environment remains blocked pending review of the TypeScript quarantine. Dependency-free unit tests work with existing Node/npm.
+
 Run from repository root. `setup.ps1` defaults to dry-run; `-InstallProjectDependencies` opts into only probe-local Python/JS packages. Toolchain/SDK installers and license acceptance are manual approved steps. `inventory.py` records sanitized read-only tools plus separately labeled historical starting-host observations. `run.py --suite science|native|web|host|all` runs bounded checks and writes exact commands, exit codes, stdout/stderr and statuses under `docs/genesis/technical-research/evidence/`. A failed or blocked command makes the suite nonzero. `all` runs science, native (including WASM), web, then host, continuing independent suites after a failure.
 
 `audit.py` must run with the science venv Python to collect installed scientific package license metadata; it reads both locked Cargo dependency graphs and npm lock metadata. It writes `dependency-licenses.json`. This is an inventory, not approval to distribute. Logs redact repository/user-home prefixes. Generated binaries, caches, SDK-local paths and signing files stay ignored; lockfiles and small sanitized evidence remain tracked.

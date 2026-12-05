@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-05T16:53:57.451802+00:00",
+  "scope": "User-approved emulator functional testing only; <=3GB extra downloads, <=12GB disk; no driver/Windows-feature/AV changes",
+  "commands": [
+    {
+      "id": "acceleration-check",
+      "command": "<repo>\\.local\\android-sdk\\emulator\\emulator.exe -accel-check",
+      "exit_code": 0,
+      "output": "accel:\n0\nWHPX(10.0.26300) is installed and usable.\naccel\n"
+    },
+    {
+      "id": "emulator-launch",
+      "command": "<repo>\\.local\\android-sdk\\emulator\\emulator.exe -avd Genesis_01A_API36 -gpu host -no-snapshot -no-audio -no-boot-anim -camera-back none -camera-front none",
+      "status": "STARTED",
+      "note": "Interactive emulator window requested by user; no no-sandbox or security-disabling flags."
+    },
+    {
+      "id": "boot",
+      "status": "PASS",
+      "elapsed_s": 31.311999999999898,
+      "performance_evidence": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "package": "emulator",
+    "size_bytes": 456613348,
+    "url": "emulator-windows_x64-16970787.zip",
+    "checksum": "7599293267e61ce67423f87848ff8219da09258b"
+  },
+  {
+    "package": "system-images;android-36;google_apis;x86_64",
+    "size_bytes": 1895447397,
+    "url": "x86_64-36_r07.zip",
+    "checksum": "c6bf44bdcd885bb902b4ba752d111a073ad7a817"
+  }
+]

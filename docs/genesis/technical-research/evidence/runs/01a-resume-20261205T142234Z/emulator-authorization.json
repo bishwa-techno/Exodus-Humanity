@@ -1,0 +1,4 @@
+{
+  "approval": "User approved local emulator/system image setup and functional tests; additional <=3GB network and <=12GB disk. No Windows-feature, driver, antivirus or cloud changes.",
+  "physical_performance_gate": "remains open"
+}

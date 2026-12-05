@@ -1,0 +1,7 @@
+test_id,platform,owner,status,device_model,os_version,browser_app_version,gpu_backend,build_type,resolution,quality,repeat,warmup_s,measurement_s,median_fps,p95_frame_ms,memory_bytes,memory_source,input_proxy_ms,thermal_trend,notes
+manual-windows-chrome,Windows Chrome,User,NOT RUN,,,,,,,,,,,,,,,,,Physical sustained run required
+manual-windows-edge,Windows Edge,User,NOT RUN,,,,,,,,,,,,,,,,,Version inventoried only
+manual-android-midrange,Android midrange,User,BLOCKED,,,,,,,,,,,,,,,,,SDK and device access prerequisite
+manual-android-highend,Android high-end or tablet,User,BLOCKED,,,,,,,,,,,,,,,,,SDK and device access prerequisite
+manual-ios-safari,iPhone or iPad Safari,User,NOT RUN,,,,,,,,,,,,,,,,,Physical device and secure origin required
+manual-ios-native,iOS Metal native,User,BLOCKED,,,,,,,,,,,,,,,,,Mac Xcode signing shell and physical device required

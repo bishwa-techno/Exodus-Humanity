@@ -1,0 +1,57 @@
+{
+  "recorded_utc": "2026-12-05T16:53:25.901890+00:00",
+  "apk_sha256": "c98c1bdba43bee8302d3b1df5cbb44b86c56e5beb6b5b50f3405633e7a063154",
+  "apk_bytes": 11022140,
+  "native_lib_sha256": {
+    "arm64-v8a": "b8d2c8bb63a5cd079e129f5d96ba6788811bcfeaa6d110b0567b2d942b416475",
+    "x86_64": "f5a939b61e438b7afa09ea85969b82f2a73b949ba31118957c386fc036a0cfc3"
+  },
+  "checks": [
+    {
+      "id": "apk-zipalign16k",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "<repo>\\.local\\android-sdk\\build-tools\\36.0.0\\zipalign.exe -c -P 16 4 <repo>\\prototypes\\rendering\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "output": ""
+    },
+    {
+      "id": "apk-signature",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "<repo>\\.local\\android-sdk\\build-tools\\36.0.0\\apksigner.bat verify --verbose <repo>\\prototypes\\rendering\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "output": "Verifies\nVerified using v1 scheme (JAR signing): false\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nPicked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE\n"
+    },
+    {
+      "id": "apk-badging",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "<repo>\\.local\\android-sdk\\build-tools\\36.0.0\\aapt2.exe dump badging <repo>\\prototypes\\rendering\\android\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "output": "package: name='org.exodus.genesisprobe' versionCode='1' versionName='0.0.1-feasibility' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'\nminSdkVersion:'26'\ntargetSdkVersion:'36'\napplication: label='Genesis Feasibility' icon=''\napplication-debuggable\nlaunchable-activity: name='org.exodus.genesisprobe.MainActivity'  label='' icon=''\nfeature-group: label=''\n  uses-feature: name='android.hardware.vulkan.level'\n  uses-feature: name='android.hardware.faketouch'\n  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'\nmain\nsupports-screens: 'small' 'normal' 'large' 'xlarge'\nsupports-any-density: 'true'\nlocales:\ndensities:\nnative-code: 'arm64-v8a' 'x86_64'\n"
+    },
+    {
+      "id": "elf-needed",
+      "status": "PASS",
+      "exit_code": 0,
+      "command": "<repo>\\.local\\android-sdk\\ndk\\30.0.16248370\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\llvm-readelf.exe -d <repo>\\prototypes\\rendering\\android\\app\\src\\main\\jniLibs\\arm64-v8a\\libgenesis_android_probe.so",
+      "output": "Dynamic section at offset 0x4f3a70 contains 25 entries:\n  Tag                Type           Name/Value\n  0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libm.so]\n  0x0000000000000001 (NEEDED)       Shared library: [libc.so]\n  0x000000000000001e (FLAGS)        BIND_NOW \n  0x000000006ffffffb (FLAGS_1)      NOW \n  0x0000000000000007 (RELA)         0x1408\n  0x0000000000000008 (RELASZ)       270984 (bytes)\n  0x0000000000000009 (RELAENT)      24 (bytes)\n  0x000000006ffffff9 (RELACOUNT)    11288\n  0x0000000000000017 (JMPREL)       0x43690\n  0x0000000000000002 (PLTRELSZ)     2256 (bytes)\n  0x0000000000000003 (PLTGOT)       0x4f7f30\n  0x0000000000000014 (PLTREL)       RELA\n  0x0000000000000006 (SYMTAB)       0x2d0\n  0x000000000000000b (SYMENT)       24 (bytes)\n  0x0000000000000005 (STRTAB)       0xe74\n  0x000000000000000a (STRSZ)        1421 (bytes)\n  0x000000006ffffef5 (GNU_HASH)     0xe10\n  0x000000000000001a (FINI_ARRAY)   0x4f7a60\n  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)\n  0x000000006ffffff0 (VERSYM)       0xcd8\n  0x000000006ffffffe (VERNEED)      0xdb0\n  0x000000006fffffff (VERNEEDNUM)   3\n  0x0000000000000000 (NULL)         0x0\n"
+    },
+    {
+      "id": "elf-load-alignments-16k-arm64-v8a",
+      "status": "PASS",
+      "alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    },
+    {
+      "id": "elf-load-alignments-16k-x86_64",
+      "status": "PASS",
+      "alignments": [
+        16384,
+        16384,
+        16384
+      ]
+    }
+  ]
+}

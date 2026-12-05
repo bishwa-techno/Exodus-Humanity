@@ -11,6 +11,9 @@ import platform
 import subprocess
 import sys
 import time
+import datetime
+import uuid
+import re
 
 ROOT=Path(__file__).resolve().parents[2]
 EVIDENCE=ROOT/'docs/genesis/technical-research/evidence'
@@ -24,17 +27,18 @@ EXE='.exe' if WIN else ''
 WORKER=ROOT/f'.local/target-science/release/genesis-science-smoke{EXE}'
 
 def sanitize(text):
-    for value,replacement in [(str(ROOT),'<repo>'),(str(ROOT).replace('\\','/'),'<repo>'),(str(Path.home()),'<user>'),(str(Path.home()).replace('\\','/'),'<user>')]:
+    for value,replacement in [(str(ROOT).replace('\\','\\\\'),'<repo>'),(str(ROOT),'<repo>'),(str(ROOT).replace('\\','/'),'<repo>'),(str(Path.home()).replace('\\','\\\\'),'<user>'),(str(Path.home()),'<user>'),(str(Path.home()).replace('\\','/'),'<user>')]:
         text=text.replace(value,replacement)
+    text=re.sub(r'(?i)[A-Z]:[\\/]+Users[\\/]+[^\\/\s"\']+', '<user>', text)
     return text
 
 def run(suite):
     if suite=='all':
         return max(run(part) for part in ('science','native','web','host'))
-    if suite=='all':
-        return max(run(part) for part in ('science','native','web','host'))
     EVIDENCE.mkdir(parents=True,exist_ok=True); records=[]
     env=os.environ.copy();env.update({'RUSTUP_TOOLCHAIN':'stable','NODE_OPTIONS':'--use-system-ca','DOTNET_CLI_TELEMETRY_OPTOUT':'1','DOTNET_SKIP_FIRST_TIME_EXPERIENCE':'1'})
+    env['GENESIS_EVIDENCE_DIR']=str(EVIDENCE)
+    env['npm_config_cache']=str(ROOT/'.local/npm-cache')
     def command(test,args,cwd,timeout=180,extra=None):
         local=env.copy();local.update(extra or {});start=time.perf_counter()
         try:
@@ -71,10 +75,12 @@ def run(suite):
     if suite in ('host','all'):
         command('S2-build',['dotnet','build','-c','Release','-p:RestoreLockedMode=true','--nologo'],HOST)
         command('S2-boundary',[sys.executable,HOST/'test_host.py','--worker',WORKER,'--output',EVIDENCE/'s2-results.json'],HOST,timeout=45)
-    report={'date':'2026-12-02','environment':platform.system()+' '+platform.machine(),'suite':suite,'checks':records}
+    report={'run_id':EVIDENCE.name,'recorded_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'environment':platform.system()+' '+platform.machine(),'suite':suite,'checks':records}
     (EVIDENCE/f'{suite}-commands.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     return 1 if any(r['status']!='PASS' for r in records) else 0
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--suite',choices=['science','web','native','host','all'],required=True)
-    raise SystemExit(run(p.parse_args().suite))
+    p=argparse.ArgumentParser();p.add_argument('--suite',choices=['science','web','native','host','all'],required=True);p.add_argument('--evidence-dir',type=Path)
+    args=p.parse_args()
+    EVIDENCE=(args.evidence_dir or EVIDENCE/'runs'/(datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'-'+uuid.uuid4().hex[:6])).resolve()
+    raise SystemExit(run(args.suite))

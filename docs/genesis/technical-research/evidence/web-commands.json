@@ -7,21 +7,21 @@
       "id": "R1-locked-install",
       "command": "npm.cmd ci --ignore-scripts",
       "cwd": "prototypes\\rendering\\web",
-      "status": "PASS",
-      "exit_code": 0,
-      "elapsed_s": 2.918860699981451,
+      "status": "FAIL",
+      "exit_code": 4294963202,
+      "elapsed_s": 18.4746868,
       "expected": "exit 0",
-      "observed": "\nadded 27 packages, and audited 28 packages in 2s\n\n8 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n"
+      "observed": "npm error code UNKNOWN\nnpm error syscall open\nnpm error path <user>\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\f0\\56\\1abbdea8dcd28e85b8ca8bfa8dbc6fd6e63873c646dd9b9b23f406d9ff94f9b16aa7de12602df1b1dbbb11299593bf2cc23fc74b4414dfe6d05349155434\nnpm error errno -4094\nnpm error UNKNOWN: unknown error, open '<user>\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\f0\\56\\1abbdea8dcd28e85b8ca8bfa8dbc6fd6e63873c646dd9b9b23f406d9ff94f9b16aa7de12602df1b1dbbb11299593bf2cc23fc74b4414dfe6d05349155434'\nnpm error A complete log of this run can be found in: <user>\\AppData\\Local\\npm-cache\\_logs\\2026-12-05T12_38_12_652Z-debug-0.log\n"
     },
     {
       "id": "R1-typecheck",
       "command": "npm.cmd run typecheck",
       "cwd": "prototypes\\rendering\\web",
-      "status": "PASS",
-      "exit_code": 0,
-      "elapsed_s": 1.735059300204739,
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.8097469999999873,
       "expected": "exit 0",
-      "observed": "\n> genesis-rendering-probe@0.0.0 typecheck\n> tsc --noEmit\n\n"
+      "observed": "\n> genesis-rendering-probe@0.0.0 typecheck\n> tsc --noEmit\n\n'tsc' is not recognized as an internal or external command,\noperable program or batch file.\n"
     },
     {
       "id": "R1-test",
@@ -29,29 +29,29 @@
       "cwd": "prototypes\\rendering\\web",
       "status": "PASS",
       "exit_code": 0,
-      "elapsed_s": 1.1244755999650806,
+      "elapsed_s": 1.1439469999999972,
       "expected": "exit 0",
-      "observed": "\n> genesis-rendering-probe@0.0.0 test\n> node --test tests/*.test.mjs\n\n\u2714 fixed mesh bounds, normals and workload (23.1033ms)\n\u2714 percentile and empty report (0.2288ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 233.7968\n"
+      "observed": "\n> genesis-rendering-probe@0.0.0 test\n> node --test tests/*.test.mjs\n\n\u2714 fixed mesh bounds, normals and workload (22.9159ms)\n\u2714 percentile and empty report (0.2339ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 234.5522\n"
     },
     {
       "id": "R1-build",
       "command": "npm.cmd run build",
       "cwd": "prototypes\\rendering\\web",
-      "status": "PASS",
-      "exit_code": 0,
-      "elapsed_s": 1.8627420000266284,
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.7412873000000104,
       "expected": "exit 0",
-      "observed": "\n> genesis-rendering-probe@0.0.0 build\n> tsc --noEmit && vite build\n\n\u001b[36mvite v8.4.0 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n\u2713 19 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                     0.33 kB \u2502 gzip:  0.24 kB\ndist/assets/genesis_render_core_bg-hMcdg40p.wasm  296.33 kB \u2502 gzip: 97.77 kB\ndist/assets/index-C-n93-0w.css                      0.43 kB \u2502 gzip:  0.29 kB\ndist/assets/genesis_render_core-BpVw9kdB.js        30.31 kB \u2502 gzip:  9.71 kB\ndist/assets/index-CgcC9HMP.js                     231.81 kB \u2502 gzip: 73.83 kB\n\n\u001b[32m\u2713 built in 180ms\u001b[39m\n"
+      "observed": "\n> genesis-rendering-probe@0.0.0 build\n> tsc --noEmit && vite build\n\n'tsc' is not recognized as an internal or external command,\noperable program or batch file.\n"
     },
     {
       "id": "R1-test:browser",
       "command": "npm.cmd run test:browser",
       "cwd": "prototypes\\rendering\\web",
-      "status": "PASS",
-      "exit_code": 0,
-      "elapsed_s": 8.674864700064063,
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 0.7352173000000164,
       "expected": "exit 0",
-      "observed": "\n> genesis-rendering-probe@0.0.0 test:browser\n> playwright test\n\n\nRunning 3 tests using 1 worker\n\n  \u2713  1 tests\\browser.spec.mjs:4:33 \u203a js: actual frames, resize, input and loss (2.1s)\n  \u2713  2 tests\\browser.spec.mjs:4:33 \u203a wasm: actual frames, resize, input and loss (1.3s)\n  \u2713  3 tests\\browser.spec.mjs:27:1 \u203a unsupported GPU has a visible error and no fallback (294ms)\n\n  3 passed (7.2s)\n"
+      "observed": "\n> genesis-rendering-probe@0.0.0 test:browser\n> playwright test\n\n'playwright' is not recognized as an internal or external command,\noperable program or batch file.\n"
     }
   ]
 }

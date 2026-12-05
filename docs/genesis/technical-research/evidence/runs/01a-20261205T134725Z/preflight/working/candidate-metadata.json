@@ -1,0 +1,39 @@
+[
+  {
+    "name": "react-native",
+    "source": "https://registry.npmjs.org/react-native/latest",
+    "access_date": "2026-12-02",
+    "version": "0.88.1",
+    "license": "MIT",
+    "engines": {
+      "node": "^22.13.0 || ^24.3.0 || >= 26.0.0"
+    },
+    "peerDependencies": {
+      "react": "^19.3.0",
+      "@types/react": "^19.1.1"
+    },
+    "repository": {
+      "url": "git+https://github.com/react/react-native.git",
+      "type": "git",
+      "directory": "packages/react-native"
+    }
+  },
+  {
+    "name": "react-native-webgpu",
+    "source": "https://registry.npmjs.org/react-native-webgpu/latest",
+    "access_date": "2026-12-02",
+    "version": "0.26.0",
+    "license": "MIT",
+    "engines": null,
+    "peerDependencies": {
+      "react": "*",
+      "react-native": ">=0.81.0",
+      "react-native-worklets": ">=0.7.2",
+      "react-native-reanimated": ">=4.2.1"
+    },
+    "repository": {
+      "url": "git+https://github.com/wcandillon/react-native-webgpu.git",
+      "type": "git"
+    }
+  }
+]

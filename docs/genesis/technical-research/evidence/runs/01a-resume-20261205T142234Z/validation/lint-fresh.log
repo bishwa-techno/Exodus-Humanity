@@ -1,0 +1,96 @@
+
+<repo>\prototypes\rendering\android>if "Windows_NT" == "Windows_NT" setlocal
+
+<repo>\prototypes\rendering\android>set DIRNAME=<repo>\prototypes\rendering\android\ 
+
+<repo>\prototypes\rendering\android>if "<repo>\prototypes\rendering\android\" == "" set DIRNAME=. 
+
+<repo>\prototypes\rendering\android>set APP_BASE_NAME=gradlew 
+
+<repo>\prototypes\rendering\android>set APP_HOME=<repo>\prototypes\rendering\android\ 
+
+<repo>\prototypes\rendering\android>for %i in ("<repo>\prototypes\rendering\android\") do set APP_HOME=%~fi 
+
+<repo>\prototypes\rendering\android>set APP_HOME=<repo>\prototypes\rendering\android\ 
+
+<repo>\prototypes\rendering\android>set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m" 
+
+<repo>\prototypes\rendering\android>if defined JAVA_HOME goto findJavaFromJavaHome 
+
+<repo>\prototypes\rendering\android>set JAVA_EXE=java.exe 
+
+<repo>\prototypes\rendering\android>java.exe -version  1>NUL 2>&1 
+
+<repo>\prototypes\rendering\android>if 0 EQU 0 goto execute 
+
+<repo>\prototypes\rendering\android>set CLASSPATH=<repo>\prototypes\rendering\android\\gradle\wrapper\gradle-wrapper.jar 
+
+<repo>\prototypes\rendering\android>"java.exe" "-Xmx64m" "-Xms64m"   "-Dorg.gradle.appname=gradlew" -classpath "<repo>\prototypes\rendering\android\\gradle\wrapper\gradle-wrapper.jar" org.gradle.wrapper.GradleWrapperMain --no-daemon --console=plain --no-build-cache --rerun-tasks :app:lintDebug 
+gradlew.bat : Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStoreType=Windows-ROOT -Djavax.net.ssl.trustStore=NONE
+At line:5 char:1
++ & .\gradlew.bat --no-daemon --console=plain --no-build-cache --rerun- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Picked up JAVA_...trustStore=NONE:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was 
+encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at 
+different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:checkDebugAarMetadata
+> Task :app:processDebugNavigationResources
+> Task :app:javaPreCompileDebug
+> Task :app:generateDebugResValues
+> Task :app:compileDebugNavigationResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:parseDebugLocalResources
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:extractProguardFiles
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+
+> Task :app:compileDebugJavaWithJavac
+Note: 
+<repo>\prototypes\rendering\android\app\src\main\java\org\exodus\genesisprobe\MainActivity.java 
+uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:generateDebugLintReportModel
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///<repo>/prototypes/rendering/android/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+
+[Incubating] Problems report is available at: file:///<repo>/prototypes/rendering/android/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 22s
+28 actionable tasks: 28 executed
+
+<repo>\prototypes\rendering\android>if 0 EQU 0 goto mainEnd 
+
+<repo>\prototypes\rendering\android>if "Windows_NT" == "Windows_NT" endlocal

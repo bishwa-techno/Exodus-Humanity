@@ -6,7 +6,7 @@
 **/.venv/
 **/__pycache__/
 **/.pytest_cache/
-**/bin/
+prototypes/platform-feasibility/host/bin/
 **/obj/
 **/build/
 **/.gradle/
@@ -15,6 +15,7 @@
 **/test-results/
 **/.cache/
 .local/
+prototypes/rendering/android/app/src/main/jniLibs/
 prototypes/rendering/web/public/wasm/
 prototypes/rendering/web/src/wasm/
 .env

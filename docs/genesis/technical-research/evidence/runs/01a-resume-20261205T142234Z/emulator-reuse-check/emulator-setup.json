@@ -1,0 +1,18 @@
+{
+  "recorded_utc": "2026-12-05T15:01:26.080352+00:00",
+  "scope": "User-approved emulator functional testing only; <=3GB extra downloads, <=12GB disk; no driver/Windows-feature/AV changes",
+  "commands": [
+    {
+      "id": "acceleration-check",
+      "command": "<repo>\\.local\\android-sdk\\emulator\\emulator.exe -accel-check",
+      "exit_code": 0,
+      "output": "accel:\n0\nWHPX(10.0.26300) is installed and usable.\naccel\n"
+    },
+    {
+      "id": "reuse-running-avd",
+      "status": "PASS",
+      "avd": "Genesis_01A_API36",
+      "performance_evidence": false
+    }
+  ]
+}

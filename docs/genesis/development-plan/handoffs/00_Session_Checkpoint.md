@@ -1,5 +1,7 @@
 # Session checkpoint — resume after Prompt 00
 
+Superseded as a current-state snapshot on 5 December 2026 by [01A_Codex_Handoff.md](01A_Codex_Handoff.md). Keep this document as the historical Prompt 00 checkpoint. Android builds and emulator tests have since proceeded with explicit approval; physical-device and full browser gates remain open. Read the new handoff first.
+
 Saved 2 December 2026 (Asia/Calcutta). Repository: `D:\Exodus\Exodus-Humanity`.
 
 ## Start here next session

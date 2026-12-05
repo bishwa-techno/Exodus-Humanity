@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-02",
+  "environment": "Windows AMD64",
+  "suite": "web",
+  "checks": [
+    {
+      "id": "R1-locked-install",
+      "command": "npm.cmd ci --ignore-scripts",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 3.0854289000853896,
+      "expected": "exit 0",
+      "observed": "\nadded 27 packages, and audited 28 packages in 3s\n\n8 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities\n"
+    },
+    {
+      "id": "R1-typecheck",
+      "command": "npm.cmd run typecheck",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.6946187000721693,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 typecheck\n> tsc --noEmit\n\n"
+    },
+    {
+      "id": "R1-test",
+      "command": "npm.cmd run test",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 1.2426285999827087,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 test\n> node --test tests/*.test.mjs\n\n\u2714 fixed mesh bounds, normals and workload (21.5018ms)\n\u2714 percentile and empty report (0.1961ms)\n\u2139 tests 2\n\u2139 suites 0\n\u2139 pass 2\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 223.4418\n"
+    },
+    {
+      "id": "R1-build",
+      "command": "npm.cmd run build",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_s": 2.0493431000504643,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 build\n> tsc --noEmit && vite build\n\nvite v8.4.0 building client environment for production...\ntransforming...\n\u2713 17 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.33 kB \u2502 gzip:  0.24 kB\ndist/assets/index-C-n93-0w.css    0.43 kB \u2502 gzip:  0.29 kB\ndist/assets/index-Djsw7ymM.js   230.07 kB \u2502 gzip: 73.19 kB\n\n\u2713 built in 204ms\n"
+    },
+    {
+      "id": "R1-test:browser",
+      "command": "npm.cmd run test:browser",
+      "cwd": "prototypes\\rendering\\web",
+      "status": "FAIL",
+      "exit_code": 1,
+      "elapsed_s": 13.444446899928153,
+      "expected": "exit 0",
+      "observed": "\n> genesis-rendering-probe@0.0.0 test:browser\n> playwright test\n\n\nRunning 3 tests using 1 worker\n\n  ok 1 tests\\browser.spec.mjs:4:33 \u203a js: actual frames, resize, input and loss (1.5s)\n  x  2 tests\\browser.spec.mjs:4:33 \u203a wasm: actual frames, resize, input and loss (5.3s)\n  ok 3 tests\\browser.spec.mjs:21:1 \u203a unsupported GPU has a visible error and no fallback (400ms)\n\n\n  1) tests\\browser.spec.mjs:4:33 \u203a wasm: actual frames, resize, input and loss \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\n    Error: expect(received).toBeGreaterThan(expected)\n\n    Expected: > 10\n    Received:   0\n\n    Call Log:\n    - Timeout 5000ms exceeded while waiting on the predicate\n\n       5 |  const errors=[];page.on('pageerror',e=>errors.push(e.message));\n       6 |  await page.goto(`/?mode=${mode}`);\n    >  7 |  await expect.poll(()=>page.evaluate(()=>window.probe?.rendered_frames??0)).toBeGreaterThan(10);\n         |                                                                             ^\n       8 |  const before=await page.evaluate(()=>({w:document.querySelector('canvas').width,h:document.querySelector('canvas').height,probe:window.probe}));\n       9 |  if(mode==='wasm')expect(before.probe.wasm_called).toBe(true);\n      10 |  await page.mouse.move(800,450);await page.mouse.down();await page.mouse.move(900,480);await page.mouse.up();await page.mouse.wheel(0,100);\n        at <repo>\\prototypes\\rendering\\web\\tests\\browser.spec.mjs:7:77\n\n    Error Context: test-results\\browser-wasm-actual-frames-resize-input-and-loss\\error-context.md\n\n  1 failed\n    tests\\browser.spec.mjs:4:33 \u203a wasm: actual frames, resize, input and loss \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  2 passed (11.9s)\n[WebServer] (node:10856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] (node:47928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)\n(node:10980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n[WebServer] 8:58:44 am [vite] Internal server error: Failed to load url /wasm/genesis_render_core.js (resolved id: /wasm/genesis_render_core.js). This file is in /public and will be copied as-is during build without going through the plugin transforms, and therefore should not be imported from source code. It can only be referenced via HTML tags.\n[WebServer]       at loadAndTransform (file:///<repo>/prototypes/rendering/web/node_modules/vite/dist/node/chunks/node.js:19290:31)\n(node:36060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n"
+    }
+  ]
+}

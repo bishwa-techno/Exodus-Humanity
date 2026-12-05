@@ -1,0 +1,25 @@
+{
+  "status": "BLOCKED",
+  "reason": "User reports Malware-gen Trojan alert; exact flagged path/action not yet supplied. No conclusion about false positive. Android execution/downloads and device installation paused. No antivirus changes made.",
+  "antivirus_products_observed": [
+    "Norton 360",
+    "Windows Defender"
+  ],
+  "archive_checks": [
+    {
+      "file": "android-cli-24.0.zip",
+      "algorithm": "sha1",
+      "expected": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+      "actual": "967ec3b35648fec8bb5720e2745b04073767a1ce",
+      "matches_official_metadata": true
+    },
+    {
+      "file": "gradle-8.13-bin.zip",
+      "algorithm": "sha256",
+      "expected": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "actual": "20f1b1176237254a6fc204d8434196fa11a4cfb387567519c61556e8710aed78",
+      "matches_official_metadata": true
+    }
+  ],
+  "limits": "Matching archive hash establishes the bytes match official metadata, not that the flagged file is harmless. No device APK has been installed by this task."
+}

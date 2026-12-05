@@ -1,0 +1,102 @@
+{
+  "python_ast_parsed": [
+    "android_build.py",
+    "android_setup.py",
+    "audit.py",
+    "inventory.py",
+    "review.py",
+    "run.py"
+  ],
+  "legacy_evidence_preserved": [
+    {
+      "file": "candidate-metadata.json",
+      "unchanged": true
+    },
+    {
+      "file": "dependency-licenses.json",
+      "unchanged": true
+    },
+    {
+      "file": "device-runs.csv",
+      "unchanged": true
+    },
+    {
+      "file": "environment.json",
+      "unchanged": true
+    },
+    {
+      "file": "host-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "host-initial-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "native-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "native-initial-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "r1-js-export.json",
+      "unchanged": true
+    },
+    {
+      "file": "r1-js.json",
+      "unchanged": true
+    },
+    {
+      "file": "r1-js.png",
+      "unchanged": true
+    },
+    {
+      "file": "r1-wasm-export.json",
+      "unchanged": true
+    },
+    {
+      "file": "r1-wasm.json",
+      "unchanged": true
+    },
+    {
+      "file": "r1-wasm.png",
+      "unchanged": true
+    },
+    {
+      "file": "README.md",
+      "unchanged": true
+    },
+    {
+      "file": "repository-review.json",
+      "unchanged": true
+    },
+    {
+      "file": "s1-results.json",
+      "unchanged": true
+    },
+    {
+      "file": "s2-results.json",
+      "unchanged": true
+    },
+    {
+      "file": "science-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "web-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "web-initial-commands.json",
+      "unchanged": true
+    },
+    {
+      "file": "web-integration-commands.json",
+      "unchanged": true
+    }
+  ],
+  "security_hold_exists": true,
+  "method": "stdlib read/AST/hash comparison only; no Android or downloaded executables run"
+}

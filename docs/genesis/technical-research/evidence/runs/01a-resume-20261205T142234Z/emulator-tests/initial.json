@@ -1,0 +1,145 @@
+{
+  "adapter": {
+    "backend": "Vulkan",
+    "device_type": "DiscreteGpu",
+    "features": "Features { features_wgpu: FeaturesWGPU(TEXTURE_FORMAT_16BIT_NORM | TEXTURE_ADAPTER_SPECIFIC_FORMAT_FEATURES | PIPELINE_STATISTICS_QUERY | TIMESTAMP_QUERY_INSIDE_ENCODERS | TIMESTAMP_QUERY_INSIDE_PASSES | MAPPABLE_PRIMARY_BUFFERS | ADDRESS_MODE_CLAMP_TO_ZERO | ADDRESS_MODE_CLAMP_TO_BORDER | POLYGON_MODE_LINE | POLYGON_MODE_POINT | VERTEX_WRITABLE_STORAGE | CLEAR_TEXTURE | MULTIVIEW | TEXTURE_ATOMIC | TEXTURE_FORMAT_NV12 | TEXTURE_FORMAT_P010 | SHADER_F64 | SHADER_EARLY_DEPTH_TEST | SHADER_INT64 | SUBGROUP | SUBGROUP_VERTEX | SUBGROUP_BARRIER | PIPELINE_CACHE | SHADER_INT64_ATOMIC_MIN_MAX | SHADER_INT64_ATOMIC_ALL_OPS | PASSTHROUGH_SHADERS | SELECTIVE_MULTIVIEW | MULTISAMPLE_ARRAY | SHADER_DRAW_INDEX | MEMORY_DECORATION_COHERENT | MEMORY_DECORATION_VOLATILE), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_BC | TEXTURE_COMPRESSION_BC_SLICED_3D | TEXTURE_COMPRESSION_ETC2 | TEXTURE_COMPRESSION_ASTC | TEXTURE_COMPRESSION_ASTC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_FILTERABLE | FLOAT32_BLENDABLE | DUAL_SOURCE_BLENDING | CLIP_DISTANCES | IMMEDIATES | PRIMITIVE_INDEX) }",
+    "max_texture_dimension_2d": 32768,
+    "triangles_per_body": 32768
+  },
+  "benchmark_status": "INVALID_INTERRUPTED",
+  "bodies": 8,
+  "cadence": null,
+  "early": null,
+  "frame_pacing": "native loop ~16.667ms minimum start interval plus Vulkan FIFO; no displayed-frame claim",
+  "frames": {
+    "callbacks": 360,
+    "displayed_frames": null,
+    "reconfigured_frames": 0,
+    "skipped_frames": 0,
+    "submitted_frames": 360,
+    "zero_size_skips": 0
+  },
+  "input_to_next_native_callback_ms": [],
+  "late": null,
+  "lifecycle": {
+    "attach": 1,
+    "detach": 1,
+    "failures": 0,
+    "live_native_windows": 1,
+    "pause_transitions": 2,
+    "resize": 0,
+    "surface_recreations": 0
+  },
+  "measurement_s": 0,
+  "metric_source": "native worker callback cadence, not GPU/display or touch-to-photon",
+  "quality": 1,
+  "required_measurement_s": 300,
+  "resolution": [
+    1080,
+    1920
+  ],
+  "seed": 42,
+  "status": "READY",
+  "texture_sizes": [
+    {
+      "format": "depth24plus",
+      "height": 1920,
+      "width": 1080
+    }
+  ],
+  "thermal_temperature_c": null,
+  "triangles_per_body": 32768,
+  "warmup_s": 30,
+  "system_samples": [
+    {
+      "elapsed_realtime_ms": 121899,
+      "pss_bytes": 25819136,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 123436,
+      "pss_bytes": 42004480,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 124471,
+      "pss_bytes": 42575872,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 125549,
+      "pss_bytes": 44585984,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 126803,
+      "pss_bytes": 44966912,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 127986,
+      "pss_bytes": 45002752,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 129122,
+      "pss_bytes": 45595648,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 130141,
+      "pss_bytes": 50545664,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 131186,
+      "pss_bytes": 51591168,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 132212,
+      "pss_bytes": 54515712,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    },
+    {
+      "elapsed_realtime_ms": 133226,
+      "pss_bytes": 55696384,
+      "thermal_status": 0,
+      "charging": false,
+      "power_save_mode": false
+    }
+  ],
+  "memory_peak_sampled_pss_bytes": 55696384,
+  "memory_source": "android.os.Debug.getPss, sampled ~1Hz; not instantaneous peak RSS",
+  "device_model": "Google sdk_gphone64_x86_64",
+  "android_version": "16",
+  "android_api": 36,
+  "hardware": "ranchu",
+  "is_emulator_hint": true,
+  "app_version": "0.0.1-feasibility",
+  "build_type": "debug APK; Rust release library",
+  "render_scale": 1,
+  "ambient_temperature_c": null,
+  "recorded_utc": "2026-12-05T14:51:49.300842Z",
+  "run_id": "android-2026-12-05T14:51:49.952287Z"
+}

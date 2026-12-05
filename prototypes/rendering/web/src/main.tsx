@@ -1,10 +1,10 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import shader from '../../shared/scene.wgsl?raw';
-import {presets,sphere,summarize} from './scene.mjs';
+import {presets,sphere,summarize,newFrameCounters,recordFrame} from './scene.mjs';
 import './style.css';
 
-type RustRenderer={frame:(time:number,aspect:number,yaw:number,pitch:number,distance:number)=>void;resize:(w:number,h:number)=>void;free:()=>void;info:()=>string;lose:()=>void};
+type RustRenderer={frame:(time:number,aspect:number,yaw:number,pitch:number,distance:number)=>number;resize:(w:number,h:number)=>void;free:()=>void;info:()=>string;lose:()=>void};
 declare global {interface Window {probe:Record<string,unknown>}}
 function App(){
  const canvas=useRef<HTMLCanvasElement>(null),[status,setStatus]=useState('Starting'),[quality,setQuality]=useState('medium');
@@ -14,6 +14,7 @@ function App(){
  useEffect(()=>{
   let stopped=false,frameId=0,device:GPUDevice|undefined,rust:RustRenderer|undefined;
   const c=canvas.current!,camera={yaw:0.3,pitch:0.45,distance:11},pointers=new Map<number,[number,number]>();
+  const frames=newFrameCounters();
   let oldPinch=0,inputAt:number|null=null; const inputProxies:number[]=[];
   const size=()=>{const dpr=Math.min(devicePixelRatio,2);c.width=Math.max(1,Math.round(c.clientWidth*dpr));c.height=Math.max(1,Math.round(c.clientHeight*dpr));rust?.resize(c.width,c.height);};
   const resize=new ResizeObserver(size);resize.observe(c);size();
@@ -42,9 +43,9 @@ function App(){
   async function start(){
    if(!isSecureContext)throw Error('Secure context required; use localhost or trusted HTTPS');
    if(!navigator.gpu)throw Error('WebGPU unavailable; no fallback');
-   let render:(t:number)=>void;
+   let render:(t:number)=>number;
    const [lon,lat]=presets[quality as keyof typeof presets];
-   data.current={status:'STARTING',secure_context:isSecureContext,mode,triangles_per_body:lon*lat*2,total_triangles:lon*lat*2*8,orbit_line_segments:7*256};window.probe=data.current;
+   data.current={status:'STARTING',secure_context:isSecureContext,mode,frames,triangles_per_body:lon*lat*2,total_triangles:lon*lat*2*8,orbit_line_segments:7*256};window.probe=data.current;
    if(mode==='wasm'){
     const wasm=await import('./wasm/genesis_render_core.js');await wasm.default();
     rust=await wasm.create_renderer(c,lon,lat);if(stopped){rust?.free();return;}
@@ -73,14 +74,14 @@ function App(){
      device!.queue.writeBuffer(uniform,0,new Float32Array([c.width/c.height,camera.yaw,camera.pitch,camera.distance,t,42,0,0]));
      const encoder=device!.createCommandEncoder(),pass=encoder.beginRenderPass({colorAttachments:[{view:context.getCurrentTexture().createView(),clearValue:{r:.004,g:.009,b:.025,a:1},loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:depth!.createView(),depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
      pass.setPipeline(pipeline);pass.setBindGroup(0,bg);pass.setVertexBuffer(0,vb);pass.setIndexBuffer(ib,'uint32');pass.drawIndexed(mesh.indices.length,8);
-     pass.setPipeline(lines);pass.setBindGroup(0,lb);pass.draw(512,7);pass.end();device!.queue.submit([encoder.finish()]);};
+     pass.setPipeline(lines);pass.setBindGroup(0,lb);pass.draw(512,7);pass.end();device!.queue.submit([encoder.finish()]);return 1;};
     lossRef.current=()=>device!.destroy();
    }
    visibleStart=performance.now();setStatus('Rendering — drag, pinch or scroll; 30 s warmup + 300 s measurement');data.current.status='RUNNING';
-   const tick=(now:number)=>{if(stopped)return;try{if(!document.hidden){render((now-visibleStart)/1000);const age=now-visibleStart-hiddenMs;
+   const tick=(now:number)=>{if(stopped)return;try{if(!document.hidden){const outcome=render((now-visibleStart)/1000);recordFrame(frames,outcome);if(outcome===7)throw Error('surface lost; reload to recreate the surface');const age=now-visibleStart-hiddenMs;
      if(last){recent.push(now-last);if(recent.length>120)recent.shift();}if(now-lastUi>1000){const s=summarize(recent);if(s)setLive(`${s.median_fps.toFixed(1)} FPS · p95 ${s.p95_frame_ms.toFixed(1)} ms (rAF cadence)`);lastUi=now;}
      if(last&&age>=30000&&age<=330000){const dt=now-last;intervals.push(dt);if(age<90000)early.push(dt);if(age>=270000)late.push(dt);}
-     if(inputAt!==null){inputProxies.push(performance.now()-inputAt);inputAt=null;}last=now;data.current.rendered_frames=Number(data.current.rendered_frames??0)+1;}
+     if(inputAt!==null){inputProxies.push(performance.now()-inputAt);inputAt=null;}last=now;}
      frameId=requestAnimationFrame(tick);}catch(e){fail(e);}};frameId=requestAnimationFrame(tick);
   }
   start().catch(fail);
