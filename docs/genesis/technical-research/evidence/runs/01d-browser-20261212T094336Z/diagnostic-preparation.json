@@ -1,0 +1,14 @@
+{
+  "prepared_build_id": "3189d375980b36be5136",
+  "runtime_deployed_by_this_step": false,
+  "actual_slow_startup_fixed": false,
+  "changes": [
+    "module/WASM/renderer/adapter/device/first-submit timestamps",
+    "visible15s waiting notice, no forced reload/fallback",
+    "bounded local history for refresh attempts",
+    "explicit display-mode/navigator-standalone/path diagnostics"
+  ],
+  "storage_scope": "sessionStorage in device tab/origin, at most8 total entries; no server telemetry",
+  "unit_tests": "6 PASS, actual tool output in this session",
+  "prepared_artifact": "prepared-startup-diagnostic-artifact.json"
+}

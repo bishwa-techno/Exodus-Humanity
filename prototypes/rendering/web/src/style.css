@@ -1,1 +1,3 @@
 :root{color:#dbe9f4;background:#020710;font:15px system-ui}body{margin:0}header{position:absolute;z-index:1;padding:20px;background:#071321db;border-radius:0 0 14px 0}h1{font-size:21px;margin:0}nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}a{color:#80d7ef}button,select{padding:8px;background:#183246;color:white;border:1px solid #48657b;border-radius:5px}canvas{display:block;width:100vw;height:100vh;touch-action:none}
+
+header{max-width:calc(100vw - 32px);max-height:45dvh;overflow:auto;padding-top:max(12px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left))}canvas{height:100dvh}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:80vw;font-size:11px}nav{gap:6px}button,select{min-height:40px}

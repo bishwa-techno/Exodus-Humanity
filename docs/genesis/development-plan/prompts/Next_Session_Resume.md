@@ -1,3 +1,19 @@
+# Next session - 12 December 2026 platform checkpoint
+
+Continue Exodus: Humanity / Exoplanet: Genesis Mode A in `D:\Exodus\Exodus-Humanity`.
+
+Read root AGENTS.md/README.md, then [today's consolidated checkpoint](../../technical-research/01D_Platform_Checkpoint_2026-12-12.md), [01D handoff](../handoffs/01D_Codex_Handoff.md), Product_Baseline.md, Architecture_Kickoff.md, architecture/Genesis_Architecture_Baseline.md, the coverage review and 01D_iOS_Review_Gate.md.
+
+Initial client-platform compatibility milestone is complete following user review: both JS and Rust/WASM have Safari and Expo smoke evidence on both devices. No visually observed unexpected crashes; internal reconnections unverified. Previous destroyed entries plausibly came from deliberate tests. Full benchmarks/lifecycle, installed PWA and release qualification remain deferred/unvalidated; iPhone slow WASM startup remains open. No final stack/production approval. Linux/server01B remains a separate study; scientific architecture POCs are incomplete.
+
+Inspect live status/branch/HEAD. Saved branch `feasibility/01d-ios`, HEAD `c4c94dc0c56cbb463521511949d874b09608fef7`, with substantial uncommitted/untracked work. Preserve all files/evidence; do not reset/clean/commit/merge/push without authorization. Check live server processes before assuming availability; expired HTTPS is not an app crash. Temporary CA profile removal is a manual outstanding cleanup action. No new trust/firewall/AV/driver/cloud/native-signing actions are authorized by this resume document.
+
+Start with a short recap, then follow the user's next scoped prompt. Recommended independent next platform study is Linux/server01B; no cloud work starts without specific authorization.
+
+---
+
+## Historical 5 December resume prompt
+
 # Next session - Genesis feasibility review
 
 Saved 5 December 2026 (Asia/Calcutta). Copy the following into the next session:

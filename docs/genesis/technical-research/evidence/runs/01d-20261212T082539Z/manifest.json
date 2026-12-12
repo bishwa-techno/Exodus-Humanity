@@ -1,0 +1,18 @@
+{
+  "run_id": "01d-20261212T082539Z",
+  "branch": "feasibility/01d-ios",
+  "starting_head": "c4c94dc0c56cbb463521511949d874b09608fef7",
+  "prompt_sha256": "c1e10075622e8b57f0d3ea81ca6353cd2733681d06789ecedf88e0b2924a2e63",
+  "physical_results": "NOT RUN",
+  "scope": "01D.1/2 preparation; 01D.3 runtime-gated; no native/cloud jobs",
+  "last_reviewed_head": "c4c94dc0c56cbb463521511949d874b09608fef7",
+  "current_build_id": "6108ac43cffcc0bc87b9",
+  "actual_device_results": "Safari entry loads with Not Secure; full trust was OFF, user enabling; no render/benchmark exports",
+  "reference_sha256": {
+    "AGENTS.md": "d76282055aa7b22704c4007790fef539fc01a60830e8cc107b22b15ebc7a0a09",
+    "docs/exodus/Master_Vision.md": "9024f79deece496fd0ec6d7ef48b475f2118b9991566215003782dcd8fc78829",
+    "docs/genesis/Product_Baseline.md": "affee9c9b772f3382c87fea8e9bd2df65ec8e691af18a2b2c8caebce465107a9",
+    "docs/genesis/Architecture_Kickoff.md": "644095f956811815e973b3167ed4fbe0f133b6b3981cd6e8306b2246be21b6c2",
+    "docs/genesis/architecture/Genesis_Architecture_Baseline.md": "01d0d590b712818a49e58ac05575b4857ea46d27f362eaaff51bd3252c6d8081"
+  }
+}

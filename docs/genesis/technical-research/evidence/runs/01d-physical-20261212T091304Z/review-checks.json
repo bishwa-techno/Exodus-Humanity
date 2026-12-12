@@ -1,0 +1,41 @@
+{
+  "recorded_utc": "2026-12-12T09:18:19.979714+00:00",
+  "checks": [
+    {
+      "id": "original-exports-preserved",
+      "status": "PASS"
+    },
+    {
+      "id": "captured-bounded-rendering",
+      "status": "PASS",
+      "limit": "user-provided snapshot validation, not stage/performance acceptance"
+    },
+    {
+      "id": "prepared-html-identity-pairing",
+      "status": "PASS",
+      "observed": {
+        "poc/index.html": "da9fffbc52bddfdbbf17",
+        "pwa/index.html": "da9fffbc52bddfdbbf17"
+      },
+      "physical_retest": false
+    },
+    {
+      "id": "no-separate-cached-build-fetch",
+      "status": "PASS"
+    },
+    {
+      "id": "current-doc-links",
+      "status": "PASS",
+      "missing": []
+    },
+    {
+      "id": "git-whitespace",
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "id": "python-syntax",
+      "status": "PASS"
+    }
+  ]
+}

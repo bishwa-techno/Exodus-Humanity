@@ -1,0 +1,20 @@
+{
+  "build_id": "6108ac43cffcc0bc87b9",
+  "source_head": "c4c94dc0c56cbb463521511949d874b09608fef7",
+  "typecheck": false,
+  "sha256": {
+    "index.html": "3fc37e46bcb284856f2fddae78955eb7e654c624dc5edec9c4811ae60c0faa1e",
+    "poc/assets/genesis_render_core-ZY0pWwWH.js": "92c7c610f7c09c083d55c649a36da67a85c9640daec470e9e638780e013959ca",
+    "poc/assets/genesis_render_core_bg-Df9zltGt.wasm": "79b25e1503717cb0e9c16c549e3d8eb3770cf6b08705583b4ac021ba5f81607c",
+    "poc/assets/index-6JlI_4Pp.js": "43c885b66a89578eeb659ffbeefdfc578fd06efbff475af9e7549f81e2403b47",
+    "poc/assets/index-D7KriChW.css": "c64a656b27f44e3dd2b45dcb9cd9ff56998fe02806f3d2604f897afa9824bd11",
+    "poc/build.json": "39d07a1110681436fd7635b45e43bc7c646ee1f176ac2b00826858099cc17743",
+    "poc/index.html": "be86f4a3b9a0ce01f7dd29209d8e22984481137813d9a066b418675f81adca0c",
+    "pwa/icon-192.png": "e36d9c2024165e7625ed801f253765443dd3d69f7b024c2a1b997b1764c61382",
+    "pwa/icon-512.png": "59d4a745bd31a943220c03a59c8f021a411b8bf4753ea5ffa102ff82879fe09e",
+    "pwa/index.html": "77de8dbca6c2d1e6cfd3a7b7eee3f2fb41a6dab8fc0895546239c777eeb1a27f",
+    "pwa/install.mjs": "682d96ba4112da6b17129259ee80201c96c9ae33def8e99dab0bada8ff610e6d",
+    "pwa/manifest.webmanifest": "cc75e360ee17a2e246d0f46ecb80340c0f05af94bc864988b513c9a45191e1f1",
+    "pwa/sw.js": "cc0bd40b1d4c517e8fc768fe611fa86349355e0e8eeeba7f7e4e49ed4bd492e1"
+  }
+}

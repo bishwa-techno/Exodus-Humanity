@@ -83,6 +83,33 @@ Start-Process 'http://127.0.0.1:5173/?mode=wasm'
 
 Use the scene's camera/quality controls and JSON export. Stop the server with Ctrl+C. WebGPU support is required; missing tools/GPU support produce a failure, with no automatic WebGL/CPU fallback.
 
+### iPhone/iPad Safari, home-screen PWA and Expo Go (01D)
+
+This is an independent physical-host feasibility gate, not an iOS simulator/native Metal proof. See the [01D device checklist](../../docs/genesis/technical-research/01D_Device_Test_Checklist.md), [report](../../docs/genesis/technical-research/01D_iOS_Feasibility_Report.md) and [iOS web probe README](../rendering/ios-web/README.md).
+
+```powershell
+cd D:\Exodus\Exodus-Humanity
+# Build the current JS/WASM + separate PWA package; starts no LAN service.
+.\scripts\feasibility\ios-web.bat --prepare
+# Only after specific private-network/certificate approval; use the laptop's IP.
+$pcLanIp = Read-Host 'PC private Wi-Fi IPv4'
+.\scripts\feasibility\ios-web.bat --serve --bind $pcLanIp --port 8443 --allow-lan --cert .local/ios-certificates/server.pem --key .local/ios-certificates/server.key --ca .local/ios-certificates/ca.pem --minutes 30
+# From another terminal: graceful stop of this recorded iOS server only.
+.\scripts\feasibility\ios-web-stop.bat
+```
+
+The server prints a private HTTPS URL; copy it to Safari on each device. It serves only built assets, never repo roots/keys, and auto-expires. Device localhost is not the laptop. The approved three-day CA/public profile setup is documented in the probe README; only the public `.cer` leaves the PC. Installing a profile and enabling full SSL trust are separate. If Safari says Not Secure or warns about a certificate, stop and diagnose it; do not bypass warnings. No automatic trust, firewall, antivirus or tunnel changes.
+
+Test Safari JS and actual Rust/WASM separately, then the explicit `/pwa/` home-screen route with scoped offline-cache/update controls. Use reset, diagnostics and fresh JSON export; keep each host/device/mode separate. No offline authoritative scientific evolution.
+
+Expo Go SDK58 testing uses the separately approved Metro LAN8081 terminal/QR and the [minimal native-controls/WebView probe](../rendering/expo/README.md):
+
+```powershell
+.\scripts\feasibility\expo-visual.bat
+```
+
+User handles any matching existing Expo account sign-in. Enter the approved HTTPS renderer origin inside the native probe. No tunnel, cloud job, signing/native Rust build or paid account is started. Ctrl+C in its dedicated terminal stops Metro. An iOS JS export is not physical WebView rendering; see the test matrix for open gates.
+
 ### Android emulator: start, install and launch
 
 Double-click **`scripts/feasibility/android-visual.bat`** for the entire interactive sequence: build current ARM64/x86-64 native libraries and the debug APK, verify packaging/signature/alignment, start or reuse `Genesis_01A_API36`, wait for boot, install the app and open its scene in the emulator window. This mode skips automated tests, clippy and lint; the separate full-check commands below remain available.

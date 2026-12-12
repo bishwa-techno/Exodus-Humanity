@@ -1,0 +1,61 @@
+{
+  "access_date": "2026-12-12",
+  "sources": [
+    {
+      "title": "Safari 26 WebGPU and home-screen changes",
+      "url": "https://webkit.org/blog/17333/webkit-features-in-safari-26-0/",
+      "finding": "WebGPU ships in Safari 26; home-screen app behavior changed. Actual host/device support still needs measurement."
+    },
+    {
+      "title": "Expo environment setup",
+      "url": "https://docs.expo.dev/get-started/set-up-your-environment/",
+      "finding": "Conditional physical iOS/Expo Go setup; native development builds are separate."
+    },
+    {
+      "title": "Expo native module boundary",
+      "url": "https://docs.expo.dev/develop/development-builds/faq/",
+      "finding": "Expo Go is a fixed native runtime; arbitrary Rust/native additions require a different build."
+    },
+    {
+      "title": "Expo Go mismatch",
+      "url": "https://docs.expo.dev/troubleshooting/expo-go-version-mismatch/",
+      "finding": "One SDK generation per Go runtime; latest-store and older-runtime paths differ; some TestFlight paths need membership."
+    },
+    {
+      "title": "Expo Go sign-in",
+      "url": "https://docs.expo.dev/troubleshooting/expo-go-sign-in-required/",
+      "finding": "Physical iOS development-server workflow requires matching CLI/Go account; credentials remain user-controlled."
+    },
+    {
+      "title": "SDK 58 reference",
+      "url": "https://docs.expo.dev/versions/v58.0.0/",
+      "finding": "SDK58 targets RN0.88 and React19.3; package archive determines exact patch pins."
+    },
+    {
+      "title": "SDK58 WebView",
+      "url": "https://docs.expo.dev/versions/v58.0.0/sdk/webview/",
+      "finding": "WebView14.0.1 is listed as included in Expo Go; availability is not measured WebGPU capability."
+    },
+    {
+      "title": "Signed physical iOS build",
+      "url": "https://docs.expo.dev/tutorial/eas/ios-development-build-for-devices/",
+      "finding": "Separate signing/provisioning/developer-account prerequisites. No cloud job or registration performed."
+    },
+    {
+      "title": "WKWebView",
+      "url": "https://developer.apple.com/documentation/webkit/wkwebview.md",
+      "finding": "Native web content host with navigation/lifecycle responsibilities; Safari success is not WKWebView GPU proof."
+    },
+    {
+      "title": "Xcode compatibility",
+      "url": "https://developer.apple.com/xcode/system-requirements/",
+      "finding": "Apple build infrastructure needs a matching supported macOS/Xcode/SDK combination; Windows/EC2 cannot substitute."
+    },
+    {
+      "title": "Manual root trust",
+      "url": "https://support.apple.com/en-us/102390",
+      "finding": "Manually installed certificate profiles need separate full SSL trust under General/About/Certificate Trust Settings."
+    }
+  ],
+  "scope": "Official sources rechecked; not physical execution evidence"
+}

@@ -1,0 +1,18 @@
+{
+  "access_date": "2026-12-12",
+  "metadata": {
+    "version": "58.1.3",
+    "license": "MIT",
+    "dist.integrity": "sha512-PPxJMkmJGXoS4CdKCkrkMWwQQSGiP5tvh77/CLf4EofjJD3la1+1h77iAve2kMFBMqo72xNKnofuzrKuT6/rkw==",
+    "engines": {
+      "node": "^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0"
+    }
+  },
+  "archive_integrity": "sha512-PPxJMkmJGXoS4CdKCkrkMWwQQSGiP5tvh77/CLf4EofjJD3la1+1h77iAve2kMFBMqo72xNKnofuzrKuT6/rkw==",
+  "bundled": {
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-webview": "14.0.1",
+    "react-native-safe-area-context": "~5.11.1"
+  }
+}

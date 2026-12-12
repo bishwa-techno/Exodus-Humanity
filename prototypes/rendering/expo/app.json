@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Genesis 01D WebView probe",
+    "slug": "genesis-01d-webview-probe",
+    "version": "0.0.1",
+    "orientation": "default",
+    "ios": {
+      "supportsTablet": true
+    }
+  }
+}

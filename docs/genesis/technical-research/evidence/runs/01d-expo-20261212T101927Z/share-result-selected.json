@@ -1,0 +1,100 @@
+{
+  "source_kind": "selected-field transcription of user-pasted Share result in this conversation",
+  "original_raw_file_supplied": false,
+  "not_byte_identical_original": true,
+  "reported_envelope": {
+    "schema_version": 1,
+    "host": "Expo Go / WKWebView development shell"
+  },
+  "report_selected": {
+    "status": "RUNNING",
+    "run_id": "80daf2b4-37ba-4fd1-bc19-ed360a5f30ea",
+    "injected_failure": null,
+    "secure_context": true,
+    "webgpu_available": true,
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+    "standalone": false,
+    "host": "expo-webview",
+    "online": true,
+    "visibility": "visible",
+    "frames": {
+      "callbacks": 1270,
+      "submitted_frames": 1270,
+      "skipped_frames": 0,
+      "reconfigured_frames": 0,
+      "surface_lost_frames": 0,
+      "displayed_frames": null
+    },
+    "mode": "wasm",
+    "triangles_per_body": 32768,
+    "total_triangles": 262144,
+    "orbit_line_segments": 1792,
+    "adapter": {
+      "backend": "BrowserWebGpu",
+      "device_type": "Other",
+      "triangles_per_body": 32768,
+      "max_texture_dimension_2d": 16384
+    },
+    "wasm_called": true,
+    "schema_version": 1,
+    "exported_utc": "2026-12-12T10:15:19.525Z",
+    "build_id": "da9fffbc52bddfdbbf17",
+    "diagnostic_log_selected": [
+      {
+        "elapsed_ms": 699,
+        "event": "build",
+        "detail": "da9fffbc52bddfdbbf17"
+      },
+      {
+        "elapsed_ms": 699,
+        "event": "capabilities",
+        "detail_note": "secure_context=true,webgpu_available=true,host=expo-webview,standalone=false; repeated detail JSON omitted from selected-field transcription"
+      }
+    ],
+    "render_scale": 1,
+    "quality": "medium",
+    "seed": 42,
+    "bodies": 8,
+    "resolution": [
+      786,
+      1098
+    ],
+    "dpr": 3,
+    "texture_sizes": [
+      {
+        "name": "depth",
+        "width": 786,
+        "height": 1098,
+        "format": "depth24plus"
+      }
+    ],
+    "warmup_s": 30,
+    "measurement_s": 0,
+    "required_measurement_s": 300,
+    "benchmark_status": "NOT RUN",
+    "cadence": null,
+    "early": null,
+    "late": null,
+    "metric_source": "requestAnimationFrame cadence; not GPU timestamps or touch-to-photon",
+    "memory_bytes": null,
+    "memory_source": null,
+    "thermal_trend": null,
+    "device_model": null,
+    "os_version": null,
+    "power_conditions": null,
+    "build_type": "production"
+  },
+  "input_proxy_summary": {
+    "present": true,
+    "observed_min_ms": 0,
+    "observed_max_ms": 19,
+    "complete_sequence_not_transcribed": true,
+    "meaning": "input to next callback proxy, not touch-to-photon or full latency gate"
+  },
+  "omitted_fields": [
+    "full adapter.features string",
+    "repeated capability detail JSON",
+    "complete input_to_next_callback_ms array"
+  ],
+  "device_attribution": "iPhone per UA and current testing context; specific model/OS from prior user Settings report is not authenticated here"
+}

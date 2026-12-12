@@ -98,6 +98,15 @@ def build():
     }) + ';\n', encoding='utf-8')
     print('\n[2/3] Building the current interactive web POC...', flush=True)
     command([shutil.which('node'), vite, 'build', '--config', config], ROOT, env)
+    digest = hashlib.sha256()
+    for artifact in sorted((LOCAL / 'dist').rglob('*')):
+        if artifact.is_file() and artifact.name != 'build.json':
+            digest.update(artifact.relative_to(LOCAL / 'dist').as_posix().encode())
+            digest.update(artifact.read_bytes())
+    build_id = digest.hexdigest()[:20]
+    index = LOCAL / 'dist/index.html'
+    index.write_text(index.read_text(encoding='utf-8').replace('<title>', '<meta name="genesis-build-id" content="'+build_id+'"><title>'), encoding='utf-8')
+    (LOCAL / 'dist/build.json').write_text(json.dumps({'build_id': build_id, 'typecheck': False}) + '\n')
     (LOCAL / 'last-build.json').write_text(json.dumps({
         'source': str(WEB.relative_to(ROOT)), 'runtime_dependencies': dependencies,
         'typescript_typecheck': False,

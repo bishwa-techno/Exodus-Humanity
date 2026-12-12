@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-12T09:48:48.295298+00:00",
+  "checks": [
+    {
+      "id": "four-original-export-hashes-and-render-fields",
+      "status": "PASS",
+      "limit": "Safari smoke only; no installed/performance pass"
+    },
+    {
+      "id": "current-links",
+      "status": "PASS",
+      "broken": []
+    },
+    {
+      "id": "git-whitespace",
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "id": "prepared-diagnostic-html-build-ids",
+      "status": "PASS",
+      "build_id": "3189d375980b36be5136",
+      "not_device_tested": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "run_id": "01d-physical-20261212T091304Z",
+  "source_head": "c4c94dc0c56cbb463521511949d874b09608fef7",
+  "source_branch": "feasibility/01d-ios",
+  "kind": "User-supplied physical browser exports, inspected without rerunning devices",
+  "source_files_preserved": true,
+  "export_hashes": {
+    "IOSTestJsons\\genesis-js-medium-85bf44f2-581d-41bb-95d4-2a33948d2b0f.json": "e6fcb620fce286620dfd48f1e150df67987a4f86b96d13dd26ca20c9b83487ea",
+    "IOSTestJsons\\genesis-wasm-medium-28b07ed2-6460-47f5-b64a-50742eb6a66a 2.json": "8006d8488999a5047bc6f28adbfa1479a6eddbc178372786e50425e7b1e972fd"
+  },
+  "account_keys_private_addresses_found": false
+}

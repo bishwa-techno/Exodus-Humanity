@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "source": "actual CLI and exec process exit during refresh",
+  "local_stop_request": true,
+  "owned_https_server_exit_code": 0,
+  "network_tls_used_for_stop": false,
+  "unrelated_processes_selected": false,
+  "current_https_listener": "restarted with latest build, 30-minute bound",
+  "current_build_id": "6108ac43cffcc0bc87b9"
+}

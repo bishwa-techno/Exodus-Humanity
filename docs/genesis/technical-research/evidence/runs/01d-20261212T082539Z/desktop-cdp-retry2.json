@@ -1,0 +1,11 @@
+{
+  "environment": "Windows Chrome headless, desktop only; not Safari/PWA iOS acceptance",
+  "recorded_utc": "2026-12-12T08:41:20.285Z",
+  "checks": [
+    {
+      "id": "desktop-regression-error",
+      "status": "FAIL",
+      "error": "Error: Timed out: window.probe?.status===\"FAIL\" || (window.probe?.frames?.submitted_frames??0)>10"
+    }
+  ]
+}

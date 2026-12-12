@@ -4,3 +4,5 @@
 - [Next session: resume feasibility review](Next_Session_Resume.md)
 
 The continuation prompt does not approve a new implementation phase. Keep future approved development prompts distinct from proposals and handoff notes.
+
+- [Prompt01D revision2: Windows-first iOS/iPadOS Safari, PWA and Expo feasibility](01D_iOS_Platform_Feasibility.md)

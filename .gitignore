@@ -32,3 +32,6 @@ prototypes/rendering/web/src/wasm/
 *.apk
 *.aab
 *.ipa
+
+# Expo development state can contain device/session metadata.
+**/.expo/

@@ -1,0 +1,136 @@
+{
+  "status": "RUNNING",
+  "run_id": "85bf44f2-581d-41bb-95d4-2a33948d2b0f",
+  "secure_context": true,
+  "webgpu_available": true,
+  "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "standalone": false,
+  "host": "browser",
+  "online": true,
+  "visibility": "visible",
+  "frames": {
+    "callbacks": 2114,
+    "submitted_frames": 2114,
+    "skipped_frames": 0,
+    "reconfigured_frames": 0,
+    "surface_lost_frames": 0,
+    "displayed_frames": null
+  },
+  "mode": "js",
+  "triangles_per_body": 32768,
+  "total_triangles": 262144,
+  "orbit_line_segments": 1792,
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "apple",
+    "description": "apple",
+    "backend": "not exposed by browser"
+  },
+  "features": [
+    "depth-clip-control",
+    "depth32float-stencil8",
+    "timestamp-query",
+    "texture-compression-etc2",
+    "texture-compression-astc",
+    "texture-compression-astc-sliced-3d",
+    "indirect-first-instance",
+    "shader-f16",
+    "rg11b10ufloat-renderable",
+    "bgra8unorm-storage",
+    "float32-blendable",
+    "clip-distances",
+    "primitive-index",
+    "float16-renderable",
+    "float32-renderable",
+    "core-features-and-limits",
+    "texture-formats-tier1",
+    "texture-formats-tier2"
+  ],
+  "limits": {
+    "maxTextureDimension2D": 16384,
+    "maxBufferSize": 1073741824
+  },
+  "schema_version": 1,
+  "exported_utc": "2026-12-12T09:07:11.478Z",
+  "build_id": "4a64e96d931dcd640fdf",
+  "diagnostic_log": [
+    {
+      "elapsed_ms": 1127,
+      "event": "capabilities",
+      "detail": "{\"secure_context\":true,\"webgpu_available\":true,\"user_agent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"standalone\":false,\"host\":\"browser\",\"online\":true,\"visibility\":\"visible\"}"
+    },
+    {
+      "elapsed_ms": 1468,
+      "event": "build",
+      "detail": "4a64e96d931dcd640fdf"
+    },
+    {
+      "elapsed_ms": 1662,
+      "event": "resize",
+      "detail": "measurement interrupted"
+    },
+    {
+      "elapsed_ms": 27479,
+      "event": "visibility",
+      "detail": "hidden"
+    },
+    {
+      "elapsed_ms": 139312,
+      "event": "visibility",
+      "detail": "visible"
+    },
+    {
+      "elapsed_ms": 146276,
+      "event": "visibility",
+      "detail": "hidden"
+    },
+    {
+      "elapsed_ms": 182398,
+      "event": "visibility",
+      "detail": "visible"
+    }
+  ],
+  "render_scale": 1,
+  "quality": "medium",
+  "seed": 42,
+  "bodies": 8,
+  "resolution": [
+    786,
+    1390
+  ],
+  "dpr": 3,
+  "texture_sizes": [
+    {
+      "name": "depth",
+      "width": 786,
+      "height": 1390,
+      "format": "depth24plus"
+    }
+  ],
+  "warmup_s": 30,
+  "measurement_s": 6.537,
+  "required_measurement_s": 300,
+  "benchmark_status": "INVALID_INTERRUPTED",
+  "cadence": {
+    "frames": 376,
+    "median_fps": 58.8235294117647,
+    "p95_frame_ms": 17,
+    "frame_drops_over_50ms": 1
+  },
+  "early": {
+    "frames": 376,
+    "median_fps": 58.8235294117647,
+    "p95_frame_ms": 17,
+    "frame_drops_over_50ms": 1
+  },
+  "late": null,
+  "metric_source": "requestAnimationFrame cadence; not GPU timestamps or touch-to-photon",
+  "input_to_next_callback_ms": [],
+  "memory_bytes": null,
+  "memory_source": null,
+  "thermal_trend": null,
+  "device_model": null,
+  "os_version": null,
+  "power_conditions": null,
+  "build_type": "production"
+}

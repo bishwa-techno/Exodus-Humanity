@@ -1,0 +1,48 @@
+{
+  "provenance": "Original user attachment preserved byte-for-byte; iPad attribution supplied by user",
+  "sha256": "1b1fdb8ae14649193e0e8eee1403b26320801ad12539f5f0fa826dcda943ab59",
+  "run_id": "7cb8aef4-cfb0-4ead-8dd0-0235cc4257e5",
+  "build_id": "3189d375980b36be5136",
+  "mode": "js",
+  "classification": "PASS bounded rendering + diagnostics/share smoke only",
+  "submitted_frames": 416,
+  "measurement_s": 0,
+  "benchmark_status": "NOT RUN",
+  "prior_failed_attempts": [
+    {
+      "run_id": "3c1a0bb7-d869-4d93-97d3-b5681dd8ed1e",
+      "build_id": "3189d375980b36be5136",
+      "mode": "js",
+      "phase": "first-submission",
+      "status": "FAIL",
+      "elapsed_ms": 12035,
+      "end_reason": "pagehide",
+      "error": "device lost: destroyed; ; reload to recover"
+    },
+    {
+      "run_id": "dc4e4be5-988a-44c5-a8d2-0825d4b69093",
+      "build_id": "3189d375980b36be5136",
+      "mode": "js",
+      "phase": "first-submission",
+      "status": "FAIL",
+      "elapsed_ms": 14242,
+      "end_reason": "pagehide",
+      "error": "device lost: destroyed; ; reload to recover"
+    }
+  ],
+  "recovery": "Bounded successful rendering after prior destroyed events captured; likely intentional per tentative user recollection; full recovery protocol remains unvalidated",
+  "physical_device_model_and_os": "Not authenticated by report",
+  "full_stage_acceptance": false,
+  "user_clarification": {
+    "date": "2026-12-12",
+    "attribution": "User recalls deliberately simulating device loss then reloading, possibly twice with different delays; tentative recollection, not an exact mapping to recorded attempts",
+    "interpretation": "Prior destroyed errors plausibly intentional fault injection; not established spontaneous instability",
+    "limits": "Raw reports do not establish exact trigger sequence, recovery timings, repeatability or full lifecycle validation"
+  },
+  "user_visual_observation": {
+    "date": "2026-12-12",
+    "observation": "User observed no unexpected crashes visually. User is unsure whether internal reconnections occurred.",
+    "interpretation": "No user-observed unexpected crash; internal reconnect behavior is unverified. Prior destroyed events plausibly deliberate fault injection per earlier tentative recollection.",
+    "limits": "Visual observation does not establish absence of internal reconnections or complete lifecycle/recovery validation."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "/pwa/",
+  "name": "Genesis 01D visual probe",
+  "short_name": "Genesis 01D",
+  "start_url": "/pwa/?mode=js",
+  "scope": "/pwa/",
+  "display": "standalone",
+  "background_color": "#071321",
+  "theme_color": "#071321",
+  "icons": [
+    {
+      "src": "/pwa/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pwa/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "host": "Expo Go / WKWebView development shell",
+  "report": {
+    "status": "RUNNING",
+    "run_id": "5a9ca06a-238b-418a-b513-177cf5d33c61",
+    "injected_failure": null,
+    "secure_context": true,
+    "webgpu_available": true,
+    "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+    "standalone": false,
+    "host": "expo-webview",
+    "online": true,
+    "visibility": "visible",
+    "frames": {
+      "callbacks": 138,
+      "submitted_frames": 138,
+      "skipped_frames": 0,
+      "reconfigured_frames": 0,
+      "surface_lost_frames": 0,
+      "displayed_frames": null
+    },
+    "mode": "js",
+    "triangles_per_body": 32768,
+    "total_triangles": 262144,
+    "orbit_line_segments": 1792,
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "apple",
+      "description": "apple",
+      "backend": "not exposed by browser"
+    },
+    "features": [
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "timestamp-query",
+      "texture-compression-etc2",
+      "texture-compression-astc",
+      "texture-compression-astc-sliced-3d",
+      "indirect-first-instance",
+      "shader-f16",
+      "rg11b10ufloat-renderable",
+      "bgra8unorm-storage",
+      "float32-blendable",
+      "clip-distances",
+      "primitive-index",
+      "float16-renderable",
+      "float32-renderable",
+      "core-features-and-limits",
+      "texture-formats-tier1",
+      "texture-formats-tier2"
+    ],
+    "limits": {
+      "maxTextureDimension2D": 16384,
+      "maxBufferSize": 1073741824
+    },
+    "schema_version": 1,
+    "exported_utc": "2026-12-12T10:23:18.187Z",
+    "build_id": "da9fffbc52bddfdbbf17",
+    "diagnostic_log": [
+      {
+        "elapsed_ms": 527,
+        "event": "build",
+        "detail": "da9fffbc52bddfdbbf17"
+      },
+      {
+        "elapsed_ms": 527,
+        "event": "capabilities",
+        "detail": "{\"secure_context\":true,\"webgpu_available\":true,\"user_agent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148\",\"standalone\":false,\"host\":\"expo-webview\",\"online\":true,\"visibility\":\"visible\"}"
+      }
+    ],
+    "render_scale": 1,
+    "quality": "medium",
+    "seed": 42,
+    "bodies": 8,
+    "resolution": [
+      786,
+      1098
+    ],
+    "dpr": 3,
+    "texture_sizes": [
+      {
+        "name": "depth",
+        "width": 786,
+        "height": 1098,
+        "format": "depth24plus"
+      }
+    ],
+    "warmup_s": 30,
+    "measurement_s": 0,
+    "required_measurement_s": 300,
+    "benchmark_status": "NOT RUN",
+    "cadence": null,
+    "early": null,
+    "late": null,
+    "metric_source": "requestAnimationFrame cadence; not GPU timestamps or touch-to-photon",
+    "input_to_next_callback_ms": [],
+    "memory_bytes": null,
+    "memory_source": null,
+    "thermal_trend": null,
+    "device_model": null,
+    "os_version": null,
+    "power_conditions": null,
+    "build_type": "production"
+  }
+}

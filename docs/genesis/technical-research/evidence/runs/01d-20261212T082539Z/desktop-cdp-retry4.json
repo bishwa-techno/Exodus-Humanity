@@ -1,0 +1,19 @@
+{
+  "environment": "Windows Chrome headless, desktop only; not Safari/PWA iOS acceptance",
+  "recorded_utc": "2026-12-12T08:44:54.982Z",
+  "checks": [
+    {
+      "id": "desktop-regression-error",
+      "status": "FAIL",
+      "error": "Error: Timed out: window.probe?.status===\"FAIL\" || (window.probe?.frames?.submitted_frames??0)>10",
+      "runtime_errors": [
+        "Network net::ERR_CONNECTION_RESET"
+      ],
+      "observed": {
+        "url": "http://127.0.0.1:64717/poc/?mode=js",
+        "html": "<html lang=\"en\"><head><script type=\"module\" crossorigin=\"\" src=\"/poc/assets/index-D6fIBfQL.js\"></script>\n<link rel=\"stylesheet\" crossorigin=\"\" href=\"/poc/assets/index-D7KriChW.css\">\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\"><title>Genesis platform probe</title></head><body><div id=\"root\"></div>\n</body></html>",
+        "body": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "source": "user provided, not yet verified by device export",
+  "iphone": {
+    "model": "iPhone 14 Pro",
+    "os": "iOS 27.1.1",
+    "expo_go_client": "58.0.8",
+    "expo_sdk": "58.0.0"
+  },
+  "ipad": {
+    "model": "iPad 9th generation",
+    "os": "iPadOS 26.6",
+    "expo_go_client": "58.0.8",
+    "expo_sdk": "58.0.0"
+  },
+  "same_wifi": true,
+  "private_addresses_in_public_evidence": false,
+  "https_experiment_approved": true,
+  "limits": "3-day local CA; built-assets-only LAN port 8443 for up to 60 minutes; manual device trust; no Windows trust/firewall/tunnel/cloud changes",
+  "device_ca_trust": "BOTH_DEVICES_TRUSTED_USER_REPORTED",
+  "metro_lan_8081_approved": true,
+  "physical_scene_results": "PENDING_USER"
+}

@@ -1,0 +1,12 @@
+{
+  "command": "expo export --platform ios --no-bytecode --max-workers 2 --output-dir <ignored local output>",
+  "exit_code": 0,
+  "output": "Starting Metro Bundler\n\n| (node:8544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n| (Use `node --trace-warnings ...` to show where the warning was created)\niOS Bundled 1851ms index.js (610 modules)\n\n\u00e2\u20ac\u00ba ios bundles (1):\n_expo/static/js/ios/index-e47c490a1f25a45c33bf38b65d5ca705.js (975KB)\n\n\u00e2\u20ac\u00ba Files (1):\nmetadata.json (141B)\n\nExported: <repo>\\.local\\01d-expo-export-final\nBytecode makes the app startup faster, disabling bytecode is highly discouraged and should only be used for debugging purposes.\n",
+  "artifact_sha256": {
+    "metadata.json": "fd46eb303b6309c56149209a217909ac2ab840697184d935a1d13ee59a2e1a6b",
+    "_expo\\static\\js\\ios\\index-e47c490a1f25a45c33bf38b65d5ca705.js": "ac60aaf24b61557cb78dc7f5c4fe7c3d99b33f2054c0295cb6964f0411635b6d"
+  },
+  "physical_execution": false,
+  "native_build": false,
+  "source_app_sha256": "80b82d2b4c25ae3f779a2c6799e82e7817ddcbf38492ee8f730fcefbf40c29fb"
+}

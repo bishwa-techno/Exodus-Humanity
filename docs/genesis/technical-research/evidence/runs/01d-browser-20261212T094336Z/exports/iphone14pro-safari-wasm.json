@@ -1,0 +1,80 @@
+{
+  "status": "RUNNING",
+  "run_id": "3fec6370-b060-4816-8eed-400b9762dbaa",
+  "injected_failure": null,
+  "secure_context": true,
+  "webgpu_available": true,
+  "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+  "standalone": false,
+  "host": "browser",
+  "online": true,
+  "visibility": "visible",
+  "frames": {
+    "callbacks": 324,
+    "submitted_frames": 324,
+    "skipped_frames": 0,
+    "reconfigured_frames": 0,
+    "surface_lost_frames": 0,
+    "displayed_frames": null
+  },
+  "mode": "wasm",
+  "triangles_per_body": 32768,
+  "total_triangles": 262144,
+  "orbit_line_segments": 1792,
+  "adapter": {
+    "backend": "BrowserWebGpu",
+    "device_type": "Other",
+    "triangles_per_body": 32768,
+    "features": "Features { features_wgpu: FeaturesWGPU(0x0), features_webgpu: FeaturesWebGPU(DEPTH_CLIP_CONTROL | DEPTH32FLOAT_STENCIL8 | TEXTURE_COMPRESSION_ETC2 | TEXTURE_COMPRESSION_ASTC | TEXTURE_COMPRESSION_ASTC_SLICED_3D | TIMESTAMP_QUERY | INDIRECT_FIRST_INSTANCE | SHADER_F16 | RG11B10UFLOAT_RENDERABLE | BGRA8UNORM_STORAGE | FLOAT32_BLENDABLE | CLIP_DISTANCES) }",
+    "max_texture_dimension_2d": 16384
+  },
+  "wasm_called": true,
+  "schema_version": 1,
+  "exported_utc": "2026-12-12T09:35:48.679Z",
+  "build_id": "da9fffbc52bddfdbbf17",
+  "diagnostic_log": [
+    {
+      "elapsed_ms": 214,
+      "event": "build",
+      "detail": "da9fffbc52bddfdbbf17"
+    },
+    {
+      "elapsed_ms": 214,
+      "event": "capabilities",
+      "detail": "{\"secure_context\":true,\"webgpu_available\":true,\"user_agent\":\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1\",\"standalone\":false,\"host\":\"browser\",\"online\":true,\"visibility\":\"visible\"}"
+    }
+  ],
+  "render_scale": 1,
+  "quality": "medium",
+  "seed": 42,
+  "bodies": 8,
+  "resolution": [
+    786,
+    1390
+  ],
+  "dpr": 3,
+  "texture_sizes": [
+    {
+      "name": "depth",
+      "width": 786,
+      "height": 1390,
+      "format": "depth24plus"
+    }
+  ],
+  "warmup_s": 30,
+  "measurement_s": 0,
+  "required_measurement_s": 300,
+  "benchmark_status": "NOT RUN",
+  "cadence": null,
+  "early": null,
+  "late": null,
+  "metric_source": "requestAnimationFrame cadence; not GPU timestamps or touch-to-photon",
+  "input_to_next_callback_ms": [],
+  "memory_bytes": null,
+  "memory_source": null,
+  "thermal_trend": null,
+  "device_model": null,
+  "os_version": null,
+  "power_conditions": null,
+  "build_type": "production"
+}

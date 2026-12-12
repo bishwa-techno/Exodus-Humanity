@@ -1,0 +1,15 @@
+{
+  "source_file": "IOSTestJsons\\text-4748-AD2A-43-0.txt",
+  "source_sha256": "14839c94ec5c9b7d3834a3ad6586bcf4f109872e63e24eb5d9b481a63010139a",
+  "claimed_mode": "iPad JS",
+  "actual_mode": "wasm",
+  "actual_run_id": "56062e95-0127-439d-9913-dd43f0e1f424",
+  "actual_exported_utc": "2026-12-12T10:20:05.240Z",
+  "submitted_frames": 433,
+  "byte_identical_to": "IOSTestJsons\\text-4958-BAB9-7F-0.txt",
+  "duplicate_sha256": "14839c94ec5c9b7d3834a3ad6586bcf4f109872e63e24eb5d9b481a63010139a",
+  "assessment": "DUPLICATE_PREVIOUS_WASM; NOT_NEW_JS_EVIDENCE",
+  "ipad_js_gate": "REMAINS_OPEN",
+  "likely_workflow_issue": "Share result returns last captured diagnostics; mode changes did not invalidate that snapshot. Exact user action sequence is unknown.",
+  "original_files_preserved": true
+}

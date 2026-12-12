@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-12T09:07:20.359048+00:00",
+  "purpose": "local preparation audit, not stage acceptance",
+  "checks": [
+    {
+      "id": "current-doc-links",
+      "status": "PASS",
+      "broken": []
+    },
+    {
+      "id": "markdown-fences",
+      "status": "PASS",
+      "files": []
+    },
+    {
+      "id": "public-evidence-privacy-patterns",
+      "status": "PASS",
+      "files": []
+    },
+    {
+      "id": "scope-and-original-reference-preservation",
+      "status": "PASS",
+      "unexpected_diff": ""
+    },
+    {
+      "id": "git-diff-whitespace",
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "id": "python-syntax",
+      "status": "PASS"
+    }
+  ]
+}

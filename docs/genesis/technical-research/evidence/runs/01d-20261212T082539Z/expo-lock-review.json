@@ -1,0 +1,24 @@
+{
+  "packages": 502,
+  "all_resolved_from": "https://registry.npmjs.org/",
+  "all_have_integrity": true,
+  "typescript_present": false,
+  "licenses": {
+    "MIT": 441,
+    "ISC": 27,
+    "BSD-3-Clause": 4,
+    "(MIT OR CC0-1.0)": 2,
+    "Python-2.0": 1,
+    "Apache-2.0": 4,
+    "Unlicense": 2,
+    "CC-BY-4.0": 1,
+    "(MIT OR Apache-2.0)": 1,
+    "BlueOak-1.0.0": 3,
+    "0BSD": 1,
+    "MPL-2.0": 12,
+    "(BSD-3-Clause OR GPL-2.0)": 1,
+    "BSD-2-Clause": 2
+  },
+  "scripts_enabled": false,
+  "production_distribution_clearance": false
+}

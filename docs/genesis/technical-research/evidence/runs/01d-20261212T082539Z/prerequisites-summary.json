@@ -1,0 +1,13 @@
+{
+  "devices_details_received": true,
+  "both_go_sdk_major": 58,
+  "both_client_version": "58.0.8",
+  "same_wifi_confirmed": true,
+  "local_https_approval": "approved in user reply",
+  "certificate_created": true,
+  "device_ca_trust": "PENDING_USER",
+  "metro_port_8081": "APPROVED; RUNNING_STATUS_PASS",
+  "private_network_addresses_in_public_evidence": false,
+  "device_profile_install": "BOTH_USER_REPORTED",
+  "device_full_ssl_trust": "WAS_OFF; USER_ENABLING; TRUSTED_REOPEN_PENDING"
+}

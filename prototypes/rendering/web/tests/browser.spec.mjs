@@ -19,7 +19,7 @@ for(const mode of ['js','wasm'])test(`${mode}: actual frames, resize, input and 
  expect(errors).toEqual([]);
  const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Export JSON'}).click();
  const download=await pending;const stream=await download.createReadStream();let exported='';for await(const chunk of stream)exported+=chunk;
- const metrics=JSON.parse(exported);expect(metrics.benchmark_status).toBe('NOT RUN');expect(metrics.cadence).toBeNull();expect(metrics.input_to_next_callback_ms.length).toBeGreaterThan(0);
+ const metrics=JSON.parse(exported);expect(metrics.benchmark_status).toBe('INVALID_INTERRUPTED');expect(metrics.cadence).toBeNull();expect(metrics.input_to_next_callback_ms.length).toBeGreaterThan(0);
  expect(metrics.input_to_next_callback_ms.every(x=>Number.isFinite(x)&&x>=0)).toBe(true);
  writeFileSync(new URL(`r1-${mode}-export.json`,evidence),JSON.stringify(metrics,null,2)+'\n');
  await page.getByRole('button',{name:'Simulate device loss'}).click();

@@ -1,0 +1,57 @@
+{
+  "recorded_utc": "2026-12-12T08:25:42.391413+00:00",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "tools": [
+    {
+      "id": "rustc",
+      "exit_code": 0,
+      "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\n"
+    },
+    {
+      "id": "cargo",
+      "exit_code": 0,
+      "output": "cargo 1.91.1 (ea2d97820 2025-10-10)\n"
+    },
+    {
+      "id": "targets",
+      "exit_code": 0,
+      "output": "aarch64-linux-android\nwasm32-unknown-unknown\nx86_64-linux-android\nx86_64-pc-windows-msvc\n"
+    },
+    {
+      "id": "wasm-pack",
+      "exit_code": 0,
+      "output": "wasm-pack 0.13.1\n"
+    },
+    {
+      "id": "node",
+      "exit_code": 0,
+      "output": "v24.11.1\n"
+    },
+    {
+      "id": "npm",
+      "exit_code": 0,
+      "output": "11.6.2\n"
+    },
+    {
+      "id": "python",
+      "exit_code": 0,
+      "output": "Python 3.11.9\n"
+    }
+  ],
+  "disk_free_bytes": 15753224192,
+  "existing_visual_runtime": {
+    "present": true,
+    "sha256": "98373e4b323c3d6d12f18078d9d5d753a1f9e06f1fc6ce9a1fbd029fe70bad2a",
+    "direct_versions": {
+      "vite": "8.4.0",
+      "react": "19.3.1",
+      "react-dom": "19.3.1"
+    },
+    "typescript_present": false
+  },
+  "https_certificate_supplied": false,
+  "device_details": "PENDING_USER",
+  "expo_go_runtime": "PENDING_USER",
+  "aws_accessed": false,
+  "security_changes": false
+}

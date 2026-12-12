@@ -1,0 +1,48 @@
+{
+  "recorded_utc": "2026-12-12T10:19:27.186701+00:00",
+  "source": "user-pasted Expo Share result, selected-field normalized transcription",
+  "device": "iPhone (model not exported)",
+  "host": "Expo Go WKWebView, not Safari tab",
+  "mode": "Rust/WASM",
+  "assertions": [
+    {
+      "id": "native-envelope-and-web-host-consistent",
+      "status": "PASS",
+      "observed": [
+        "Expo Go / WKWebView development shell",
+        "expo-webview"
+      ]
+    },
+    {
+      "id": "secure-context-and-webgpu",
+      "status": "PASS"
+    },
+    {
+      "id": "actual-wasm-renderer-and-submissions",
+      "status": "PASS",
+      "observed": {
+        "wasm_called": true,
+        "backend": "BrowserWebGpu",
+        "submitted_frames": 1270,
+        "skipped_frames": 0
+      }
+    },
+    {
+      "id": "diagnostic-bridge-and-share-path",
+      "status": "PASS_BOUNDED_USER_SUPPLIED_EVIDENCE",
+      "meaning": "Current probe Share result wraps a received WebView diagnostics report; this supports the requested-report return/export path, not every native control."
+    }
+  ],
+  "standalone_false": "Expected in Expo Go WebView; does not fail this host and does not establish a home-screen PWA.",
+  "build_scope": "Captured reported build da9fffbc52bddfdbbf17, not newer prepared startup-diagnostic build. Production web bundle inside Expo development shell, not independent release app.",
+  "benchmark": "NOT RUN; measurement_s=0, cadence/late/memory/thermal null. No sustained/FPS/memory/thermal gate passed.",
+  "remaining": [
+    "iPhone Expo JS export/functional evidence",
+    "iPad Expo JS/WASM evidence",
+    "native-control/pinch/navigation/lifecycle/negative-test coverage",
+    "sustained comparable measurements",
+    "open iPhone startup/recovery issue from Safari not resolved by this result",
+    "home-screen PWA evidence"
+  ],
+  "stage_acceptance": "01D.3 PARTIAL physical smoke only; no full stage/final client/native Metal/App Store acceptance"
+}

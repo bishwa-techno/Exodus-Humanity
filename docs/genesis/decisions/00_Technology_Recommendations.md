@@ -1,5 +1,7 @@
 # Technology recommendations and evidence register
 
+**Current disposition, 12 December:** initial client-platform compatibility milestone complete following user review; full qualification deferred/unvalidated, Linux/server study outstanding. Both Safari and Expo have JS/WASM smoke on both devices. No unexpected crashes visually observed; internal reconnections unverified. No final stack or production approval. See [consolidated progress and remaining studies](../technical-research/01D_Platform_Checkpoint_2026-12-12.md); earlier dated entries retain historical status.
+
 Updated 5 December 2026 (Asia/Calcutta), following Prompt 00 and bounded 01A work. **No final technology stack or production architecture is selected. Overall feasibility is incomplete.** See the [requirements coverage review](../technical-research/01_Feasibility_Coverage_Review.md).
 
 | ID | Direction | Decision status | Evidence and remaining gate |
@@ -38,3 +40,21 @@ Process isolation retains termination and crash-domain advantages at a measured 
 5. Agree full orbital, coupled evolution, event/job integration and branching acceptance criteria; validate scientific assumptions and uncertainty. Review results before an approved production prompt.
 
 [Android review gate](01A_Android_Review_Gate.md), [01A report](../technical-research/01A_Android_Feasibility_Report.md) and [today's checkpoint](../development-plan/handoffs/01A_Session_Checkpoint_2026-12-05.md) give the current evidence and continuation steps. Historical timing observations remain in the [evidence index](../technical-research/01A_Evidence_Index.md); no 5 Gyr compute, cloud-cost or shipping-readiness claim follows from them.
+
+
+## 12 December supplement - 01D Windows-first Apple investigation
+
+01D revision2 supersedes the native-first sequence for this investigation. Safari/PWA/WebView remain separate candidates, not selected stack. Both physical Go clients reportedly support SDK58; local pinned Expo iOS JS export and prepared PWA/HTTPS do not prove device rendering. User reported Safari entry-page loading with Not Secure; full SSL trust was OFF and is being enabled. No physical stage is accepted. Windows TLS inspection presents Norton's untrusted replacement; no exception/trust/firewall change was made. Current Chrome regression is not qualified despite local build/asset/unit passes. Native Metal/EAS/signing and AWS remain conditional/not authorized. See [01D report](../technical-research/01D_iOS_Feasibility_Report.md), [iOS gate](01D_iOS_Review_Gate.md) and [12 December checkpoint](../development-plan/handoffs/01D_Session_Checkpoint_2026-12-12.md). Preserve earlier01A evidence and source dates above.
+
+
+### 12 December physical Safari smoke update
+
+All4 JS/WASM device combinations are visually working per user; two exports provide iPhone JS/iPad Rust/WASM actual submissions and secure_context=true. This strengthens browser portability evidence, not native Metal/RN, sustained budgets or final-stack selection. iPad is not standalone; measurements are interrupted/incomplete. Metadata build-ID binding is unverified and a versioned-HTML fix is prepared. See [physical analysis](../technical-research/evidence/runs/01d-physical-20261212T091304Z/analysis.json) and updated01D matrix/gate. User's choice not to download every combination is not a deferral of remaining criteria.
+
+
+Latest01D evidence: all4 Safari device/mode exports now show real submissions with corrected metadata ID; full sustained/PWA/Expo gates remain open. iPhone JS-to-WASM startup needed repeated refreshes and requires diagnosis despite eventual success. Do not choose native/Dawn/PWA/final stack from these incomplete captures. [Analysis](../technical-research/evidence/runs/01d-browser-20261212T094336Z/analysis.json).
+
+
+01D Expo update: one physical iPhone Go/WKWebView Rust/WASM report now supports secure BrowserWebGpu rendering and requested diagnostics/share return. It strengthens the RN-native-controls/WebView candidate but proves neither a custom native Rust view nor Dawn/Metal/release performance. Other Expo combinations and full protocol remain open. [Evidence](../technical-research/evidence/runs/01d-expo-20261212T101927Z/analysis.json).
+
+Additional01D evidence: iPad Expo/WKWebView Rust/WASM433 submissions withsecure context and diagnostics/share now joins the iPhone smoke result. Both remain0s sustained measurement; no complete host/stack/native approval. [Analysis](../technical-research/evidence/runs/01d-expo-ipad-20261212T102409Z/analysis.json).

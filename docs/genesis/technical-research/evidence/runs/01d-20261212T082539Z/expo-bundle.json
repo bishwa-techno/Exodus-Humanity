@@ -1,0 +1,11 @@
+{
+  "command": "expo export --platform ios --no-bytecode --max-workers 2 --output-dir <ignored local output>",
+  "exit_code": 0,
+  "source": "actual CLI output in this session",
+  "modules": 610,
+  "bundle_bytes_approx": 975000,
+  "bytecode": false,
+  "physical_execution": false,
+  "standalone_native_build": false,
+  "note": "Re-export required after safe-area wrapper edit; initial export retained as source-stage check"
+}

@@ -1,0 +1,9 @@
+{
+  "https": "user approved built assets only, private LAN port 8443, 60 minutes, three-day CA",
+  "metro": "user approved LAN port 8081, no tunnel/cloud/native jobs",
+  "device_trust": "user confirmed both test devices trusted public CA",
+  "windows_trust_or_antivirus_changes": false,
+  "firewall_changes": false,
+  "aws_accessed": false,
+  "private_IP_addresses_omitted": true
+}

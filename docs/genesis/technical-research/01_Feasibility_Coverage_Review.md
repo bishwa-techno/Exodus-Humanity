@@ -1,5 +1,7 @@
 # Genesis architecture feasibility coverage review
 
+**Current disposition, 12 December:** initial client-platform compatibility milestone complete following user review; full qualification deferred/unvalidated, Linux/server study outstanding. Both Safari and Expo have JS/WASM smoke on both devices. No unexpected crashes visually observed; internal reconnections unverified. No final stack or production approval. See [consolidated progress and remaining studies](01D_Platform_Checkpoint_2026-12-12.md); earlier dated entries retain historical status.
+
 5 December 2026 (Asia/Calcutta). **Overall feasibility is incomplete. Bounded platform/toolchain proofs are substantially established; scientific and product architecture feasibility is not established.** No final stack or production approval follows from this review.
 
 Reviewed against [Architecture Kickoff](../Architecture_Kickoff.md), [Product Baseline](../Product_Baseline.md) and the [preliminary architecture baseline](../architecture/Genesis_Architecture_Baseline.md). These reference documents retain their original contents; their original ?no benchmarks yet? statements describe their creation date. This review records subsequent evidence without changing product scope.
@@ -47,3 +49,14 @@ Evidence: [session manifest](evidence/runs/01a-session-review-20261205T165834Z/m
 3. Approve a small RN/native-view or other mobile-host comparison prompt and iOS plan if retained as targets. Standalone Java/JNI is not RN integration; browser Chrome is not embedded WebView/Safari evidence.
 4. Prepare a separately approved Linux/server reproduction and process-hardening prompt (01B), and agree equations, regimes, contracts and acceptance criteria for orbital POC 02. Local tooling success alone does not justify choosing Axum/.NET, a database or cloud topology.
 5. Continue coupled evolution, scientific integration and branching POCs incrementally. Review scientific accuracy, performance and costs before production architecture approval. No new implementation work is authorized by these recommendations.
+
+
+## 12 December Apple feasibility continuation
+
+[01D revision2](../development-plan/prompts/01D_iOS_Platform_Feasibility.md) is active on a separate branch. Safari/PWA/Expo source, local setup and iOS JS bundle preparation are available, but trusted-origin physical rendering/lifecycle/performance remain open; this does not close POC01 or any scientific/server gate. See [01D report](01D_iOS_Feasibility_Report.md) and [matrix](01D_Test_Matrix.md). The 5 December coverage remains historical evidence.
+
+Physical01D update: user reports all four Safari JS/WASM combinations visible; iPhone JS/iPad WASM exports support secure contexts and GPU submissions. Rendering POC remains partial: incomplete/interrupted measurements, no standalone/Expo/lifecycle acceptance and exact-build metadata issue. [Import analysis](evidence/runs/01d-physical-20261212T091304Z/analysis.json). No scientific/server/branching gate changed.
+
+Latest01D update: all4 corrected-build Safari exports support bounded rendering smoke. Standalone=false throughout and user confirmed Safari. Sustained windows incomplete/interrupted; iPhone mode-switch startup requires multiple refreshes (user report), diagnosis open. [Latest analysis](evidence/runs/01d-browser-20261212T094336Z/analysis.json). POC01 remains partial; no PWA/Expo/science/server acceptance.
+
+01D now also has one iPhone Expo Go/WKWebView Rust/WASM smoke report (1270 submissions,secure context,diagnostics/share return). No native Rust Metal, installed PWA, sustained-performance or broader scientific/server gate closes. [Evidence](evidence/runs/01d-expo-20261212T101927Z/analysis.json).

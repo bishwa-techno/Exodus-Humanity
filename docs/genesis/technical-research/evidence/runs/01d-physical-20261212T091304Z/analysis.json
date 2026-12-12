@@ -1,0 +1,137 @@
+{
+  "recorded_utc": "2026-12-12T09:13:04.195101+00:00",
+  "overall": "BOUNDED browser rendering smoke supported; 01D stages remain open",
+  "user_observation": "User reports both JS and WASM visually working on both devices; two exports supplied to avoid repetitive downloads. No user deferral of lifecycle/performance/PWA/Expo inferred.",
+  "exports": [
+    {
+      "source_file": "IOSTestJsons\\genesis-js-medium-85bf44f2-581d-41bb-95d4-2a33948d2b0f.json",
+      "source_sha256": "e6fcb620fce286620dfd48f1e150df67987a4f86b96d13dd26ca20c9b83487ea",
+      "canonical_export": "exports/iphone-safari-js.json",
+      "canonical_sha256": "e6fcb620fce286620dfd48f1e150df67987a4f86b96d13dd26ca20c9b83487ea",
+      "device_attribution": "iPhone 14 Pro",
+      "attribution_source": "user statement: JS from iPhone, WASM from iPad; model/OS from earlier Settings report, not authenticated by JSON",
+      "exported_utc": "2026-12-12T09:07:11.478Z",
+      "run_id": "85bf44f2-581d-41bb-95d4-2a33948d2b0f",
+      "build_id": "4a64e96d931dcd640fdf",
+      "checks": {
+        "running": true,
+        "secure_context": true,
+        "webgpu_available": true,
+        "positive_submissions": true,
+        "wasm_invoked": null,
+        "scene_identity": true,
+        "standalone": false
+      },
+      "mode": "js",
+      "host_field": "browser",
+      "standalone": false,
+      "resolution": [
+        786,
+        1390
+      ],
+      "dpr": 3,
+      "quality": "medium",
+      "render_scale": 1,
+      "frames": {
+        "callbacks": 2114,
+        "submitted_frames": 2114,
+        "skipped_frames": 0,
+        "reconfigured_frames": 0,
+        "surface_lost_frames": 0,
+        "displayed_frames": null
+      },
+      "benchmark_status": "INVALID_INTERRUPTED",
+      "measurement_s": 6.537,
+      "required_measurement_s": 300,
+      "cadence": {
+        "frames": 376,
+        "median_fps": 58.8235294117647,
+        "p95_frame_ms": 17,
+        "frame_drops_over_50ms": 1
+      },
+      "late": null,
+      "input_samples": 0,
+      "memory_bytes": null,
+      "thermal_trend": null,
+      "user_agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+      "status": "PASS_BOUNDED_BROWSER_RENDER_SMOKE",
+      "limits": [
+        "not a 300s sustained result",
+        "not a standalone PWA result",
+        "not an Expo/native Metal result",
+        "touch/pinch and ten-cycle stress not established by these snapshots"
+      ],
+      "known_build_manifest": "docs\\genesis\\technical-research\\evidence\\runs\\01d-20261212T082539Z\\artifact-before-diagnostics-update.json",
+      "source_version_scope": "Metadata reports older known ID, but exact JS/HTML/metadata binding is not fully verified; bounded render smoke only."
+    },
+    {
+      "source_file": "IOSTestJsons\\genesis-wasm-medium-28b07ed2-6460-47f5-b64a-50742eb6a66a 2.json",
+      "source_sha256": "8006d8488999a5047bc6f28adbfa1479a6eddbc178372786e50425e7b1e972fd",
+      "canonical_export": "exports/ipad-safari-tab-wasm.json",
+      "canonical_sha256": "8006d8488999a5047bc6f28adbfa1479a6eddbc178372786e50425e7b1e972fd",
+      "device_attribution": "iPad 9th generation",
+      "attribution_source": "user statement: JS from iPhone, WASM from iPad; model/OS from earlier Settings report, not authenticated by JSON",
+      "exported_utc": "2026-12-12T09:05:15.362Z",
+      "run_id": "28b07ed2-6460-47f5-b64a-50742eb6a66a",
+      "build_id": "4a64e96d931dcd640fdf",
+      "checks": {
+        "running": true,
+        "secure_context": true,
+        "webgpu_available": true,
+        "positive_submissions": true,
+        "wasm_invoked": true,
+        "scene_identity": true,
+        "standalone": false
+      },
+      "mode": "wasm",
+      "host_field": "home-screen-candidate",
+      "standalone": false,
+      "resolution": [
+        2160,
+        1448
+      ],
+      "dpr": 2,
+      "quality": "medium",
+      "render_scale": 1,
+      "frames": {
+        "callbacks": 1110,
+        "submitted_frames": 1110,
+        "skipped_frames": 0,
+        "reconfigured_frames": 0,
+        "surface_lost_frames": 0,
+        "displayed_frames": null
+      },
+      "benchmark_status": "NOT RUN",
+      "measurement_s": 0,
+      "required_measurement_s": 300,
+      "cadence": null,
+      "late": null,
+      "input_samples": 0,
+      "memory_bytes": null,
+      "thermal_trend": null,
+      "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+      "status": "PASS_BOUNDED_BROWSER_RENDER_SMOKE",
+      "limits": [
+        "not a 300s sustained result",
+        "not a standalone PWA result",
+        "not an Expo/native Metal result",
+        "touch/pinch and ten-cycle stress not established by these snapshots"
+      ],
+      "known_build_manifest": "docs\\genesis\\technical-research\\evidence\\runs\\01d-20261212T082539Z\\artifact-before-diagnostics-update.json",
+      "source_version_scope": "Metadata reports older known ID, but exact JS/HTML/metadata binding is not fully verified; bounded render smoke only."
+    }
+  ],
+  "remaining_two_combinations": "iPhone WASM and iPad JS visual smoke user-reported only",
+  "ua_interpretation": "Retain UA verbatim. iPad export uses Macintosh UA; device attribution is user-provided. iPhone UA contains OS18_7 and Version27.2, differing from prior Settings report iOS27.1.1; do not infer actual OS from that string or overwrite prior report.",
+  "performance_comparison": "INVALID: different devices and backing resolutions, incomplete/interrupted measurement; no JS-vs-WASM ranking",
+  "stage_acceptance": "No full 01D.1/2/3 acceptance or explicit deferral recorded",
+  "build_identity_assessment": {
+    "exported_id": "4a64e96d931dcd640fdf",
+    "status": "EXACT_BUNDLE_BINDING_UNVERIFIED",
+    "observation": "iPad export includes injected_failure field absent from archived 4a64 main JS, but present in later diagnostic bundle. ID lookup alone does not prove exact source artifact.",
+    "identified_design_risk": "PWA network-first HTML can load a new hashed JS asset while an old worker returns cached /poc/build.json. Actual device cache was not inspected.",
+    "correction": "Build ID embedded in versioned HTML; renderer no longer fetches separately cacheable build.json.",
+    "prepared_build_id": "da9fffbc52bddfdbbf17",
+    "physical_retest_of_correction": false
+  }
+}

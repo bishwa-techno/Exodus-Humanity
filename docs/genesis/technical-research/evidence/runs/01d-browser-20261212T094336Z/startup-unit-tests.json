@@ -1,0 +1,10 @@
+{
+  "source": "actual earlier tool command/output in this session",
+  "command": "node --test prototypes/rendering/web/tests/scene.test.mjs prototypes/rendering/web/tests/mobile-diagnostics.test.mjs",
+  "exit_code": 0,
+  "tests": 6,
+  "passed": 6,
+  "failed": 0,
+  "includes": "bounded startup timing/history and storage-failure tolerance",
+  "integration_limit": "helper tests, not device startup latency proof"
+}

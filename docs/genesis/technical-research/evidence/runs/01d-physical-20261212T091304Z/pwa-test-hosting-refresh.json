@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-12T09:22:12.892939+00:00",
+  "build_id": "da9fffbc52bddfdbbf17",
+  "action": "Existing approved HTTPS asset listener gracefully stopped and refreshed to corrected PWA build",
+  "duration_minutes": 30,
+  "same_certificate_and_origin": true,
+  "new_physical_result": false,
+  "private_address_omitted": true
+}

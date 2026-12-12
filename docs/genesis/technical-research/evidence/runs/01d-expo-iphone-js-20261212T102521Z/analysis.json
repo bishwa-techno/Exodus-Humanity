@@ -1,0 +1,23 @@
+{
+  "source": "normalized transcription of user-pasted JSON in this conversation, not a byte-identical original file",
+  "device_attribution": "iPhone per UA/user statement; model/OS not exported",
+  "host": "Expo Go WKWebView",
+  "mode": "independent JS WebGPU",
+  "bounded_render_smoke": "PASS",
+  "secure_context": true,
+  "webgpu_available": true,
+  "submitted_frames": 138,
+  "skipped_frames": 0,
+  "build_id": "da9fffbc52bddfdbbf17",
+  "run_id": "5a9ca06a-238b-418a-b513-177cf5d33c61",
+  "standalone_false": "Expected inside WKWebView, not a PWA failure",
+  "diagnostic_share_path": "Native wrapper containing returned WebView report supports bounded diagnostics/share path",
+  "benchmark": "NOT RUN,0s; null cadence/late/memory/thermal; empty input samples",
+  "limits": [
+    "brief snapshot, not sustained FPS or displayed-frame measurement",
+    "not complete control/lifecycle/latency validation",
+    "production web bundle inside Expo development shell, not independent native release or Rust Metal",
+    "no stage/final-stack approval"
+  ],
+  "remaining_expo_combination_without_export": "iPad JS"
+}

@@ -1,4 +1,4 @@
-﻿# Exodus: Humanity
+ï»¿# Exodus: Humanity
 
 A game project about space travel, exploration, and terraforming.
 
@@ -34,3 +34,8 @@ Production implementation has not started. Disposable environment and platform p
 - [Architecture feasibility coverage and remaining gates](docs/genesis/technical-research/01_Feasibility_Coverage_Review.md)
 - [5 December session checkpoint](docs/genesis/development-plan/handoffs/01A_Session_Checkpoint_2026-12-05.md)
 - [Interactive local/Android visual-testing commands](prototypes/platform-feasibility/README.md)
+
+- [01D iOS/iPadOS feasibility report](docs/genesis/technical-research/01D_iOS_Feasibility_Report.md)
+- [12 December iOS checkpoint](docs/genesis/development-plan/handoffs/01D_Session_Checkpoint_2026-12-12.md)
+
+- [12 December client compatibility milestone and remaining platform studies](docs/genesis/technical-research/01D_Platform_Checkpoint_2026-12-12.md): initial client smoke complete; Linux/server and deeper qualification remain.

@@ -1,0 +1,37 @@
+{
+  "environment": "Windows Chrome headless, desktop only; not Safari/PWA iOS acceptance",
+  "recorded_utc": "2026-12-12T08:34:54.333Z",
+  "checks": [
+    {
+      "id": "js-actual-submissions",
+      "status": "PASS",
+      "observed": {
+        "submitted": 16,
+        "wasm_called": false
+      }
+    },
+    {
+      "id": "js-resize",
+      "status": "PASS",
+      "observed": [
+        900,
+        700
+      ]
+    },
+    {
+      "id": "js-loss-visible",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "id": "js-reload-recovery",
+      "status": "PASS",
+      "observed": true
+    },
+    {
+      "id": "desktop-regression-error",
+      "status": "FAIL",
+      "error": "Error: wasm: {\"status\":\"FAIL\",\"secure_context\":true,\"webgpu_available\":true,\"user_agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36\",\"standalone\":false,\"host\":\"browser\",\"online\":true,\"visibility\":\"visible\",\"frames\":{\"callbacks\":0,\"submitted_frames\":0,\"skipped_frames\":0,\"reconfigured_frames\":0,\"surface_lost_frames\":0,\"displayed_frames\":null},\"mode\":\"wasm\",\"triangles_per_body\":32768,\"total_triangles\":262144,\"orbit_line_segments\":1792,\"error\":\"TypeError: WebAssembly compilation aborted: Network error: Response body loading was aborted\"}"
+    }
+  ]
+}

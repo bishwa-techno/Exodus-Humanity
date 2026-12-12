@@ -1,0 +1,6 @@
+{
+  "command": "npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund",
+  "exit_code": 0,
+  "output": "\nadded 482 packages in 26s\n",
+  "experimental_project_only": true
+}

@@ -1,0 +1,5 @@
+{
+  "status": "FAIL",
+  "category": "test harness defect, not device failure",
+  "observation": "Accidentally recursive reload wait was identified and corrected. Only the owned looping helper/isolated Chrome profile was terminated; no GPU/PWA pass inferred."
+}

@@ -1,0 +1,22 @@
+{
+  "source": "user messages, not instrumented exports",
+  "recorded_utc": "2026-12-12T09:05:00.288650+00:00",
+  "observations": [
+    {
+      "order": 1,
+      "statement": "Both devices reported trusted after profile installation."
+    },
+    {
+      "order": 2,
+      "statement": "Safari opens the entry page on both devices but shows Not Secure. No render/export results received."
+    },
+    {
+      "order": 3,
+      "statement": "Full SSL trust was OFF; user is enabling it. Trusted reopening/result still pending."
+    }
+  ],
+  "current_gate": "PENDING_TRUSTED_SAFARI_REOPEN",
+  "rendering": "NOT RUN / no observation received",
+  "performance": "NOT RUN",
+  "private_addresses_omitted": true
+}

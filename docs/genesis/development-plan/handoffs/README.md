@@ -5,3 +5,8 @@
 - [Ready-to-paste next-session prompt](../prompts/Next_Session_Resume.md)
 - [2 December checkpoint and POC viewing commands (historical)](00_Session_Checkpoint.md)
 - [Prompt 00 engineering handoff (historical)](00_Codex_Handoff.md)
+
+- [12 December01D checkpoint (in progress; trusted Safari results pending)](01D_Session_Checkpoint_2026-12-12.md)
+- [01D engineering handoff](01D_Codex_Handoff.md)
+
+- [12 December client compatibility milestone and remaining platform studies](../../technical-research/01D_Platform_Checkpoint_2026-12-12.md): initial client smoke complete; Linux/server and deeper qualification remain.

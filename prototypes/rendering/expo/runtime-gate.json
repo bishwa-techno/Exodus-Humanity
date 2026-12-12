@@ -1,0 +1,19 @@
+{
+  "status": "LOCAL_DEPENDENCIES_INSTALLED; IOS_JS_EXPORT_PASS; PHYSICAL_EXECUTION_NOT_RUN",
+  "user_reported_client": "58.0.8",
+  "sdk_major": 58,
+  "exact_dependencies": {
+    "expo": "58.1.3",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-webview": "14.0.1",
+    "react-native-safe-area-context": "5.11.1"
+  },
+  "dependency_installation": "PASS using reviewed lock, scripts disabled",
+  "note": "Lock created for reviewed packages; no native/custom Rust claim",
+  "package_json_created": true,
+  "lockfile_created": true,
+  "typescript_installed": false,
+  "metro_lan": "APPROVED; STATUS_ENDPOINT_PASS; PHYSICAL_PAIRING_PENDING",
+  "device_trusted_origin": "Full SSL trust was OFF; user enabling, reopening pending"
+}

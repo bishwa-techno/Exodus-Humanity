@@ -1,0 +1,86 @@
+{
+  "access_date": "2026-12-12",
+  "source": "official npm registry; initial attempt timed out before Windows root trust was enabled per-process",
+  "packages": {
+    "expo@58.0.0": {
+      "exit_code": 0,
+      "metadata": {
+        "version": "58.0.0",
+        "license": "MIT",
+        "dist.integrity": "sha512-/KiC8tFY0hHl/mm49AFgNUFEQbnPthVh9o7EuDCSnTVpor8Cm/x1oqRyE97dxPT640lwuHO55xFO6OXopzjKXA==",
+        "dist.unpackedSize": 1501178,
+        "dist.tarball": "https://registry.npmjs.org/expo/-/expo-58.0.0.tgz",
+        "engines": {
+          "node": "^22.13.0 || ^24.3.0 || ^26.0.0 || >=27.0.0"
+        },
+        "peerDependencies": {
+          "react": "*",
+          "react-dom": "*",
+          "react-native": "*",
+          "react-native-web": "*",
+          "@expo/dom-webview": "*",
+          "@expo/metro-runtime": "*",
+          "react-native-webview": "*"
+        }
+      }
+    },
+    "react-native@0.88.1": {
+      "exit_code": 0,
+      "metadata": {
+        "version": "0.88.1",
+        "license": "MIT",
+        "dist.integrity": "sha512-wajWcLZ93GCN7k4Uwh4CS4L2Ah8ohcvkOXnvIYmh4Yvuqho5j3APZ9qozK+nQrHWSgauq4h8D3HN5DKK84SrHA==",
+        "dist.unpackedSize": 21212896,
+        "dist.tarball": "https://registry.npmjs.org/react-native/-/react-native-0.88.1.tgz",
+        "engines": {
+          "node": "^22.13.0 || ^24.3.0 || >= 26.0.0"
+        },
+        "peerDependencies": {
+          "react": "^19.3.0",
+          "@types/react": "^19.1.1"
+        }
+      }
+    },
+    "react@19.3.0": {
+      "exit_code": 0,
+      "metadata": {
+        "version": "19.3.0",
+        "license": "MIT",
+        "dist.integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+        "dist.unpackedSize": 178663,
+        "dist.tarball": "https://registry.npmjs.org/react/-/react-19.3.0.tgz",
+        "engines": {
+          "node": ">=0.10.0"
+        }
+      }
+    },
+    "react-native-webview": {
+      "exit_code": 0,
+      "metadata": {
+        "version": "14.0.1",
+        "license": "MIT",
+        "dist.integrity": "sha512-lBUuvFk459Mo+5vUNqwzGvn+I8rDJE6zvOulG2hWWudeEOJfWTsQwOfuYnRu+27djUIXrESFfC+EQE3PGu+FWA==",
+        "dist.unpackedSize": 650425,
+        "dist.tarball": "https://registry.npmjs.org/react-native-webview/-/react-native-webview-14.0.1.tgz",
+        "peerDependencies": {
+          "react": "*",
+          "react-native": "*"
+        }
+      }
+    },
+    "react-native-safe-area-context": {
+      "exit_code": 0,
+      "metadata": {
+        "version": "5.11.1",
+        "license": "MIT",
+        "dist.integrity": "sha512-yCltXXwhwp42vMqfhAsH5BWgAysbLNgwfn3PDwNpOn/CgwfM+eMWgScZIbHbMzJYNLi5bKJEOIUEG4RwKNiECA==",
+        "dist.unpackedSize": 292067,
+        "dist.tarball": "https://registry.npmjs.org/react-native-safe-area-context/-/react-native-safe-area-context-5.11.1.tgz",
+        "peerDependencies": {
+          "react": "*",
+          "react-native": "*"
+        }
+      }
+    }
+  }
+}

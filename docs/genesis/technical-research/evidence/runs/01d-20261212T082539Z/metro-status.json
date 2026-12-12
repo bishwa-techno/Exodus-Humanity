@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "assertion": "Metro status endpoint responds packager-status:running",
+  "account_signin_verified": false,
+  "device_execution": false
+}

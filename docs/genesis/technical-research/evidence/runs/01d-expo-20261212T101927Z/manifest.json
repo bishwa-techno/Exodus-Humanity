@@ -1,0 +1,11 @@
+{
+  "run_id": "01d-expo-20261212T101927Z",
+  "source_head": "c4c94dc0c56cbb463521511949d874b09608fef7",
+  "source_branch": "feasibility/01d-ios",
+  "source_kind": "conversation paste, not original file",
+  "selected_transcription_sha256": "4c528a67122a8cdc7a23bbce36c0d8a41d3d5ba403e68c003b12017fdced7baf",
+  "reported_run_id": "80daf2b4-37ba-4fd1-bc19-ed360a5f30ea",
+  "reported_build_id": "da9fffbc52bddfdbbf17",
+  "original_user_files_modified": false,
+  "native_execution_claim": "Expo host plus WKWebView Rust/WASM; no custom native Rust/Metal or signed Genesis IPA"
+}

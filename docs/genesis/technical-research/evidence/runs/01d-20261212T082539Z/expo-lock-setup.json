@@ -1,0 +1,5 @@
+{
+  "command": "npm install --package-lock-only --ignore-scripts --legacy-peer-deps --no-audit --no-fund",
+  "exit_code": 0,
+  "output": "\nup to date in 15s\n"
+}

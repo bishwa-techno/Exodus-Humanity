@@ -21,3 +21,14 @@ Run from repository root. `setup.ps1` defaults to dry-run; `-InstallProjectDepen
 `audit.py` must run with the science venv Python to collect installed scientific package license metadata; it reads both locked Cargo dependency graphs and npm lock metadata. It writes `dependency-licenses.json`. This is an inventory, not approval to distribute. Logs redact repository/user-home prefixes. Generated binaries, caches, SDK-local paths and signing files stay ignored; lockfiles and small sanitized evidence remain tracked.
 
 No script automatically elevates, installs SDKs, buys services, changes repository settings, commits, pushes or deploys. The web check uses npm ci (local dependencies) and installed Chrome; wasm-pack check mode forbids missing-tool installation. Environment setup must precede check scripts. Native windows and GPU access require an appropriate local graphical session; Linux server scientific/host results must be measured independently.
+
+## 01D Apple device preparation
+
+- `ios-web.bat --prepare`: build current locked JS/WASM and isolated scoped PWA without a listener.
+- `ios-web.bat --serve ...`: opt-in explicit private-bind/cert/key/port HTTPS asset server, maximum60 minutes; no security/trust changes.
+- `ios-web-stop.bat`: private local-file graceful stop, independent of TLS inspection; no unrelated PID termination.
+- `ios_certificates.py --ip <PC-private-IP>`: dry-run; `--create` generates the specifically approved three-day CA/leaf with existing Git OpenSSL, no trust installation.
+- `expo-visual.bat`: approved Metro LAN8081/Go SDK58 native-controls/WebView probe; account pairing remains user-controlled, no cloud/native build.
+- `ios_desktop_check.mjs`: package-free Chrome CDP regression, strictly local desktop evidence. Current attempts were not qualified due stream/connection resets; do not count them as Safari/PWA success.
+
+See [physical test sheet](../../docs/genesis/technical-research/01D_Device_Test_Checklist.md) and [handoff](../../docs/genesis/development-plan/handoffs/01D_Codex_Handoff.md). Current Safari trusted reopening is pending after full SSL trust was found OFF. Separate profile install, SSL trust, serving, rendering, lifecycle and measurement gates.

@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {createCaptureGate} from './capture-gate.mjs';
+test('stale and duplicate responses cannot make an invalidated capture shareable',()=>{const gate=createCaptureGate();gate.begin('old');gate.invalidate();assert.equal(gate.accept('old'),false);gate.begin('new');assert.equal(gate.accept('old'),false);assert.equal(gate.accept('new'),true);assert.equal(gate.accept('new'),false);});
+test('a newer explicit request supersedes an earlier in-flight request',()=>{const gate=createCaptureGate();gate.begin('first');gate.begin('second');assert.equal(gate.accept('first'),false);assert.equal(gate.accept('second'),true);});

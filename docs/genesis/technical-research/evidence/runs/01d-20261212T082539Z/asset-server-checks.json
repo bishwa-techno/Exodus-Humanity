@@ -1,0 +1,91 @@
+{
+  "environment": "Windows loopback asset/route checks, not iOS rendering",
+  "checks": [
+    {
+      "id": "asset:index.html",
+      "status": "PASS",
+      "bytes": 613,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "id": "asset:poc/assets/genesis_render_core-ZY0pWwWH.js",
+      "status": "PASS",
+      "bytes": 30337,
+      "mime": "application/javascript"
+    },
+    {
+      "id": "asset:poc/assets/genesis_render_core_bg-Df9zltGt.wasm",
+      "status": "PASS",
+      "bytes": 297190,
+      "mime": "application/wasm"
+    },
+    {
+      "id": "asset:poc/assets/index-D6fIBfQL.js",
+      "status": "PASS",
+      "bytes": 236286,
+      "mime": "application/javascript"
+    },
+    {
+      "id": "asset:poc/assets/index-D7KriChW.css",
+      "status": "PASS",
+      "bytes": 736,
+      "mime": "text/css"
+    },
+    {
+      "id": "asset:poc/build.json",
+      "status": "PASS",
+      "bytes": 56,
+      "mime": "application/json"
+    },
+    {
+      "id": "asset:poc/index.html",
+      "status": "PASS",
+      "bytes": 361,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "id": "asset:pwa/icon-192.png",
+      "status": "PASS",
+      "bytes": 927,
+      "mime": "image/png"
+    },
+    {
+      "id": "asset:pwa/icon-512.png",
+      "status": "PASS",
+      "bytes": 4538,
+      "mime": "image/png"
+    },
+    {
+      "id": "asset:pwa/index.html",
+      "status": "PASS",
+      "bytes": 582,
+      "mime": "text/html; charset=utf-8"
+    },
+    {
+      "id": "asset:pwa/install.mjs",
+      "status": "PASS",
+      "bytes": 1315,
+      "mime": "application/javascript"
+    },
+    {
+      "id": "asset:pwa/manifest.webmanifest",
+      "status": "PASS",
+      "bytes": 466,
+      "mime": "application/manifest+json"
+    },
+    {
+      "id": "asset:pwa/sw.js",
+      "status": "PASS",
+      "bytes": 1199,
+      "mime": "application/javascript"
+    },
+    {
+      "id": "sensitive-path-rejection",
+      "status": "PASS"
+    },
+    {
+      "id": "unauthenticated-stop-rejected",
+      "status": "PASS"
+    }
+  ]
+}
