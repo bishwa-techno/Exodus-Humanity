@@ -1,3 +1,13 @@
+# Latest context - Genesis Science Simulator preparation
+
+Read [Science Simulator context and preparation](../handoffs/Science_Simulator_Context_and_Preparation.md) before the historical resume text below. The supplied [stage README](GenesisScienceSimulatorPrompts/science/README.md), [common contract](GenesisScienceSimulatorPrompts/science/00_COMMON_EXECUTION_CONTRACT.md), architecture v0.2 and incremental plan v0.1 have been read and their paths validated. Existing prompt location is `GenesisScienceSimulatorPrompts/science/`; do not relocate files merely to match suggested paths.
+
+Saved context baseline: main at495672c44c6c02ab638d54b38e8352a01919ab5b; inspect live status before acting. This turn prepared documentation/context only. PREP is the next executable stage when requested, followed by separately reviewed R0-R8; R9 is optional after R5 under its prerequisites. No stage implementation/acceptance, new science, environment change or commit/push/merge follows from this resume pointer. Preserve prior Linux/client evidence and its open qualifications.
+
+---
+
+## Historical Linux resume context
+
 # Next session - Linux feasibility review,27 December2026
 
 Continue Exodus: Humanity / Exoplanet: Genesis ModeA in `D:\Exodus\Exodus-Humanity`.
