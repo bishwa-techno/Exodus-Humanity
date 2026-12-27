@@ -1,3 +1,19 @@
+# Next session - Linux feasibility review,27 December2026
+
+Continue Exodus: Humanity / Exoplanet: Genesis ModeA in `D:\Exodus\Exodus-Humanity`.
+
+Read rootAGENTS/README, [01B checkpoint](../handoffs/01B_Session_Checkpoint_2026-12-27.md), [handoff](../handoffs/01B_Codex_Handoff.md), Product_Baseline,Architecture_Kickoff,architecture/Genesis_Architecture_Baseline, [Linux report](../../technical-research/01B_Linux_Server_Feasibility_Report.md), [matrix](../../technical-research/01B_Test_Matrix.md) and [review gate](../../decisions/01B_Linux_Review_Gate.md).
+
+Linux/WSL bounded feasibility executed:90final automatedPASS,0FAIL,0BLOCKED,1NOT RUN(concurrency8);70fresh Windows/Linux field comparisonsPASS. Ubuntu24.04.5LTS dedicatedExodusFeasibilityWSL2,6logicalCPUs/~5.79GiB,explicitRust1.91.1/.NET10.0.401. Separate clean-start clone+reviewedpatch and Windows regressions passed. Recommend same LTS baseline for a future real Linux test VM;4vCPU/8GiB/30GiBSSD is provisional,not production sizing. No cloud/provider/framework selection.
+
+Inspect live branch/HEAD/status: saved feasibility/01b-linux at6c53a5eb4c8f152da91ec9dd11fcd97ac3b72580 plus uncommitted work. Preserve all files/failed evidence; do not reset/clean/commit/merge/push without applicable authorization. Check process state; probes normally cleaned up. No permanent service or globalWSL/Windows/firewall/AV changes; existing distros untouched. Do not use global process kills or distro shutdown as probe cleanup.
+
+Remaining:aggregate cgroup quotas,forced blocked-stdin cancellation,real-server/release/security/capacity and representative science. Client qualification/PWA/native/release/browser regression remain deferred/open; AndroidRN deferred by user. NoAWS access/provisioning. No final-stack or production approval. Next review:02.2Scientific Simulation Architecture,agree full orbital criteria before implementation. Follow the user's next scoped request; docs do not authorize new execution.
+
+---
+
+## Historical resume text (superseded where inconsistent)
+
 # Next session - 12 December 2026 platform checkpoint
 
 Continue Exodus: Humanity / Exoplanet: Genesis Mode A in `D:\Exodus\Exodus-Humanity`.

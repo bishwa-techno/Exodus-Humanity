@@ -1,48 +1,77 @@
-using System.Diagnostics;
-using System.Text;
-
-// Disposable loopback HTTP/process boundary, not a production service.
+using System.Text.Json;
+using GenesisProbe;
+// Direct deterministic publication-race check, no server or new test framework.
+if (args.Contains("--state-self-test"))
+{
+    var completed = new Outcome("Completed", 200, "must-not-publish-after-cancel", 1, 0, 0, true);
+    var cancelled = new Job([], null); cancelled.Start(3000); cancelled.Cancel(); cancelled.Finish(completed);
+    var snapshot = JsonSerializer.SerializeToElement(cancelled.Snapshot());
+    if (snapshot.GetProperty("state").GetString() != "Cancelled" || snapshot.GetProperty("outcome").GetProperty("Output").GetString() != "") throw new InvalidOperationException("cancelled result leaked");
+    var won = new Job([], null); won.Start(3000); won.Finish(completed); won.Cancel();
+    if (JsonSerializer.SerializeToElement(won.Snapshot()).GetProperty("state").GetString() != "Completed") throw new InvalidOperationException("terminal state changed");
+    var queued = new Job([], null); queued.Cancel(); queued.Finish(completed);
+    if (JsonSerializer.SerializeToElement(queued.Snapshot()).GetProperty("outcome").ValueKind != JsonValueKind.Null) throw new InvalidOperationException("queued cancellation published result");
+    Console.WriteLine("3 terminal-publication race assertions PASS"); return;
+}
+// Disposable loopback experiment, not a production API.
 var builder = WebApplication.CreateBuilder(args);
 builder.Logging.ClearProviders();
+builder.WebHost.ConfigureKestrel(o => { o.Limits.MaxRequestBodySize = null; o.Limits.MaxConcurrentConnections = 32; });
 var app = builder.Build();
-app.Urls.Clear();
-app.Urls.Add("http://127.0.0.1:5087");
+var settings = new Settings();
+app.Urls.Clear(); app.Urls.Add($"http://127.0.0.1:{settings.Port}");
+LinuxOwnership.Initialize();
+var runner = new WorkerRunner(settings);
+await using var jobs = new JobQueue(settings, runner, app.Lifetime.ApplicationStopping);
+using var syncSlots = new SemaphoreSlim(settings.Concurrency);
 app.MapGet("/health", () => Results.Json(new { status = "ok", smokeOnly = true }));
-app.MapPost("/run", async (HttpContext context) =>
+async Task<(byte[]? Body, IResult? Error)> ReadRequest(HttpContext context)
 {
-    var worker = Environment.GetEnvironmentVariable("GENESIS_SMOKE_WORKER");
-    if (worker is null || !Path.IsPathFullyQualified(worker) || !File.Exists(worker))
-        return Results.Problem("Set GENESIS_SMOKE_WORKER to the built Rust probe", statusCode: 503);
-    if (context.Request.ContentLength > 4096) return Results.StatusCode(413);
-    using var requestTimeout = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted);
-    requestTimeout.CancelAfter(TimeSpan.FromSeconds(2));
-    using var process = new Process { StartInfo = new ProcessStartInfo(worker) {
-        UseShellExecute = false, RedirectStandardInput = true, RedirectStandardOutput = true,
-        RedirectStandardError = true, CreateNoWindow = true } };
-    // Explicit disposable fixture to exercise forced timeout/cleanup; not a worker feature proposal.
-    if (context.Request.Query.ContainsKey("timeoutFixture")) process.StartInfo.ArgumentList.Add("--delay-test");
-    var started = false;
+    if (context.Request.ContentLength > Settings.InputCap) return (null, Results.StatusCode(413));
+    using var deadline = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted, app.Lifetime.ApplicationStopping);
+    deadline.CancelAfter(settings.DeadlineMs);
     try
     {
-        using var reader = new StreamReader(context.Request.Body, Encoding.UTF8);
-        var buffer = new char[4097];
-        var length = await reader.ReadBlockAsync(buffer.AsMemory(), requestTimeout.Token);
-        if (length > 4096) return Results.StatusCode(413);
-        process.Start(); started = true;
-        var stdout = process.StandardOutput.ReadToEndAsync(requestTimeout.Token);
-        var stderr = process.StandardError.ReadToEndAsync(requestTimeout.Token);
-        await process.StandardInput.WriteAsync(buffer.AsMemory(0, length), requestTimeout.Token);
-        process.StandardInput.Close();
-        await process.WaitForExitAsync(requestTimeout.Token);
-        var output = await stdout; _ = await stderr;
-        return process.ExitCode == 0 ? Results.Text(output, "application/json")
-            : Results.Json(new { error = "worker rejected request", workerExitCode = process.ExitCode }, statusCode: 400);
+        var bytes = new byte[Settings.InputCap + 1]; var length = 0;
+        while (length < bytes.Length)
+        {
+            var read = await context.Request.Body.ReadAsync(bytes.AsMemory(length), deadline.Token);
+            if (read == 0) break; length += read;
+        }
+        if (length > Settings.InputCap) return (null, Results.StatusCode(413));
+        var payload = bytes[..length]; using var doc = JsonDocument.Parse(payload); var value = doc.RootElement;
+        if (value.ValueKind != JsonValueKind.Object || value.EnumerateObject().Count() != 2 ||
+            !value.TryGetProperty("steps", out var steps) || !steps.TryGetUInt32(out var n) || n < 128 || n > 1_000_000 ||
+            !value.TryGetProperty("seed", out var seed) || !seed.TryGetUInt32(out _))
+            return (null, Results.Json(new { error = "invalid request" }, statusCode: 400));
+        return (payload, null);
     }
-    catch (OperationCanceledException) { return Results.StatusCode(context.RequestAborted.IsCancellationRequested ? 499 : 504); }
-    catch (Exception) { return Results.Problem("worker invocation failed", statusCode: 502); }
-    finally
+    catch (OperationCanceledException) { return (null, Results.StatusCode(context.RequestAborted.IsCancellationRequested ? 499 : 408)); }
+    catch (JsonException) { return (null, Results.StatusCode(400)); }
+}
+string? Fixture(HttpContext c) => settings.Fixtures ? c.Request.Query["fixture"].FirstOrDefault() : null;
+app.MapPost("/run", async (HttpContext context) =>
+{
+    var (body, error) = await ReadRequest(context); if (error is not null) return error;
+    if (!await syncSlots.WaitAsync(0)) return Results.StatusCode(429);
+    using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(context.RequestAborted, app.Lifetime.ApplicationStopping);
+    try
     {
-        if (started && !process.HasExited) { process.Kill(entireProcessTree: true); await process.WaitForExitAsync(); }
+        var result = await runner.Run(body!, Fixture(context), context.Request.Query.ContainsKey("timeoutFixture"), cancellation.Token);
+        if (cancellation.IsCancellationRequested) return Results.StatusCode(499);
+        return result.Kind == "Completed" ? Results.Text(result.Output, "application/json") : Results.Json(new { error = result.Kind }, statusCode: result.HttpStatus);
     }
+    finally { syncSlots.Release(); }
 });
-app.Run();
+app.MapPost("/jobs", async (HttpContext context) =>
+{
+    var (body, error) = await ReadRequest(context); if (error is not null) return error;
+    var job = jobs.Submit(body!, Fixture(context)); return job is null ? Results.StatusCode(429) : Results.Json(job.Snapshot(), statusCode: 202);
+});
+app.MapGet("/jobs/{id}", (string id) => jobs.Get(id) is { } j ? Results.Json(j.Snapshot()) : Results.StatusCode(404));
+app.MapPost("/jobs/{id}/cancel", (string id) =>
+{
+    var job = jobs.Get(id); if (job is null) return Results.StatusCode(404); job.Cancel(); return Results.Json(job.Snapshot());
+});
+if (settings.Fixtures) app.MapGet("/diagnostics", () => Results.Json(new { jobs = jobs.Diagnostics(), workers = runner.Diagnostics() }));
+await app.RunAsync();

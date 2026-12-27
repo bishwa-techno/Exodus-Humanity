@@ -1,0 +1,70 @@
+{
+  "run_id": "01b-20261227T132802Z",
+  "date_local": "2026-12-27 Asia/Calcutta",
+  "source_commit": "6c53a5eb4c8f152da91ec9dd11fcd97ac3b72580",
+  "branch": "feasibility/01b-linux",
+  "baseline_clean": true,
+  "setup_approval": "Dedicated ExodusFeasibility Ubuntu LTS WSL2, up to4GB downloads/15GB disk, Rust1.91.1/.NET10.0.401/native tools/Python venv; no existing distro upgrade, Windows feature/global config or cloud changes",
+  "initial_inventory": {
+    "wsl": "2.6.3.0",
+    "kernel": "6.6.87.2",
+    "existing_candidate": "RoboticsBrain Ubuntu22.04.5 LTS; separate project left unchanged",
+    "candidate_cpus": 6,
+    "candidate_mem_kib": 6068968,
+    "windows_mem_kib": 16591540
+  },
+  "initial_failures": [
+    "Sandbox WSL enumeration/CIM access denied; read-only outside-sandbox check succeeded",
+    "Sandbox git remote TLS credential failure; retry separately retained"
+  ],
+  "numerical_thresholds_declared_before_measurement": {
+    "existing": "All reference.py/test_reference.py/Rust assertions unchanged",
+    "cross_platform_position_m": {
+      "atol": 0.15,
+      "rtol": 1e-12
+    },
+    "cross_platform_velocity_m_s": {
+      "atol": 3e-08,
+      "rtol": 1e-12
+    },
+    "cross_platform_period_s": {
+      "atol": 3e-05,
+      "rtol": 1e-12
+    },
+    "cross_platform_drift_absolute": 1e-12,
+    "justification": "Coordinate tolerances are roughly1e-12 of orbital scale, well below1.5e-6 discretization budget; drift difference tolerance remains below original1e-10 energy/1e-11 angular limits. Compare5 repeats, not bitwise between OS."
+  },
+  "harness_limits_predeclared": {
+    "input_bytes": 4096,
+    "stdout_bytes": 16384,
+    "stderr_bytes": 16384,
+    "request_ms": 2000,
+    "job_ms": 2000,
+    "queue_wait_ms": 3000,
+    "cleanup_ms": 2000,
+    "queue_capacity": 8,
+    "retained_terminal_metadata": 16,
+    "concurrency_candidates": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "batch_repetitions": 3,
+    "jobs_per_batch": 16,
+    "overall_suite_s": 600,
+    "resource_stop": "Stop on owned orphans, repeated failure, Linux MemAvailable<512MiB or Windows free memory<1GiB; skip concurrency8 if CPUs<8. Application caps are not OS isolation."
+  },
+  "remote_review": {
+    "verified_remote_main_and_ios_tip": "6c53a5eb4c8f152da91ec9dd11fcd97ac3b72580",
+    "old_prompt_tip": "7cbd2d0 is historical; main/iOS had advanced before this execution"
+  },
+  "setup_remediation": [
+    "Initial import path missing; created only ignored parent then import succeeded",
+    "New user .local parent was root-owned; corrected only that newly-created directory",
+    "Initial Windows-to-WSL inline command did not create clone; replaced with local script file",
+    "Local clone of Windows .git blocked by Linux ownership protection; used Git bundle without changing safe.directory",
+    "Legacy run.py +stable channel guard caused an unintended stable-channel installation in the dedicated distro before rejecting version; retained, never used for measurements; portable runner pins1.91.1 explicitly",
+    "Initial copytree to NTFS failed on metadata copying; content-only import compared any existing destination bytes"
+  ]
+}

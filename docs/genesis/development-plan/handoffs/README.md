@@ -10,3 +10,5 @@
 - [01D engineering handoff](01D_Codex_Handoff.md)
 
 - [12 December client compatibility milestone and remaining platform studies](../../technical-research/01D_Platform_Checkpoint_2026-12-12.md): initial client smoke complete; Linux/server and deeper qualification remain.
+
+- [01B Linux handoff](01B_Codex_Handoff.md) and [27December checkpoint](01B_Session_Checkpoint_2026-12-27.md).

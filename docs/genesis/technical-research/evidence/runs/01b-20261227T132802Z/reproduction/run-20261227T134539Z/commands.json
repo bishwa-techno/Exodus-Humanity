@@ -1,0 +1,17 @@
+[
+  {
+    "id": "S4-reference",
+    "command": [
+      "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+      "<repo>/prototypes/platform-feasibility/science/reference.py",
+      "--worker",
+      "<repo>/.local/target-science/release/genesis-science-smoke",
+      "--output",
+      "<repo>/.local/01b/run-20261227T134539Z/numerical.json"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.6836282400000186,
+    "output": "PASS\n"
+  }
+]

@@ -32,3 +32,27 @@ No script automatically elevates, installs SDKs, buys services, changes reposito
 - `ios_desktop_check.mjs`: package-free Chrome CDP regression, strictly local desktop evidence. Current attempts were not qualified due stream/connection resets; do not count them as Safari/PWA success.
 
 See [physical test sheet](../../docs/genesis/technical-research/01D_Device_Test_Checklist.md) and [handoff](../../docs/genesis/development-plan/handoffs/01D_Codex_Handoff.md). Current Safari trusted reopening is pending after full SSL trust was found OFF. Separate profile install, SSL trust, serving, rendering, lifecycle and measurement gates.
+
+
+## Linux headless server feasibility (01B)
+
+The prepared dedicated `ExodusFeasibility` Ubuntu24.04.5LTSWSL2 environment runs headless science/host/job tests. From the Windows repository root:
+
+```powershell
+.\scripts\feasibility\linux-server.bat --suite all
+# Individual selectors:environment,build,science,host,jobs,benchmark
+.\scripts\feasibility\linux-server.bat --suite jobs
+.\scripts\feasibility\linux-server.bat --stop
+```
+
+Within Linux:
+
+```bash
+cd ~/projects/Exodus-Humanity
+python3 scripts/feasibility/linux_server.py --suite all
+python3 scripts/feasibility/linux_server.py --stop
+```
+
+The launcher applies a hash-reviewed source snapshot, refusing unexpected Linux edits/base-commit mismatch. It never installs/updates prerequisites. Use one suite at a time per checkout; outputs/counts print under Linux `.local/01b/run-*`. Selectors assume a previously successful build, except`all`which builds first. `--stop` verifies the recorded owned host's PID/start time and requests graceful shutdown; no globalWSL/distro/process-name termination. No rendering tests are included.
+
+See [setup and exact environment](../../docs/genesis/technical-research/01B_Linux_Environment_Setup.md) for prerequisites,reviewed pins,reproduction/cache limits and future-server qualification.

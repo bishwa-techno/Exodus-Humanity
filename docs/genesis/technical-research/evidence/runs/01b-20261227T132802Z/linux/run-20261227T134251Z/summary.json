@@ -1,0 +1,75 @@
+{
+  "suite": "build",
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "checks": [
+    {
+      "id": "S3-science-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.06518100400001003
+      }
+    },
+    {
+      "id": "S3-science-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.20870941099997253
+      }
+    },
+    {
+      "id": "S3-science-test",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.5244361229999868
+      }
+    },
+    {
+      "id": "S3-science-release",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.7318511080000007
+      }
+    },
+    {
+      "id": "S3-pip-check",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.3678934540000114
+      }
+    },
+    {
+      "id": "S3-pytest",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.7333453159999976
+      }
+    },
+    {
+      "id": "S3-host-build",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 1.867757633999986
+      }
+    }
+  ],
+  "duration_s": 4.501987503999999
+}

@@ -1,0 +1,1044 @@
+{
+  "suite": "all",
+  "counts": {
+    "PASS": 86,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 1
+  },
+  "checks": [
+    {
+      "id": "environment-os",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0018364129999781653
+      }
+    },
+    {
+      "id": "environment-kernel",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003272219999985282
+      }
+    },
+    {
+      "id": "environment-cpus",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.004092911999975968
+      }
+    },
+    {
+      "id": "environment-memory",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0035179399999947236
+      }
+    },
+    {
+      "id": "environment-disk",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003391547000035189
+      }
+    },
+    {
+      "id": "environment-identity",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.004050024999969537
+      }
+    },
+    {
+      "id": "environment-git",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0033760179999831053
+      }
+    },
+    {
+      "id": "environment-rustup",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.059264548999976796
+      }
+    },
+    {
+      "id": "environment-rustc",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.021994265000046198
+      }
+    },
+    {
+      "id": "environment-cargo",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.015653835000023264
+      }
+    },
+    {
+      "id": "environment-python",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.002355241000032038
+      }
+    },
+    {
+      "id": "environment-dotnet",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.1667099729999677
+      }
+    },
+    {
+      "id": "environment-gcc",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.002547179000032429
+      }
+    },
+    {
+      "id": "environment-cgroup",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003111327999988589
+      }
+    },
+    {
+      "id": "environment-limits",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.002894596000032834
+      }
+    },
+    {
+      "id": "environment-systemd",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.00277587699997639
+      }
+    },
+    {
+      "id": "environment-cpu-model",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.007573481000008542
+      }
+    },
+    {
+      "id": "cgroup-write-check",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.017655710999974872
+      }
+    },
+    {
+      "id": "S3-science-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.06581431399996518
+      }
+    },
+    {
+      "id": "S3-science-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.1908230230000072
+      }
+    },
+    {
+      "id": "S3-science-test",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.5307264730000156
+      }
+    },
+    {
+      "id": "S3-science-release",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.749187954999968
+      }
+    },
+    {
+      "id": "S3-pip-check",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.394988742999999
+      }
+    },
+    {
+      "id": "S3-pytest",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.6970935610000311
+      }
+    },
+    {
+      "id": "S3-host-build",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 1.62517163199999
+      }
+    },
+    {
+      "id": "S4-reference",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.5757209630000375
+      }
+    },
+    {
+      "id": "S4-above-bound",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-negative",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-unknown",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-oversize",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S5-original-health",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-valid",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-malformed",
+      "status": "PASS",
+      "expected": 400,
+      "observed": {
+        "http": 400
+      }
+    },
+    {
+      "id": "S5-original-invalid",
+      "status": "PASS",
+      "expected": 400,
+      "observed": {
+        "http": 400
+      }
+    },
+    {
+      "id": "S5-original-oversized",
+      "status": "PASS",
+      "expected": 413,
+      "observed": {
+        "http": 413
+      }
+    },
+    {
+      "id": "S5-original-timeout",
+      "status": "PASS",
+      "expected": 504,
+      "observed": {
+        "http": 504
+      }
+    },
+    {
+      "id": "S5-original-after-timeout-health",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-disconnect-cleanup",
+      "status": "PASS",
+      "expected": "0 owned workers",
+      "observed": {
+        "active": 0,
+        "maximum": 1,
+        "started": 3,
+        "cleanupFailures": 0
+      }
+    },
+    {
+      "id": "S5-exact-byte-limit",
+      "status": "PASS",
+      "expected": "200; rejected requests launch0",
+      "observed": {
+        "http": 200,
+        "workers_started": 1
+      }
+    },
+    {
+      "id": "S5-chunked-at-limit",
+      "status": "PASS",
+      "expected": "200; rejected requests launch0",
+      "observed": {
+        "http": 200,
+        "workers_started": 1
+      }
+    },
+    {
+      "id": "S5-chunked-over",
+      "status": "PASS",
+      "expected": "413; rejected requests launch0",
+      "observed": {
+        "http": 413,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-multibyte-over",
+      "status": "PASS",
+      "expected": "413; rejected requests launch0",
+      "observed": {
+        "http": 413,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-multibyte-under",
+      "status": "PASS",
+      "expected": "400; rejected requests launch0",
+      "observed": {
+        "http": 400,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-fixture-stdout",
+      "status": "PASS",
+      "expected": "502 OutputQuota",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "OutputQuota"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-stdout",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-stderr",
+      "status": "PASS",
+      "expected": "502 OutputQuota",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "OutputQuota"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-stderr",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-crash",
+      "status": "PASS",
+      "expected": "502 WorkerExit",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "WorkerExit"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-crash",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-malformed",
+      "status": "PASS",
+      "expected": "502 InvalidResult",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "InvalidResult"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-malformed",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-nonfinite",
+      "status": "PASS",
+      "expected": "502 InvalidResult",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "InvalidResult"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-nonfinite",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-slowstdin",
+      "status": "PASS",
+      "expected": "504 TimedOut",
+      "observed": {
+        "http": 504,
+        "result": {
+          "error": "TimedOut"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-slowstdin",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-tree-timeout",
+      "status": "PASS",
+      "expected": "leader/child/grandchild observed; no survivors incl zombies",
+      "observed": {
+        "observed": [
+          {
+            "pid": 2366,
+            "state": "S",
+            "ppid": 2305,
+            "group": 2366,
+            "session": 2366,
+            "cpu_s": 0.0,
+            "start": "34779",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 2367,
+            "state": "S",
+            "ppid": 2366,
+            "group": 2366,
+            "session": 2366,
+            "cpu_s": 0.02,
+            "start": "34779",
+            "rss_bytes": 12976128
+          },
+          {
+            "pid": 2368,
+            "state": "S",
+            "ppid": 2367,
+            "group": 2366,
+            "session": 2366,
+            "cpu_s": 0.02,
+            "start": "34782",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 2369,
+            "state": "S",
+            "ppid": 2368,
+            "group": 2366,
+            "session": 2366,
+            "cpu_s": 0.02,
+            "start": "34785",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S5-tree-disconnect",
+      "status": "PASS",
+      "expected": "leader/child/grandchild observed; no survivors incl zombies",
+      "observed": {
+        "observed": [
+          {
+            "pid": 2370,
+            "state": "S",
+            "ppid": 2305,
+            "group": 2370,
+            "session": 2370,
+            "cpu_s": 0.0,
+            "start": "34981",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 2371,
+            "state": "S",
+            "ppid": 2370,
+            "group": 2370,
+            "session": 2370,
+            "cpu_s": 0.02,
+            "start": "34981",
+            "rss_bytes": 12713984
+          },
+          {
+            "pid": 2372,
+            "state": "S",
+            "ppid": 2371,
+            "group": 2370,
+            "session": 2370,
+            "cpu_s": 0.02,
+            "start": "34983",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 2373,
+            "state": "S",
+            "ppid": 2372,
+            "group": 2370,
+            "session": 2370,
+            "cpu_s": 0.01,
+            "start": "34986",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S5-request-deadline",
+      "status": "PASS",
+      "expected": "HTTP408",
+      "observed": "HTTP/1.1 408 Request Timeout"
+    },
+    {
+      "id": "S5-final-cleanup",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "active": 0,
+        "maximum": 1,
+        "started": 19,
+        "cleanupFailures": 0
+      }
+    },
+    {
+      "id": "S6-queued-duplicate-cancel",
+      "status": "PASS",
+      "expected": "Cancelled",
+      "observed": {
+        "id": "e01c51b4e74549d0b2c658362ee14a8e",
+        "state": "Cancelled",
+        "queueMs": null,
+        "endToEndMs": 1.729,
+        "outcome": null
+      }
+    },
+    {
+      "id": "S6-overload",
+      "status": "PASS",
+      "expected": "explicit429 at capacity",
+      "observed": [
+        202,
+        202,
+        429
+      ]
+    },
+    {
+      "id": "S6-queue-deadline",
+      "status": "PASS",
+      "expected": "queued jobs expire without worker launch",
+      "observed": [
+        {
+          "id": "782680f4d8c641f3b268d2ef8ba842aa",
+          "state": "TimedOut",
+          "queueMs": null,
+          "endToEndMs": 512.5224,
+          "outcome": null
+        },
+        {
+          "id": "42cb5971b5b742a6b6ef19e9503d023d",
+          "state": "TimedOut",
+          "queueMs": null,
+          "endToEndMs": 511.4304,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "S6-running-cancel",
+      "status": "PASS",
+      "expected": "Cancelled after cleanup",
+      "observed": {
+        "id": "11348440e96047189abe9ad5725736b7",
+        "state": "Cancelled",
+        "queueMs": 0.8563,
+        "endToEndMs": 847.6651,
+        "outcome": {
+          "kind": "Cancelled",
+          "httpStatus": 499,
+          "output": "",
+          "elapsedMs": 842.649,
+          "cpuMs": null,
+          "pid": 2400,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-caps",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 4,
+          "terminal": 4,
+          "concurrency": 1,
+          "capacity": 2,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 1,
+          "started": 1,
+          "cleanupFailures": 0
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-Failed",
+      "status": "PASS",
+      "expected": "Failed",
+      "observed": {
+        "id": "681e88ea2d5e4babab461ac596bd874e",
+        "state": "Failed",
+        "queueMs": 0.9349,
+        "endToEndMs": 50.1615,
+        "outcome": {
+          "kind": "WorkerExit",
+          "httpStatus": 502,
+          "output": "",
+          "elapsedMs": 45.145,
+          "cpuMs": 30,
+          "pid": 2432,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-Failed",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "Failed"
+    },
+    {
+      "id": "S6-terminal-TimedOut",
+      "status": "PASS",
+      "expected": "TimedOut",
+      "observed": {
+        "id": "8025f79562934ba495878688cd001da6",
+        "state": "TimedOut",
+        "queueMs": 0.0978,
+        "endToEndMs": 2007.2753,
+        "outcome": {
+          "kind": "TimedOut",
+          "httpStatus": 504,
+          "output": "",
+          "elapsedMs": 2007.0914,
+          "cpuMs": null,
+          "pid": 2435,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-TimedOut",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "TimedOut"
+    },
+    {
+      "id": "S6-terminal-Completed",
+      "status": "PASS",
+      "expected": "Completed",
+      "observed": {
+        "id": "df476f8a73b74358a83ed0980d32b744",
+        "state": "Completed",
+        "queueMs": 0.0893,
+        "endToEndMs": 7.6666,
+        "outcome": {
+          "kind": "Completed",
+          "httpStatus": 200,
+          "output": "{\"runtime_ms\":0.25834799999999997,\"state\":{\"max_angular_momentum_drift_relative\":7.181769384128766e-15,\"max_energy_drift_relative\":1.3757483572776113e-12,\"period_error_relative\":7.84365585371205e-7,\"period_s\":31558196.018241078,\"position_error_relative\":4.928310453043971e-6,\"position_m\":[-2203532765.15878,149581641123.92334],\"seed\":42,\"steps\":4096,\"velocity_m_s\":[-29781.46054959575,-438.71977620677353]}}\n",
+          "elapsedMs": 7.521,
+          "cpuMs": 0,
+          "pid": 2437,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-Completed",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "Completed"
+    },
+    {
+      "id": "S6-cancel-terminal-race",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": [
+        {
+          "delay_s": 0,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.03,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.07,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.09,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        }
+      ]
+    },
+    {
+      "id": "S6-retention",
+      "status": "PASS",
+      "expected": "<=16 terminal records; oldest404",
+      "observed": {
+        "diagnostics": {
+          "jobs": {
+            "queued": 0,
+            "retained": 16,
+            "terminal": 16,
+            "concurrency": 2,
+            "capacity": 8,
+            "retention": 16,
+            "stopping": false
+          },
+          "workers": {
+            "active": 0,
+            "maximum": 1,
+            "started": 29,
+            "cleanupFailures": 0
+          }
+        },
+        "oldest_http": 404
+      }
+    },
+    {
+      "id": "S7-shutdown-tree-cleanup",
+      "status": "PASS",
+      "expected": "owned subtree exits during graceful host shutdown",
+      "observed": {
+        "observed": [
+          {
+            "pid": 2490,
+            "state": "S",
+            "ppid": 2407,
+            "group": 2490,
+            "session": 2490,
+            "cpu_s": 0.0,
+            "start": "35959",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 2491,
+            "state": "S",
+            "ppid": 2490,
+            "group": 2490,
+            "session": 2490,
+            "cpu_s": 0.01,
+            "start": "35959",
+            "rss_bytes": 12976128
+          },
+          {
+            "pid": 2492,
+            "state": "S",
+            "ppid": 2491,
+            "group": 2490,
+            "session": 2490,
+            "cpu_s": 0.02,
+            "start": "35962",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 2493,
+            "state": "S",
+            "ppid": 2492,
+            "group": 2490,
+            "session": 2490,
+            "cpu_s": 0.02,
+            "start": "35965",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S7-new-host-recovery",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S8-concurrency-8",
+      "status": "NOT RUN",
+      "expected": "safe capacity",
+      "observed": {
+        "logical_cpus": 6
+      }
+    },
+    {
+      "id": "S8-batch-c1-r0",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 1.1662899110000353,
+        "throughput_jobs_s": 13.718715946261423
+      }
+    },
+    {
+      "id": "S8-batch-c1-r1",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 1.1890424399999802,
+        "throughput_jobs_s": 13.456205987063226
+      }
+    },
+    {
+      "id": "S8-batch-c1-r2",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 1.1685844589999874,
+        "throughput_jobs_s": 13.69177886696521
+      }
+    },
+    {
+      "id": "S8-global-cap-1",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 16,
+          "terminal": 16,
+          "concurrency": 1,
+          "capacity": 8,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 1,
+          "started": 49,
+          "cleanupFailures": 0
+        }
+      }
+    },
+    {
+      "id": "S8-batch-c2-r0",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.6227926990000014,
+        "throughput_jobs_s": 25.690731483671364
+      }
+    },
+    {
+      "id": "S8-batch-c2-r1",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.6104685980000113,
+        "throughput_jobs_s": 26.2093743272274
+      }
+    },
+    {
+      "id": "S8-batch-c2-r2",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.6066793210000014,
+        "throughput_jobs_s": 26.373076263135005
+      }
+    },
+    {
+      "id": "S8-global-cap-2",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 16,
+          "terminal": 16,
+          "concurrency": 2,
+          "capacity": 8,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 2,
+          "started": 49,
+          "cleanupFailures": 0
+        }
+      }
+    },
+    {
+      "id": "S8-batch-c4-r0",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.3387378919999833,
+        "throughput_jobs_s": 47.23416062352065
+      }
+    },
+    {
+      "id": "S8-batch-c4-r1",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.36632576200003086,
+        "throughput_jobs_s": 43.67697186418096
+      }
+    },
+    {
+      "id": "S8-batch-c4-r2",
+      "status": "PASS",
+      "expected": "16 completed; no failed/cancelled",
+      "observed": {
+        "completed": 16,
+        "elapsed_s": 0.33461436999999705,
+        "throughput_jobs_s": 47.81623694164761
+      }
+    },
+    {
+      "id": "S8-global-cap-4",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 16,
+          "terminal": 16,
+          "concurrency": 4,
+          "capacity": 8,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 4,
+          "started": 49,
+          "cleanupFailures": 0
+        }
+      }
+    }
+  ],
+  "duration_s": 31.590545316000032
+}

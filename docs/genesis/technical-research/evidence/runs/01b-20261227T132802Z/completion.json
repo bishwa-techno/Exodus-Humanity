@@ -1,0 +1,20 @@
+{
+  "final_linux_run": "run-20261227T135202Z",
+  "counts": {
+    "PASS": 90,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 1
+  },
+  "cross_platform": "cross-platform.json",
+  "independent_reproduction": "reproduction/",
+  "windows_regression": "windows-host/s2-results.json",
+  "limits": [
+    "No delegated aggregate cgroup enforcement",
+    "Cancellation specifically during a blocked stdin write not forced: capped4096-byte input fits pipe in tested configuration",
+    "Not a clean OS or uncached dependency download reproduction",
+    "No representative Genesis or real Linux server/cloud capacity validation"
+  ],
+  "source_hashes_match": true,
+  "production_src_unchanged": true
+}

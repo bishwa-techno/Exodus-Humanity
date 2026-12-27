@@ -1,0 +1,100 @@
+[
+  {
+    "id": "S3-science-fmt",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "fmt",
+      "--check"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.06518100400001003,
+    "output": ""
+  },
+  {
+    "id": "S3-science-clippy",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.20870941099997253,
+    "output": "    Checking genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\n"
+  },
+  {
+    "id": "S3-science-test",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "test",
+      "--locked"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.5244361229999868,
+    "output": "   Compiling genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s\n     Running unittests src/main.rs (<repo>/.local/target-science/debug/deps/genesis_science_smoke-1925d135005d6b60)\n\nrunning 2 tests\ntest tests::invalid_requests ... ok\ntest tests::convergence_conservation_repeatability ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+    "id": "S3-science-release",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.7318511080000007,
+    "output": "   Compiling genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `release` profile [optimized] target(s) in 0.71s\n"
+  },
+  {
+    "id": "S3-pip-check",
+    "command": [
+      "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.3678934540000114,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "id": "S3-pytest",
+    "command": [
+      "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.7333453159999976,
+    "output": ".                                                                        [100%]\n1 passed in 0.42s\n"
+  },
+  {
+    "id": "S3-host-build",
+    "command": [
+      "dotnet",
+      "build",
+      "-c",
+      "Release",
+      "-p:RestoreLockedMode=true",
+      "--nologo"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/host",
+    "exit_code": 0,
+    "duration_s": 1.867757633999986,
+    "output": "  Determining projects to restore...\n  All projects are up-to-date for restore.\n  HostSmoke -> <repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.60\n"
+  }
+]

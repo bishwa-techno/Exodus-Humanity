@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "seed": 42,
+  "mu_m3_s2": 1.32712440018e+20,
+  "radius_m": 149597870700.0,
+  "duration_s": 31558196.018241078,
+  "reference": {
+    "position_m": [
+      -2204269949.598452,
+      149581630262.41644
+    ],
+    "velocity_m_s": [
+      -29781.45838708806,
+      -438.8665484040889
+    ],
+    "position_error_relative": 1.9995737601627146e-12,
+    "period_error_relative": 3.184119634624949e-13,
+    "max_energy_drift_relative": 2.1394109783372576e-12,
+    "max_angular_momentum_drift_relative": 1.0696347776486783e-12,
+    "runtime_ms": 9.327583000072082
+  },
+  "rust": [
+    {
+      "state": {
+        "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+        "max_energy_drift_relative": 1.3757483572776113e-12,
+        "period_error_relative": 7.84365585371205e-07,
+        "period_s": 31558196.018241078,
+        "position_error_relative": 4.928310453043971e-06,
+        "position_m": [
+          -2203532765.15878,
+          149581641123.92334
+        ],
+        "seed": 42,
+        "steps": 4096,
+        "velocity_m_s": [
+          -29781.46054959575,
+          -438.71977620677353
+        ]
+      },
+      "reference_position_difference_relative": 4.928308453583648e-06,
+      "runtime_ms_samples": [
+        0.26021099999999997,
+        0.27798100000000003,
+        0.319567,
+        0.382716,
+        0.27620100000000003
+      ],
+      "process_roundtrip_ms_samples": [
+        1.8858399999999165,
+        1.9503799999256444,
+        1.83670000001257,
+        1.7458690000466959,
+        1.6614410000101998
+      ],
+      "checks": {
+        "position": true,
+        "reference_position": true,
+        "period": true,
+        "energy": true,
+        "angular_momentum": true,
+        "finite": true,
+        "repeat": true
+      }
+    },
+    {
+      "state": {
+        "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+        "max_energy_drift_relative": 9.245114961974961e-14,
+        "period_error_relative": 1.960914204346409e-07,
+        "period_s": 31558196.018241078,
+        "position_error_relative": 1.232078478755036e-06,
+        "position_m": [
+          -2204085653.588436,
+          149581632978.13464
+        ],
+        "seed": 42,
+        "steps": 8192,
+        "velocity_m_s": [
+          -29781.458927782456,
+          -438.8298553704276
+        ]
+      },
+      "reference_position_difference_relative": 1.2320764792947526e-06,
+      "runtime_ms_samples": [
+        0.5964079999999999,
+        0.49887800000000004,
+        0.509354,
+        0.499308,
+        0.50096
+      ],
+      "process_roundtrip_ms_samples": [
+        1.9102909999446638,
+        2.0449489999236903,
+        1.658309000049485,
+        1.7157800000404677,
+        1.7409250000355314
+      ],
+      "checks": {
+        "position": true,
+        "reference_position": true,
+        "period": true,
+        "energy": true,
+        "angular_momentum": true,
+        "finite": true,
+        "repeat": true
+      }
+    }
+  ],
+  "checks": {
+    "convergence": true,
+    "reference_position": true,
+    "reference_energy": true,
+    "reference_angular_momentum": true,
+    "invalid_input_exit_2": true,
+    "malformed_input_exit_2": true
+  },
+  "limitations": "One fixed-central-mass orbit; no 5 Gyr inference."
+}

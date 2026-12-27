@@ -1,0 +1,53 @@
+{
+  "suite": "science",
+  "counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "checks": [
+    {
+      "id": "S4-reference",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.6836282400000186
+      }
+    },
+    {
+      "id": "S4-above-bound",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-negative",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-unknown",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    },
+    {
+      "id": "S4-oversize",
+      "status": "PASS",
+      "expected": "exit2",
+      "observed": {
+        "exit": 2
+      }
+    }
+  ],
+  "duration_s": 0.7152522069999918
+}

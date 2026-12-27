@@ -217,3 +217,27 @@ Science fixture: SI units, fixed central gravitational parameter 1.32712440018e2
 Predeclared disposable smoke tolerances: relative final position and reference difference <6e−6 (4096) / <1.5e−6 (8192); mean-angle period estimate error <1e−6; maximum sampled relative specific-energy drift <1e−10 and angular momentum drift <1e−11; convergence ratio >3.5; finite state; five identical repeats excluding runtime; independent reference position/energy/angular-momentum <1e−9. The period estimate is 2π divided by accumulated angle per analytic period, not a fitted crossing period. Rust reports extrema over every step, not just final cancellation of drift. These limits validate this fixture/integrator only, not a Genesis scientific model.
 
 Worker accepts bounded JSON `{"steps":4096,"seed":42}`, returns JSON on stdout, diagnostics on stderr, invalid/malformed input exits 2; 128–1,000,000 step cap, 4096-byte request cap. The test-only `--delay-test` flag sleeps 10 s for host timeout/cancellation testing. No arbitrary executable selection is exposed by HTTP; an absolute worker path is configured in the host environment. `/health` and `/run` bind only 127.0.0.1:5087. Two-second job bound, 4 KiB body bound, worker exit mapping, process-tree kill and wait in cleanup. This does not establish persistent worker throughput, checkpoint semantics, auth, ownership, or public API security.
+
+
+## Linux headless server feasibility (01B)
+
+The prepared dedicated `ExodusFeasibility` Ubuntu24.04.5LTSWSL2 environment runs headless science/host/job tests. From the Windows repository root:
+
+```powershell
+.\scripts\feasibility\linux-server.bat --suite all
+# Individual selectors:environment,build,science,host,jobs,benchmark
+.\scripts\feasibility\linux-server.bat --suite jobs
+.\scripts\feasibility\linux-server.bat --stop
+```
+
+Within Linux:
+
+```bash
+cd ~/projects/Exodus-Humanity
+python3 scripts/feasibility/linux_server.py --suite all
+python3 scripts/feasibility/linux_server.py --stop
+```
+
+The launcher applies a hash-reviewed source snapshot, refusing unexpected Linux edits/base-commit mismatch. It never installs/updates prerequisites. Use one suite at a time per checkout; outputs/counts print under Linux `.local/01b/run-*`. Selectors assume a previously successful build, except`all`which builds first. `--stop` verifies the recorded owned host's PID/start time and requests graceful shutdown; no globalWSL/distro/process-name termination. No rendering tests are included.
+
+See [setup and exact environment](../../docs/genesis/technical-research/01B_Linux_Environment_Setup.md) for prerequisites,reviewed pins,reproduction/cache limits and future-server qualification.

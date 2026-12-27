@@ -1,0 +1,230 @@
+[
+  {
+    "id": "environment-os",
+    "command": [
+      "cat",
+      "/etc/os-release"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.00303243099995143,
+    "output": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.5 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n"
+  },
+  {
+    "id": "environment-kernel",
+    "command": [
+      "uname",
+      "-rm"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.003258976999973129,
+    "output": "6.6.87.2-microsoft-standard-WSL2 x86_64\n"
+  },
+  {
+    "id": "environment-cpus",
+    "command": [
+      "nproc"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0031556999999793334,
+    "output": "6\n"
+  },
+  {
+    "id": "environment-memory",
+    "command": [
+      "head",
+      "-5",
+      "/proc/meminfo"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.003180952999969122,
+    "output": "MemTotal:        6068968 kB\nMemFree:         3889752 kB\nMemAvailable:    5317852 kB\nBuffers:           66064 kB\nCached:          1562992 kB\n"
+  },
+  {
+    "id": "environment-disk",
+    "command": [
+      "df",
+      "-h",
+      "."
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.003526088999933563,
+    "output": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdd       1007G  4.5G  952G   1% /\n"
+  },
+  {
+    "id": "environment-identity",
+    "command": [
+      "id",
+      "-u"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.003603650000059133,
+    "output": "1000\n"
+  },
+  {
+    "id": "environment-git",
+    "command": [
+      "git",
+      "--version"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.002665811000042595,
+    "output": "git version 2.43.0\n"
+  },
+  {
+    "id": "environment-rustup",
+    "command": [
+      "rustup",
+      "show"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0523390199999767,
+    "output": "Default host: x86_64-unknown-linux-gnu\nrustup home:  <user>/.rustup\n\ninstalled toolchains\n--------------------\nstable-x86_64-unknown-linux-gnu\n1.91.1-x86_64-unknown-linux-gnu (active, default)\n\nactive toolchain\n----------------\nname: 1.91.1-x86_64-unknown-linux-gnu\nactive because: overridden by environment variable RUSTUP_TOOLCHAIN\ninstalled targets:\n  x86_64-unknown-linux-gnu\n"
+  },
+  {
+    "id": "environment-rustc",
+    "command": [
+      "rustc",
+      "-Vv"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.024596712999937154,
+    "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\nbinary: rustc\ncommit-hash: ed61e7d7e242494fb7057f2657300d9e77bb4fcb\ncommit-date: 2025-11-07\nhost: x86_64-unknown-linux-gnu\nrelease: 1.91.1\nLLVM version: 21.1.2\n"
+  },
+  {
+    "id": "environment-cargo",
+    "command": [
+      "cargo",
+      "-V"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.014779296000028808,
+    "output": "cargo 1.91.1 (ea2d97820 2025-10-10)\n"
+  },
+  {
+    "id": "environment-python",
+    "command": [
+      "python3",
+      "--version"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0024354729999913616,
+    "output": "Python 3.12.3\n"
+  },
+  {
+    "id": "environment-dotnet",
+    "command": [
+      "dotnet",
+      "--info"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.18087665200005176,
+    "output": ".NET SDK:\n Version:           10.0.401\n Commit:            e34a38d2ae\n Workload version:  10.0.400-manifests.63b36e85\n MSBuild version:   18.9.11+e34a38d2a\n\nRuntime Environment:\n OS Name:     ubuntu\n OS Version:  24.04\n OS Platform: Linux\n RID:         linux-x64\n Base Path:   <user>/.local/dotnet/sdk/10.0.401/\n\n.NET workloads installed:\nThere are no installed workloads to display.\nConfigured to use workload sets when installing new manifests.\nNo workload sets are installed. Run \"dotnet workload restore\" to install a workload set.\n\nHost:\n  Version:      10.0.12\n  Architecture: x64\n  Commit:       95017c711e\n\n.NET SDKs installed:\n  10.0.401 [<user>/.local/dotnet/sdk]\n\n.NET runtimes installed:\n  Microsoft.AspNetCore.App 10.0.12 [<user>/.local/dotnet/shared/Microsoft.AspNetCore.App]\n  Microsoft.NETCore.App 10.0.12 [<user>/.local/dotnet/shared/Microsoft.NETCore.App]\n\nOther architectures found:\n  None\n\nEnvironment variables:\n  DOTNET_CLI_TELEMETRY_OPTOUT              [1]\n  DOTNET_NOLOGO                            [1]\n  DOTNET_ROOT                              [<user>/.local/dotnet]\n  DOTNET_SKIP_FIRST_TIME_EXPERIENCE        [1]\n\nglobal.json file:\n  Not found\n\nLearn more:\n  https://aka.ms/dotnet/info\n\nDownload .NET:\n  https://aka.ms/dotnet/download\n"
+  },
+  {
+    "id": "environment-gcc",
+    "command": [
+      "gcc",
+      "--version"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0026853210000581385,
+    "output": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
+  },
+  {
+    "id": "environment-cgroup",
+    "command": [
+      "stat",
+      "-fc",
+      "%T",
+      "/sys/fs/cgroup"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0031866230000332507,
+    "output": "cgroup2fs\n"
+  },
+  {
+    "id": "environment-limits",
+    "command": [
+      "bash",
+      "-c",
+      "ulimit -a"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.003795806000084667,
+    "output": "real-time non-blocking time  (microseconds, -R) unlimited\ncore file size              (blocks, -c) 0\ndata seg size               (kbytes, -d) unlimited\nscheduling priority                 (-e) 0\nfile size                   (blocks, -f) unlimited\npending signals                     (-i) 23667\nmax locked memory           (kbytes, -l) 65536\nmax memory size             (kbytes, -m) unlimited\nopen files                          (-n) 10240\npipe size                (512 bytes, -p) 8\nPOSIX message queues         (bytes, -q) 819200\nreal-time priority                  (-r) 0\nstack size                  (kbytes, -s) 8192\ncpu time                   (seconds, -t) unlimited\nmax user processes                  (-u) 23667\nvirtual memory              (kbytes, -v) unlimited\nfile locks                          (-x) unlimited\n"
+  },
+  {
+    "id": "environment-systemd",
+    "command": [
+      "cat",
+      "/proc/1/comm"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.0034521629999062498,
+    "output": "systemd\n"
+  },
+  {
+    "id": "environment-cpu-model",
+    "command": [
+      "bash",
+      "-c",
+      "lscpu | head -20"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.008540960000004816,
+    "output": "Architecture:                         x86_64\nCPU op-mode(s):                       32-bit, 64-bit\nAddress sizes:                        48 bits physical, 48 bits virtual\nByte Order:                           Little Endian\nCPU(s):                               6\nOn-line CPU(s) list:                  0-5\nVendor ID:                            AuthenticAMD\nModel name:                           AMD Ryzen 7 7435HS\nCPU family:                           25\nModel:                                68\nThread(s) per core:                   2\nCore(s) per socket:                   3\nSocket(s):                            1\nStepping:                             1\nBogoMIPS:                             6188.20\nFlags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                       AMD-V\nHypervisor vendor:                    Microsoft\nVirtualization type:                  full\nL1d cache:                            96 KiB (3 instances)\n"
+  },
+  {
+    "id": "cgroup-write-check",
+    "command": [
+      "python3",
+      "-c",
+      "import os; print('root_writable',os.access('/sys/fs/cgroup',os.W_OK)); print(open('/proc/self/cgroup').read())"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.02079480700001568,
+    "output": "root_writable False\n0::/init.scope\n\n"
+  },
+  {
+    "id": "isolation-per-child-cpu-rlimit",
+    "command": [
+      "python3",
+      "-c",
+      "import subprocess,sys,signal; p=subprocess.run([sys.executable,'-c','import resource; resource.setrlimit(resource.RLIMIT_CPU,(1,2)); x=0\\nfor i in range(250000000): x+=i'],timeout=4); print('child_returncode',p.returncode); assert p.returncode==-signal.SIGXCPU"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 1.0951598740000463,
+    "output": "child_returncode -24\n"
+  },
+  {
+    "id": "isolation-per-child-address-space-rlimit",
+    "command": [
+      "python3",
+      "-c",
+      "import resource; resource.setrlimit(resource.RLIMIT_AS,(64*1024*1024,64*1024*1024))\ntry: b=bytearray(128*1024*1024)\nexcept MemoryError: print('MemoryError at64MiB address-space cap')\nelse: raise SystemExit('limit not enforced')"
+    ],
+    "cwd": "<repo>",
+    "exit_code": 0,
+    "duration_s": 0.01827587399998265,
+    "output": "MemoryError at64MiB address-space cap\n"
+  }
+]

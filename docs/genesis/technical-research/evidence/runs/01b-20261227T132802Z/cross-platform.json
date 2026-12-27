@@ -1,0 +1,642 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.000274658203125,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.815970093361102e-11,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.7576518108260338e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.031300128767421e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 0,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 2.2443029325402395e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.000274658203125,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.815970093361102e-11,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.7576518108260338e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.031300128767421e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 1,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 2.2443029325402395e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.000274658203125,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.815970093361102e-11,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.7576518108260338e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.031300128767421e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 2,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 2.2443029325402395e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.000274658203125,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.815970093361102e-11,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.7576518108260338e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.031300128767421e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 3,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 2.2443029325402395e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.000274658203125,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.815970093361102e-11,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.7576518108260338e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.1102230246251565e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.031300128767421e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 4096,
+      "repeat": 4,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 2.2443029325402395e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 6.103515625e-05,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.673861546209082e-12,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 6.737088304223891e-18,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.5543122344752192e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.0313001287681785e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 0,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 6.103515625e-05,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.673861546209082e-12,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 6.737088304223891e-18,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.5543122344752192e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.0313001287681785e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 1,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 6.103515625e-05,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.673861546209082e-12,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 6.737088304223891e-18,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.5543122344752192e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.0313001287681785e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 2,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 6.103515625e-05,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.673861546209082e-12,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 6.737088304223891e-18,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.5543122344752192e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.0313001287681785e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 3,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "position_m",
+      "atol": 0.15,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 6.103515625e-05,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "velocity_m_s",
+      "atol": 3e-08,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 7.673861546209082e-12,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "period_s",
+      "atol": 3e-05,
+      "rtol": 1e-12,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "position_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 6.737088304223891e-18,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "period_error_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 1.5543122344752192e-15,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "max_energy_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 4.0313001287681785e-16,
+      "status": "PASS"
+    },
+    {
+      "steps": 8192,
+      "repeat": 4,
+      "field": "max_angular_momentum_drift_relative",
+      "atol": 1e-12,
+      "rtol": 0,
+      "maximum_absolute_difference": 0.0,
+      "status": "PASS"
+    }
+  ],
+  "pair_count": 10,
+  "field_checks": 70,
+  "thresholds_predeclared_in": "manifest.json",
+  "science_equations_and_pins": "unchanged from6c53a5e",
+  "comparison": "fresh Windows and Linux states, not historical/bitwise acceptance",
+  "linux_run": "run-20261227T134324Z",
+  "science_source_hashes_match": true
+}

@@ -1,0 +1,8 @@
+{
+    "observed":  {
+                     "status":  "ok",
+                     "smokeOnly":  true
+                 },
+    "status":  "PASS",
+    "test":  "Windows-to-WSL-localhost"
+}

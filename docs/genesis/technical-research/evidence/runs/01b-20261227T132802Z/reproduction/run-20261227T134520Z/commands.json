@@ -1,0 +1,100 @@
+[
+  {
+    "id": "S3-science-fmt",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "fmt",
+      "--check"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.07836180900000045,
+    "output": ""
+  },
+  {
+    "id": "S3-science-clippy",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "clippy",
+      "--locked",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 5.644784369000035,
+    "output": "   Compiling proc-macro2 v1.0.107\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling serde_core v1.0.228\n   Compiling serde_json v1.0.145\n   Compiling serde v1.0.228\n    Checking itoa v1.0.19\n    Checking memchr v2.8.3\n    Checking ryu v1.0.23\n   Compiling syn v2.0.119\n   Compiling serde_derive v1.0.228\n    Checking genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.59s\n"
+  },
+  {
+    "id": "S3-science-test",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "test",
+      "--locked"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 3.2204997869999943,
+    "output": "   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling serde_core v1.0.228\n   Compiling ryu v1.0.23\n   Compiling serde_json v1.0.145\n   Compiling serde v1.0.228\n   Compiling genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.19s\n     Running unittests src/main.rs (<repo>/.local/target-science/debug/deps/genesis_science_smoke-1925d135005d6b60)\n\nrunning 2 tests\ntest tests::invalid_requests ... ok\ntest tests::convergence_conservation_repeatability ... ok\n\ntest result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n"
+  },
+  {
+    "id": "S3-science-release",
+    "command": [
+      "cargo",
+      "+1.91.1",
+      "build",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 6.467573276999985,
+    "output": "   Compiling proc-macro2 v1.0.107\n   Compiling unicode-ident v1.0.27\n   Compiling quote v1.0.47\n   Compiling serde_core v1.0.228\n   Compiling serde_json v1.0.145\n   Compiling serde v1.0.228\n   Compiling ryu v1.0.23\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling syn v2.0.119\n   Compiling serde_derive v1.0.228\n   Compiling genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)\n    Finished `release` profile [optimized] target(s) in 6.45s\n"
+  },
+  {
+    "id": "S3-pip-check",
+    "command": [
+      "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+      "-m",
+      "pip",
+      "check"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.4338243410000473,
+    "output": "No broken requirements found.\n"
+  },
+  {
+    "id": "S3-pytest",
+    "command": [
+      "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/science",
+    "exit_code": 0,
+    "duration_s": 0.805939144999968,
+    "output": ".                                                                        [100%]\n1 passed in 0.46s\n"
+  },
+  {
+    "id": "S3-host-build",
+    "command": [
+      "dotnet",
+      "build",
+      "-c",
+      "Release",
+      "-p:RestoreLockedMode=true",
+      "--nologo"
+    ],
+    "cwd": "<repo>/prototypes/platform-feasibility/host",
+    "exit_code": 0,
+    "duration_s": 1.9427906170000142,
+    "output": "  Determining projects to restore...\n  Restored <repo>/prototypes/platform-feasibility/host/HostSmoke.csproj (in 86 ms).\n  HostSmoke -> <repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:01.66\n"
+  }
+]

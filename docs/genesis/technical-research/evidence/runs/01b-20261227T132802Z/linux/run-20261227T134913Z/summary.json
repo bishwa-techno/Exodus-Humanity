@@ -1,0 +1,192 @@
+{
+  "suite": "environment",
+  "counts": {
+    "PASS": 20,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "checks": [
+    {
+      "id": "environment-os",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.00303243099995143
+      }
+    },
+    {
+      "id": "environment-kernel",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003258976999973129
+      }
+    },
+    {
+      "id": "environment-cpus",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0031556999999793334
+      }
+    },
+    {
+      "id": "environment-memory",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003180952999969122
+      }
+    },
+    {
+      "id": "environment-disk",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003526088999933563
+      }
+    },
+    {
+      "id": "environment-identity",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003603650000059133
+      }
+    },
+    {
+      "id": "environment-git",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.002665811000042595
+      }
+    },
+    {
+      "id": "environment-rustup",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0523390199999767
+      }
+    },
+    {
+      "id": "environment-rustc",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.024596712999937154
+      }
+    },
+    {
+      "id": "environment-cargo",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.014779296000028808
+      }
+    },
+    {
+      "id": "environment-python",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0024354729999913616
+      }
+    },
+    {
+      "id": "environment-dotnet",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.18087665200005176
+      }
+    },
+    {
+      "id": "environment-gcc",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0026853210000581385
+      }
+    },
+    {
+      "id": "environment-cgroup",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0031866230000332507
+      }
+    },
+    {
+      "id": "environment-limits",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.003795806000084667
+      }
+    },
+    {
+      "id": "environment-systemd",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.0034521629999062498
+      }
+    },
+    {
+      "id": "environment-cpu-model",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.008540960000004816
+      }
+    },
+    {
+      "id": "cgroup-write-check",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.02079480700001568
+      }
+    },
+    {
+      "id": "isolation-per-child-cpu-rlimit",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 1.0951598740000463
+      }
+    },
+    {
+      "id": "isolation-per-child-address-space-rlimit",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "exit_code": 0,
+        "duration_s": 0.01827587399998265
+      }
+    }
+  ],
+  "duration_s": 1.4867735269999685
+}

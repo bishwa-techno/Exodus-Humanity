@@ -1,0 +1,6 @@
+{
+  "commit": "6c53a5eb4c8f152da91ec9dd11fcd97ac3b72580",
+  "initial_status": "clean",
+  "clean_os": false,
+  "dependency_cache": "existing Rust/Cargo and pip download caches; new Cargo target and venv"
+}

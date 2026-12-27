@@ -1,0 +1,232 @@
+[
+  {
+    "steps": 4096,
+    "repeat": 0,
+    "roundtrip_ms": 2.134951000016372,
+    "runtime_ms": 0.30061600000000005,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  {
+    "steps": 4096,
+    "repeat": 1,
+    "roundtrip_ms": 1.6649770000185526,
+    "runtime_ms": 0.27265900000000004,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  {
+    "steps": 4096,
+    "repeat": 2,
+    "roundtrip_ms": 1.7450530000360231,
+    "runtime_ms": 0.275961,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  {
+    "steps": 4096,
+    "repeat": 3,
+    "roundtrip_ms": 1.654496999890398,
+    "runtime_ms": 0.252347,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  {
+    "steps": 4096,
+    "repeat": 4,
+    "roundtrip_ms": 2.0784700000149314,
+    "runtime_ms": 0.373062,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  {
+    "steps": 8192,
+    "repeat": 0,
+    "roundtrip_ms": 2.1142420000614948,
+    "runtime_ms": 0.597116,
+    "state": {
+      "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+      "max_energy_drift_relative": 9.245114961974961e-14,
+      "period_error_relative": 1.960914204346409e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 1.232078478755036e-06,
+      "position_m": [
+        -2204085653.588436,
+        149581632978.13464
+      ],
+      "seed": 42,
+      "steps": 8192,
+      "velocity_m_s": [
+        -29781.458927782456,
+        -438.8298553704276
+      ]
+    }
+  },
+  {
+    "steps": 8192,
+    "repeat": 1,
+    "roundtrip_ms": 1.8634020000263263,
+    "runtime_ms": 0.512208,
+    "state": {
+      "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+      "max_energy_drift_relative": 9.245114961974961e-14,
+      "period_error_relative": 1.960914204346409e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 1.232078478755036e-06,
+      "position_m": [
+        -2204085653.588436,
+        149581632978.13464
+      ],
+      "seed": 42,
+      "steps": 8192,
+      "velocity_m_s": [
+        -29781.458927782456,
+        -438.8298553704276
+      ]
+    }
+  },
+  {
+    "steps": 8192,
+    "repeat": 2,
+    "roundtrip_ms": 1.7106040000953726,
+    "runtime_ms": 0.49095400000000006,
+    "state": {
+      "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+      "max_energy_drift_relative": 9.245114961974961e-14,
+      "period_error_relative": 1.960914204346409e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 1.232078478755036e-06,
+      "position_m": [
+        -2204085653.588436,
+        149581632978.13464
+      ],
+      "seed": 42,
+      "steps": 8192,
+      "velocity_m_s": [
+        -29781.458927782456,
+        -438.8298553704276
+      ]
+    }
+  },
+  {
+    "steps": 8192,
+    "repeat": 3,
+    "roundtrip_ms": 1.7063080000525588,
+    "runtime_ms": 0.498559,
+    "state": {
+      "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+      "max_energy_drift_relative": 9.245114961974961e-14,
+      "period_error_relative": 1.960914204346409e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 1.232078478755036e-06,
+      "position_m": [
+        -2204085653.588436,
+        149581632978.13464
+      ],
+      "seed": 42,
+      "steps": 8192,
+      "velocity_m_s": [
+        -29781.458927782456,
+        -438.8298553704276
+      ]
+    }
+  },
+  {
+    "steps": 8192,
+    "repeat": 4,
+    "roundtrip_ms": 2.2046840000484735,
+    "runtime_ms": 0.6427689999999999,
+    "state": {
+      "max_angular_momentum_drift_relative": 3.478669545437371e-15,
+      "max_energy_drift_relative": 9.245114961974961e-14,
+      "period_error_relative": 1.960914204346409e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 1.232078478755036e-06,
+      "position_m": [
+        -2204085653.588436,
+        149581632978.13464
+      ],
+      "seed": 42,
+      "steps": 8192,
+      "velocity_m_s": [
+        -29781.458927782456,
+        -438.8298553704276
+      ]
+    }
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    {
+      "id": "owned-graceful-stop",
+      "status": "PASS",
+      "expected": "host exited after external owned-stop command",
+      "observed": {
+        "exit": 0
+      }
+    }
+  ]
+}
+

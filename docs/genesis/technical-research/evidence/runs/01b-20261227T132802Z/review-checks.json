@@ -1,0 +1,16 @@
+{
+  "docs_links": "PASS",
+  "final_windows_linux_reproduction_source_hashes": "PASS",
+  "production_src_science_original_prompt_unchanged": "PASS",
+  "final_linux_counts": {
+    "PASS": 90,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 1
+  },
+  "cross_platform_field_checks": 70,
+  "owned_probe_survivors": [],
+  "branch": "feasibility/01b-linux",
+  "head": "6c53a5eb4c8f152da91ec9dd11fcd97ac3b72580",
+  "commit_push_merge": "not performed"
+}
