@@ -1,17 +1,19 @@
 # Exodus: Humanity — Genesis scientific services architecture
 
-**Version:** 0.1 · architecture discussion draft · 27 December 2026  
+**Version:** 0.2 · architecture discussion draft · 27 December 2026  
 **Scope:** Genesis Mode A; reusable science platform for future Exodus and agent consumers.  
 **Status:** Proposed architecture for review, not an implementation authorization.
+
+**Revision 0.2:** Makes the internal Scientific Agent, context/plan management, simulation runtime and independent low-latency Calculation Service explicit in all relevant views.
 
 ## 1. Design decisions and evidence
 
 | Classification | Position |
 |---|---|
 | Agreed product direction | Server-authoritative science; mobile/tablet client visualization; one detailed target planet per timeline; six timelines including original, one active, inactive frozen, no merging. Preserve Exodus persistent progression separately. |
-| Agreed functional direction | Separate fast bounded calculations from longer scientific scenarios; access individual science capabilities independently; support future agent-driven investigation. |
+| Agreed functional direction | Separate fast bounded calculations from longer scientific scenarios; access individual science capabilities independently; make the internal Scientific Agent a first-class simulation capability, without requiring an LLM for direct calls or routine execution. |
 | Initial platform evidence | Linux/WSL 01B accepted within scope: Rust + ASP.NET worker fixture, numerical consistency and bounded jobs demonstrated. Client smoke compatibility accepted; deeper qualifications deferred/open. |
-| Proposed architecture | Logical service modules, CPU-first kernels, scenario runtime, typed capability registry, optional agent and MCP adapter, bounded process workers. |
+| Proposed architecture | Logical service modules, CPU-first kernels, Scientific Calculation Service, Scientific Simulation Service with internal agent, context/plan managers and runtime, typed capability registry, external MCP adapter, bounded process workers. |
 | Open | Exact equations, supported physical regimes, coupling method, event accuracy, latency and cost budgets, API format, persistence technology, deployment topology, final framework choice. |
 
 No production performance, full physics correctness, full science fidelity or cloud capacity is established by the platform tests.
@@ -23,20 +25,45 @@ flowchart TB
   G["Genesis / Exodus application"] --> API["Science Service facade · typed API"]
   E["External scientific application"] --> API
   A["External AI agents"] --> M["MCP adapter · validated tools"] --> API
-  N["Natural-language scenario"] --> L["Optional scientific reasoning agent"] --> API
-  API --> C["Direct calculation access"]
-  API --> S["Scenario execution runtime"]
-  C --> R["Capability registry / domain dispatch"]
-  S --> R
-  R --> D["Independent scientific domain modules"]
-  D --> K["Shared mathematical and numerical kernels"]
-  S <--> ST["Authoritative scenario state / event history"]
-  C --> API
-  S --> API
-  API --> V["Client playback · trajectories, events, snapshots"]
+  N["Natural-language scenario"] --> API
+  subgraph SCI["Umbrella Scientific Service"]
+    API --> CV
+    API --> SM
+    subgraph CALC["Scientific Calculation Service · fast path"]
+      CV["Request validator"] --> CD["Operation dispatcher"]
+    end
+    subgraph SIM["Scientific Simulation Service · agentic path"]
+      SM["Scenario manager"] --> ROUTE{"Accepted plan available?"}
+      ROUTE -- No / exploration --> AG["Internal Scientific Agent (LLM)"]
+      AG --> PM["Execution plan manager · validate and version"]
+      ROUTE -- Yes --> PM
+      PM --> RT["Simulation runtime · time, coupling, events"]
+      RT -. Results / exceptional review .-> AG
+      RT <--> ST[("Authoritative scenario state and events")]
+    end
+    CD --> R["Scientific capability registry / domain dispatch"]
+    AG -. Discover model metadata .-> R
+    RT --> R
+    R --> D["Independent scientific domain modules"]
+    D --> K["Shared mathematical and numerical kernels"]
+  end
+  CD --> V["Client outputs · computed results / valid trajectories"]
+  RT --> V
 ```
 
-**Science Service** is the public umbrella and discovery surface, not a single scientific algorithm. The agent is an optional consumer of the same authorized interfaces, never the sole orchestrator or a dependency of direct calculations. The facade routes bounded operations and scenario jobs; authenticated application policy and simulation admission remain outside domain equations.
+**Umbrella Scientific Service** is the public science boundary. The **Scientific Calculation Service** and **Scientific Simulation Service** are separate logical execution paths using the same scientific capability catalog. The Scientific Agent is an internal component of the Simulation Service, not merely an external MCP consumer. Agent-mediated exploration is a supported execution mode; direct calculations and runtime execution of an already validated plan bypass the LLM.
+
+| Concern | Scientific Calculation Service | Scientific Simulation Service |
+|---|---|---|
+| Input | Typed operation and bounded parameters | Natural-language objective or structured scenario |
+| Admission | Latency-oriented validation and bounded work | Scenario validation, objectives, budget and ownership |
+| Orchestration | Request validator and operation dispatcher | Scenario manager, internal agent, context and execution plan manager, runtime |
+| LLM | Never in the calculation execution path | Used when interpretation, planning or exceptional re-planning is needed |
+| State | No implicit timeline writes | Versioned authoritative scenario state |
+| Outcome | Computed quantity, bounded state transition or trajectory | Scientific states, events, analysis, assessment and uncertainty |
+| Resources | Reserved capacity for interactive calls | Bounded jobs, separate queue and resource budget |
+
+An external AI agent can use the MCP adapter to invoke either interface, but does not replace the internal Scientific Agent. Authorization, scientific input validation, admission and publishing constraints apply to both. The boundary is logical; it does not mandate separate network deployment.
 
 ## 3. Scientific capability and module structure
 
@@ -83,7 +110,7 @@ flowchart LR
   P --> D["WebGPU render at independent frame rate"]
 ```
 
-**Fast path:** bounded execution, no LLM, no network calls per integration substep. A service can internally call its own kernels and other approved co-located capabilities. An external direct calculation returns a result, not a write to a timeline. A scene preview is not authoritative. Requests that cannot meet the compute budget return a typed partial result / unsupported or offer a scenario job; never silently omit important forces.
+**Scientific Calculation Service fast path:** request validator → operation dispatcher → domain operation → validated result. Bounded execution, no LLM, no scenario manager or execution-plan generation, and no network calls per integration substep. A service can internally call its own kernels and other approved co-located capabilities. An external direct calculation returns a result, not a write to a timeline. A scene preview is not authoritative. Requests that cannot meet the compute budget return a typed partial result / unsupported or offer a scenario job; never silently omit important forces.
 
 - Select models by physical regime and error budget: gravity in vacuum; drag/heating when atmospheric entry is in scope; buoyancy only where fluid effects apply. State model applicability explicitly; unsupported regimes fail or degrade transparently.
 - Use continuous/swept encounter candidates and event localization where the model permits, adaptive integration and convergence/invariant checks. Instantaneous acceleration and bounded propagation are separate operations.
@@ -94,8 +121,11 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-  S["Scenario definition / selected timeline"] --> V["Validate inputs, assumptions, objectives, budget"]
-  V --> P["Resolve capability dependencies / versioned execution plan"]
+  S["Scenario definition / selected timeline"] --> V["Scenario manager · validate inputs, assumptions, objectives, budget"]
+  V --> A{"Planning required?"}
+  A -- Yes --> AG["Internal Scientific Agent · consult capabilities"]
+  AG --> P["Execution plan manager · validate and version plan"]
+  A -- No / accepted plan --> P
   P --> T["Choose next time boundary"]
   ST[("Authoritative state revision + RNG + events")] --> T
   T --> D["Dispatch typed work packages to domain modules"]
@@ -105,12 +135,13 @@ flowchart TB
   Q -- Accept --> W["Atomic commit of state + ordered events"]
   W --> ST
   W --> H{"Objective / horizon reached?"}
-  H -- No --> T
+  H -- No / routine --> T
+  H -- Exceptional review --> AG
   H -- Yes --> O["Outcome, checkpoints, scorecards, uncertainty"]
   Q -- Cannot resolve --> F["Stop / unsupported / bounded partial result"]
 ```
 
-Scenario interpretation, classification and planning produce a typed, validated execution graph. Independent operations may run in parallel; ordering is determined by dependencies. Feedback loops require explicit coupling strategies, convergence criteria and iteration caps, not unchecked recursion or an arbitrary service execution order.
+The Simulation Service separates agent-driven planning from deterministic or numerically controlled execution. Scenario interpretation and classification produce a typed, validated execution graph; the plan manager verifies dependencies, model validity, permitted tools, constraints and budgets before runtime admission. A structured request with an already accepted plan can skip agent planning. The runtime reports intermediate outcomes to the agent at defined review boundaries when scientific investigation or plan revision is needed, not at every substep. A revised plan is checked and versioned before continuing from accepted state. Independent operations may run in parallel; ordering is determined by dependencies. Feedback loops require explicit coupling strategies, convergence criteria and iteration caps, not unchecked recursion or an arbitrary service execution order.
 
 Example: an altered orbit changes irradiation; climate, water and atmosphere exchange quantities in a coupled step; selected geochemistry and habitability assessment consume the resulting validated state. During an encounter, localize the event, stop at the event boundary, run the impact model, commit the result and re-plan affected dependencies. If the event or model cannot be resolved within declared tolerances, return a safe partial/unsupported result. Interventions use the same event pathway as natural events.
 
@@ -123,6 +154,8 @@ Use a single canonical scenario time with model-specific substeps, event resolut
 | Capability descriptor | Service/operation ID, model/version, typed inputs/outputs, units/frame, validity range, dependencies, expected error and work limits |
 | Calculation request/result | Input state and reference time, requested operation/interval, tolerance and compute limit → derived result, valid-until time, event candidates, error diagnostics, status |
 | Scenario specification | Entities, initial conditions, interventions, objectives, horizon, assumptions, seed, fidelity and work budget |
+| Execution plan | Scenario revision, objectives, operation graph, capability/model versions, ordering/coupling, review triggers, resource limits and validation status |
+| Agent context | Objective, explicit assumptions, permitted capability metadata, approved plan version and selected intermediate summaries; never authoritative scientific state |
 | Work package | Scenario/timeline ID, base state revision, read set, model version, time interval, execution budget |
 | State transition | Proposed domain updates, inventory changes, diagnostics, events and provenance; never uncoordinated writes |
 | Event | Event ID, scientific epoch, category, affected entities, preconditions, payload and model version |
@@ -131,44 +164,76 @@ Use a single canonical scenario time with model-specific substeps, event resolut
 
 Domain services own scientific rules and model-local calculations. The runtime owns canonical scenario state and publication. Pass typed immutable snapshots or controlled views, and accept validated proposed changes only once against the expected revision. Units, vector frames, time scales and precision must be explicit. Reserve deterministic ordering and random streams; compare numerical results within declared tolerances. Cancellation and timeout cannot publish incomplete state. Keep timeline rules in Genesis application policy, not in reusable physics.
 
-## 7. Optional scientific agent and MCP
+## 7. Internal Scientific Agent and external MCP
 
 ```mermaid
-flowchart LR
-  U["Natural-language scientific objective"] --> A["Reasoning agent: clarify / plan / interpret"]
-  A --> REG["Capability metadata"]
-  A --> P["Typed scenario or direct tool request"]
-  X["External agent"] --> M["MCP adapter"]
-  M --> P
-  G["Genesis structured UI"] --> P
-  P --> V["Validate inputs, models, permissions, budget"]
-  V --> C["Bounded calculation"]
-  V --> S["Scenario runtime"]
-  C --> O["Results + evidence + limits"]
-  S --> O
-  O --> A
-  O --> G
+flowchart TB
+  N["Natural-language objective / exploratory scenario"] --> SM["Scenario manager"]
+  G["Genesis structured scenario"] --> SM
+  X["External agent"] --> M["MCP adapter / facade"]
+  M --> SM
+  M --> FC["Direct Calculation Service · no internal LLM"]
+  subgraph SIM["Scientific Simulation Service"]
+    SM --> ROUTE{"Need a new or revised plan?"}
+    ROUTE -- Yes --> AG["Scientific Agent (LLM)"]
+    AG <--> CTX["Agent context manager"]
+    AG <--> C["Capability discovery"]
+    AG --> P["Execution plan manager"]
+    ROUTE -- No / accepted plan --> P
+    P --> V["Validate / authorize / version plan"]
+    V --> RT["Simulation runtime"]
+    RT --> REV{"Exceptional review needed?"}
+    REV -- Yes / summarize --> CTX
+    REV -- No / routine --> RT
+    RT --> O["Scenario results and diagnostics"]
+    O --> EV["Outcome evaluator"]
+    EV -. Interpret / investigate if requested .-> AG
+  end
+  C <--> REG["Scientific capability registry"]
+  RT --> D["Scientific domain services"]
+  FC --> D
 ```
 
-Expose meaningful tools (e.g. `propagate_orbit`, `estimate_atmospheric_escape`, `validate_scenario`, `submit_simulation`, `get_status`, `get_result`, `cancel_job`, `compare_timelines`) rather than every elementary kernel. Agent may propose revised scenarios, surface missing inputs or interpret results; the runtime checks scientific dependencies and handles routine events without an LLM per step. Save validated plans, model versions, assumptions and seeds for independent replay. Natural-language claims must not overwrite scientific results. Apply authentication, ownership, authorization and compute caps to MCP just as to standard APIs.
+| Internal component | Responsibilities |
+|---|---|
+| Scenario manager | Receive and classify natural-language or structured requests, establish objectives, constraints, initial conditions and selected timeline |
+| Scientific Agent (LLM) | Clarify missing conditions, propose scientific capability calls and plans, interpret intermediate outcomes, propose further investigation or a revised plan |
+| Agent context manager | Maintain bounded context, assumptions, current plan, tool metadata, results and review summaries; no authority to modify scientific state |
+| Capability discovery | Read published operation descriptors, model validity/versions and permitted dependencies |
+| Execution plan manager | Turn proposed actions into typed execution plans; validate dependencies, authorization, constraints, resource caps and models; version approved plans and revisions |
+| Simulation runtime | Execute accepted operations, coordinate model-specific time steps, coupling and events, validate and publish state, return diagnostics; no LLM requirement in the hot path |
+| Outcome evaluator | Produce computed history, scorecards, limits and uncertainty; optionally request agent interpretation without changing canonical scientific results |
+
+**Agentic execution:** an agent can generate bounded tool requests or a composed execution plan from a plain-English objective. It can ask for missing facts or surface explicit assumptions instead of inventing physical inputs. If intermediate outcomes create an unhandled dependency, a model becomes invalid, an intervention changes the objective, or the user requests further investigation, the runtime may pause at an accepted state and request agent review. The next plan must be validated and versioned. Routine scientific events, convergence loops and numerical substeps remain deterministic/controlled runtime responsibilities. An agent cannot publish state, authorize unrestricted tools or change numeric results.
+
+**Non-agent execution:** structured scenario requests using a validated plan may be executed or replayed without an LLM; fast direct requests always bypass the internal agent. The agentic mode is an integral platform capability, not a mandatory runtime dependency.
+
+**External MCP:** expose meaningful tools (e.g. `propagate_orbit`, `estimate_atmospheric_escape`, `validate_scenario`, `submit_simulation`, `get_status`, `get_result`, `cancel_job`, `compare_timelines`) rather than every elementary kernel. External agents can use either the direct Calculation Service or the Simulation Service. Apply authentication, ownership, authorization, schema validation and compute caps to MCP just as to standard APIs. Store validated plans, model versions, assumptions, input states and seeds for independent replay; natural-language claims must not overwrite scientific results. LLM model/provider, planner implementation, tool schema and exact review triggers remain open.
 
 ## 8. Initial deployment and evolution
 
 ```mermaid
 flowchart TB
   U["Mobile/web client"] --> API["ASP.NET Core candidate facade"]
-  M["Optional MCP adapter / agent"] --> API
-  API --> C["Bounded low-latency calculation lane"]
-  API --> Q["Bounded scenario job queue"]
+  M["External MCP adapter"] --> API
+  API --> C["Calculation Service · reserved low-latency lane"]
+  API --> Q["Simulation Service · bounded scenario admission"]
+  Q --> SM["Scenario manager"]
+  SM --> AG["Internal Scientific Agent · optional planning/review"]
+  SM --> PM["Execution plan manager"]
+  AG --> PM
+  PM --> RT["Simulation runtime · bounded job lane"]
+  RT -. Review .-> AG
   C --> W["Rust compute workers · co-located domain libraries"]
-  Q --> W
-  W --> P["State/checkpoint repository + event history"]
-  W --> API
-  P --> API
-  API --> U
+  RT --> W
+  RT <--> P["State/checkpoint repository + event history"]
+  W --> C
+  W --> RT
+  C --> API
+  RT --> API
 ```
 
-This is a logical deployment proposal, not a selected runtime or database. Start with local WSL development, shared Rust libraries and separate bounded process workers where useful (building on 01B). Keep fast and long-running admission queues separate with shared limits and capacity reservation; avoid starvation and do not assume one new process per hot-path calculation will meet latency targets. Compare persistent workers and local in-process calls on measured POCs. Persist only accepted state/checkpoints; durable queue and storage selection remain open. Production Linux qualification, aggregate OS quotas, retries/idempotency, authentication, observability, deployment/release and representative capacity remain open. Distribute individual scientific services only when measurements justify that boundary.
+This is a logical deployment proposal, not a selected runtime, LLM provider or database. Start with local WSL development, shared Rust libraries and separate bounded process workers where useful (building on 01B). Co-locate domain operations inside workers; avoid network and MCP calls per numerical operation. The Simulation Service's agent and planning/control components are isolated from the calculation execution lane. Separate fast and long-running admission queues with capacity reservation and shared limits; isolate LLM inference waits from worker slots, cancellation and time-critical work. Do not assume one new process per hot-path calculation meets latency goals. Compare persistent workers and local in-process calls on measured POCs. Persist only accepted state/checkpoints; durable queue and storage selection remain open. Production Linux qualification, aggregate OS quotas, retries/idempotency, authentication, observability, deployment/release and representative capacity remain open. Distribute scientific services only when measurements justify that boundary.
 
 ## 9. Proposed next decisions (before any implementation)
 
@@ -176,6 +241,6 @@ This is a logical deployment proposal, not a selected runtime or database. Start
 2. Define the celestial mechanics POC: supported bodies/regimes, units, frames, reference integrator and error/event targets; exercise the four agreed interventions.
 3. Compare bounded analytical/numerical methods and validated hybrid transitions; measure fast-path latency and model error together, including against close-encounter references.
 4. Design coupling/time/event/state semantics for the planetary POC and independently review model references. Then integrate snapshots/trajectories with playback and finally branch/replay.
-5. Derive an agent/MCP feasibility study from stable typed capabilities; do not place an LLM in the core numerical execution path.
+5. Derive an internal Scientific Agent planning/review POC and external MCP feasibility study from stable typed capabilities. Test plan validation, replay without the LLM, bounded re-planning and fast-lane isolation before accepting agent integration.
 
 Preserve the original Exodus flagship separate from Genesis rules. The preceding service decomposition and deployment choices are recommendations for architecture review; no production work or new Codex implementation prompt is authorized by this draft.
