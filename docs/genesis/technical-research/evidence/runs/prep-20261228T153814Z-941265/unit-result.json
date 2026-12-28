@@ -1,0 +1,369 @@
+{
+  "suite": "unit",
+  "handler": "unit",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "test_controller.UnitTests.test_boot_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006102450001890247,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_bounded_log_rotation",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0034438200000295183,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006548300002577889,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_shell_string_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003664269997898373,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_dependency_cycle_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003644050002549193,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7234219289998691,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_duplicate_component_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003399969996280561,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_fingerprint_order_independent",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0002951739998025005,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_foreign_manifest_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003622269996412797,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0007360370000242256,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_invalid_ports_rejected_without_binding",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00025573099992470816,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_build_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00033029200039891293,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_dependency_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0002496140000403102,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_names_reject_path_escape",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.000252734999776294,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_pid_reuse_guard_no_signal",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0010312210001757194,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.006700462000026164,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_unavailable_profile_no_fallback",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.030747964000056527,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_unsupported_visual_never_starts",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.030018804999599524,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_failure_and_exception_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.01365892600006191,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_future_suites_remain_unavailable",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0004520609995779523,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_missing_handler_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00048378899964518496,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_profile_selection_no_cross_profile_claim",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003490489998512203,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_required_skip_blocked_expected_failure_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.013110123999922507,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_stub_direct_and_all_execute",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.008898441000383173,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_zero_assertions_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.004499780000060127,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_add_modify_delete_rename_and_untracked_removal",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.12951934400007303,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.2150745089998054,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.06990550299997267,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.09731110200027615,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.08219101299982867,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.04985109299968826,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.045845423999708146,
+        "lifecycle_events": []
+      }
+    },
+    {
+      "id": "unit-rust-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 0.09353382199969928,
+        "output": "unit-rust-fmt.log"
+      }
+    },
+    {
+      "id": "unit-rust-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 4.363751240000056,
+        "output": "unit-rust-clippy.log"
+      }
+    },
+    {
+      "id": "unit-rust-tests",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "test",
+          "--offline",
+          "--locked"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 2.665664794999884,
+        "output": "unit-rust-tests.log"
+      }
+    },
+    {
+      "id": "unit-host-terminal-state",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.local/dotnet/dotnet",
+          "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+          "--state-self-test"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/host",
+        "exit_code": 0,
+        "elapsed_s": 0.11808633900000132,
+        "output": "unit-host-terminal-state.log"
+      }
+    }
+  ],
+  "elapsed_s": 8.805201946000125
+}

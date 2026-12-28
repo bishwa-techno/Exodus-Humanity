@@ -22,7 +22,8 @@ var settings = new Settings();
 // Only the explicitly selected Docker profile may bind its private container interface.
 // Host publication is separately constrained to127.0.0.1 by the lifecycle backend.
 var containerProfile = Environment.GetEnvironmentVariable("GENESIS_CONTAINER_PROFILE") == "1";
-if (containerProfile && !File.Exists("/.dockerenv")) throw new InvalidOperationException("Container profile requires Docker marker");
+var kubernetesMarker = Environment.GetEnvironmentVariable("GENESIS_KUBERNETES_FEASIBILITY") == "1" && File.Exists("/run/genesis/runtime-profile") && File.ReadAllText("/run/genesis/runtime-profile").Trim() == "local-kubernetes-feasibility";
+if (containerProfile && !File.Exists("/.dockerenv") && !kubernetesMarker) throw new InvalidOperationException("Container profile requires explicit runtime marker");
 app.Urls.Clear(); app.Urls.Add($"http://{(containerProfile ? "0.0.0.0" : "127.0.0.1")}:{settings.Port}");
 LinuxOwnership.Initialize();
 var runner = new WorkerRunner(settings);

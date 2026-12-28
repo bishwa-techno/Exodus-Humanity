@@ -1,0 +1,350 @@
+[
+  {
+    "launcher": "science-wsl.bat",
+    "action": "doctor",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 2.327999999979511,
+    "stdout": "{\n  \"status\": \"READY\",\n  \"blockers\": [],\n  \"stage\": \"PREP-R\",\n  \"tools\": {\n    \"rust\": {\n      \"exit\": 0,\n      \"output\": \"rustc 1.91.1 (ed61e7d7e 2025-11-07)\\n\"\n    },\n    \"dotnet\": {\n      \"exit\": 0,\n      \"output\": \"10.0.401\\n\"\n    },\n    \"python\": {\n      \"exit\": 0,\n      \"output\": \"Python 3.12.3\\n\"\n    },\n    \"node\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    },\n    \"container\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    }\n  },\n  \"scientific_venv\": {\n    \"python\": \"3.12.3\",\n    \"versions\": {\n      \"numpy\": \"2.4.6\",\n      \"scipy\": \"1.17.1\",\n      \"pytest\": \"8.4.2\",\n      \"iniconfig\": \"2.3.1\",\n      \"packaging\": \"26.4\",\n      \"pluggy\": \"1.7.0\",\n      \"Pygments\": \"2.21.0\"\n    },\n    \"status\": \"READY\",\n    \"pip_check_exit\": 0\n  },\n  \"environment\": {\n    \"os\": \"Ubuntu 24.04.5 LTS\",\n    \"version\": \"24.04\",\n    \"kernel\": \"6.6.87.2-microsoft-standard-WSL2\",\n    \"architecture\": \"x86_64\",\n    \"logical_cpus\": 6,\n    \"memory_total_kib\": 6068968,\n    \"filesystem\": \"Linux native checkout\"\n  },\n  \"paths\": {\n    \"root\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81\",\n    \"python\": \"/usr/bin/python3\",\n    \"cargo\": \"<native-user>/.cargo/bin/cargo\",\n    \"dotnet\": \"<native-user>/.local/dotnet/dotnet\",\n    \"worker\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81/.local/target-science/release/genesis-science-smoke\",\n    \"host_dll\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll\"\n  },\n  \"ports\": [\n    {\n      \"component\": \"legacy-orbit-host\",\n      \"default_port\": 5091,\n      \"available_now\": false,\n      \"note\": \"read-only observation; startup rechecks ownership/collision\"\n    }\n  ],\n  \"source\": {\n    \"id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n    \"commit\": \"6869bf200e81b1904f46de48a50cb0a8d6f00c06\",\n    \"dirty\": true\n  },\n  \"profiles\": {\n    \"wsl\": {\n      \"available\": true,\n      \"binding\": \"127.0.0.1\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"backend\": \"native\"\n    },\n    \"container\": {\n      \"available\": true,\n      \"backend\": \"docker-desktop\",\n      \"qualification\": \"Local PREP legacy fixture only; no production or representative-science approval\",\n      \"binding\": \"127.0.0.1\",\n      \"internal_binding\": \"0.0.0.0 within Docker only\",\n      \"default_port\": 5092,\n      \"container_port\": 5091,\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"recipe\": \"prototypes/science-platform/container/Dockerfile\",\n      \"base_image\": \"mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80\"\n    },\n    \"kubernetes\": {\n      \"available\": false,\n      \"backend\": \"kind\",\n      \"qualification\": \"BLOCKED_TLS_INTERCEPTION\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"binding\": \"127.0.0.1\",\n      \"default_port\": 5093,\n      \"setup\": \"Explicit cluster-create only; no doctor/start cluster creation\",\n      \"pins\": \"prototypes/science-platform/kubernetes/pins.json\",\n      \"reason\": \"Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down\"\n    }\n  },\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"maturity\": \"legacy-fixture\",\n      \"depends_on\": [],\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"cwd\": \"prototypes/platform-feasibility/host\",\n      \"command\": [\n        \"{dotnet}\",\n        \"{host_dll}\"\n      ],\n      \"environment\": {\n        \"GENESIS_SMOKE_WORKER\": \"{worker}\",\n        \"GENESIS_PORT\": \"{port}\",\n        \"GENESIS_FEASIBILITY_FIXTURES\": \"0\",\n        \"GENESIS_LIFECYCLE_INSTANCE\": \"{run_id}\",\n        \"GENESIS_LIFECYCLE_SOURCE\": \"{source_id}\",\n        \"GENESIS_LIFECYCLE_CONFIG\": \"{config_id}\"\n      },\n      \"default_port\": 5091,\n      \"health\": \"/health\",\n      \"identity\": \"/identity\",\n      \"capabilities\": [\n        \"legacy-health\",\n        \"legacy-fixed-central-mass-orbit\"\n      ],\n      \"routes\": [\n        \"GET /health\",\n        \"GET /identity\",\n        \"POST /run\",\n        \"POST /jobs\",\n        \"GET /jobs/{id}\",\n        \"POST /jobs/{id}/cancel\"\n      ]\n    }\n  ],\n  \"suites\": {\n    \"unit\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server\",\n      \"handler\": \"unit\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\",\n        \"kubernetes\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 0\n    },\n    \"reference\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\"\n      ],\n      \"description\": \"Unchanged independent SciPy/analytical fixture\",\n      \"handler\": \"reference\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 1\n    },\n    \"integration\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default\",\n      \"handler\": \"integration\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 2\n    },\n    \"regression\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Existing01B host/job suites; prior tests unchanged\",\n      \"handler\": \"regression\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 3\n    },\n    \"contract\": {\n      \"available\": false,\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    \"visual\": {\n      \"available\": false,\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    \"scenario\": {\n      \"available\": false,\n      \"reason\": \"R5 not implemented\"\n    },\n    \"agent\": {\n      \"available\": false,\n      \"reason\": \"R9 not implemented\"\n    },\n    \"docker-recovery\": {\n      \"available\": true,\n      \"handler\": \"docker-recovery\",\n      \"profiles\": [\n        \"container\"\n      ],\n      \"builds\": [],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 4,\n      \"description\": \"Injected create/inspect/state/interrupt failures and remote-context guard; real isolated containers\"\n    },\n    \"kubernetes-runtime\": {\n      \"available\": false,\n      \"handler\": \"kubernetes-runtime\",\n      \"profiles\": [\n        \"kubernetes\"\n      ],\n      \"builds\": [],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 10,\n      \"description\": \"K01-K10,K12 local legacy fixture qualification, not production science\",\n      \"reason\": \"Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS\"\n    }\n  },\n  \"visual\": {\n    \"available\": false,\n    \"sources\": [\n      \"fixture\",\n      \"live\",\n      \"reference\"\n    ],\n    \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"\n  },\n  \"checkout\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81\",\n  \"science_python_ready\": true,\n  \"mutation\": \"none\",\n  \"warnings\": [\n    \"Linux Node absent/optional until visual stage\"\n  ],\n  \"current_instance\": {\n    \"status\": \"STOPPED\",\n    \"instance\": \"review-r-57f9a4\",\n    \"components\": [],\n    \"stage\": \"PREP\"\n  },\n  \"windows_source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"native_source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"windows_node\": {\n    \"exit\": 0,\n    \"version\": \"v24.11.1\",\n    \"scope\": \"existing Windows visual tool; no Linux Node installed\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "run",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4",
+      "--port",
+      "0"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 2.625,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 44607,\n      \"endpoint\": \"http://127.0.0.1:44607\",\n      \"pid\": 13797,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host\",\n      \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n      \"build_id\": \"9efe33494d36e1d78c11a7a85df3be2f3d087e35b62147213814e7ff371e85f6\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": false,\n  \"builds\": [\n    {\n      \"task\": \"science-release\",\n      \"status\": \"CACHED\"\n    },\n    {\n      \"task\": \"host-release\",\n      \"status\": \"CACHED\"\n    }\n  ],\n  \"stop_command\": \"scripts\\\\feasibility\\\\science\\\\science-stop.bat --instance review-r-57f9a4\",\n  \"linux_stop_command\": \"python3 scripts/feasibility/science/controller.py stop --instance review-r-57f9a4\",\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\",\n  \"message\": \"Current implemented legacy service set started; no bench yet.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "status",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.1570000000065193,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 44607,\n      \"endpoint\": \"http://127.0.0.1:44607\",\n      \"pid\": 13797,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host\",\n      \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n      \"build_id\": \"9efe33494d36e1d78c11a7a85df3be2f3d087e35b62147213814e7ff371e85f6\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"windows_source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "run",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.8589999999967404,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 44607,\n      \"endpoint\": \"http://127.0.0.1:44607\",\n      \"pid\": 13797,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host\",\n      \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n      \"build_id\": \"9efe33494d36e1d78c11a7a85df3be2f3d087e35b62147213814e7ff371e85f6\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": true,\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\",\n  \"message\": \"Current implemented legacy service set started; no bench yet.\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "logs",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.5310000000172295,
+    "stdout": "{\n  \"status\": \"OK\",\n  \"logs\": [\n    {\n      \"component\": \"legacy-orbit-host\",\n      \"path\": \"<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host/service.log\",\n      \"tail\": \"\"\n    }\n  ]\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "doctor",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.9219999999622814,
+    "stdout": "{\n  \"status\": \"READY\",\n  \"blockers\": [],\n  \"stage\": \"PREP-R\",\n  \"tools\": {\n    \"rust\": {\n      \"exit\": 0,\n      \"output\": \"rustc 1.91.1 (ed61e7d7e 2025-11-07)\\n\"\n    },\n    \"dotnet\": {\n      \"exit\": 0,\n      \"output\": \"10.0.401\\n\"\n    },\n    \"python\": {\n      \"exit\": 0,\n      \"output\": \"Python 3.12.3\\n\"\n    },\n    \"node\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    },\n    \"container\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    }\n  },\n  \"scientific_venv\": {\n    \"python\": \"3.12.3\",\n    \"versions\": {\n      \"numpy\": \"2.4.6\",\n      \"scipy\": \"1.17.1\",\n      \"pytest\": \"8.4.2\",\n      \"iniconfig\": \"2.3.1\",\n      \"packaging\": \"26.4\",\n      \"pluggy\": \"1.7.0\",\n      \"Pygments\": \"2.21.0\"\n    },\n    \"status\": \"READY\",\n    \"pip_check_exit\": 0\n  },\n  \"environment\": {\n    \"os\": \"Ubuntu 24.04.5 LTS\",\n    \"version\": \"24.04\",\n    \"kernel\": \"6.6.87.2-microsoft-standard-WSL2\",\n    \"architecture\": \"x86_64\",\n    \"logical_cpus\": 6,\n    \"memory_total_kib\": 6068968,\n    \"filesystem\": \"Linux native checkout\"\n  },\n  \"paths\": {\n    \"root\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81\",\n    \"python\": \"/usr/bin/python3\",\n    \"cargo\": \"<native-user>/.cargo/bin/cargo\",\n    \"dotnet\": \"<native-user>/.local/dotnet/dotnet\",\n    \"worker\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81/.local/target-science/release/genesis-science-smoke\",\n    \"host_dll\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll\"\n  },\n  \"ports\": [\n    {\n      \"component\": \"legacy-orbit-host\",\n      \"default_port\": 5091,\n      \"available_now\": false,\n      \"note\": \"read-only observation; startup rechecks ownership/collision\"\n    }\n  ],\n  \"source\": {\n    \"id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n    \"commit\": \"6869bf200e81b1904f46de48a50cb0a8d6f00c06\",\n    \"dirty\": true\n  },\n  \"profiles\": {\n    \"wsl\": {\n      \"available\": true,\n      \"binding\": \"127.0.0.1\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"backend\": \"native\"\n    },\n    \"container\": {\n      \"available\": true,\n      \"backend\": \"docker-desktop\",\n      \"qualification\": \"Local PREP legacy fixture only; no production or representative-science approval\",\n      \"binding\": \"127.0.0.1\",\n      \"internal_binding\": \"0.0.0.0 within Docker only\",\n      \"default_port\": 5092,\n      \"container_port\": 5091,\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"recipe\": \"prototypes/science-platform/container/Dockerfile\",\n      \"base_image\": \"mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80\"\n    },\n    \"kubernetes\": {\n      \"available\": false,\n      \"backend\": \"kind\",\n      \"qualification\": \"BLOCKED_TLS_INTERCEPTION\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ],\n      \"binding\": \"127.0.0.1\",\n      \"default_port\": 5093,\n      \"setup\": \"Explicit cluster-create only; no doctor/start cluster creation\",\n      \"pins\": \"prototypes/science-platform/kubernetes/pins.json\",\n      \"reason\": \"Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down\"\n    }\n  },\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"maturity\": \"legacy-fixture\",\n      \"depends_on\": [],\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"cwd\": \"prototypes/platform-feasibility/host\",\n      \"command\": [\n        \"{dotnet}\",\n        \"{host_dll}\"\n      ],\n      \"environment\": {\n        \"GENESIS_SMOKE_WORKER\": \"{worker}\",\n        \"GENESIS_PORT\": \"{port}\",\n        \"GENESIS_FEASIBILITY_FIXTURES\": \"0\",\n        \"GENESIS_LIFECYCLE_INSTANCE\": \"{run_id}\",\n        \"GENESIS_LIFECYCLE_SOURCE\": \"{source_id}\",\n        \"GENESIS_LIFECYCLE_CONFIG\": \"{config_id}\"\n      },\n      \"default_port\": 5091,\n      \"health\": \"/health\",\n      \"identity\": \"/identity\",\n      \"capabilities\": [\n        \"legacy-health\",\n        \"legacy-fixed-central-mass-orbit\"\n      ],\n      \"routes\": [\n        \"GET /health\",\n        \"GET /identity\",\n        \"POST /run\",\n        \"POST /jobs\",\n        \"GET /jobs/{id}\",\n        \"POST /jobs/{id}/cancel\"\n      ]\n    }\n  ],\n  \"suites\": {\n    \"unit\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server\",\n      \"handler\": \"unit\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\",\n        \"kubernetes\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 0\n    },\n    \"reference\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\"\n      ],\n      \"description\": \"Unchanged independent SciPy/analytical fixture\",\n      \"handler\": \"reference\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 1\n    },\n    \"integration\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default\",\n      \"handler\": \"integration\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 2\n    },\n    \"regression\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Existing01B host/job suites; prior tests unchanged\",\n      \"handler\": \"regression\",\n      \"profiles\": [\n        \"wsl\",\n        \"container\"\n      ],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 3\n    },\n    \"contract\": {\n      \"available\": false,\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    \"visual\": {\n      \"available\": false,\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    \"scenario\": {\n      \"available\": false,\n      \"reason\": \"R5 not implemented\"\n    },\n    \"agent\": {\n      \"available\": false,\n      \"reason\": \"R9 not implemented\"\n    },\n    \"docker-recovery\": {\n      \"available\": true,\n      \"handler\": \"docker-recovery\",\n      \"profiles\": [\n        \"container\"\n      ],\n      \"builds\": [],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 4,\n      \"description\": \"Injected create/inspect/state/interrupt failures and remote-context guard; real isolated containers\"\n    },\n    \"kubernetes-runtime\": {\n      \"available\": false,\n      \"handler\": \"kubernetes-runtime\",\n      \"profiles\": [\n        \"kubernetes\"\n      ],\n      \"builds\": [],\n      \"include_all\": true,\n      \"required\": true,\n      \"order\": 10,\n      \"description\": \"K01-K10,K12 local legacy fixture qualification, not production science\",\n      \"reason\": \"Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS\"\n    }\n  },\n  \"visual\": {\n    \"available\": false,\n    \"sources\": [\n      \"fixture\",\n      \"live\",\n      \"reference\"\n    ],\n    \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"\n  },\n  \"checkout\": \"<native-user>/projects/Exodus-Humanity-science-6869bf200e81\",\n  \"science_python_ready\": true,\n  \"mutation\": \"none\",\n  \"warnings\": [\n    \"Linux Node absent/optional until visual stage\"\n  ],\n  \"current_instance\": {\n    \"status\": \"RUNNING\",\n    \"instance\": \"review-r-57f9a4\",\n    \"components\": [\n      {\n        \"id\": \"legacy-orbit-host\",\n        \"status\": \"RUNNING\",\n        \"port\": 44607,\n        \"endpoint\": \"http://127.0.0.1:44607\",\n        \"pid\": 13797,\n        \"maturity\": \"legacy-fixture\",\n        \"log_directory\": \"<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host\",\n        \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n        \"build_id\": \"9efe33494d36e1d78c11a7a85df3be2f3d087e35b62147213814e7ff371e85f6\"\n      }\n    ],\n    \"stage\": \"PREP\",\n    \"manifest\": \"prototypes/science-platform/manifest.json\"\n  },\n  \"windows_source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"native_source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"windows_node\": {\n    \"exit\": 0,\n    \"version\": \"v24.11.1\",\n    \"scope\": \"existing Windows visual tool; no Linux Node installed\"\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "stop",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.6719999999622814,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"review-r-57f9a4\",\n  \"already_stopped\": false\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "stop",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.5160000000032596,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"review-r-57f9a4\",\n  \"already_stopped\": true\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "status",
+    "arguments": [
+      "--profile",
+      "container"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "status": "PASS",
+    "elapsed_s": 0.15600000001722947,
+    "stdout": "This launcher fixes its environment. Use science-wsl.bat, science-docker.bat or science-kubernetes.bat to select another environment.\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "doctor",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.8439999999827705,
+    "stdout": "{\n  \"status\": \"READY\",\n  \"engine\": {\n    \"ServerVersion\": \"29.7.2\",\n    \"OSType\": \"linux\",\n    \"Architecture\": \"x86_64\",\n    \"NCPU\": 6,\n    \"MemTotal\": 6214623232,\n    \"CgroupVersion\": \"2\"\n  },\n  \"profile\": {\n    \"available\": true,\n    \"backend\": \"docker-desktop\",\n    \"qualification\": \"Local PREP legacy fixture only; no production or representative-science approval\",\n    \"binding\": \"127.0.0.1\",\n    \"internal_binding\": \"0.0.0.0 within Docker only\",\n    \"default_port\": 5092,\n    \"container_port\": 5091,\n    \"default_components\": [\n      \"legacy-orbit-host\"\n    ],\n    \"recipe\": \"prototypes/science-platform/container/Dockerfile\",\n    \"base_image\": \"mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80\"\n  },\n  \"mutation\": \"none\",\n  \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"blockers\": [],\n  \"image\": {\n    \"actual_id\": \"sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053\",\n    \"receipt_id\": \"sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053\",\n    \"source_matches\": true,\n    \"labels\": {\n      \"org.exodus.source\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n      \"org.exodus.stage\": \"PREP\",\n      \"org.opencontainers.image.version\": \"24.04\"\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "run",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4",
+      "--port",
+      "0"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 3.437000000034459,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"profile\": \"container\",\n  \"port\": 34068,\n  \"endpoint\": \"http://127.0.0.1:34068\",\n  \"stop_command\": \"science-stop.bat --profile container --instance review-r-57f9a4\",\n  \"container_id\": \"95b6df8fd15addb84f03c3fc1a36225c6494218f2855949a5fc55b3f1f2e75a4\",\n  \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"source_matches\": true,\n  \"identity_verified\": true,\n  \"state\": \"running\",\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "status",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.2660000000032596,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"profile\": \"container\",\n  \"port\": 34068,\n  \"endpoint\": \"http://127.0.0.1:34068\",\n  \"stop_command\": \"science-stop.bat --profile container --instance review-r-57f9a4\",\n  \"container_id\": \"95b6df8fd15addb84f03c3fc1a36225c6494218f2855949a5fc55b3f1f2e75a4\",\n  \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"source_matches\": true,\n  \"identity_verified\": true,\n  \"state\": \"running\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "run",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.7820000000065193,
+    "stdout": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"review-r-57f9a4\",\n  \"profile\": \"container\",\n  \"port\": 34068,\n  \"endpoint\": \"http://127.0.0.1:34068\",\n  \"stop_command\": \"science-stop.bat --profile container --instance review-r-57f9a4\",\n  \"container_id\": \"95b6df8fd15addb84f03c3fc1a36225c6494218f2855949a5fc55b3f1f2e75a4\",\n  \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"source_matches\": true,\n  \"identity_verified\": true,\n  \"state\": \"running\",\n  \"idempotent\": true,\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "logs",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.4530000000377186,
+    "stdout": "{\n  \"status\": \"PASS\",\n  \"tail\": \"\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "doctor",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.8439999999827705,
+    "stdout": "{\n  \"status\": \"READY\",\n  \"engine\": {\n    \"ServerVersion\": \"29.7.2\",\n    \"OSType\": \"linux\",\n    \"Architecture\": \"x86_64\",\n    \"NCPU\": 6,\n    \"MemTotal\": 6214623232,\n    \"CgroupVersion\": \"2\"\n  },\n  \"profile\": {\n    \"available\": true,\n    \"backend\": \"docker-desktop\",\n    \"qualification\": \"Local PREP legacy fixture only; no production or representative-science approval\",\n    \"binding\": \"127.0.0.1\",\n    \"internal_binding\": \"0.0.0.0 within Docker only\",\n    \"default_port\": 5092,\n    \"container_port\": 5091,\n    \"default_components\": [\n      \"legacy-orbit-host\"\n    ],\n    \"recipe\": \"prototypes/science-platform/container/Dockerfile\",\n    \"base_image\": \"mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80\"\n  },\n  \"mutation\": \"none\",\n  \"source_id\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n  \"blockers\": [],\n  \"image\": {\n    \"actual_id\": \"sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053\",\n    \"receipt_id\": \"sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053\",\n    \"source_matches\": true,\n    \"labels\": {\n      \"org.exodus.source\": \"b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8\",\n      \"org.exodus.stage\": \"PREP\",\n      \"org.opencontainers.image.version\": \"24.04\"\n    }\n  },\n  \"runtime_policy\": {\n    \"Memory\": 536870912,\n    \"MemorySwap\": 536870912,\n    \"NanoCpus\": 2000000000,\n    \"PidsLimit\": 64,\n    \"ReadonlyRootfs\": true,\n    \"PortBindings\": {\n      \"5091/tcp\": [\n        {\n          \"HostIp\": \"127.0.0.1\",\n          \"HostPort\": \"34068\"\n        }\n      ]\n    },\n    \"CapDrop\": [\n      \"ALL\"\n    ],\n    \"SecurityOpt\": [\n      \"no-new-privileges:true\"\n    ],\n    \"LogConfig\": {\n      \"Type\": \"local\",\n      \"Config\": {\n        \"max-file\": \"3\",\n        \"max-size\": \"512k\"\n      }\n    }\n  }\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "stop",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 2.1560000000172295,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"review-r-57f9a4\",\n  \"removed_owned_container\": \"95b6df8fd15addb84f03c3fc1a36225c6494218f2855949a5fc55b3f1f2e75a4\",\n  \"exit_code\": 0\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "stop",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.1410000000032596,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"review-r-57f9a4\",\n  \"mutation\": \"none\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-docker.bat",
+    "action": "status",
+    "arguments": [
+      "--profile",
+      "container"
+    ],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "status": "PASS",
+    "elapsed_s": 0.14000000001396984,
+    "stdout": "This launcher fixes its environment. Use science-wsl.bat, science-docker.bat or science-kubernetes.bat to select another environment.\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "visual",
+    "arguments": [
+      "--source",
+      "fixture"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 1.7189999999827705,
+    "stdout": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-wsl.bat",
+    "action": "test",
+    "arguments": [
+      "--suite",
+      "contract"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 2.25,
+    "stdout": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"R0 scientific contracts not implemented\"}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-kubernetes.bat",
+    "action": "doctor",
+    "arguments": [],
+    "expected_exit": 2,
+    "actual_exit": 2,
+    "status": "PASS",
+    "elapsed_s": 1.1709999999729916,
+    "stdout": "{\n  \"status\": \"BLOCKED\",\n  \"profile\": \"kubernetes\",\n  \"reason\": \"Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down\",\n  \"mutation\": \"none\",\n  \"cluster_retained\": false,\n  \"qualification\": \"NOT QUALIFIED\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-kubernetes.bat",
+    "action": "run",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 1.1410000000032596,
+    "stdout": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down\"}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-kubernetes.bat",
+    "action": "test",
+    "arguments": [
+      "--suite",
+      "all"
+    ],
+    "expected_exit": 3,
+    "actual_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 1.125,
+    "stdout": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down\"}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-kubernetes.bat",
+    "action": "status",
+    "arguments": [
+      "--instance",
+      "review-r-57f9a4"
+    ],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.1560000000172295,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"review-r-57f9a4\",\n  \"profile\": \"kubernetes\"\n}\n",
+    "stderr": ""
+  },
+  {
+    "launcher": "science-kubernetes.bat",
+    "action": "cluster-delete",
+    "arguments": [],
+    "expected_exit": 0,
+    "actual_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.202999999979511,
+    "stdout": "{\n  \"status\": \"STOPPED\",\n  \"cluster\": \"genesis-science-644fdcdfbdf1\",\n  \"mutation\": \"none\"\n}\n",
+    "stderr": ""
+  }
+]

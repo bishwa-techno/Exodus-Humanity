@@ -1,0 +1,329 @@
+{
+  "health": {
+    "status": "ok",
+    "smokeOnly": true
+  },
+  "identity": {
+    "instance": "d38f541608624de5b2be5cc4e1d31d1b",
+    "source": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "config": "25547f5620b4d71cfcf9433f81c3c8946b5cb872a95663ef306073a84e9f7a6e",
+    "component": "legacy-orbit-host",
+    "stage": "PREP",
+    "maturity": "legacy-fixture"
+  },
+  "calculation": {
+    "runtime_ms": 0.325085,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  "doctor": {
+    "status": "READY",
+    "blockers": [],
+    "stage": "PREP-R",
+    "tools": {
+      "rust": {
+        "exit": 0,
+        "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\n"
+      },
+      "dotnet": {
+        "exit": 0,
+        "output": "10.0.401\n"
+      },
+      "python": {
+        "exit": 0,
+        "output": "Python 3.12.3\n"
+      },
+      "node": {
+        "status": "UNAVAILABLE",
+        "reason": "FileNotFoundError"
+      },
+      "container": {
+        "status": "UNAVAILABLE",
+        "reason": "FileNotFoundError"
+      }
+    },
+    "scientific_venv": {
+      "python": "3.12.3",
+      "versions": {
+        "numpy": "2.4.6",
+        "scipy": "1.17.1",
+        "pytest": "8.4.2",
+        "iniconfig": "2.3.1",
+        "packaging": "26.4",
+        "pluggy": "1.7.0",
+        "Pygments": "2.21.0"
+      },
+      "status": "READY",
+      "pip_check_exit": 0
+    },
+    "environment": {
+      "os": "Ubuntu 24.04.5 LTS",
+      "version": "24.04",
+      "kernel": "6.6.87.2-microsoft-standard-WSL2",
+      "architecture": "x86_64",
+      "logical_cpus": 6,
+      "memory_total_kib": 6068968,
+      "filesystem": "Linux native checkout"
+    },
+    "paths": {
+      "root": "<native-user>/projects/Exodus-Humanity-science-6869bf200e81",
+      "python": "/usr/bin/python3",
+      "cargo": "<native-user>/.cargo/bin/cargo",
+      "dotnet": "<native-user>/.local/dotnet/dotnet",
+      "worker": "<native-user>/projects/Exodus-Humanity-science-6869bf200e81/.local/target-science/release/genesis-science-smoke",
+      "host_dll": "<native-user>/projects/Exodus-Humanity-science-6869bf200e81/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll"
+    },
+    "ports": [
+      {
+        "component": "legacy-orbit-host",
+        "default_port": 5091,
+        "available_now": false,
+        "note": "read-only observation; startup rechecks ownership/collision"
+      }
+    ],
+    "source": {
+      "id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+      "commit": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+      "dirty": true
+    },
+    "profiles": {
+      "wsl": {
+        "available": true,
+        "binding": "127.0.0.1",
+        "default_components": [
+          "legacy-orbit-host"
+        ],
+        "backend": "native"
+      },
+      "container": {
+        "available": true,
+        "backend": "docker-desktop",
+        "qualification": "Local PREP legacy fixture only; no production or representative-science approval",
+        "binding": "127.0.0.1",
+        "internal_binding": "0.0.0.0 within Docker only",
+        "default_port": 5092,
+        "container_port": 5091,
+        "default_components": [
+          "legacy-orbit-host"
+        ],
+        "recipe": "prototypes/science-platform/container/Dockerfile",
+        "base_image": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80"
+      },
+      "kubernetes": {
+        "available": false,
+        "backend": "kind",
+        "qualification": "BLOCKED_TLS_INTERCEPTION",
+        "default_components": [
+          "legacy-orbit-host"
+        ],
+        "binding": "127.0.0.1",
+        "default_port": 5093,
+        "setup": "Explicit cluster-create only; no doctor/start cluster creation",
+        "pins": "prototypes/science-platform/kubernetes/pins.json",
+        "reason": "Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down"
+      }
+    },
+    "components": [
+      {
+        "id": "legacy-orbit-host",
+        "maturity": "legacy-fixture",
+        "depends_on": [],
+        "builds": [
+          "science-release",
+          "host-release"
+        ],
+        "cwd": "prototypes/platform-feasibility/host",
+        "command": [
+          "{dotnet}",
+          "{host_dll}"
+        ],
+        "environment": {
+          "GENESIS_SMOKE_WORKER": "{worker}",
+          "GENESIS_PORT": "{port}",
+          "GENESIS_FEASIBILITY_FIXTURES": "0",
+          "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+          "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+          "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+        },
+        "default_port": 5091,
+        "health": "/health",
+        "identity": "/identity",
+        "capabilities": [
+          "legacy-health",
+          "legacy-fixed-central-mass-orbit"
+        ],
+        "routes": [
+          "GET /health",
+          "GET /identity",
+          "POST /run",
+          "POST /jobs",
+          "GET /jobs/{id}",
+          "POST /jobs/{id}/cancel"
+        ]
+      }
+    ],
+    "suites": {
+      "unit": {
+        "available": true,
+        "builds": [
+          "science-release",
+          "host-release"
+        ],
+        "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server",
+        "handler": "unit",
+        "profiles": [
+          "wsl",
+          "container",
+          "kubernetes"
+        ],
+        "include_all": true,
+        "required": true,
+        "order": 0
+      },
+      "reference": {
+        "available": true,
+        "builds": [
+          "science-release"
+        ],
+        "description": "Unchanged independent SciPy/analytical fixture",
+        "handler": "reference",
+        "profiles": [
+          "wsl",
+          "container"
+        ],
+        "include_all": true,
+        "required": true,
+        "order": 1
+      },
+      "integration": {
+        "available": true,
+        "builds": [
+          "science-release",
+          "host-release"
+        ],
+        "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default",
+        "handler": "integration",
+        "profiles": [
+          "wsl",
+          "container"
+        ],
+        "include_all": true,
+        "required": true,
+        "order": 2
+      },
+      "regression": {
+        "available": true,
+        "builds": [
+          "science-release",
+          "host-release"
+        ],
+        "description": "Existing01B host/job suites; prior tests unchanged",
+        "handler": "regression",
+        "profiles": [
+          "wsl",
+          "container"
+        ],
+        "include_all": true,
+        "required": true,
+        "order": 3
+      },
+      "contract": {
+        "available": false,
+        "reason": "R0 scientific contracts not implemented"
+      },
+      "visual": {
+        "available": false,
+        "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+      },
+      "scenario": {
+        "available": false,
+        "reason": "R5 not implemented"
+      },
+      "agent": {
+        "available": false,
+        "reason": "R9 not implemented"
+      },
+      "docker-recovery": {
+        "available": true,
+        "handler": "docker-recovery",
+        "profiles": [
+          "container"
+        ],
+        "builds": [],
+        "include_all": true,
+        "required": true,
+        "order": 4,
+        "description": "Injected create/inspect/state/interrupt failures and remote-context guard; real isolated containers"
+      },
+      "kubernetes-runtime": {
+        "available": false,
+        "handler": "kubernetes-runtime",
+        "profiles": [
+          "kubernetes"
+        ],
+        "builds": [],
+        "include_all": true,
+        "required": true,
+        "order": 10,
+        "description": "K01-K10,K12 local legacy fixture qualification, not production science",
+        "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+      }
+    },
+    "visual": {
+      "available": false,
+      "sources": [
+        "fixture",
+        "live",
+        "reference"
+      ],
+      "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+    },
+    "checkout": "<native-user>/projects/Exodus-Humanity-science-6869bf200e81",
+    "science_python_ready": true,
+    "mutation": "none",
+    "warnings": [
+      "Linux Node absent/optional until visual stage"
+    ],
+    "current_instance": {
+      "status": "RUNNING",
+      "instance": "review-r-57f9a4",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 44607,
+          "endpoint": "http://127.0.0.1:44607",
+          "pid": 13797,
+          "maturity": "legacy-fixture",
+          "log_directory": "<native-user>/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/review-r-57f9a4/d38f541608624de5b2be5cc4e1d31d1b/legacy-orbit-host",
+          "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+          "build_id": "9efe33494d36e1d78c11a7a85df3be2f3d087e35b62147213814e7ff371e85f6"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json"
+    },
+    "windows_source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "native_source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "windows_node": {
+      "exit": 0,
+      "version": "v24.11.1",
+      "scope": "existing Windows visual tool; no Linux Node installed"
+    }
+  }
+}

@@ -1,0 +1,700 @@
+{
+  "status": "PASS",
+  "run_id": "prep-20261228T160806Z-9f898e",
+  "selection": "unit",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 49,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "6a165c24d837cd2c60187e38ae7b68558cfda3a4518089ec7285924830b545a1",
+    "commit": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+    "files": {
+      "prototypes/platform-feasibility/host/HostSmoke.csproj": "66c22b16a1b26d824fc2177bf8fb698ceba809727ee4fc2c5600f6ee4656cbb1",
+      "prototypes/platform-feasibility/host/JobQueue.cs": "591bd1d2f583b0522f912f2f270d7ed13706cd9af040af66d97b77eacce596d9",
+      "prototypes/platform-feasibility/host/Program.cs": "acc26a8bc964f137ee276f17c440c80389ad11fa57cf72368f5c74afb0326968",
+      "prototypes/platform-feasibility/host/WorkerRunner.cs": "80d3c7f05bb27b1f93a569822fb46896e7b6513479b5f4bf747ef3e538e1e183",
+      "prototypes/platform-feasibility/host/fixture_worker.py": "701d8d5b726a5ae7e32acadbd34ec0a87e9b51e234f6dc09e89eb050e65dc122",
+      "prototypes/platform-feasibility/host/global.json": "e0c0882461e712f6c2c66241bf2f175c60832e3ff077dc26091ff8c661d4193e",
+      "prototypes/platform-feasibility/host/packages.lock.json": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75",
+      "prototypes/platform-feasibility/host/test_host.py": "157b7dbb951e2d791118b1f5662a2294dd1ccfc78966548de6b676c7a6daff7e",
+      "prototypes/platform-feasibility/science/Cargo.lock": "ec0756dfb68ec4e857cbd9ff56ad0c3d65b798380842290013eeb5c2fe099a03",
+      "prototypes/platform-feasibility/science/Cargo.toml": "57f49a8a9d9b5d2046c165e081a2927d0904e09c2120d79bb07caf70309490b9",
+      "prototypes/platform-feasibility/science/reference.py": "31dc47764e92364632565e45adb9af2b6574d7507e9dadc15d2c2d9cd8455a97",
+      "prototypes/platform-feasibility/science/requirements-lock.txt": "a18644880b9ede179c517b71380f33c1062213d15fcaf492bc2721d36ea00d7d",
+      "prototypes/platform-feasibility/science/requirements.txt": "2f68fee7fec385a1335daf0d3f857299a9c38d7811adf25d8e4066396e168da0",
+      "prototypes/platform-feasibility/science/src/main.rs": "8f5ec2dde20cdd49a61a8f981fc5a07cc8f79a2ed38a29c4c873f465d9346219",
+      "prototypes/platform-feasibility/science/test_reference.py": "19d72e6bbf299a016c6c5cd47c7b2dba38bca706c0238cce2e4d89c5426aec25",
+      "prototypes/rust-toolchain.toml": "fe7d83f64ab8ba776e426a5bf0e6037c6a1f6feedfcde1d6f0b6cf5d7d3da25a",
+      "prototypes/science-platform/container/Dockerfile": "ace6ce93b8e94135631e58423d4e2e2a8237203c3986550de44295861bc7d2a9",
+      "prototypes/science-platform/container/profile.json": "7fda0357a7854cbda098d91512cdfa1aad8e9f34bb523a74d06392f9ee316a6d",
+      "prototypes/science-platform/fixtures/registration.json": "7880969359215dea0bd88bb1c736dd977a641e41894e7d5059c778d311067775",
+      "prototypes/science-platform/fixtures/synthetic_server.py": "53bdd844627b8f3708c3c90b818473a1ed4e448db50c2050239202fc6c80adef",
+      "prototypes/science-platform/kubernetes/deployment.template.json": "07354950ee7a07342c5cfaf7386ecc71308958f88a3c5713daaf63c0e176eaf5",
+      "prototypes/science-platform/kubernetes/kind.json": "d0f4e706462c0cd777d06256e7097f1f57dc815ce35688f77775de62515c4c06",
+      "prototypes/science-platform/kubernetes/pins.json": "afc69b806c9c0fe802f3487a8a6c4a35a849b93f3e027c03232b2d1fd7c0c952",
+      "prototypes/science-platform/manifest.json": "ba8723bf6c63041fca7ece20a7044543a4df918134ed56730cf34f7b357d9bed",
+      "scripts/feasibility/linux_server.py": "cffc8c473882aec875df8dc995fa9b6dafec7b7c02a4526a49fb2dc7b5b7514b",
+      "scripts/feasibility/science/bridge.py": "ea20ff35ce02adfecd611419aea9efd975ecc70905fb97ad8eee654b37947d91",
+      "scripts/feasibility/science/controller.py": "f37dcc4b09600f69a0b13d98efceb1d99031cb9af403dea27b11e22bbbefe15b",
+      "scripts/feasibility/science/docker_backend.py": "1a7573869c3fc87da8acdcc0cd0bb9acae8606d4101d855f7c2e2f7d89d17015",
+      "scripts/feasibility/science/docker_reference.py": "af7a3db0572a5104a9419761d934a3dd5475b6b02e714993cf2d40dc10ecd1b5",
+      "scripts/feasibility/science/docker_tests.py": "d989e37a3c6071b6d355396bebf8d4464ee98067bc1f07af961ad4945a9ccae1",
+      "scripts/feasibility/science/export_results.py": "3b7b46831651926aae9ad50c23762add1ad251e8484de8125d5a2e9017d2bef8",
+      "scripts/feasibility/science/kubernetes_backend.py": "57986a764e82d3a98f25bdac55c4f3db6c20e869082e6a24c4d2e8f2b45fca98",
+      "scripts/feasibility/science/kubernetes_reference.py": "77b24d2a0db767df813cabac33fa4ba5b367b4aa43af3d6ba435fa9bf7cc609a",
+      "scripts/feasibility/science/kubernetes_tests.py": "64ec7119f605ddfe0e291663c20aa9dd2f367b23fdb6429bee5b925fc1e22120",
+      "scripts/feasibility/science/profile_launcher.py": "687c98b0cf8892d5e0e7a155dc418d239b405aefc7413ef979f8da76207890a4",
+      "scripts/feasibility/science/runtime.py": "bee7c6ae19913f53003419e0817a7e216bfac2baee677bcd1048271f4726ba60",
+      "scripts/feasibility/science/science-docker.bat": "f49110fbe294b4de37ad40972ff7ac952df0fbebdc3b4fb393bca996fabbabf7",
+      "scripts/feasibility/science/science-doctor.bat": "a6d273e2d3a4ae4b4daf7fe5d6aed31392229ce51a353d3446f0cd6dd1733d47",
+      "scripts/feasibility/science/science-kubernetes.bat": "199d6a226f44ba56c7e7a482c5a749d9ce7b695a54e156676f9998ab90c1816b",
+      "scripts/feasibility/science/science-logs.bat": "a7c133a0382d3e358dc643f502f02feb5ee97ea4c0c0b07b5826091143e9c53f",
+      "scripts/feasibility/science/science-run.bat": "36eb5988ee8d5de442219c7cdecfb0a5ea0a82bd012536eaa76214f89e482ca0",
+      "scripts/feasibility/science/science-start.bat": "9faf914c879a0ef620693eca18845f7115845e5dc811b0af32db970c1eb3f6fe",
+      "scripts/feasibility/science/science-status.bat": "96abcfad34dbae3cd41e4e1b2f62fb6cf17d97b2ce91e7ed5a2d0c64269b4959",
+      "scripts/feasibility/science/science-stop.bat": "1ce9c1f0debc821a7bc7ae4c7f76edece89ace597653e2193bf61bfa5190deeb",
+      "scripts/feasibility/science/science-test.bat": "ac3f008f636baa1366ced1dd5b3ce0d464e93ca086fd39174e7a24894a6b8301",
+      "scripts/feasibility/science/science-visual.bat": "87e01e2246a0cab710a39a73033d85c85b35fd24c5a0a0161a41c4c8e41b4c02",
+      "scripts/feasibility/science/science-wsl.bat": "4f2272b95e03098d8994f2ae7d9e506afb0f57bdfacfffbacb57714f1e1e5570",
+      "scripts/feasibility/science/snapshot.py": "98b2673d46c875fd652a50e4f2dab80c071576e72eac36682748f6faafbc5ea3",
+      "scripts/feasibility/science/snapshot_recover.py": "01c930e0ea6a95dbb07a6af0225113dfd17931be21284c21fffe63406a4cfe8e",
+      "scripts/feasibility/science/spawn_detached.py": "f1d40e7c211a67a21eebf1ba052f063d410451808db6ef9e809c2e686eb4411f",
+      "scripts/feasibility/science/stage_container_context.py": "0b34da5127b052bc72b029a03dc7012eef353ad36967f7ae94f289f3356cb1f8",
+      "scripts/feasibility/science/suite_registry.py": "30e048f434dd74868e9289e9c3e59f899cfbaac6a9bfb6eafee690fcd5d1e5b2",
+      "scripts/feasibility/science/suites.py": "4f475b95d4e42a7823062036c60ec72e1e14229d1d777a49b027448cb0dd4082",
+      "scripts/feasibility/science/supervise.py": "1cc2c75fd185e8d64a55147f928a07f21c26acc570c9a8c5218f33d1738fba83",
+      "scripts/feasibility/science/sync_native.py": "6f564d5202dcbb6cf967c8a91abf16f6c560c83c6a1f473bc46f0cf2d9faef72",
+      "scripts/feasibility/science/test_controller.py": "795bc226875d4a3a66b84651d52075754f0e28a8212901fb9f6e72391fddc987",
+      "scripts/feasibility/science/test_docker_recovery.py": "a2df9fa4ee6dee023f585bcb5e6c0513f859fed662bb7e2bc24f771028743c6e",
+      "scripts/feasibility/science/test_remediation.py": "1bee396f00dae9cd44cd40473074214c2772c51f706ad00b465c318c086ecc03",
+      "scripts/feasibility/science/windows_process.py": "268de9dfd36ef7127538fe479278166a5c8612b1ea7bcd51f1edf7fc7bbaf421"
+    },
+    "dirty": true
+  },
+  "duration_s": 4.289593666999281,
+  "checks": [
+    {
+      "id": "test_controller.UnitTests.test_boot_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0007758860001558787,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_bounded_log_rotation",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0025799980003284873,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0005541709997487487,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_shell_string_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003301739998278208,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_dependency_cycle_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00027892800062545575,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.8497318429999723,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_duplicate_component_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00039487899994128384,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_fingerprint_order_independent",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003003450001415331,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_foreign_manifest_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006334190002235118,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006889070000397624,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_invalid_ports_rejected_without_binding",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00030778600012126844,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_build_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00023697100004937965,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_dependency_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0002281460001540836,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_names_reject_path_escape",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.000268110999968485,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_pid_reuse_guard_no_signal",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0008549690001018462,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.005577869999797258,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_unavailable_profile_no_fallback",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0366856539994842,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.UnitTests.test_unsupported_visual_never_starts",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.03425254300054803,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_bridge_export_failure_overrides_child_success",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.002699417999792786,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_failure_and_exception_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.013742050000473682,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_future_suites_remain_unavailable",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00033170099959534127,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_missing_export_pointer_is_non_success",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.04854008299935231,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_missing_handler_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0005118890003359411,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_optional_skip_requires_justification",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003571130000636913,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_profile_selection_no_cross_profile_claim",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003287600002295221,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_required_skip_blocked_expected_failure_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.014440822999858938,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_stub_direct_and_all_execute",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00854074499966373,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SuiteTests.test_zero_assertions_cannot_pass",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.005059692000031646,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_add_modify_delete_rename_and_untracked_removal",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.13933102800001507,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_clean_rebuild_does_not_resurrect_baseline_deleted_source",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.140007844000138,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.19825778599988553,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.07118666299993492,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.08637902200007375,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.07108596099988063,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_policy_removed_root_cannot_hide_native_edit",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0734143480003695,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_rollback_refuses_user_edit",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0811790830002792,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.04125283599933027,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.04098027599957277,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.DoctorTests.test_missing_scientific_venv_is_blocked",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.21080987700042897,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.DoctorTests.test_python_below_minimum_is_blocked",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.6922414460004802,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.DoctorTests.test_wrong_sdk_is_blocked",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.5412529250006628,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.KubernetesStaticTests.test_blocked_profile_cannot_claim_runtime_suite",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0001629349999348051,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.KubernetesStaticTests.test_kind_configuration_is_single_node_loopback",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 9.125199994741706e-05,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.KubernetesStaticTests.test_template_preserves_single_replica_and_security",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.010711103999710758,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "unit-rust-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 0.06731859499996062,
+        "output": "unit-rust-fmt.log"
+      },
+      "required": true
+    },
+    {
+      "id": "unit-rust-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 0.2145008580000649,
+        "output": "unit-rust-clippy.log"
+      },
+      "required": true
+    },
+    {
+      "id": "unit-rust-tests",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "test",
+          "--offline",
+          "--locked"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 0.22643512499962526,
+        "output": "unit-rust-tests.log"
+      },
+      "required": true
+    },
+    {
+      "id": "unit-host-terminal-state",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.local/dotnet/dotnet",
+          "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+          "--state-self-test"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/host",
+        "exit_code": 0,
+        "elapsed_s": 0.1251602529991942,
+        "output": "unit-host-terminal-state.log"
+      },
+      "required": true
+    },
+    {
+      "id": "unit-no-service-instance-created",
+      "status": "PASS",
+      "expected": "no service started; any existing user instances unchanged",
+      "observed": {
+        "before": 1,
+        "after": 1
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.06731859499996062,
+      "output": "unit-rust-fmt.log"
+    },
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.2145008580000649,
+      "output": "unit-rust-clippy.log"
+    },
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.22643512499962526,
+      "output": "unit-rust-tests.log"
+    },
+    {
+      "command": [
+        "<user>/.local/dotnet/dotnet",
+        "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+        "--state-self-test"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/host",
+      "exit_code": 0,
+      "elapsed_s": 0.1251602529991942,
+      "output": "unit-host-terminal-state.log"
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "<repo>/.local/science/evidence/prep-20261228T160806Z-9f898e"
+}

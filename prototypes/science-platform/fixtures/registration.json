@@ -13,6 +13,10 @@
     "container": {
       "available": false,
       "reason": "Synthetic registration example has no container image; no fallback"
+    },
+    "kubernetes": {
+      "available": false,
+      "reason": "Synthetic registration example has no Kubernetes deployment; no fallback"
     }
   },
   "components": [

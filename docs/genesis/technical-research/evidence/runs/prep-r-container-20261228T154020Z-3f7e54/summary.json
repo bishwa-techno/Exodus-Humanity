@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "run_id": "prep-r-container-20261228T154020Z-3f7e54",
+  "profile": "container",
+  "selection": "docker-recovery",
+  "source_id": "2b3b85cdcdb52ad4e2b864e647094cacc3b06fbb31c27f5a3e0559b827e13942",
+  "suites": [
+    {
+      "suite": "docker-recovery",
+      "handler": "docker-recovery",
+      "elapsed_s": 13.35999999998603,
+      "status": "FAIL",
+      "reason": "Pending creation time mismatch",
+      "executed": 0
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    }
+  ],
+  "executed_by_suite": {
+    "docker-recovery": 0
+  }
+}

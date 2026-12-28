@@ -1,5 +1,7 @@
 # Session handoffs
 
+- [28 December PREP-R remediation progress and review](PREP_R_Progress_and_Review_2026-12-28.md): latest branch/source, PR-01–05, native/Docker evidence, blocked Kubernetes TLS study, environment commands, cleanup and acceptance gates.
+
 - [28 December PREP consolidated progress and review](PREP_Progress_and_Review_2026-12-28.md): current review package, environment loading commands, WSL/Docker shortcuts, evidence/source identities, visual-test scope, failures and next gates.
 
 - [5 December session checkpoint: coverage, visual launchers, phone smoke and shutdown fix](01A_Session_Checkpoint_2026-12-05.md)

@@ -1,0 +1,100 @@
+{
+  "health": {
+    "status": "ok",
+    "smokeOnly": true
+  },
+  "identity": {
+    "instance": "fe303179fad2",
+    "source": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "config": "895d1a3ce1c2a36464bfd326e662cd8d8ac2b0180b255a9546114d9ca0d634cf",
+    "component": "legacy-orbit-host",
+    "stage": "PREP",
+    "maturity": "legacy-fixture"
+  },
+  "calculation": {
+    "runtime_ms": 0.583467,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  },
+  "doctor": {
+    "status": "READY",
+    "engine": {
+      "ServerVersion": "29.7.2",
+      "OSType": "linux",
+      "Architecture": "x86_64",
+      "NCPU": 6,
+      "MemTotal": 6214623232,
+      "CgroupVersion": "2"
+    },
+    "profile": {
+      "available": true,
+      "backend": "docker-desktop",
+      "qualification": "Local PREP legacy fixture only; no production or representative-science approval",
+      "binding": "127.0.0.1",
+      "internal_binding": "0.0.0.0 within Docker only",
+      "default_port": 5092,
+      "container_port": 5091,
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "recipe": "prototypes/science-platform/container/Dockerfile",
+      "base_image": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80"
+    },
+    "mutation": "none",
+    "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "blockers": [],
+    "image": {
+      "actual_id": "sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053",
+      "receipt_id": "sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053",
+      "source_matches": true,
+      "labels": {
+        "org.exodus.source": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+        "org.exodus.stage": "PREP",
+        "org.opencontainers.image.version": "24.04"
+      }
+    },
+    "runtime_policy": {
+      "Memory": 536870912,
+      "MemorySwap": 536870912,
+      "NanoCpus": 2000000000,
+      "PidsLimit": 64,
+      "ReadonlyRootfs": true,
+      "PortBindings": {
+        "5091/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "34068"
+          }
+        ]
+      },
+      "CapDrop": [
+        "ALL"
+      ],
+      "SecurityOpt": [
+        "no-new-privileges:true"
+      ],
+      "LogConfig": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "512k"
+        }
+      }
+    }
+  }
+}

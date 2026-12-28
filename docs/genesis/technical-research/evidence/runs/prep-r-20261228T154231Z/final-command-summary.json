@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "command_outcomes": 25,
+  "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+  "native_file_count": 59,
+  "native_source_matches_windows": true,
+  "existing_native_user_preserved": true,
+  "owned_test_instances_remaining": 0,
+  "owned_docker_containers_remaining": 0,
+  "kind_nodes_remaining": 0,
+  "unrelated_arcadedb_preserved": true,
+  "scientific_kernel_reference_locks_and_production_src_unchanged": true
+}

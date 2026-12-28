@@ -1,0 +1,17 @@
+{
+  "stage": "PREP-R",
+  "date": "2026-12-28 Asia/Calcutta",
+  "starting_head": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+  "branch": "feasibility/science-prep-r",
+  "initial_dirty": [
+    "supplied00Aremediation prompt untracked"
+  ],
+  "preserve_user_instance": {
+    "profile": "wsl",
+    "instance": "user",
+    "port": 5091,
+    "pid": 400,
+    "source_id": "e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b"
+  },
+  "kubernetes_approval": "User approved bounded kind0.33.0,node1.36.4 experiment;2GB downloads,5GBdisk,about3GBmemory,2CPUs;teardown;no global configuration/cloud changes"
+}

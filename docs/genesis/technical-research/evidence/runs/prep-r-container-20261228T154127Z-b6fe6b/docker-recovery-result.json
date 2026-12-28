@@ -1,0 +1,33 @@
+{
+  "suite": "docker-recovery",
+  "handler": "docker-recovery",
+  "elapsed_s": 15.75,
+  "status": "PASS",
+  "executed": 5,
+  "checks": [
+    {
+      "name": "create-return",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "inspect",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "state-write",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "interrupt",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "remote-context-refused-before-engine",
+      "status": "PASS"
+    }
+  ]
+}

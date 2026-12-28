@@ -47,8 +47,8 @@ def owns_listener(pid,port):
     return False
 
 def source_files(root,manifest):
-    names=subprocess.check_output(['git','ls-files','--cached','--others','--exclude-standard'],cwd=root,text=True).splitlines()
-    return sorted(set(n for n in names if any(n==p or n.startswith(p) for p in manifest['source_roots']) and (Path(n).suffix in manifest['source_extensions'] or Path(n).name in manifest.get('source_filenames',[])) and (root/n).is_file()))
+    from snapshot import inventory
+    return sorted(inventory(root,manifest))
 
 def source_identity(root,manifest):
     hashes={n:digest((root/n).read_bytes()) for n in source_files(root,manifest)}

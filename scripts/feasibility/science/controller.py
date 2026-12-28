@@ -2,6 +2,7 @@
 import argparse,datetime,json,os,platform,selectors,signal,subprocess,sys,time,urllib.error,urllib.request,uuid
 from pathlib import Path
 from runtime import *
+from snapshot import source_lock,verify,inventory
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT_MANIFEST='prototypes/science-platform/manifest.json'
 
@@ -27,6 +28,9 @@ class Controller:
         if profile.get('backend','native')!='native':raise Unavailable('Profile uses the registered Docker backend; invoke the common CLI with --profile container. No native fallback.')
         return profile
     def location(self,instance):return self.state/'instances'/safe_name(instance)
+    def assert_snapshot(self):
+        verify(self.root,self.manifest)
+        if source_identity(self.root,self.manifest)['id']!=self.source['id']:raise ProbeError('Source changed since controller construction; retry from a verified snapshot')
     def http(self,port,path,body=None):
         req=urllib.request.Request(f'http://127.0.0.1:{port}'+path,data=body,headers={'Content-Type':'application/json'})
         try:
@@ -46,7 +50,8 @@ class Controller:
             return 'RUNNING' if code==200 and data.get('status')=='ok' else 'UNHEALTHY'
         except (OSError,ValueError):return 'UNHEALTHY'
     def status(self,instance='user'):
-        path=self.location(instance)/'state.json'
+        directory=self.location(instance);path=directory/'state.json'
+        if (directory/'pending.json').exists():return {'status':'ATTENTION','instance':instance,'reason':'Incomplete start transaction; run stop to reconcile owned resources','pending':read_json(directory/'pending.json')}
         if not path.exists():return {'status':'STOPPED','instance':instance,'components':[],'stage':self.manifest['stage']}
         state=read_json(path);components=[]
         for record in state['components']:
@@ -78,9 +83,16 @@ class Controller:
         if failure:raise failure
         return record
     def builds(self,ids,rebuild=False):
+        with source_lock(self.root):return self._builds(ids,rebuild)
+    def _builds(self,ids,rebuild=False):
+        self.assert_snapshot()
+        if ids:
+            active_rust=subprocess.check_output([str(Path.home()/'.cargo/bin/rustc'),'+'+self.manifest['pins']['rust'],'--version'],env=self.environment,text=True).strip()
+            active_dotnet=subprocess.check_output([self.values['dotnet'],'--version'],cwd=self.root/'prototypes/platform-feasibility/host',env=self.environment,text=True).strip()
+            if not active_rust.startswith('rustc '+self.manifest['pins']['rust']+' ') or active_dotnet!=self.manifest['pins']['dotnet']:raise ProbeError('Active toolchain differs from pins')
         receipts=self.local/'builds.json';old=read_json(receipts) if receipts.exists() else {};done=[]
         for name in dict.fromkeys(ids):
-            task=self.manifest['builds'][name];inputs={str(p.relative_to(self.root)):digest(p.read_bytes()) for pattern in task['inputs'] for p in self.root.glob(pattern) if p.is_file()};signature=fingerprint({'task':task,'inputs':inputs,'pins':self.manifest['pins']});outputs=[Path(self.expand(x)) for x in task['outputs']]
+            task=self.manifest['builds'][name];inputs={str(p.relative_to(self.root)):digest(p.read_bytes()) for pattern in task['inputs'] for p in self.root.glob(pattern) if p.is_file()};signature=fingerprint({'task':task,'inputs':inputs,'pins':self.manifest['pins'],'complete_source':self.source['id'],'active_tools':{'rust':active_rust,'dotnet':active_dotnet}});outputs=[Path(self.expand(x)) for x in task['outputs']]
             cached=old.get(name,{})
             if not rebuild and cached.get('input')==signature and all(p.exists() and cached.get('outputs',{}).get(str(p))==digest(p.read_bytes()) for p in outputs):done.append({'task':name,'status':'CACHED'});continue
             for tool,version in [('rust',self.manifest['pins']['rust']),('dotnet',self.manifest['pins']['dotnet'])]:
@@ -95,7 +107,9 @@ class Controller:
         return done
     def start(self,instance='user',profile='wsl',port=None,rebuild=False):
         profile_data=self.profile(profile);directory=self.location(instance)
-        with instance_lock(directory):
+        with source_lock(self.root),instance_lock(directory):
+            self.assert_snapshot()
+            if (directory/'pending.json').exists():raise ProbeError('Pending start must be reconciled with stop before restart')
             state_path=directory/'state.json'
             if state_path.exists():
                 state=read_json(state_path);current=self.status(instance)
@@ -105,20 +119,25 @@ class Controller:
                     self._stop(directory,state)
                 else:
                     # Only archive our metadata; never signal a reused/foreign PID.
-                    state_path.rename(directory/('stale-'+uuid.uuid4().hex+'.json'))
+                    self._stop(directory,state)
             components=ordered_components(self.manifest,profile_data['default_components']);builds=self.builds([name for c in components for name in c.get('builds',[])],rebuild)
             records=[];run_id=uuid.uuid4().hex;state={'profile':profile,'manifest_id':fingerprint(self.manifest),'source':self.source,'run_id':run_id,'components':records}
+            pending={'operation':run_id,'profile':profile,'instance':instance,'components':[],'phase':'PLANNED'};write_json(directory/'pending.json',pending)
             try:
                 for number,c in enumerate(components):
+                    owned_supervisor=None;record=None
                     chosen=free_port(port if port is not None and number==0 else c.get('default_port',0));config=fingerprint({'component':c,'profile':profile,'port':chosen,'instance':instance});extra={'port':str(chosen),'run_id':run_id,'source_id':self.source['id'],'config_id':config}
                     command=[self.expand(x,extra) for x in c['command']];environment=self.environment|{k:self.expand(v,extra) for k,v in c.get('environment',{}).items()};component_dir=directory/run_id/c['id'];component_dir.mkdir(parents=True,mode=0o700)
-                    spec={'command':command,'cwd':str(self.root/c['cwd']),'environment':environment,'log_bytes':self.manifest['limits']['log_bytes']};write_json(component_dir/'spec.json',spec)
+                    spec={'command':command,'cwd':str(self.root/c['cwd']),'environment':environment,'log_bytes':self.manifest['limits']['log_bytes'],'operation':run_id};write_json(component_dir/'spec.json',spec)
                     supervisor_command=[sys.executable,str(Path(__file__).with_name('supervise.py')),str(component_dir/'spec.json')]
                     deadline=time.monotonic()+self.manifest['limits']['readiness_s']
-                    supervisor=subprocess.Popen(supervisor_command,cwd=self.root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,env=self.environment)
-                    owned_supervisor=capture_identity(supervisor.pid,supervisor_command);record=None
+                    pending['components'].append({'directory':str(component_dir),'command':supervisor_command});pending['phase']='CREATING';write_json(directory/'pending.json',pending)
+                    spawned=subprocess.run([sys.executable,str(Path(__file__).with_name('spawn_detached.py')),*supervisor_command[1:]],cwd=self.root,env=self.environment,capture_output=True,text=True,timeout=3,check=True)
+                    supervisor_pid=int(spawned.stdout.strip())
+                    owned_supervisor=capture_identity(supervisor_pid,supervisor_command)
+                    write_json(component_dir/'authorize.json',{'operation':run_id})
                     while time.monotonic()<deadline:
-                        if supervisor.poll() is not None:raise ProbeError('Startup failed for '+c['id'])
+                        if not same_process(owned_supervisor):raise ProbeError('Startup failed for '+c['id'])
                         if (component_dir/'process.json').exists():
                             process=read_json(component_dir/'process.json');record={'id':c['id'],'maturity':c['maturity'],'supervisor':process['supervisor'],'child':process['child'],'port':chosen,'run_id':run_id,'source_id':self.source['id'],'config_id':config,'health_path':c['health'],'identity_path':c['identity'],'directory':str(component_dir),'build_id':fingerprint({b:read_json(self.local/'builds.json')[b]['outputs'] for b in c.get('builds',[])})}
                             if self.inspect(record)=='RUNNING':break
@@ -126,17 +145,34 @@ class Controller:
                     else:raise ProbeError('Readiness deadline for '+c['id'])
                     records.append(record);write_json(state_path,state)
             except BaseException:
-                if 'owned_supervisor' in locals() and same_process(owned_supervisor) and not any(r['supervisor']['pid']==owned_supervisor['pid'] for r in records):
-                    signal_owned(owned_supervisor,signal.SIGTERM)
-                    end=time.monotonic()+8
-                    while same_process(owned_supervisor) and time.monotonic()<end:time.sleep(.05)
-                    result=component_dir/'exit.json'
-                    if same_process(owned_supervisor) or not result.exists() or read_json(result)['owned_survivors']:raise ProbeError('Startup rollback could not prove cleanup; process journal retained at '+str(component_dir))
-                if records:self._stop(directory,state)
-                self.events.append({'action':'startup-rollback','instance':instance,'new_supervisor_survives':same_process(owned_supervisor) if 'owned_supervisor' in locals() else False})
+                self._recover_pending(directory)
+                state_path.unlink(missing_ok=True)
+                self.events.append({'action':'startup-rollback','instance':instance,'new_supervisor_survives':False})
                 raise
+            pending['phase']='COMMITTED';write_json(directory/('start-'+run_id+'.json'),pending);(directory/'pending.json').unlink()
             self.events.append({'action':'start','instance':instance,'components':[{'id':r['id'],'pid':r['child']['pid'],'supervisor_pid':r['supervisor']['pid'],'child_start':r['child']['start'],'port':r['port'],'source_id':r['source_id'],'config_id':r['config_id']} for r in records]})
             return self.status(instance)|{'reused':False,'builds':builds,'stop_command':'scripts\\feasibility\\science\\science-stop.bat --instance '+instance,'linux_stop_command':'python3 scripts/feasibility/science/controller.py stop --instance '+instance}
+    def _recover_pending(self,directory):
+        path=directory/'pending.json'
+        if not path.exists():return
+        pending=read_json(path)
+        for planned in reversed(pending['components']):
+            component=Path(planned['directory'])
+            if not component.resolve().is_relative_to(directory.resolve()):raise ProbeError('Pending namespace mismatch')
+            boot=component/'bootstrap.json';exited=component/'exit.json';end=time.monotonic()+2
+            while not boot.exists() and not exited.exists() and time.monotonic()<end:time.sleep(.02)
+            if boot.exists():
+                value=read_json(boot);record=value['supervisor']
+                if value['operation']!=pending['operation']:raise ProbeError('Pending operation identity mismatch')
+                expected=digest(b'\0'.join(x.encode() for x in planned['command'])+b'\0')
+                if record['command']!=expected:raise ProbeError('Pending command identity mismatch')
+                if same_process(record):
+                    signal_owned(record,signal.SIGTERM);end=time.monotonic()+8
+                    while same_process(record) and time.monotonic()<end:time.sleep(.02)
+                if same_process(record):raise ProbeError('Pending supervisor still alive; journal retained')
+            if not exited.exists() or read_json(exited)['owned_survivors']:raise ProbeError('Pending cleanup cannot be proved; journal retained for review')
+        write_json(directory/('recovered-'+pending['operation']+'.json'),pending);path.unlink()
+
     def _stop(self,directory,state):
         for record in reversed(state['components']):
             if not same_process(record['supervisor']):
@@ -144,6 +180,8 @@ class Controller:
                 for key in ['supervisor','child']:
                     now=identity(record[key]['pid'])
                     if now and any(now[field]!=record[key][field] for field in (['pid','start','uid','boot']+(['command'] if now['state']!='Z' else []))):raise ProbeError('Recorded PID was reused/changed; refusing signal')
+                proof=Path(record['directory'])/'exit.json'
+                if not proof.exists() or read_json(proof)['owned_survivors']:raise ProbeError('Supervisor missing and descendant cleanup proof unavailable; inspect retained records')
                 continue
             child_now=identity(record['child']['pid'])
             if child_now and any(child_now[field]!=record['child'][field] for field in (['pid','start','uid','boot']+(['command'] if child_now['state']!='Z' else []))):raise ProbeError('Child identity mismatch; refusing stop')
@@ -162,6 +200,7 @@ class Controller:
         self.profile(profile)
         directory=self.location(instance)
         with instance_lock(directory):
+            self._recover_pending(directory)
             path=directory/'state.json'
             if not path.exists():return {'status':'STOPPED','instance':instance,'already_stopped':True}
             self._stop(directory,read_json(path));return {'status':'STOPPED','instance':instance,'already_stopped':False}
@@ -195,7 +234,26 @@ class Controller:
             except ProbeError:available=False
             ports.append({'component':component['id'],'default_port':port,'available_now':available,'note':'read-only observation; startup rechecks ownership/collision'})
         release=platform.freedesktop_os_release();environment={'os':release.get('PRETTY_NAME'),'version':release.get('VERSION_ID'),'kernel':platform.release(),'architecture':platform.machine(),'logical_cpus':os.cpu_count(),'memory_total_kib':int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemTotal:'))),'filesystem':'Linux native checkout'}
-        return {'status':'READY' if profile=='wsl' and rows['rust'].get('exit')==rows['dotnet'].get('exit')==0 else 'BLOCKED','stage':'PREP','tools':rows,'environment':environment,'paths':self.values,'ports':ports,'source':self.source,'profiles':self.manifest['profiles'],'components':self.manifest['components'],'suites':self.manifest['suites'],'visual':self.manifest['visual'],'checkout':str(self.root),'science_python_ready':(self.root/'prototypes/platform-feasibility/science/.venv/bin/python').exists(),'mutation':'none'}
+        blockers=[]
+        if rows['rust'].get('exit')!=0 or not rows['rust'].get('output','').startswith('rustc '+self.manifest['pins']['rust']+' '):blockers.append('Rust active version mismatch/unavailable')
+        if rows['dotnet'].get('exit')!=0 or rows['dotnet'].get('output','').strip()!=self.manifest['pins']['dotnet']:blockers.append('.NET active SDK mismatch/unavailable')
+        if tuple(map(int,platform.python_version_tuple()[:2]))<tuple(map(int,self.manifest['pins']['python_min'].split('.'))):blockers.append('Python below minimum')
+        science_python=self.root/'prototypes/platform-feasibility/science/.venv/bin/python'
+        dependency={'status':'BLOCKED'}
+        try:
+            probe=subprocess.run([str(science_python),'-B','-c',"import importlib.metadata,json,sys; print(json.dumps({'python':sys.version.split()[0],'versions':{n:importlib.metadata.version(n) for n in ['numpy','scipy','pytest','iniconfig','packaging','pluggy','Pygments']}}))"],env=self.environment,capture_output=True,text=True,timeout=8,check=True)
+            dependency=json.loads(probe.stdout)
+            expected={line.split('==')[0]:line.split('==')[1] for line in (self.root/'prototypes/platform-feasibility/science/requirements-lock.txt').read_text().splitlines() if '==' in line and ';' not in line}
+            dependency['status']='READY' if dependency['versions']==expected else 'BLOCKED'
+            if tuple(map(int,dependency['python'].split('.')[:2]))<tuple(map(int,self.manifest['pins']['python_min'].split('.'))):blockers.append('Scientific venv Python below minimum')
+            if dependency['status']!='READY':blockers.append('Scientific venv dependency pins differ')
+            checked=subprocess.run([str(science_python),'-m','pip','check'],env=self.environment,capture_output=True,text=True,timeout=8);dependency['pip_check_exit']=checked.returncode
+            if checked.returncode:blockers.append('Scientific venv pip check failed')
+        except (OSError,ValueError,subprocess.SubprocessError):blockers.append('Scientific venv unavailable or invalid')
+        try:verify(self.root,self.manifest)
+        except ProbeError as e:blockers.append(str(e))
+        return {'status':'READY' if profile=='wsl' and not blockers else 'BLOCKED','blockers':blockers,'stage':'PREP-R','tools':rows,'scientific_venv':dependency,'environment':environment,'paths':self.values,'ports':ports,'source':self.source,'profiles':self.manifest['profiles'],'components':self.manifest['components'],'suites':self.manifest['suites'],'visual':self.manifest['visual'],'checkout':str(self.root),'science_python_ready':dependency.get('status')=='READY','mutation':'none','warnings':['Linux Node absent/optional until visual stage'] if rows['node'].get('exit')!=0 else []}
+
 
 def fresh_controller(c):
     """Clean build without deleting any checkout/output or changing the user's Git branch."""
@@ -204,6 +262,8 @@ def fresh_controller(c):
     target=Path.home()/'projects'/('Exodus-Humanity-science-clean-'+c.source['commit'][:12]+'-'+uuid.uuid4().hex[:8])
     subprocess.run(['git','clone','--no-hardlinks','--no-checkout',str(c.root),str(target)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
     subprocess.run(['git','checkout','--detach',c.source['commit']],cwd=target,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    for name in set(inventory(target,c.manifest))-set(c.source['files']):
+        (target/name).unlink() # Fresh isolated clone only; no user files or previous outputs.
     for name,expected in c.source['files'].items():
         data=(c.root/name).read_bytes()
         if digest(data)!=expected:raise ProbeError('Source changed while preparing clean rebuild')
@@ -215,9 +275,9 @@ def fresh_controller(c):
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['doctor','start','status','stop','test','visual','run','logs']);p.add_argument('--profile',default='wsl');p.add_argument('--instance',default='user');p.add_argument('--workspace');p.add_argument('--manifest');p.add_argument('--port',type=int);p.add_argument('--rebuild',action='store_true');p.add_argument('--clean-rebuild',action='store_true');p.add_argument('--suite',default='all');p.add_argument('--source',default='fixture');p.add_argument('--component');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['doctor','start','status','stop','test','visual','run','logs','cluster-create','cluster-delete']);p.add_argument('--profile',default='wsl');p.add_argument('--instance',default='user');p.add_argument('--workspace');p.add_argument('--manifest');p.add_argument('--port',type=int);p.add_argument('--rebuild',action='store_true');p.add_argument('--clean-rebuild',action='store_true');p.add_argument('--suite',default='all');p.add_argument('--source',default='fixture');p.add_argument('--component');a=p.parse_args()
     try:
-        if a.profile=='container':
+        if a.profile in ('container','kubernetes'):
             config=read_json(ROOT/'.local/science/windows-bridge.json')
             python=config['python'].replace('\\','/');executable='/mnt/'+python[0].lower()+python[2:]
             return subprocess.call([executable,config['bridge'],a.action,*sys.argv[2:]])
@@ -243,7 +303,7 @@ def main():
         display=dict(result)
         if isinstance(display.get('source'),dict):display['source']={k:v for k,v in display['source'].items() if k!='files'}
         if a.action=='test':display={k:v for k,v in display.items() if k not in ('checks','commands')}
-        print(json.dumps(display,indent=2));return 1 if result.get('status')=='FAIL' else 2 if result.get('status')=='BLOCKED' else 0
+        print(json.dumps(display,indent=2));return 1 if result.get('status')=='FAIL' else 2 if result.get('status') in ('BLOCKED','ATTENTION') else 0
     except Unavailable as e:print(json.dumps({'status':'NOT AVAILABLE','reason':str(e)}));return 3
     except (ProbeError,OSError,ValueError,subprocess.SubprocessError) as e:print(json.dumps({'status':'BLOCKED','reason':str(e)}));return 2
 if __name__=='__main__':raise SystemExit(main())

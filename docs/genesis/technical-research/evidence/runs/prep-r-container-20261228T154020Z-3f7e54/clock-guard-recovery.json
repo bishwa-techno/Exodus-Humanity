@@ -1,0 +1,39 @@
+{
+  "reason": "Cross-clock creation bound rejected this uniquely labelled stopped test container; labels,name,image,ID and observed creation independently verified for scoped recovery",
+  "pending": {
+    "name": "genesis-science-exodus-644fdcdfbdf1-recover-ca2ce4f5-a4de48c6ad35",
+    "run": "a4de48c6ad35",
+    "labels": {
+      "org.exodus.workspace": "exodus-644fdcdfbdf1",
+      "org.exodus.stage": "PREP",
+      "org.exodus.instance": "recover-ca2ce4f5",
+      "org.exodus.run": "a4de48c6ad35",
+      "org.exodus.source": "2b3b85cdcdb52ad4e2b864e647094cacc3b06fbb31c27f5a3e0559b827e13942"
+    },
+    "image_id": "sha256:9097e4ca8ba6431d880d30c2e8d38d02cc88aa48068b09fcab112d00bd2c163d",
+    "source_id": "2b3b85cdcdb52ad4e2b864e647094cacc3b06fbb31c27f5a3e0559b827e13942",
+    "port": 47849,
+    "created_after": "2026-12-28T15:40:31.818720+00:00",
+    "phase": "INTENDED"
+  },
+  "actual": {
+    "Id": "61ca322208d46a82014a2ed655a8c2e08f030652049d334b8419eeb85b2c3fc9",
+    "Name": "/genesis-science-exodus-644fdcdfbdf1-recover-ca2ce4f5-a4de48c6ad35",
+    "Image": "sha256:9097e4ca8ba6431d880d30c2e8d38d02cc88aa48068b09fcab112d00bd2c163d",
+    "Created": "2026-12-28T15:40:31.648976819Z",
+    "State": {
+      "Status": "created",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "0001-01-01T00:00:00Z",
+      "FinishedAt": "0001-01-01T00:00:00Z"
+    }
+  },
+  "action": "Remove exact stopped container ID only"
+}

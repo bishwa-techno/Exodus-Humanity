@@ -1,0 +1,28 @@
+{
+  "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+  "image_id": "sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053",
+  "tag": "genesis-science-prep:b7714ccd26611a256703",
+  "base": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80",
+  "artifacts": [
+    {
+      "file": "worker",
+      "bytes": 629328,
+      "sha256": "d7c8f765735bb52ba078e8aed4b94e22c47c832214e12144aa16505a0592c1f2"
+    },
+    {
+      "file": "host/HostSmoke.dll",
+      "bytes": 52736,
+      "sha256": "e8c07e40a5286941473df3aba7ce8da6a28891f02120de54c82bf90bf679e5b2"
+    },
+    {
+      "file": "host/HostSmoke.runtimeconfig.json",
+      "bytes": 472,
+      "sha256": "f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863"
+    },
+    {
+      "file": "host/HostSmoke.deps.json",
+      "bytes": 399,
+      "sha256": "7b2b701a91cea7d450b1414117f49eabf3cd1d5406e563b582ec3b4df3d1c663"
+    }
+  ]
+}

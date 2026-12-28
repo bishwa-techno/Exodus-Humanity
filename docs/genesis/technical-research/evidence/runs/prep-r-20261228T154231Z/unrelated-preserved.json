@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "before": {
+    "id": "8c948f3d864be89c4e841f5a2b535b6b892f9263ea8db2ef4ac84d1952f0f8cf",
+    "name": "/arcadedb-sandbox",
+    "image": "sha256:21e3a492cedd0e25f1639c3c6024216074b4de38a2fae5116650622889cd22d8",
+    "state": "exited",
+    "mounts": [
+      "022f2e42a0d1980c10e1112180c34b51db8f401c4bf2b48205e1c67a52d7dae5",
+      "3f7c74820bdcba2118bea840876b007d129a39d91b30e77c54a1fb532d7ae3f9",
+      "8648256231f9af13dc9a0d2d9307504fb3ed561e7542b406f1fa4b66e37cefd7",
+      "arcadedb-data",
+      "e19b3db7583ac729404ce653d4a57bb17123ee35ed1c3a4c1fd31d857a994876"
+    ],
+    "started_at": "2026-12-23T03:42:22.592352913Z",
+    "finished_at": "2026-12-23T04:12:50.626172651Z"
+  },
+  "after": {
+    "id": "8c948f3d864be89c4e841f5a2b535b6b892f9263ea8db2ef4ac84d1952f0f8cf",
+    "name": "/arcadedb-sandbox",
+    "image": "sha256:21e3a492cedd0e25f1639c3c6024216074b4de38a2fae5116650622889cd22d8",
+    "state": "exited",
+    "mounts": [
+      "022f2e42a0d1980c10e1112180c34b51db8f401c4bf2b48205e1c67a52d7dae5",
+      "3f7c74820bdcba2118bea840876b007d129a39d91b30e77c54a1fb532d7ae3f9",
+      "8648256231f9af13dc9a0d2d9307504fb3ed561e7542b406f1fa4b66e37cefd7",
+      "arcadedb-data",
+      "e19b3db7583ac729404ce653d4a57bb17123ee35ed1c3a4c1fd31d857a994876"
+    ],
+    "started_at": "2026-12-23T03:42:22.592352913Z",
+    "finished_at": "2026-12-23T04:12:50.626172651Z"
+  }
+}

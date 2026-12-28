@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "removed_node_id": "59a4cd45bb4bedc3575ab6b7b91b233d49ecea4f7cb98347017e39245e1a5216",
+  "cluster": "genesis-science-644fdcdfbdf1",
+  "mutation": "Exact verified journal-owned node removed; no app deployment/forward was created"
+}

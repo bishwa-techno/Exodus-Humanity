@@ -1,0 +1,60 @@
+{
+  "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+  "file_count": 59,
+  "head": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+  "instances": [
+    {
+      "workspace": "exodus-644fdcdfbdf1",
+      "instance": "user",
+      "components": [
+        {
+          "child": {
+            "pid": 400,
+            "start": "86289",
+            "uid": 1000,
+            "boot": "5b12ea11-48e3-4c68-8781-361b18b1738c",
+            "command": "cd3a61ea0d14585b686ba63bbe6db354d4b7a62ccf6bdf38345655b04a7ba324",
+            "state": "R",
+            "ppid": 399,
+            "group": 400
+          },
+          "supervisor": {
+            "pid": 399,
+            "start": "86285",
+            "uid": 1000,
+            "boot": "5b12ea11-48e3-4c68-8781-361b18b1738c",
+            "command": "f611ba94183da4a70073b850c74186856dca977393ac22b2560f0db89adb3e2e",
+            "state": "R",
+            "ppid": 395,
+            "group": 399
+          },
+          "source_id": "e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b",
+          "alive": true
+        }
+      ]
+    }
+  ],
+  "pending": [],
+  "probes": [
+    {
+      "pid": 399,
+      "start": "86285",
+      "uid": 1000,
+      "boot": "5b12ea11-48e3-4c68-8781-361b18b1738c",
+      "command": "f611ba94183da4a70073b850c74186856dca977393ac22b2560f0db89adb3e2e",
+      "state": "S",
+      "ppid": 394,
+      "group": 399
+    },
+    {
+      "pid": 400,
+      "start": "86289",
+      "uid": 1000,
+      "boot": "5b12ea11-48e3-4c68-8781-361b18b1738c",
+      "command": "cd3a61ea0d14585b686ba63bbe6db354d4b7a62ccf6bdf38345655b04a7ba324",
+      "state": "S",
+      "ppid": 399,
+      "group": 400
+    }
+  ]
+}

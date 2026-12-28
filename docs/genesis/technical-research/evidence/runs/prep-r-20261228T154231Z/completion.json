@@ -1,0 +1,65 @@
+{
+  "stage": "PREP-R",
+  "status": "MANDATORY_COMPLETE_OPTIONAL_K_BLOCKED",
+  "gate_a": "ACCEPTANCE_RECOMMENDED_PENDING_USER_REVIEW",
+  "gate_b": "BLOCKED_TLS_INTERCEPTION",
+  "starting_and_current_head": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+  "branch": "feasibility/science-prep-r",
+  "dirty": true,
+  "final_source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+  "managed_source_files": 59,
+  "image_id": "sha256:08cba244d05ace76fd716e675b3ea5b508fb1f534a683edb6957b8abaf641053",
+  "native": {
+    "run_id": "prep-20261228T161747Z-144f0b",
+    "counts": {
+      "PASS": 79,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "duration_s": 51.84694286000013
+  },
+  "container": {
+    "run_id": "prep-r-container-20261228T161926Z-ea2057",
+    "status": "PASS",
+    "outcomes_by_suite": {
+      "shared-unit-via-wsl": 52,
+      "reference": 22,
+      "integration": 21,
+      "shared-regression-via-wsl": 2,
+      "docker-recovery": 8
+    },
+    "recorded_total": 105,
+    "delegated_native": 54,
+    "docker_direct_checks": 51
+  },
+  "commands": {
+    "status": "PASS",
+    "command_outcomes": 25,
+    "source_id": "b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8",
+    "native_file_count": 59,
+    "native_source_matches_windows": true,
+    "existing_native_user_preserved": true,
+    "owned_test_instances_remaining": 0,
+    "owned_docker_containers_remaining": 0,
+    "kind_nodes_remaining": 0,
+    "unrelated_arcadedb_preserved": true,
+    "scientific_kernel_reference_locks_and_production_src_unchanged": true
+  },
+  "kubernetes": {
+    "kind": "v0.33.0",
+    "kubectl": "v1.36.1",
+    "node": "v1.36.4",
+    "application_runtime": "BLOCKED_NOT_RUN",
+    "reason": "Windows peer certificate issuer Norton Web/Mail Shield Untrusted Root; node/kubeconfig CA match",
+    "node_ready_internally": true,
+    "node_removed": true,
+    "no_security_or_trust_changes": true
+  },
+  "r0_started": false,
+  "commit_merge_push_performed": false
+}

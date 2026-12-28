@@ -23,6 +23,8 @@ Production implementation has not started. Disposable environment and platform p
 
 ## Feasibility handoff
 
+- [PREP-R remediation and review](docs/genesis/development-plan/handoffs/PREP_R_Progress_and_Review_2026-12-28.md): latest native/Docker infrastructure remediation, evidence, environment commands and optional Kubernetes TLS blocker. User acceptance/R0 remain pending.
+
 - [Environment setup](docs/genesis/technical-research/00_Environment_Setup.md)
 - [Platform feasibility report](docs/genesis/technical-research/00_Platform_Feasibility_Report.md)
 - [Test matrix](docs/genesis/technical-research/00_Test_Matrix.md)

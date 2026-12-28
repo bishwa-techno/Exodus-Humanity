@@ -1,4 +1,14 @@
-# Latest resume - PREP review,28 December 2026
+# Latest resume — PREP-R review, 28 December 2026
+
+Continue from [PREP-R progress and review](../handoffs/PREP_R_Progress_and_Review_2026-12-28.md), the remediation report/matrix/Kubernetes ADR and common execution contract. Current branch `feasibility/science-prep-r`, HEAD `6869bf200e81b1904f46de48a50cb0a8d6f00c06` plus uncommitted source/docs/evidence. Final executable-source identity: `b7714ccd26611a256703e1b29251b7cdcf28e9194c0347c5f338c2ba07ec00c8`. Do not reset/clean/commit/merge/push without applicable authorization.
+
+PR-01–05 remediated with synthetic/real isolated regressions; native final 79 PASS and Docker 5 suites PASS / 105 recorded outcomes (54 explicitly delegated native; 51 Docker checks) on the documented final fingerprint. Gate A ACCEPTANCE RECOMMENDED pending user acceptance. Gate B optional Kubernetes BLOCKED: approved kind v0.33.0/Kubernetes v1.36.4 node reached internal Ready, Windows API TLS was reissued by Norton Untrusted Root, no security changes/bypass made, exact owned node removed. No K application/forwarding/parity qualification. Existing WSL user PID400/port5091 and unrelated ArcadeDB resources preserved; use separate `--instance review --port 0`. Re-inspect live state. R0/R1 remain unstarted/unavailable; no automatic transition.
+
+---
+
+## Historical PREP resume
+
+# PREP review, 28 December 2026
 
 Read rootAGENTS/README, [PREP handoff](../handoffs/PREP_Codex_Handoff.md), [dated checkpoint](../handoffs/PREP_Session_Checkpoint_2026-12-28.md), [report](../../technical-research/PREP_Environment_and_Launchers_Report.md), common execution contract and current science architecture/plan.
 

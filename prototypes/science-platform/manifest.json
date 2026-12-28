@@ -18,7 +18,11 @@
     ".toml",
     ".lock",
     ".rs",
-    ".bat"
+    ".bat",
+    ".yaml",
+    ".yml",
+    ".cfg",
+    ".ini"
   ],
   "pins": {
     "rust": "1.91.1",
@@ -47,6 +51,19 @@
       ],
       "recipe": "prototypes/science-platform/container/Dockerfile",
       "base_image": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80"
+    },
+    "kubernetes": {
+      "available": false,
+      "backend": "kind",
+      "qualification": "BLOCKED_TLS_INTERCEPTION",
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "binding": "127.0.0.1",
+      "default_port": 5093,
+      "setup": "Explicit cluster-create only; no doctor/start cluster creation",
+      "pins": "prototypes/science-platform/kubernetes/pins.json",
+      "reason": "Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down"
     }
   },
   "builds": {
@@ -138,14 +155,31 @@
         "science-release",
         "host-release"
       ],
-      "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server"
+      "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server",
+      "handler": "unit",
+      "profiles": [
+        "wsl",
+        "container",
+        "kubernetes"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 0
     },
     "reference": {
       "available": true,
       "builds": [
         "science-release"
       ],
-      "description": "Unchanged independent SciPy/analytical fixture"
+      "description": "Unchanged independent SciPy/analytical fixture",
+      "handler": "reference",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 1
     },
     "integration": {
       "available": true,
@@ -153,7 +187,15 @@
         "science-release",
         "host-release"
       ],
-      "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default"
+      "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default",
+      "handler": "integration",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 2
     },
     "regression": {
       "available": true,
@@ -161,7 +203,15 @@
         "science-release",
         "host-release"
       ],
-      "description": "Existing01B host/job suites; prior tests unchanged"
+      "description": "Existing01B host/job suites; prior tests unchanged",
+      "handler": "regression",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 3
     },
     "contract": {
       "available": false,
@@ -178,6 +228,31 @@
     "agent": {
       "available": false,
       "reason": "R9 not implemented"
+    },
+    "docker-recovery": {
+      "available": true,
+      "handler": "docker-recovery",
+      "profiles": [
+        "container"
+      ],
+      "builds": [],
+      "include_all": true,
+      "required": true,
+      "order": 4,
+      "description": "Injected create/inspect/state/interrupt failures and remote-context guard; real isolated containers"
+    },
+    "kubernetes-runtime": {
+      "available": false,
+      "handler": "kubernetes-runtime",
+      "profiles": [
+        "kubernetes"
+      ],
+      "builds": [],
+      "include_all": true,
+      "required": true,
+      "order": 10,
+      "description": "K01-K10,K12 local legacy fixture qualification, not production science",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
     }
   },
   "visual": {

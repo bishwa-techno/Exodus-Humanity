@@ -4,7 +4,7 @@ from unittest.mock import patch
 from docker_backend import ROOT,LOCAL,docker,engine,request
 from runtime import ProbeError,Unavailable,read_json,write_json
 
-def run_tests(b,suite):
+def _run_legacy(b,suite):
     if suite not in ('all','integration','reference','unit','regression'):raise Unavailable('Suite belongs to a future science stage')
     if suite in ('unit','regression'):
         # Pure launcher units are platform-independent; the qualified toolchain checks run in WSL.
@@ -80,3 +80,39 @@ def run_tests(b,suite):
     write_json(evidence/'summary.json',result);write_json(LOCAL/'latest-test.json',{'run_id':run,'status':result['status']})
     return {k:v for k,v in result.items() if k!='checks'}|{'passed':sum(r['status']=='PASS' for r in rows),'failed':sum(r['status']=='FAIL' for r in rows)}
 PathHere=__import__('pathlib').Path(__file__).resolve().parent
+
+
+def run_tests(b,selection):
+    from suite_registry import select_suites,outcome
+    def legacy(entry):return _run_legacy(b,entry['handler'])
+    def synthetic(entry):
+        mode=entry.get('synthetic_result','pass')
+        if mode=='exception':raise RuntimeError('Synthetic Docker suite exception')
+        status={'pass':'PASS','zero':'BLOCKED','skip':'BLOCKED','blocked':'BLOCKED','fail':'FAIL','unexpected-success':'FAIL'}.get(mode,'BLOCKED')
+        return {'status':status,'executed':0 if mode=='zero' else 1,'scope':'synthetic infrastructure only'}
+    def recovery(entry):
+        from test_docker_recovery import run_recovery
+        return run_recovery(b)
+    handlers={name:legacy for name in ['unit','reference','integration','regression']};handlers.update({'synthetic-probe':synthetic,'docker-recovery':recovery})
+    plan,deferred=select_suites(b.manifest,selection,'container',handlers)
+    records=[];run='prep-r-container-'+time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-'+uuid.uuid4().hex[:6]
+    folder=ROOT/'docs/genesis/technical-research/evidence/runs'/run;folder.mkdir(parents=True)
+    for name,entry,handler in plan:
+        started=time.monotonic()
+        try:
+            result=handler(entry)
+            executed=result.get('passed',result.get('executed',0))
+            if entry['handler'] in ('unit','regression'):
+                # The native bridge requires a successful export; read that exact
+                # exported child run rather than treating a zero exit as assertions.
+                import re
+                ids=re.findall(r'prep-[0-9]{8}T[0-9]{6}Z-[a-z0-9]+',result.get('output',''))
+                if not ids:raise ProbeError('Delegated suite lacks exported run evidence')
+                evidence=ROOT/'docs/genesis/technical-research/evidence/runs'/ids[-1]/'summary.json'
+                native=read_json(evidence);executed=sum(native['counts'].values());result.update(executed=executed,native_run=ids[-1],scope='Explicit native '+entry['handler']+' delegation')
+                if native['status']!='PASS':result['status']=native['status']
+            if not executed:result['status']='BLOCKED';result['reason']='No executed assertions'
+        except Exception as error:result={'status':'FAIL','reason':str(error),'executed':0}
+        record={'suite':name,'handler':entry['handler'],'elapsed_s':time.monotonic()-started,**result};records.append(record);write_json(folder/(name+'-result.json'),record)
+    result={'status':outcome(records),'run_id':run,'profile':'container','selection':selection,'source_id':b.source['id'],'suites':records,'deferred':deferred,'executed_by_suite':{r['suite']:r.get('passed',r.get('executed',0)) for r in records}}
+    write_json(folder/'summary.json',result);return {k:v for k,v in result.items() if k!='suites'}

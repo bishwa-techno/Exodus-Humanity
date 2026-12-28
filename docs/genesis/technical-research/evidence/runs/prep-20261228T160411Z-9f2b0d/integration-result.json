@@ -1,0 +1,581 @@
+{
+  "suite": "integration",
+  "handler": "integration",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "test_controller.IntegrationTests.test_dead_service_record_can_stop_and_restart_safely",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7434297350000634,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "crash",
+            "components": [
+              {
+                "id": "synthetic-registration",
+                "pid": 5514,
+                "supervisor_pid": 5513,
+                "child_start": "484500",
+                "port": 46369,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "1cb151f7b8fc16228a209fc885c04937cc391627223882ebe875554332125de7"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "crash",
+            "survivors": []
+          },
+          {
+            "action": "start",
+            "instance": "crash",
+            "components": [
+              {
+                "id": "synthetic-registration",
+                "pid": 5524,
+                "supervisor_pid": 5523,
+                "child_start": "484534",
+                "port": 39477,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "c76b2616f3f3c15b1c2f2c0424431847d20993ddc9c011d60e663e4cbe3518b9"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "crash",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_failed_start_rolls_back_only_new_service",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.23802996900030848,
+        "lifecycle_events": [
+          {
+            "action": "startup-rollback",
+            "instance": "failed",
+            "new_supervisor_survives": false
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_failure_rollback_preserves_other_instance",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 1.036186090999763,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "kept",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5564,
+                "supervisor_pid": 5563,
+                "child_start": "484610",
+                "port": 48473,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "3b176d48397685c80af484a1165a70ba40b101691f8cc8aa2c94a55b73f3c963"
+              }
+            ]
+          },
+          {
+            "action": "startup-rollback",
+            "instance": "fail",
+            "new_supervisor_survives": false
+          },
+          {
+            "action": "stop",
+            "instance": "kept",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_forged_child_parent_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.8515093169999091,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5621,
+                "supervisor_pid": 5620,
+                "child_start": "484715",
+                "port": 49941,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "f535b14d9cc5311ca12a11a35ba37e34fb10a73cb394ecd886c95594ab965cfc"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_isolated_integration_keeps_user_instance",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 1.512634798000363,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "kept",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5670,
+                "supervisor_pid": 5669,
+                "child_start": "484801",
+                "port": 49881,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "05bd358e2e8ff4158b3b8437d5c2ac6a8666cda303590523d5f84879d2dc6250"
+              }
+            ]
+          },
+          {
+            "action": "start",
+            "instance": "isolated",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5715,
+                "supervisor_pid": 5714,
+                "child_start": "484865",
+                "port": 39471,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "a1a0d1735db4dec8c66ff9e14a6f246a82f0f54f70e7fa3b2c2bba816fb8d9d4"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "isolated",
+            "survivors": []
+          },
+          {
+            "action": "stop",
+            "instance": "kept",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_occupied_port_preserves_foreign_listener",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.24010379599985754,
+        "lifecycle_events": [
+          {
+            "action": "startup-rollback",
+            "instance": "user",
+            "new_supervisor_survives": false
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_output_logs_bounded_and_locatable",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7563847470000837,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5786,
+                "supervisor_pid": 5785,
+                "child_start": "484975",
+                "port": 47477,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "b207308796cf2b79d40fab4a72854bca749d9b7b7068cb7bf2ba5c8544a868c0"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_profiles_fail_explicitly",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7561279229994398,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5835,
+                "supervisor_pid": 5834,
+                "child_start": "485050",
+                "port": 54833,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "84ea51165ba368eb7f70b7132da19510d551d0a188d5fe1f68f4eb983d1a991f"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_readiness_timeout_rolls_back",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7012742469996738,
+        "lifecycle_events": [
+          {
+            "action": "startup-rollback",
+            "instance": "timeout",
+            "new_supervisor_survives": false
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_real_health_calculation_identity_and_clean_stop",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.9122981340005936,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5903,
+                "supervisor_pid": 5902,
+                "child_start": "485197",
+                "port": 59077,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "a763049bc17b1e8bbb8c7effc03acb5ffc33e0cdd5ee194a535234eb5d481538"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_repeat_start_reuses_pid_and_build",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.8178720670002804,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 5955,
+                "supervisor_pid": 5954,
+                "child_start": "485292",
+                "port": 40329,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "6b43f5a5281ca70cb86e2bf3000fb97a825deba4f8f25eaea06b026385cb75a6"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_repeat_stop_idempotent",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7683410729996467,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 6005,
+                "supervisor_pid": 6004,
+                "child_start": "485371",
+                "port": 60305,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "dc43d8189ebee8f8f110fea307439e069fce0e63c32215c4ebdfa6f1106f891b"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_source_mismatch_not_silent_reuse",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.850843320000422,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 6053,
+                "supervisor_pid": 6052,
+                "child_start": "485447",
+                "port": 35249,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "3b18530cd577b15f312a48e54f067f5004a20df5801e9ffdffa59b277296e42a"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_stale_start_identity_no_kill",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.7388062680001894,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 6103,
+                "supervisor_pid": 6102,
+                "child_start": "485530",
+                "port": 35361,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "169360ef95d9e7ce38b4e90a4e6f8c02018cdca448c6c8795777039973f2d4f2"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_stop_cleans_active_legacy_worker_subtree",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 1.2208528900000601,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "user",
+            "components": [
+              {
+                "id": "legacy-orbit-host",
+                "pid": 6152,
+                "supervisor_pid": 6151,
+                "child_start": "485616",
+                "port": 58867,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "4a626ba3cc5b7e87236f503fe0baed03163a258f23b147edc6b788d5d312e5d1"
+              }
+            ]
+          },
+          {
+            "action": "active-worker-stop",
+            "worker_pids": [
+              6178,
+              6179
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "user",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_controller.IntegrationTests.test_synthetic_capability_and_ui_route_registration",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.5456469329992615,
+        "lifecycle_events": [
+          {
+            "action": "start",
+            "instance": "synthetic",
+            "components": [
+              {
+                "id": "synthetic-registration",
+                "pid": 6193,
+                "supervisor_pid": 6192,
+                "child_start": "485720",
+                "port": 44673,
+                "source_id": "9ea44862111ad55750e81c133ba0b20a701946e7dae5f3407973c270365b8ad7",
+                "config_id": "6921597dd2c50c71a04ea23904ff257ba465d4d6ff0eba4434245f07f9794040"
+              }
+            ]
+          },
+          {
+            "action": "stop",
+            "instance": "synthetic",
+            "survivors": []
+          }
+        ]
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_capture_failure_after_creation_rolls_back",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.22987350599942147,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_interrupt_before_authorization_rolls_back",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.1876439389998268,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_pending_operation_visible_to_new_controller",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 2.088286438999603,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_ready_state_write_failure_rolls_back",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.3628953729994464,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_second_component_failure_cleans_first",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.5987567090005541,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_start_stop_does_not_abandon_popen_handles",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.39231056299922784,
+        "lifecycle_events": []
+      },
+      "required": true
+    },
+    {
+      "id": "test_remediation.LifecycleTests.test_supervisor_death_refuses_unproven_cleanup",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.33848163099992234,
+        "lifecycle_events": []
+      },
+      "required": true
+    }
+  ],
+  "elapsed_s": 16.891353845000594
+}

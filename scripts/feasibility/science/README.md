@@ -1,4 +1,46 @@
-# Science feasibility launcher runbook - PREP
+# Science feasibility launcher runbook - PREP / PREP-R
+
+## PREP-R review update — 28 December 2026
+
+Read the [remediation report](../../../docs/genesis/technical-research/PREP_R_Remediation_Report.md), [matrix](../../../docs/genesis/technical-research/PREP_R_Test_Matrix.md) and [current progress handoff](../../../docs/genesis/development-plan/handoffs/PREP_R_Progress_and_Review_2026-12-28.md) for current results. Historical PREP counts/source paths below are retained as context; the current native pointer is `.local/science/bridge.json`, with prepared checkout `/home/genesis/projects/Exodus-Humanity-science-6869bf200e81` at this checkpoint.
+
+Suites now declare trusted handler, build prerequisites, applicable profiles, required/all policy and order. `all` is derived from that registration; zero checks, unknown handlers, required skips/blocks, missing evidence and failures cannot pass. Native `all` includes the new synthetic infrastructure regressions alongside earlier toolchain/reference/lifecycle/legacy checks. Docker `all` includes explicit shared native unit/regression delegation and its isolated reference/integration/recovery suites. Never interpret delegated checks or static Kubernetes checks as live tests in that runtime.
+
+Current-invocation native results must export successfully with the same source ID and declared suite/log files. An unavailable selection cannot export an earlier successful run as its own result. Test success plus export failure is a non-success qualification, retaining the original Linux evidence location. Ordinary doctor validates versions, venv dependencies/source and actual prepared image/runtime policy without setup or hidden downloads. Windows status distinguishes an older running source.
+
+An existing `user` WSL instance on 5091 was present before PREP-R and preserved. For review, use a separate name/free port rather than replacing it:
+
+```powershell
+.\scripts\feasibility\science\science-wsl.bat run --instance review --port 0
+.\scripts\feasibility\science\science-wsl.bat status --instance review
+.\scripts\feasibility\science\science-wsl.bat stop --instance review
+.\scripts\feasibility\science\science-docker.bat run --instance review --port 0
+.\scripts\feasibility\science\science-docker.bat status --instance review
+.\scripts\feasibility\science\science-docker.bat stop --instance review
+```
+
+Source sync reconciles a complete raw-byte managed inventory, including deletions/renames and YAML/config inputs, with conflicts refused and a lock shared by application/build/test/start. Unexpected native edits, partial transfers or pending source transactions block execution. Backups/audit remain under native `.local/science/sync-transactions`. Explicit rollback, only after reviewing the journal and while its before/after bytes still match:
+
+```bash
+cd /home/genesis/projects/Exodus-Humanity-science-6869bf200e81
+python3 scripts/feasibility/science/snapshot_recover.py --root "$PWD"
+```
+
+No reset/clean or arbitrary deletion. Pending lifecycle operations are reported ATTENTION; `stop` reconciles proven-owned resources and otherwise returns a blocker with records retained. Missing supervisor descendant proof is not STOPPED. Native detached startup uses a short reaped launcher and an authorized supervisor; Docker journals intended identity before create. Older live user services remain untouched unless explicitly selected for stop/rebuild.
+
+### Optional Kubernetes is blocked
+
+`science-kubernetes.bat` is a thin shortcut to the same command family, but its application/setup profile is unavailable: Windows kubectl received a Norton-generated untrusted certificate for the local API. The approved single kind node was Ready internally, then was removed. No antivirus/trust/TLS-bypass change. See the [ADR](../../../docs/genesis/technical-research/PREP_R_Kubernetes_Feasibility_and_ADR.md) for pinned tools, measurements and exact unblock criteria.
+
+```powershell
+.\scripts\feasibility\science\science-kubernetes.bat doctor
+# BLOCKED/exit 2, read-only; no cluster auto-created.
+.\scripts\feasibility\science\science-kubernetes.bat status --instance demo
+.\scripts\feasibility\science\science-kubernetes.bat cluster-delete
+# Explicit repeated owned-cluster teardown is safe.
+```
+
+`cluster-create` is separate from application start/stop and currently fails closed pending reviewed resumed qualification. Node/config/template/adapter static presence is not deployment or scientific parity proof. Pure unit delegation can run without a cluster; blocked Kubernetes `all` cannot fall back to it and report qualification. WSL and Docker remain the usable profiles. The R1 science visual remains unavailable; existing browser rendering is independent.
 
 28 December 2026. This is the one continuing lifecycle entry point for the staged Science Simulator experiments. It currently exposes only the existing 01B legacy host and fixed-central-mass Rust worker. The Scientific Calculation/Simulation Services, R0 contracts and R1 Test Bench are not implemented.
 

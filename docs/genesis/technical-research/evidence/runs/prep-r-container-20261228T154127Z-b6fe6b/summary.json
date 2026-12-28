@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "run_id": "prep-r-container-20261228T154127Z-b6fe6b",
+  "profile": "container",
+  "selection": "docker-recovery",
+  "source_id": "345dd4fc64c0fcef842f76026c3ce9d3517549d7abe659623a4ff02e44c3abab",
+  "suites": [
+    {
+      "suite": "docker-recovery",
+      "handler": "docker-recovery",
+      "elapsed_s": 15.75,
+      "status": "PASS",
+      "executed": 5,
+      "checks": [
+        {
+          "name": "create-return",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "inspect",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "state-write",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "interrupt",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "remote-context-refused-before-engine",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    }
+  ],
+  "executed_by_suite": {
+    "docker-recovery": 5
+  }
+}

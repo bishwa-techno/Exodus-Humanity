@@ -1,0 +1,44 @@
+{
+  "scope": "Read-only node-local kubectl using its original verified cluster CA; Windows API/forwarding remains TLS-blocked; no application deployment",
+  "nodes": [
+    {
+      "name": "genesis-science-644fdcdfbdf1-control-plane",
+      "version": "v1.36.4",
+      "allocatable": {
+        "cpu": "6",
+        "ephemeral-storage": "1055762868Ki",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "6068968Ki",
+        "pods": "110"
+      },
+      "ready": true
+    }
+  ],
+  "node_runtime_policy": {
+    "NanoCpus": 2000000000,
+    "Memory": 3221225472,
+    "MemorySwap": 3221225472,
+    "Privileged": true,
+    "PortBindings": {
+      "6443/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "60152"
+        }
+      ]
+    }
+  },
+  "image_size_bytes": 384772218,
+  "node_stats": {
+    "BlockIO": "259MB / 684MB",
+    "CPUPerc": "15.23%",
+    "Container": "59a4cd45bb4bedc3575ab6b7b91b233d49ecea4f7cb98347017e39245e1a5216",
+    "ID": "59a4cd45bb4b",
+    "MemPerc": "20.54%",
+    "MemUsage": "630.8MiB / 3GiB",
+    "Name": "genesis-science-644fdcdfbdf1-control-plane",
+    "NetIO": "13.6kB / 18.8kB",
+    "PIDs": "246"
+  }
+}

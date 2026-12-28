@@ -1,0 +1,30 @@
+{
+  "reviewed_commit": "6869bf200e81b1904f46de48a50cb0a8d6f00c06",
+  "status": "REPRODUCED",
+  "reproductions": [
+    {
+      "id": "PR-01",
+      "historical_status": "PASS",
+      "historical_counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "defect_reproduced": true
+    },
+    {
+      "id": "PR-02",
+      "deleted_file_still_present": true,
+      "defect_reproduced": true
+    },
+    {
+      "id": "PR-03",
+      "mock_creation_calls": 1,
+      "cleanup_requests": 0,
+      "reported_status": "STOPPED",
+      "defect_reproduced": true,
+      "scope": "Deterministic mock only; no process was created"
+    }
+  ]
+}
