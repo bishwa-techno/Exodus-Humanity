@@ -41,3 +41,5 @@ Production implementation has not started. Disposable environment and platform p
 - [12 December client compatibility milestone and remaining platform studies](docs/genesis/technical-research/01D_Platform_Checkpoint_2026-12-12.md): initial client smoke complete; Linux/server and deeper qualification remain.
 
 - [27December Linux server feasibility](docs/genesis/technical-research/01B_Linux_Server_Feasibility_Report.md) and [next-session handoff](docs/genesis/development-plan/handoffs/01B_Codex_Handoff.md): boundedWSL proof complete; deployment/production qualification remains open.
+
+- [PREP science launcher foundation](docs/genesis/technical-research/PREP_Environment_and_Launchers_Report.md), [runbook](scripts/feasibility/science/README.md) and [handoff](docs/genesis/development-plan/handoffs/PREP_Codex_Handoff.md): native and optional local Docker PREP execution complete for review; see [Docker qualification](docs/genesis/technical-research/PREP_Docker_Profile_Report.md). R0 not started.

@@ -8,6 +8,8 @@ Run from root: `python scripts/feasibility/run.py --suite science`, then `--suit
 
 Use PowerShell. These are illustrative rendering POCs; the science/host fixtures above are headless. Start from the repository root:
 
+The science fixture now has separate environment shortcuts: `scripts\feasibility\science\science-wsl.bat run` and `scripts\feasibility\science\science-docker.bat run`. Replace `run` with `doctor`, `status`, `test --suite all`, `logs` or `stop` as needed. Double-click either shortcut to launch its default environment and retain the endpoint on screen. These share the existing lifecycle controller; they do not start a visual scene. See the [science launcher runbook](../../scripts/feasibility/science/README.md). For a visual scene now, use `scripts\feasibility\browser-visual.bat` below; it is independent of the science APIs.
+
 ```powershell
 cd D:\Exodus\Exodus-Humanity
 ```

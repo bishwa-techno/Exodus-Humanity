@@ -1,0 +1,37 @@
+{
+  "user": "10001:10001",
+  "host_config": {
+    "ReadonlyRootfs": true,
+    "Memory": 536870912,
+    "MemorySwap": 536870912,
+    "NanoCpus": 2000000000,
+    "PidsLimit": 64,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "Tmpfs": {
+      "/tmp": "rw,nosuid,noexec,size=64m"
+    },
+    "LogConfig": {
+      "Type": "local",
+      "Config": {
+        "max-file": "3",
+        "max-size": "512k"
+      }
+    },
+    "PortBindings": {
+      "5091/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "7969"
+        }
+      ]
+    },
+    "Init": true
+  },
+  "mounts": [],
+  "image": "sha256:db3bf72e3979944a7af857fa2f37db90812da0b14f090e0016d616e2c904fcd5"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "pid": 433,
+  "observation": "Native command without workspace override sees the same Windows-started instance",
+  "command": "python3 scripts/feasibility/science/controller.py status --instance prep-final-1b204b4e"
+}

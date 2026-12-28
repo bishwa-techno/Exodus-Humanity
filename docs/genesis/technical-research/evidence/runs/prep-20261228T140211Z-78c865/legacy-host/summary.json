@@ -1,0 +1,343 @@
+{
+  "suite": "host",
+  "counts": {
+    "PASS": 29,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "checks": [
+    {
+      "id": "S5-original-health",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-valid",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-malformed",
+      "status": "PASS",
+      "expected": 400,
+      "observed": {
+        "http": 400
+      }
+    },
+    {
+      "id": "S5-original-invalid",
+      "status": "PASS",
+      "expected": 400,
+      "observed": {
+        "http": 400
+      }
+    },
+    {
+      "id": "S5-original-oversized",
+      "status": "PASS",
+      "expected": 413,
+      "observed": {
+        "http": 413
+      }
+    },
+    {
+      "id": "S5-original-timeout",
+      "status": "PASS",
+      "expected": 504,
+      "observed": {
+        "http": 504
+      }
+    },
+    {
+      "id": "S5-original-after-timeout-health",
+      "status": "PASS",
+      "expected": 200,
+      "observed": {
+        "http": 200
+      }
+    },
+    {
+      "id": "S5-original-disconnect-cleanup",
+      "status": "PASS",
+      "expected": "0 owned workers",
+      "observed": {
+        "active": 0,
+        "maximum": 1,
+        "started": 3,
+        "cleanupFailures": 0
+      }
+    },
+    {
+      "id": "S5-exact-byte-limit",
+      "status": "PASS",
+      "expected": "200; rejected requests launch0",
+      "observed": {
+        "http": 200,
+        "workers_started": 1
+      }
+    },
+    {
+      "id": "S5-chunked-at-limit",
+      "status": "PASS",
+      "expected": "200; rejected requests launch0",
+      "observed": {
+        "http": 200,
+        "workers_started": 1
+      }
+    },
+    {
+      "id": "S5-chunked-over",
+      "status": "PASS",
+      "expected": "413; rejected requests launch0",
+      "observed": {
+        "http": 413,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-multibyte-over",
+      "status": "PASS",
+      "expected": "413; rejected requests launch0",
+      "observed": {
+        "http": 413,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-multibyte-under",
+      "status": "PASS",
+      "expected": "400; rejected requests launch0",
+      "observed": {
+        "http": 400,
+        "workers_started": 0
+      }
+    },
+    {
+      "id": "S5-fixture-stdout",
+      "status": "PASS",
+      "expected": "502 OutputQuota",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "OutputQuota"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-stdout",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-stderr",
+      "status": "PASS",
+      "expected": "502 OutputQuota",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "OutputQuota"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-stderr",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-crash",
+      "status": "PASS",
+      "expected": "502 WorkerExit",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "WorkerExit"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-crash",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-malformed",
+      "status": "PASS",
+      "expected": "502 InvalidResult",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "InvalidResult"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-malformed",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-nonfinite",
+      "status": "PASS",
+      "expected": "502 InvalidResult",
+      "observed": {
+        "http": 502,
+        "result": {
+          "error": "InvalidResult"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-nonfinite",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-fixture-slowstdin",
+      "status": "PASS",
+      "expected": "504 TimedOut",
+      "observed": {
+        "http": 504,
+        "result": {
+          "error": "TimedOut"
+        }
+      }
+    },
+    {
+      "id": "S5-recovery-slowstdin",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    },
+    {
+      "id": "S5-tree-timeout",
+      "status": "PASS",
+      "expected": "leader/child/grandchild observed; no survivors incl zombies",
+      "observed": {
+        "observed": [
+          {
+            "pid": 10790,
+            "state": "S",
+            "ppid": 10708,
+            "group": 10790,
+            "session": 10790,
+            "cpu_s": 0.0,
+            "start": "96485",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 10791,
+            "state": "S",
+            "ppid": 10790,
+            "group": 10790,
+            "session": 10790,
+            "cpu_s": 0.02,
+            "start": "96485",
+            "rss_bytes": 12976128
+          },
+          {
+            "pid": 10792,
+            "state": "S",
+            "ppid": 10791,
+            "group": 10790,
+            "session": 10790,
+            "cpu_s": 0.02,
+            "start": "96488",
+            "rss_bytes": 12976128
+          },
+          {
+            "pid": 10793,
+            "state": "S",
+            "ppid": 10792,
+            "group": 10790,
+            "session": 10790,
+            "cpu_s": 0.02,
+            "start": "96491",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S5-tree-disconnect",
+      "status": "PASS",
+      "expected": "leader/child/grandchild observed; no survivors incl zombies",
+      "observed": {
+        "observed": [
+          {
+            "pid": 10934,
+            "state": "S",
+            "ppid": 10708,
+            "group": 10934,
+            "session": 10934,
+            "cpu_s": 0.0,
+            "start": "96686",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 10935,
+            "state": "S",
+            "ppid": 10934,
+            "group": 10934,
+            "session": 10934,
+            "cpu_s": 0.02,
+            "start": "96686",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 10936,
+            "state": "S",
+            "ppid": 10935,
+            "group": 10934,
+            "session": 10934,
+            "cpu_s": 0.03,
+            "start": "96690",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 10937,
+            "state": "S",
+            "ppid": 10936,
+            "group": 10934,
+            "session": 10934,
+            "cpu_s": 0.05,
+            "start": "96694",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S5-request-deadline",
+      "status": "PASS",
+      "expected": "HTTP408",
+      "observed": "HTTP/1.1 408 Request Timeout"
+    },
+    {
+      "id": "S5-final-cleanup",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "active": 0,
+        "maximum": 1,
+        "started": 19,
+        "cleanupFailures": 0
+      }
+    }
+  ],
+  "duration_s": 10.145150641999976
+}

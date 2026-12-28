@@ -1,0 +1,249 @@
+"""Single manifest-driven Linux lifecycle controller for staged science feasibility."""
+import argparse,datetime,json,os,platform,selectors,signal,subprocess,sys,time,urllib.error,urllib.request,uuid
+from pathlib import Path
+from runtime import *
+ROOT=Path(__file__).resolve().parents[3]
+DEFAULT_MANIFEST='prototypes/science-platform/manifest.json'
+
+class Controller:
+    def __init__(self,root=ROOT,manifest=None,workspace=None):
+        if sys.platform!='linux':raise ProbeError('Use the thin Windows launcher or run within WSL')
+        self.root=Path(root).resolve()
+        if str(self.root).startswith('/mnt/'):raise ProbeError('Native controller requires Linux-filesystem checkout')
+        self.manifest_path=(self.root/(manifest or DEFAULT_MANIFEST)).resolve();self.manifest=load_manifest(self.manifest_path,self.root)
+        config=self.root/'.local/science/applied-source.json'
+        workspace=workspace or (read_json(config).get('workspace') if config.exists() else None) or 'exodus-humanity'
+        self.events=[];self.workspace=safe_name(workspace);self.state=Path.home()/'.local/state/genesis-science'/self.workspace
+        self.local=self.root/'.local/science';self.source=source_identity(self.root,self.manifest)
+        self.values={'root':str(self.root),'python':sys.executable,'cargo':str(Path.home()/'.cargo/bin/cargo'),'dotnet':str(Path.home()/'.local/dotnet/dotnet'),'worker':str(self.root/'.local/target-science/release/genesis-science-smoke'),'host_dll':str(self.root/'prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll')}
+        self.environment={'PATH':str(Path.home()/'.cargo/bin')+':'+str(Path.home()/'.local/dotnet')+':/usr/bin:/bin','HOME':str(Path.home()),'LANG':'C.UTF-8','DOTNET_ROOT':str(Path.home()/'.local/dotnet'),'DOTNET_CLI_TELEMETRY_OPTOUT':'1','DOTNET_SKIP_FIRST_TIME_EXPERIENCE':'1','DOTNET_NOLOGO':'1','RUSTUP_TOOLCHAIN':'1.91.1','CARGO_TARGET_DIR':str(self.root/'.local/target-science'),'PYTHONDONTWRITEBYTECODE':'1'}
+    def expand(self,value,extra=None):
+        try:return value.format_map(self.values|dict(extra or {}))
+        except KeyError as e:raise ProbeError('Unknown manifest variable '+str(e))
+    def profile(self,name):
+        if name not in self.manifest['profiles']:raise ProbeError('Unknown profile: '+name)
+        profile=self.manifest['profiles'][name]
+        if not profile.get('available'):raise Unavailable(profile.get('reason','Profile unavailable'))
+        if profile.get('backend','native')!='native':raise Unavailable('Profile uses the registered Docker backend; invoke the common CLI with --profile container. No native fallback.')
+        return profile
+    def location(self,instance):return self.state/'instances'/safe_name(instance)
+    def http(self,port,path,body=None):
+        req=urllib.request.Request(f'http://127.0.0.1:{port}'+path,data=body,headers={'Content-Type':'application/json'})
+        try:
+            with urllib.request.urlopen(req,timeout=.7) as r:return r.status,json.loads(r.read(65537))
+        except urllib.error.HTTPError as e:return e.code,{}
+    def inspect(self,record,health=True):
+        if not same_process(record['supervisor']) or not same_process(record['child']):return 'STALE_IDENTITY'
+        child_now=identity(record['child']['pid'])
+        if child_now is None or child_now['state']=='Z':return 'STALE_IDENTITY'
+        if child_now['ppid']!=record['supervisor']['pid']:return 'PARENT_MISMATCH'
+        if not owns_listener(record['child']['pid'],record['port']):return 'LISTENER_MISMATCH'
+        if not health:return 'RUNNING'
+        try:
+            code,data=self.http(record['port'],record['identity_path'])
+            if code!=200 or data!={'instance':record['run_id'],'source':record['source_id'],'config':record['config_id'],'component':record['id'],**({'stage':'PREP','maturity':'legacy-fixture'} if record['id']=='legacy-orbit-host' else {})}:return 'IDENTITY_MISMATCH'
+            code,data=self.http(record['port'],record['health_path'])
+            return 'RUNNING' if code==200 and data.get('status')=='ok' else 'UNHEALTHY'
+        except (OSError,ValueError):return 'UNHEALTHY'
+    def status(self,instance='user'):
+        path=self.location(instance)/'state.json'
+        if not path.exists():return {'status':'STOPPED','instance':instance,'components':[],'stage':self.manifest['stage']}
+        state=read_json(path);components=[]
+        for record in state['components']:
+            status=self.inspect(record)
+            if status=='RUNNING' and record['source_id']!=self.source['id']:status='OUTDATED_SOURCE'
+            components.append({'id':record['id'],'status':status,'port':record['port'],'endpoint':f"http://127.0.0.1:{record['port']}",'pid':record['child']['pid'],'maturity':record['maturity'],'log_directory':record['directory'],'source_id':record['source_id'],'build_id':record['build_id']})
+        return {'status':'RUNNING' if components and all(c['status']=='RUNNING' for c in components) else 'ATTENTION','instance':instance,'components':components,'stage':self.manifest['stage'],'manifest':str(self.manifest_path.relative_to(self.root))}
+    def execute(self,args,cwd,output,timeout=180):
+        output.parent.mkdir(parents=True,exist_ok=True);begin=time.monotonic();p=subprocess.Popen(args,cwd=cwd,env=self.environment,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
+        read=selectors.DefaultSelector();read.register(p.stdout,selectors.EVENT_READ);data=bytearray();failure=None
+        try:
+            while read.get_map():
+                if time.monotonic()-begin>timeout:raise ProbeError('Command deadline exceeded')
+                for key,_ in read.select(.1):
+                    chunk=os.read(key.fileobj.fileno(),8192)
+                    if chunk:
+                        data.extend(chunk)
+                        if len(data)>1048576:raise ProbeError('Command log quota exceeded')
+                    else:read.unregister(key.fileobj)
+            p.wait(timeout=2)
+        except BaseException as e:
+            failure=e
+            if p.poll() is None:os.killpg(p.pid,signal.SIGTERM)
+            try:p.wait(timeout=5)
+            except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.wait(timeout=2)
+        finally:read.close();p.stdout.close()
+        text=clean_text(data.decode(errors='replace'),self.root);output.write_text(text)
+        record={'command':[clean_text(a,self.root) for a in args],'cwd':clean_text(cwd,self.root),'exit_code':p.returncode,'elapsed_s':time.monotonic()-begin,'output':output.name}
+        if failure:raise failure
+        return record
+    def builds(self,ids,rebuild=False):
+        receipts=self.local/'builds.json';old=read_json(receipts) if receipts.exists() else {};done=[]
+        for name in dict.fromkeys(ids):
+            task=self.manifest['builds'][name];inputs={str(p.relative_to(self.root)):digest(p.read_bytes()) for pattern in task['inputs'] for p in self.root.glob(pattern) if p.is_file()};signature=fingerprint({'task':task,'inputs':inputs,'pins':self.manifest['pins']});outputs=[Path(self.expand(x)) for x in task['outputs']]
+            cached=old.get(name,{})
+            if not rebuild and cached.get('input')==signature and all(p.exists() and cached.get('outputs',{}).get(str(p))==digest(p.read_bytes()) for p in outputs):done.append({'task':name,'status':'CACHED'});continue
+            for tool,version in [('rust',self.manifest['pins']['rust']),('dotnet',self.manifest['pins']['dotnet'])]:
+                if not Path(self.values['cargo' if tool=='rust' else 'dotnet']).exists():raise ProbeError('Missing pinned '+tool+'; run documented setup, launcher does not install')
+            installed=subprocess.check_output([str(Path.home()/'.cargo/bin/rustup'),'toolchain','list'],text=True,env=self.environment)
+            if not any(line.startswith(self.manifest['pins']['rust']+'-') for line in installed.splitlines()):raise ProbeError('Pinned Rust not installed; no automatic rustup install')
+            if subprocess.check_output([self.values['dotnet'],'--version'],cwd=self.root/'prototypes/platform-feasibility/host',text=True,env=self.environment).strip()!=self.manifest['pins']['dotnet']:raise ProbeError('SDK pin mismatch')
+            rec=self.execute([self.expand(x) for x in task['command']],self.root/task['cwd'],self.local/'build-logs'/(name+'-'+uuid.uuid4().hex[:8]+'.log'))
+            if rec['exit_code']!=0:raise ProbeError('Build failed: '+name+'; see '+str(self.local/'build-logs'))
+            if not all(p.exists() for p in outputs):raise ProbeError('Build did not produce declared outputs')
+            old[name]={'input':signature,'outputs':{str(p):digest(p.read_bytes()) for p in outputs},'command':rec};write_json(receipts,old);done.append({'task':name,'status':'BUILT'})
+        return done
+    def start(self,instance='user',profile='wsl',port=None,rebuild=False):
+        profile_data=self.profile(profile);directory=self.location(instance)
+        with instance_lock(directory):
+            state_path=directory/'state.json'
+            if state_path.exists():
+                state=read_json(state_path);current=self.status(instance)
+                if current['status']=='RUNNING' and state['profile']==profile and state['manifest_id']==fingerprint(self.manifest) and (port in (None,0) or state['components'][0]['port']==port) and not rebuild:return current|{'reused':True}
+                if any(same_process(c['supervisor']) or same_process(c['child']) for c in state['components']):
+                    if not rebuild:raise ProbeError('Existing instance needs attention or a rebuild. Inspect status; stop it or use --rebuild for owned components.')
+                    self._stop(directory,state)
+                else:
+                    # Only archive our metadata; never signal a reused/foreign PID.
+                    state_path.rename(directory/('stale-'+uuid.uuid4().hex+'.json'))
+            components=ordered_components(self.manifest,profile_data['default_components']);builds=self.builds([name for c in components for name in c.get('builds',[])],rebuild)
+            records=[];run_id=uuid.uuid4().hex;state={'profile':profile,'manifest_id':fingerprint(self.manifest),'source':self.source,'run_id':run_id,'components':records}
+            try:
+                for number,c in enumerate(components):
+                    chosen=free_port(port if port is not None and number==0 else c.get('default_port',0));config=fingerprint({'component':c,'profile':profile,'port':chosen,'instance':instance});extra={'port':str(chosen),'run_id':run_id,'source_id':self.source['id'],'config_id':config}
+                    command=[self.expand(x,extra) for x in c['command']];environment=self.environment|{k:self.expand(v,extra) for k,v in c.get('environment',{}).items()};component_dir=directory/run_id/c['id'];component_dir.mkdir(parents=True,mode=0o700)
+                    spec={'command':command,'cwd':str(self.root/c['cwd']),'environment':environment,'log_bytes':self.manifest['limits']['log_bytes']};write_json(component_dir/'spec.json',spec)
+                    supervisor_command=[sys.executable,str(Path(__file__).with_name('supervise.py')),str(component_dir/'spec.json')]
+                    deadline=time.monotonic()+self.manifest['limits']['readiness_s']
+                    supervisor=subprocess.Popen(supervisor_command,cwd=self.root,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True,env=self.environment)
+                    owned_supervisor=capture_identity(supervisor.pid,supervisor_command);record=None
+                    while time.monotonic()<deadline:
+                        if supervisor.poll() is not None:raise ProbeError('Startup failed for '+c['id'])
+                        if (component_dir/'process.json').exists():
+                            process=read_json(component_dir/'process.json');record={'id':c['id'],'maturity':c['maturity'],'supervisor':process['supervisor'],'child':process['child'],'port':chosen,'run_id':run_id,'source_id':self.source['id'],'config_id':config,'health_path':c['health'],'identity_path':c['identity'],'directory':str(component_dir),'build_id':fingerprint({b:read_json(self.local/'builds.json')[b]['outputs'] for b in c.get('builds',[])})}
+                            if self.inspect(record)=='RUNNING':break
+                        time.sleep(.05)
+                    else:raise ProbeError('Readiness deadline for '+c['id'])
+                    records.append(record);write_json(state_path,state)
+            except BaseException:
+                if 'owned_supervisor' in locals() and same_process(owned_supervisor) and not any(r['supervisor']['pid']==owned_supervisor['pid'] for r in records):
+                    signal_owned(owned_supervisor,signal.SIGTERM)
+                    end=time.monotonic()+8
+                    while same_process(owned_supervisor) and time.monotonic()<end:time.sleep(.05)
+                    result=component_dir/'exit.json'
+                    if same_process(owned_supervisor) or not result.exists() or read_json(result)['owned_survivors']:raise ProbeError('Startup rollback could not prove cleanup; process journal retained at '+str(component_dir))
+                if records:self._stop(directory,state)
+                self.events.append({'action':'startup-rollback','instance':instance,'new_supervisor_survives':same_process(owned_supervisor) if 'owned_supervisor' in locals() else False})
+                raise
+            self.events.append({'action':'start','instance':instance,'components':[{'id':r['id'],'pid':r['child']['pid'],'supervisor_pid':r['supervisor']['pid'],'child_start':r['child']['start'],'port':r['port'],'source_id':r['source_id'],'config_id':r['config_id']} for r in records]})
+            return self.status(instance)|{'reused':False,'builds':builds,'stop_command':'scripts\\feasibility\\science\\science-stop.bat --instance '+instance,'linux_stop_command':'python3 scripts/feasibility/science/controller.py stop --instance '+instance}
+    def _stop(self,directory,state):
+        for record in reversed(state['components']):
+            if not same_process(record['supervisor']):
+                if same_process(record['child']):raise ProbeError('Supervisor identity stale but child alive; inspect before cleanup')
+                for key in ['supervisor','child']:
+                    now=identity(record[key]['pid'])
+                    if now and any(now[field]!=record[key][field] for field in (['pid','start','uid','boot']+(['command'] if now['state']!='Z' else []))):raise ProbeError('Recorded PID was reused/changed; refusing signal')
+                continue
+            child_now=identity(record['child']['pid'])
+            if child_now and any(child_now[field]!=record['child'][field] for field in (['pid','start','uid','boot']+(['command'] if child_now['state']!='Z' else []))):raise ProbeError('Child identity mismatch; refusing stop')
+            if same_process(record['child']) and identity(record['child']['pid'])['ppid']!=record['supervisor']['pid']:raise ProbeError('Child is not owned by recorded supervisor; refusing stop')
+            args=Path('/proc')/str(record['supervisor']['pid'])/'cmdline'
+            argv=[x.decode() for x in args.read_bytes().split(b'\0') if x]
+            if len(argv)!=3 or Path(argv[1]).name!='supervise.py' or Path(argv[2]).resolve()!=Path(record['directory']).resolve()/'spec.json' or not Path(record['directory']).resolve().is_relative_to(directory.resolve()):raise ProbeError('Supervisor command/namespace mismatch; refusing stop')
+            signal_owned(record['supervisor'],signal.SIGTERM);end=time.monotonic()+self.manifest['limits']['stop_s']
+            while same_process(record['supervisor']) and time.monotonic()<end:time.sleep(.05)
+            if same_process(record['supervisor']) or same_process(record['child']):raise ProbeError('Owned cleanup deadline; records retained')
+            result=Path(record['directory'])/'exit.json'
+            if not result.exists() or read_json(result)['owned_survivors']:raise ProbeError('Supervisor cleanup result unavailable or survivors recorded')
+        self.events.append({'action':'stop','instance':directory.name,'survivors':[r['id'] for r in state['components'] if same_process(r['child']) or same_process(r['supervisor'])]})
+        write_json(directory/('stopped-'+state['run_id']+'.json'),state);(directory/'state.json').unlink(missing_ok=True)
+    def stop(self,instance='user',profile='wsl'):
+        self.profile(profile)
+        directory=self.location(instance)
+        with instance_lock(directory):
+            path=directory/'state.json'
+            if not path.exists():return {'status':'STOPPED','instance':instance,'already_stopped':True}
+            self._stop(directory,read_json(path));return {'status':'STOPPED','instance':instance,'already_stopped':False}
+    def visual(self,instance='user',profile='wsl',source='fixture'):
+        visual=self.manifest['visual']
+        if not visual.get('available'):raise Unavailable(visual['reason'])
+        if source!=visual.get('source'):raise Unavailable('This registered visual supports only '+visual.get('source','fixture'))
+        result=self.start(instance,profile);component=next(c for c in result['components'] if c['id']==visual['component']);return result|{'url':component['endpoint']+visual['route'],'source':source,'description':visual.get('description','')}
+    def logs(self,instance='user',component=None):
+        directory=self.location(instance);path=directory/'state.json'
+        if not path.exists():return {'status':'STOPPED','log_root':str(directory)}
+        state=read_json(path);result=[]
+        for c in state['components']:
+            if component and component!=c['id']:continue
+            log=Path(c['directory'])/'service.log';result.append({'component':c['id'],'path':str(log),'tail':clean_text(log.read_bytes()[-8192:].decode(errors='replace'),self.root) if log.exists() else ''})
+        return {'status':'OK','logs':result}
+    def doctor(self,profile='wsl'):
+        rows={};commands={'rust':[str(Path.home()/'.cargo/bin/rustc'),'+1.91.1','--version'],'dotnet':[self.values['dotnet'],'--version'],'python':[sys.executable,'--version'],'node':['node','--version'],'container':['docker','version','--format','{{json .Server}}']}
+        for name,cmd in commands.items():
+            if name=='rust':
+                try:installed=subprocess.check_output([str(Path.home()/'.cargo/bin/rustup'),'toolchain','list'],env=self.environment,text=True,timeout=3)
+                except (OSError,subprocess.SubprocessError):installed=''
+                if not any(line.startswith('1.91.1-') for line in installed.splitlines()):rows[name]={'status':'UNAVAILABLE','reason':'Pinned toolchain absent; doctor will not install it'};continue
+            try:p=subprocess.run(cmd,cwd=self.root/'prototypes/platform-feasibility/host',env=self.environment,capture_output=True,text=True,timeout=5);rows[name]={'exit':p.returncode,'output':clean_text((p.stdout+p.stderr)[:1500],self.root)}
+            except (OSError,subprocess.TimeoutExpired) as e:rows[name]={'status':'UNAVAILABLE','reason':type(e).__name__}
+        ports=[]
+        for component in self.manifest['components']:
+            port=component.get('default_port',0)
+            if port==0:ports.append({'component':component['id'],'port':'auto','status':'allocated at start'});continue
+            try:free_port(port);available=True
+            except ProbeError:available=False
+            ports.append({'component':component['id'],'default_port':port,'available_now':available,'note':'read-only observation; startup rechecks ownership/collision'})
+        release=platform.freedesktop_os_release();environment={'os':release.get('PRETTY_NAME'),'version':release.get('VERSION_ID'),'kernel':platform.release(),'architecture':platform.machine(),'logical_cpus':os.cpu_count(),'memory_total_kib':int(next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemTotal:'))),'filesystem':'Linux native checkout'}
+        return {'status':'READY' if profile=='wsl' and rows['rust'].get('exit')==rows['dotnet'].get('exit')==0 else 'BLOCKED','stage':'PREP','tools':rows,'environment':environment,'paths':self.values,'ports':ports,'source':self.source,'profiles':self.manifest['profiles'],'components':self.manifest['components'],'suites':self.manifest['suites'],'visual':self.manifest['visual'],'checkout':str(self.root),'science_python_ready':(self.root/'prototypes/platform-feasibility/science/.venv/bin/python').exists(),'mutation':'none'}
+
+def fresh_controller(c):
+    """Clean build without deleting any checkout/output or changing the user's Git branch."""
+    manifest_relative=str(c.manifest_path.relative_to(c.root))
+    if manifest_relative not in c.source['files']:raise ProbeError('Clean rebuild requires a reviewed manifest in the source snapshot')
+    target=Path.home()/'projects'/('Exodus-Humanity-science-clean-'+c.source['commit'][:12]+'-'+uuid.uuid4().hex[:8])
+    subprocess.run(['git','clone','--no-hardlinks','--no-checkout',str(c.root),str(target)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    subprocess.run(['git','checkout','--detach',c.source['commit']],cwd=target,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+    for name,expected in c.source['files'].items():
+        data=(c.root/name).read_bytes()
+        if digest(data)!=expected:raise ProbeError('Source changed while preparing clean rebuild')
+        path=target/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(data)
+    venv=target/'prototypes/platform-feasibility/science/.venv';venv.symlink_to((c.root/'prototypes/platform-feasibility/science/.venv').resolve(),target_is_directory=True)
+    write_json(target/'.local/science/applied-source.json',{'workspace':c.workspace,'commit':c.source['commit'],'files':c.source['files']})
+    result=Controller(target,manifest_relative,c.workspace)
+    if result.source['id']!=c.source['id']:raise ProbeError('Clean source snapshot identity differs')
+    return result
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['doctor','start','status','stop','test','visual','run','logs']);p.add_argument('--profile',default='wsl');p.add_argument('--instance',default='user');p.add_argument('--workspace');p.add_argument('--manifest');p.add_argument('--port',type=int);p.add_argument('--rebuild',action='store_true');p.add_argument('--clean-rebuild',action='store_true');p.add_argument('--suite',default='all');p.add_argument('--source',default='fixture');p.add_argument('--component');a=p.parse_args()
+    try:
+        if a.profile=='container':
+            config=read_json(ROOT/'.local/science/windows-bridge.json')
+            python=config['python'].replace('\\','/');executable='/mnt/'+python[0].lower()+python[2:]
+            return subprocess.call([executable,config['bridge'],a.action,*sys.argv[2:]])
+        c=Controller(manifest=a.manifest,workspace=a.workspace)
+        if a.clean_rebuild:
+            if a.action not in ('start','run'):raise ProbeError('--clean-rebuild applies only to start/run')
+            c.profile(a.profile)
+            prepared=fresh_controller(c)
+            c.stop(a.instance,a.profile);c=prepared;a.rebuild=True
+        if a.action=='doctor':result=c.doctor(a.profile)|{'current_instance':c.status(a.instance)}
+        elif a.action=='status':c.profile(a.profile);result=c.status(a.instance)
+        elif a.action=='stop':result=c.stop(a.instance,a.profile)
+        elif a.action=='start':result=c.start(a.instance,a.profile,a.port,a.rebuild)
+        elif a.action=='visual':result=c.visual(a.instance,a.profile,a.source)
+        elif a.action=='logs':c.profile(a.profile);result=c.logs(a.instance,a.component)
+        elif a.action=='run':
+            result=c.start(a.instance,a.profile,a.port,a.rebuild)
+            if c.manifest['visual'].get('available'):result=c.visual(a.instance,a.profile,a.source)
+            else:result|={'mode':'HEADLESS','visual':'NOT AVAILABLE until R1','message':'Current implemented legacy service set started; no bench yet.'}
+        else:
+            from suites import run_suites
+            result=run_suites(c,a.suite,a.profile)
+        display=dict(result)
+        if isinstance(display.get('source'),dict):display['source']={k:v for k,v in display['source'].items() if k!='files'}
+        if a.action=='test':display={k:v for k,v in display.items() if k not in ('checks','commands')}
+        print(json.dumps(display,indent=2));return 1 if result.get('status')=='FAIL' else 2 if result.get('status')=='BLOCKED' else 0
+    except Unavailable as e:print(json.dumps({'status':'NOT AVAILABLE','reason':str(e)}));return 3
+    except (ProbeError,OSError,ValueError,subprocess.SubprocessError) as e:print(json.dumps({'status':'BLOCKED','reason':str(e)}));return 2
+if __name__=='__main__':raise SystemExit(main())

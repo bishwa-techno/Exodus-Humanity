@@ -1,0 +1,97 @@
+[
+  {
+    "name": "health-and-identity",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "idempotent-start",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "resource-config",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "nonroot-readonly-no-host-mounts",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "least-privilege",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "loopback-publication",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "effective-cgroup-and-uid",
+    "status": "PASS",
+    "detail": "536870912\n200000 100000\n64\n10001"
+  },
+  {
+    "name": "readonly-enforcement-tmp-writable",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "unchanged-independent-reference",
+    "status": "PASS",
+    "detail": "{\"status\": \"PASS\", \"adapter\": \"transport only; original reference thresholds unchanged\"}\n"
+  },
+  {
+    "name": "legacy-calculation",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "invalid",
+    "status": "PASS",
+    "detail": 400
+  },
+  {
+    "name": "oversized",
+    "status": "PASS",
+    "detail": 413
+  },
+  {
+    "name": "timeout",
+    "status": "PASS",
+    "detail": 504
+  },
+  {
+    "name": "timeout-recovery",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "occupied-port-preserved",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "isolated-second-instance",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "changed-identity-refuses-operation",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "owned-stop-removes-namespace",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "repeated-stop",
+    "status": "PASS",
+    "detail": null
+  }
+]

@@ -17,3 +17,5 @@ The continuation prompt does not approve a new implementation phase. Keep future
 - [Loaded context, actual paths and preparation handoff](../handoffs/Science_Simulator_Context_and_Preparation.md).
 
 Use the existing GenesisScienceSimulatorPrompts/science location. Invoke a single stage with the common contract; the entire collection is reference material, not one execution request.
+
+- [PREP execution report](../../technical-research/PREP_Environment_and_Launchers_Report.md) and [handoff](../handoffs/PREP_Codex_Handoff.md): mandatory native checks pass; acceptance/R0 invocation pending.

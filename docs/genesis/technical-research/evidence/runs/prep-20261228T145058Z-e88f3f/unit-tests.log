@@ -1,0 +1,23 @@
+test_boot_identity_guard (test_controller.UnitTests.test_boot_identity_guard) ... ok
+test_bounded_log_rotation (test_controller.UnitTests.test_bounded_log_rotation) ... ok
+test_command_identity_guard (test_controller.UnitTests.test_command_identity_guard) ... ok
+test_command_shell_string_rejected (test_controller.UnitTests.test_command_shell_string_rejected) ... ok
+test_dependency_cycle_rejected (test_controller.UnitTests.test_dependency_cycle_rejected) ... ok
+test_doctor_has_no_runtime_or_source_mutation (test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation) ... ok
+test_duplicate_component_rejected (test_controller.UnitTests.test_duplicate_component_rejected) ... ok
+test_fingerprint_order_independent (test_controller.UnitTests.test_fingerprint_order_independent) ... ok
+test_foreign_manifest_rejected (test_controller.UnitTests.test_foreign_manifest_rejected) ... ok
+test_inheritance_registers_synthetic_without_wrappers (test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers) ... ok
+test_invalid_ports_rejected_without_binding (test_controller.UnitTests.test_invalid_ports_rejected_without_binding) ... ok
+test_missing_build_rejected (test_controller.UnitTests.test_missing_build_rejected) ... ok
+test_missing_dependency_rejected (test_controller.UnitTests.test_missing_dependency_rejected) ... ok
+test_names_reject_path_escape (test_controller.UnitTests.test_names_reject_path_escape) ... ok
+test_pid_reuse_guard_no_signal (test_controller.UnitTests.test_pid_reuse_guard_no_signal) ... ok
+test_transient_empty_exec_command_is_not_frozen (test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen) ... ok
+test_unavailable_profile_no_fallback (test_controller.UnitTests.test_unavailable_profile_no_fallback) ... ok
+test_unsupported_visual_never_starts (test_controller.UnitTests.test_unsupported_visual_never_starts) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.409s
+
+OK

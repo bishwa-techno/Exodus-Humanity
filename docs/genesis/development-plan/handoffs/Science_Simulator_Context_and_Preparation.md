@@ -1,5 +1,7 @@
 # Genesis Science Simulator - context and preparation handoff
 
+**28 December execution update:** PREP has now run; read [PREP handoff](PREP_Codex_Handoff.md) and its report for current state. This document remains the27December context-loading record. PREP user acceptance and R0 execution remain separate.
+
 Prepared 27 December 2026 (Asia/Calcutta). Source checkpoint: `main`, HEAD `495672c44c6c02ab638d54b38e8352a01919ab5b`, initially clean. The user requested reading/preparing the supplied prompt collection and README and loading their context for subsequent development. This handoff records that preparation; it does not claim execution or acceptance of PREP or any scientific stage.
 
 ## Read first and actual repository paths

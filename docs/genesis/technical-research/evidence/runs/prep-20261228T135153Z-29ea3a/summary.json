@@ -1,0 +1,318 @@
+{
+  "status": "PASS",
+  "run_id": "prep-20261228T135153Z-29ea3a",
+  "selection": "unit",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 20,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "7e008a45097585f45bb36407522cf21d5895cdd5b874cd0db38fb75e0955876b",
+    "commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "files": {
+      "prototypes/platform-feasibility/host/HostSmoke.csproj": "66c22b16a1b26d824fc2177bf8fb698ceba809727ee4fc2c5600f6ee4656cbb1",
+      "prototypes/platform-feasibility/host/JobQueue.cs": "591bd1d2f583b0522f912f2f270d7ed13706cd9af040af66d97b77eacce596d9",
+      "prototypes/platform-feasibility/host/Program.cs": "11a01fb831226d0c349760c25bb3904b7190b1dd3ffb14975e497f817633c414",
+      "prototypes/platform-feasibility/host/WorkerRunner.cs": "80d3c7f05bb27b1f93a569822fb46896e7b6513479b5f4bf747ef3e538e1e183",
+      "prototypes/platform-feasibility/host/fixture_worker.py": "701d8d5b726a5ae7e32acadbd34ec0a87e9b51e234f6dc09e89eb050e65dc122",
+      "prototypes/platform-feasibility/host/global.json": "e0c0882461e712f6c2c66241bf2f175c60832e3ff077dc26091ff8c661d4193e",
+      "prototypes/platform-feasibility/host/packages.lock.json": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75",
+      "prototypes/platform-feasibility/host/test_host.py": "157b7dbb951e2d791118b1f5662a2294dd1ccfc78966548de6b676c7a6daff7e",
+      "prototypes/platform-feasibility/science/Cargo.lock": "ec0756dfb68ec4e857cbd9ff56ad0c3d65b798380842290013eeb5c2fe099a03",
+      "prototypes/platform-feasibility/science/Cargo.toml": "57f49a8a9d9b5d2046c165e081a2927d0904e09c2120d79bb07caf70309490b9",
+      "prototypes/platform-feasibility/science/reference.py": "31dc47764e92364632565e45adb9af2b6574d7507e9dadc15d2c2d9cd8455a97",
+      "prototypes/platform-feasibility/science/src/main.rs": "8f5ec2dde20cdd49a61a8f981fc5a07cc8f79a2ed38a29c4c873f465d9346219",
+      "prototypes/platform-feasibility/science/test_reference.py": "19d72e6bbf299a016c6c5cd47c7b2dba38bca706c0238cce2e4d89c5426aec25",
+      "prototypes/science-platform/fixtures/registration.json": "09e31a0467ce712fd1faeaa39b561832a89811bd2c6a4f56eb5dfb6874345128",
+      "prototypes/science-platform/fixtures/synthetic_server.py": "53bdd844627b8f3708c3c90b818473a1ed4e448db50c2050239202fc6c80adef",
+      "prototypes/science-platform/manifest.json": "ba9ca106e75e3181d3cfd00c0399161da774ccb88d0974afd02d9ec581ee1813",
+      "scripts/feasibility/linux_server.py": "cffc8c473882aec875df8dc995fa9b6dafec7b7c02a4526a49fb2dc7b5b7514b",
+      "scripts/feasibility/science/bridge.py": "3464f8dc636b6929d84972adc5da39812a4263174a589979c58481a538ce712c",
+      "scripts/feasibility/science/controller.py": "0b3819655fa44cdb11c22844064e37272aaa90a3340dbbba81f3d75419e323df",
+      "scripts/feasibility/science/runtime.py": "cd934a4b247426f5795da385c69ee1cc8952f64980712c780b270dc1e4114773",
+      "scripts/feasibility/science/science-doctor.bat": "a6d273e2d3a4ae4b4daf7fe5d6aed31392229ce51a353d3446f0cd6dd1733d47",
+      "scripts/feasibility/science/science-logs.bat": "a7c133a0382d3e358dc643f502f02feb5ee97ea4c0c0b07b5826091143e9c53f",
+      "scripts/feasibility/science/science-run.bat": "36eb5988ee8d5de442219c7cdecfb0a5ea0a82bd012536eaa76214f89e482ca0",
+      "scripts/feasibility/science/science-start.bat": "9faf914c879a0ef620693eca18845f7115845e5dc811b0af32db970c1eb3f6fe",
+      "scripts/feasibility/science/science-status.bat": "96abcfad34dbae3cd41e4e1b2f62fb6cf17d97b2ce91e7ed5a2d0c64269b4959",
+      "scripts/feasibility/science/science-stop.bat": "1ce9c1f0debc821a7bc7ae4c7f76edece89ace597653e2193bf61bfa5190deeb",
+      "scripts/feasibility/science/science-test.bat": "ac3f008f636baa1366ced1dd5b3ce0d464e93ca086fd39174e7a24894a6b8301",
+      "scripts/feasibility/science/science-visual.bat": "87e01e2246a0cab710a39a73033d85c85b35fd24c5a0a0161a41c4c8e41b4c02",
+      "scripts/feasibility/science/suites.py": "51d121b3ba5289770d777e2b1d882a194c394312681f84289045b926c6370577",
+      "scripts/feasibility/science/supervise.py": "35a5a925b481924e4a4a28aaae7dddbc04aaab867dad67bf9ab677a4e5d28dfe",
+      "scripts/feasibility/science/sync_native.py": "fafdd5346bcfadf14182bbc0bf3b3751459d992fdf2f120194f657926a7ad09c",
+      "scripts/feasibility/science/test_controller.py": "3a1906e70478349287578d78d392c5a8a55e27c40713cab4db156b29de548700"
+    },
+    "dirty": true
+  },
+  "duration_s": 11.205943631000025,
+  "checks": [
+    {
+      "id": "test_controller.UnitTests.test_boot_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0007017660000201431
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_bounded_log_rotation",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.003163784999969721
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_identity_guard",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006000439999525042
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_command_shell_string_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0006671630000028017
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_dependency_cycle_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0005208189999734714
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_duplicate_component_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0004803629999514669
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_fingerprint_order_independent",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0005507700000180193
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_foreign_manifest_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0007732020000048578
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.001332595000008041
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_build_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0004741220000141766
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_missing_dependency_rejected",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.00042424800000162577
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_names_reject_path_escape",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0003720739999835132
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_pid_reuse_guard_no_signal",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.0013402809999547571
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_unavailable_profile_no_fallback",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.024297740000008616
+      }
+    },
+    {
+      "id": "test_controller.UnitTests.test_unsupported_visual_never_starts",
+      "status": "PASS",
+      "expected": "assertions and cleanup pass",
+      "observed": {
+        "elapsed_s": 0.02104446900000312
+      }
+    },
+    {
+      "id": "unit-rust-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 0.10975037700001167,
+        "output": "unit-rust-fmt.log"
+      }
+    },
+    {
+      "id": "unit-rust-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 5.883148887000004,
+        "output": "unit-rust-clippy.log"
+      }
+    },
+    {
+      "id": "unit-rust-tests",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "test",
+          "--offline",
+          "--locked"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/science",
+        "exit_code": 0,
+        "elapsed_s": 2.952127590000032,
+        "output": "unit-rust-tests.log"
+      }
+    },
+    {
+      "id": "unit-host-terminal-state",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.local/dotnet/dotnet",
+          "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+          "--state-self-test"
+        ],
+        "cwd": "<repo>/prototypes/platform-feasibility/host",
+        "exit_code": 0,
+        "elapsed_s": 0.1495750130000033,
+        "output": "unit-host-terminal-state.log"
+      }
+    },
+    {
+      "id": "unit-no-service-instance-created",
+      "status": "PASS",
+      "expected": "no user or test service started by unit invocation",
+      "observed": {
+        "instances_with_state": 0
+      }
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.10975037700001167,
+      "output": "unit-rust-fmt.log"
+    },
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 5.883148887000004,
+      "output": "unit-rust-clippy.log"
+    },
+    {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 2.952127590000032,
+      "output": "unit-rust-tests.log"
+    },
+    {
+      "command": [
+        "<user>/.local/dotnet/dotnet",
+        "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+        "--state-self-test"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/host",
+      "exit_code": 0,
+      "elapsed_s": 0.1495750130000033,
+      "output": "unit-host-terminal-state.log"
+    }
+  ],
+  "unavailable": {
+    "contract": "R0 scientific contracts not implemented",
+    "visual": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately",
+    "scenario": "R5 not implemented",
+    "agent": "R9 not implemented"
+  },
+  "container": "BLOCKED optional runtime unavailable; no parity claim",
+  "results": "<repo>/.local/science/evidence/prep-20261228T135153Z-29ea3a"
+}

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python",
+    "scripts/feasibility/browser_visual.py",
+    "--build-only"
+  ],
+  "scope": "Existing isolated legacy renderer/WASM build only; no browser launch, TypeScript/Playwright, nativeGPU observation or package restore",
+  "exit_code": 0,
+  "status": "PASS",
+  "elapsed_s": 4.032000000006519,
+  "output": "\n[1/3] Building current Rust/WASM scene using cached tools...\n\n> \"<user>\\.cargo\\bin\\wasm-pack.EXE\" build --mode no-install --target web --release --no-opt --out-dir ../web/src/wasm -- --locked\n\n[2/3] Building the current interactive web POC...\n\n> \"C:\\Program Files\\nodejs\\node.EXE\" <repo>\\.local\\browser-visual\\node_modules\\vite\\bin\\vite.js build --config <repo>\\.local\\browser-visual\\vite.config.mjs\nvite v8.4.0 building client environment for production...\ntransforming...\n\u00e2\u0153\u201c 20 modules transformed.\nrendering chunks...\ncomputing gzip size...\n.local/browser-visual/dist/index.html                                     0.36 kB \u00e2\u201d\u201a gzip:  0.26 kB\n.local/browser-visual/dist/assets/genesis_render_core_bg-Df9zltGt.wasm  297.19 kB \u00e2\u201d\u201a gzip: 98.04 kB\n.local/browser-visual/dist/assets/index-D7KriChW.css                      0.73 kB \u00e2\u201d\u201a gzip:  0.42 kB\n.local/browser-visual/dist/assets/genesis_render_core-ZY0pWwWH.js        30.33 kB \u00e2\u201d\u201a gzip:  9.73 kB\n.local/browser-visual/dist/assets/index-CPLIEb3C.js                     239.78 kB \u00e2\u201d\u201a gzip: 76.54 kB\n\n\u00e2\u0153\u201c built in 295ms\n[INFO]: Checking for the Wasm target...\n[INFO]: Compiling to Wasm...\n    Finished `release` profile [optimized] target(s) in 0.37s\n[INFO]: Installing wasm-bindgen...\n[WARN  wasm_pack::install] could not download pre-built `wasm-bindgen`: wasm-bindgen v0.2.127 is not installed!. Falling back to `cargo install`.\n[INFO]: Optional fields missing from Cargo.toml: 'description', 'repository', and 'license'. These are not necessary, but recommended\n[INFO]: :-) Done in 1.37s\n[INFO]: :-) Your wasm pkg is ready to publish at <repo>\\prototypes\\rendering\\web\\src\\wasm.\n"
+}

@@ -1,0 +1,8 @@
+{
+  "pid": 11666,
+  "original_start": "105669",
+  "reason": "Transient empty cmdline captured during exec; recover by full reviewed launch identity",
+  "actual_command_matches_reviewed_spec": true,
+  "local_identity_matches_launch": true,
+  "survives_after_graceful_stop": false
+}

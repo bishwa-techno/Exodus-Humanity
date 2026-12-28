@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "scope": "Thin shortcut launch/status/stop and profile guard; no new full-suite claim",
+  "checks": [
+    {
+      "launcher": "science-wsl.bat",
+      "action": "doctor",
+      "exit": 0,
+      "output": "LE_INSTANCE\": \"{run_id}\",\n        \"GENESIS_LIFECYCLE_SOURCE\": \"{source_id}\",\n        \"GENESIS_LIFECYCLE_CONFIG\": \"{config_id}\"\n      },\n      \"default_port\": 5091,\n      \"health\": \"/health\",\n      \"identity\": \"/identity\",\n      \"capabilities\": [\n        \"legacy-health\",\n        \"legacy-fixed-central-mass-orbit\"\n      ],\n      \"routes\": [\n        \"GET /health\",\n        \"GET /identity\",\n        \"POST /run\",\n        \"POST /jobs\",\n        \"GET /jobs/{id}\",\n        \"POST /jobs/{id}/cancel\"\n      ]\n    }\n  ],\n  \"suites\": {\n    \"unit\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server\"\n    },\n    \"reference\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\"\n      ],\n      \"description\": \"Unchanged independent SciPy/analytical fixture\"\n    },\n    \"integration\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default\"\n    },\n    \"regression\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Existing01B host/job suites; prior tests unchanged\"\n    },\n    \"contract\": {\n      \"available\": false,\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    \"visual\": {\n      \"available\": false,\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    \"scenario\": {\n      \"available\": false,\n      \"reason\": \"R5 not implemented\"\n    },\n    \"agent\": {\n      \"available\": false,\n      \"reason\": \"R9 not implemented\"\n    }\n  },\n  \"visual\": {\n    \"available\": false,\n    \"sources\": [\n      \"fixture\",\n      \"live\",\n      \"reference\"\n    ],\n    \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"\n  },\n  \"checkout\": \"/home/genesis/projects/Exodus-Humanity-science-2bc861d55890\",\n  \"science_python_ready\": true,\n  \"mutation\": \"none\",\n  \"current_instance\": {\n    \"status\": \"STOPPED\",\n    \"instance\": \"user\",\n    \"components\": [],\n    \"stage\": \"PREP\"\n  },\n  \"windows_node\": {\n    \"exit\": 0,\n    \"version\": \"v24.11.1\",\n    \"scope\": \"existing Windows visual tool; no Linux Node installed\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-wsl.bat",
+      "action": "run",
+      "exit": 0,
+      "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"shortcut-review\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 36201,\n      \"endpoint\": \"http://127.0.0.1:36201\",\n      \"pid\": 430,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/shortcut-review/cf82d5e381bc4426a3fe043fbde3b1c9/legacy-orbit-host\",\n      \"source_id\": \"e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b\",\n      \"build_id\": \"e319cd3ebb3a345ec8b87a647a076e716079a82985559d24762779d77f7092fb\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": false,\n  \"builds\": [\n    {\n      \"task\": \"science-release\",\n      \"status\": \"CACHED\"\n    },\n    {\n      \"task\": \"host-release\",\n      \"status\": \"CACHED\"\n    }\n  ],\n  \"stop_command\": \"scripts\\\\feasibility\\\\science\\\\science-stop.bat --instance shortcut-review\",\n  \"linux_stop_command\": \"python3 scripts/feasibility/science/controller.py stop --instance shortcut-review\",\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\",\n  \"message\": \"Current implemented legacy service set started; no bench yet.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-wsl.bat",
+      "action": "status",
+      "exit": 0,
+      "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"shortcut-review\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 36201,\n      \"endpoint\": \"http://127.0.0.1:36201\",\n      \"pid\": 430,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/shortcut-review/cf82d5e381bc4426a3fe043fbde3b1c9/legacy-orbit-host\",\n      \"source_id\": \"e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b\",\n      \"build_id\": \"e319cd3ebb3a345ec8b87a647a076e716079a82985559d24762779d77f7092fb\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-wsl.bat",
+      "action": "stop",
+      "exit": 0,
+      "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"shortcut-review\",\n  \"already_stopped\": false\n}\n"
+    },
+    {
+      "launcher": "science-wsl.bat",
+      "action": "reject-profile-override",
+      "exit": 2
+    },
+    {
+      "launcher": "science-docker.bat",
+      "action": "doctor",
+      "exit": 0,
+      "output": "{\n  \"status\": \"READY\",\n  \"engine\": {\n    \"ServerVersion\": \"29.7.2\",\n    \"OSType\": \"linux\",\n    \"Architecture\": \"x86_64\",\n    \"NCPU\": 6,\n    \"MemTotal\": 6214623232,\n    \"CgroupVersion\": \"2\"\n  },\n  \"profile\": {\n    \"available\": true,\n    \"backend\": \"docker-desktop\",\n    \"qualification\": \"Local PREP legacy fixture only; no production or representative-science approval\",\n    \"binding\": \"127.0.0.1\",\n    \"internal_binding\": \"0.0.0.0 within Docker only\",\n    \"default_port\": 5092,\n    \"container_port\": 5091,\n    \"default_components\": [\n      \"legacy-orbit-host\"\n    ],\n    \"recipe\": \"prototypes/science-platform/container/Dockerfile\",\n    \"base_image\": \"mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80\"\n  },\n  \"image_prepared\": true,\n  \"mutation\": \"none\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-docker.bat",
+      "action": "run",
+      "exit": 0,
+      "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"shortcut-review\",\n  \"profile\": \"container\",\n  \"port\": 50162,\n  \"endpoint\": \"http://127.0.0.1:50162\",\n  \"stop_command\": \"science-stop.bat --profile container --instance shortcut-review\",\n  \"container_id\": \"6232048f0e5c81ffe965a362fe29eaa4c1f0b6f95936ceac3d18b74df5285143\",\n  \"source_id\": \"e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b\",\n  \"source_matches\": true,\n  \"identity_verified\": true,\n  \"state\": \"running\",\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-docker.bat",
+      "action": "status",
+      "exit": 0,
+      "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"shortcut-review\",\n  \"profile\": \"container\",\n  \"port\": 50162,\n  \"endpoint\": \"http://127.0.0.1:50162\",\n  \"stop_command\": \"science-stop.bat --profile container --instance shortcut-review\",\n  \"container_id\": \"6232048f0e5c81ffe965a362fe29eaa4c1f0b6f95936ceac3d18b74df5285143\",\n  \"source_id\": \"e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b\",\n  \"source_matches\": true,\n  \"identity_verified\": true,\n  \"state\": \"running\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "launcher": "science-docker.bat",
+      "action": "stop",
+      "exit": 0,
+      "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"shortcut-review\",\n  \"removed_owned_container\": \"6232048f0e5c81ffe965a362fe29eaa4c1f0b6f95936ceac3d18b74df5285143\",\n  \"exit_code\": 0\n}\n"
+    },
+    {
+      "launcher": "science-docker.bat",
+      "action": "reject-profile-override",
+      "exit": 2
+    }
+  ]
+}

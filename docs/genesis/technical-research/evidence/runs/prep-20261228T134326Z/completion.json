@@ -1,0 +1,31 @@
+{
+  "stage": "PREP",
+  "disposition": "Mandatory native execution complete; pending user/architecture review;R0 not started",
+  "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+  "branch": "feasibility/science-prep",
+  "dirty": true,
+  "final_suite": "prep-20261228T140935Z-4c8006",
+  "counts": {
+    "PASS": 43,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+  "windows_command_outcomes": 22,
+  "two_instance_stress_cycles": 5,
+  "source_windows_linux_clean_rebuild_match": true,
+  "docs_links": "PASS",
+  "out_of_scope_sources_unchanged": true,
+  "cleanup": {
+    "active_science_state_records": 0,
+    "live_probe_survivors": [],
+    "observed_probe_zombies": [],
+    "scope": "Read-only scan in dedicated ExodusFeasibility; no global kill or distro shutdown"
+  },
+  "container": "BLOCKED optional;runtime unavailable/recipe unbuilt",
+  "scientific_visual": "NOT AVAILABLE untilR1;no GPU observation",
+  "legacy_renderer_build": "PASS using cached isolated tools;not full TypeScript/Playwright regression",
+  "failure_retained": "prep-20261228T140351Z-668a50;owned recovery proof saved",
+  "commit_push_merge": "not performed"
+}

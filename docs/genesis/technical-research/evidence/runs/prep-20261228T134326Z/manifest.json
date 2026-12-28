@@ -1,0 +1,51 @@
+{
+  "run_id": "prep-20261228T134326Z",
+  "date": "2026-12-28 Asia/Calcutta",
+  "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+  "branch": "feasibility/science-prep",
+  "initial_state": "clean main2bc861d, isolated branch created for user-invoked PREP",
+  "handoffs_read_chronologically": [
+    "00_Codex_Handoff.md",
+    "00_Session_Checkpoint.md",
+    "01A_Codex_Handoff.md",
+    "01A_Session_Checkpoint_2026-12-05.md",
+    "01D_Codex_Handoff.md",
+    "01D_Session_Checkpoint_2026-12-12.md",
+    "01B_Codex_Handoff.md",
+    "01B_Session_Checkpoint_2026-12-27.md",
+    "Science_Simulator_Context_and_Preparation.md"
+  ],
+  "handoff_hashes": {
+    "00_Codex_Handoff.md": "dd6fda1e6b609d431f54883ab67ec66f3138f808681685a2640eca198d08ba3e",
+    "00_Session_Checkpoint.md": "c6924290bc6e959166725b276555f030aecaae575dc3e5277951bf4589165497",
+    "01A_Codex_Handoff.md": "23f03a36c4a9f203ab3a0018567a53c6e6063e3a2451a926b3e35a35ef5a3b7a",
+    "01A_Session_Checkpoint_2026-12-05.md": "2f04d4271a57e01e98ea554a90f87cfc8ba3210f0956762ecdcac9e31a82a673",
+    "01D_Codex_Handoff.md": "b523643bdcbe76be6d03e72e4ee476eab5f67118360e44337a82d7bddae5ad8d",
+    "01D_Session_Checkpoint_2026-12-12.md": "ec6c6d0c13207b3ae845441921d485095c0a4b8684a022e213758399ef38faf9",
+    "01B_Codex_Handoff.md": "97d19b5d863b68bab40dca6dd8a8582150754f263ba7af5cf39492c4a30164a2",
+    "01B_Session_Checkpoint_2026-12-27.md": "a691be85bae8b1d4217420637bc32105183ab50a42d6c85124f0ce12c09a4e6b",
+    "Science_Simulator_Context_and_Preparation.md": "1dfb1b5e4dc86b13e070c2f25f9fe3c0d106e5ecb0691ecfb0ecec9ec9873e63"
+  },
+  "scope": "PREP only: lifecycle/manifest/legacy fixture; no new physics, R0, production or cloud",
+  "plan": [
+    "Preserve existing dirty01B Linux clones; create new reviewed native science checkout from current Git bundle",
+    "Reuse existing pinned tools and scientific venv without reinstall",
+    "Add one manifest/controller with verified PID/start time/identity, isolated tests and bounded logs",
+    "Prepare optional container recipe, mark qualification blocked while daemon unavailable",
+    "Run native unit/reference/integration/01B regression and lifecycle failure/ownership tests; stop all owned instances",
+    "Save report/matrix/runbook/handoff; user review before R0"
+  ],
+  "acceptance_limits_predeclared": {
+    "readiness_s": 10,
+    "graceful_stop_s": 8,
+    "output_log_bytes": 524288,
+    "log_rotations": 2,
+    "legacy_worker_limits": "retain01B defaults and scientific tolerances unchanged",
+    "test_overall_s": 600
+  },
+  "container_inventory": {
+    "WindowsDockerCLI": "installed, daemon pipe unavailable",
+    "Podman": "not installed",
+    "profile": "optional; no daemon/runtime install/start or global configuration authorized by this probe"
+  }
+}

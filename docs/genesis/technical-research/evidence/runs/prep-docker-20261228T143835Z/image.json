@@ -1,0 +1,38 @@
+{
+  "image_id": "sha256:bbef77293cc249f3b1ab3d8e5d12210f6c10e68ca98d638972192c1eb5ea37f1",
+  "size_bytes": 96304791,
+  "source_id": "41d19ce88354dfa818844bf2bde5f00ca0b74ad45e01eb9f5ad70811e268eda2",
+  "base": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80",
+  "artifacts": [
+    {
+      "file": "worker",
+      "bytes": 629328,
+      "sha256": "d7c8f765735bb52ba078e8aed4b94e22c47c832214e12144aa16505a0592c1f2"
+    },
+    {
+      "file": "host/HostSmoke.deps.json",
+      "bytes": 399,
+      "sha256": "7b2b701a91cea7d450b1414117f49eabf3cd1d5406e563b582ec3b4df3d1c663"
+    },
+    {
+      "file": "host/HostSmoke.staticwebassets.endpoints.json",
+      "bytes": 51,
+      "sha256": "eb6525c892afda953a2560f151f9c5e5bc6e79ef6741d886488ac450262c91e3"
+    },
+    {
+      "file": "host/global.json",
+      "bytes": 55,
+      "sha256": "e0c0882461e712f6c2c66241bf2f175c60832e3ff077dc26091ff8c661d4193e"
+    },
+    {
+      "file": "host/HostSmoke.runtimeconfig.json",
+      "bytes": 472,
+      "sha256": "f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863"
+    },
+    {
+      "file": "host/HostSmoke.dll",
+      "bytes": 52736,
+      "sha256": "ac8f30593c13b9804c68e147fbb4d6716b74f1189eb66a287e070a5efd07929f"
+    }
+  ]
+}

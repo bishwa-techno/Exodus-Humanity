@@ -19,12 +19,24 @@ builder.Logging.ClearProviders();
 builder.WebHost.ConfigureKestrel(o => { o.Limits.MaxRequestBodySize = null; o.Limits.MaxConcurrentConnections = 32; });
 var app = builder.Build();
 var settings = new Settings();
-app.Urls.Clear(); app.Urls.Add($"http://127.0.0.1:{settings.Port}");
+// Only the explicitly selected Docker profile may bind its private container interface.
+// Host publication is separately constrained to127.0.0.1 by the lifecycle backend.
+var containerProfile = Environment.GetEnvironmentVariable("GENESIS_CONTAINER_PROFILE") == "1";
+if (containerProfile && !File.Exists("/.dockerenv")) throw new InvalidOperationException("Container profile requires Docker marker");
+app.Urls.Clear(); app.Urls.Add($"http://{(containerProfile ? "0.0.0.0" : "127.0.0.1")}:{settings.Port}");
 LinuxOwnership.Initialize();
 var runner = new WorkerRunner(settings);
 await using var jobs = new JobQueue(settings, runner, app.Lifetime.ApplicationStopping);
 using var syncSlots = new SemaphoreSlim(settings.Concurrency);
 app.MapGet("/health", () => Results.Json(new { status = "ok", smokeOnly = true }));
+if (Environment.GetEnvironmentVariable("GENESIS_LIFECYCLE_INSTANCE") is { } lifecycleInstance)
+    app.MapGet("/identity", () => Results.Json(new {
+        instance = lifecycleInstance,
+        source = Environment.GetEnvironmentVariable("GENESIS_LIFECYCLE_SOURCE"),
+        config = Environment.GetEnvironmentVariable("GENESIS_LIFECYCLE_CONFIG"),
+        component = "legacy-orbit-host", stage = "PREP", maturity = "legacy-fixture"
+    }));
+
 async Task<(byte[]? Body, IResult? Error)> ReadRequest(HttpContext context)
 {
     if (context.Request.ContentLength > Settings.InputCap) return (null, Results.StatusCode(413));

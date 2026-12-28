@@ -1,0 +1,12 @@
+{
+  "status": "PASS_LOCAL_PREP",
+  "container_run": "prep-docker-20261228T145224Z-a647d8",
+  "container_checks": 22,
+  "native_run": "prep-20261228T145328Z-65b932",
+  "native_checks": 43,
+  "command_outcomes": 11,
+  "source_id": "41d19ce88354dfa818844bf2bde5f00ca0b74ad45e01eb9f5ad70811e268eda2",
+  "unrelated_preserved": true,
+  "owned_containers_remaining": 0,
+  "limits": "Legacy fixture and effective quota configuration; no production/exhaustion/new science claim"
+}

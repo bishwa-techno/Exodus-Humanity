@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "stage": "PREP",
+  "description": "Legacy01B fixture lifecycle only; no new Calculation/Simulation Service or scientific contracts",
+  "source_roots": [
+    "scripts/feasibility/science/",
+    "prototypes/science-platform/",
+    "prototypes/platform-feasibility/host/",
+    "prototypes/platform-feasibility/science/",
+    "scripts/feasibility/linux_server.py",
+    "prototypes/rust-toolchain.toml"
+  ],
+  "source_extensions": [
+    ".py",
+    ".cs",
+    ".csproj",
+    ".json",
+    ".toml",
+    ".lock",
+    ".rs",
+    ".bat"
+  ],
+  "pins": {
+    "rust": "1.91.1",
+    "dotnet": "10.0.401",
+    "python_min": "3.12"
+  },
+  "profiles": {
+    "wsl": {
+      "available": true,
+      "binding": "127.0.0.1",
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "backend": "native"
+    },
+    "container": {
+      "available": true,
+      "backend": "docker-desktop",
+      "qualification": "Local PREP legacy fixture only; no production or representative-science approval",
+      "binding": "127.0.0.1",
+      "internal_binding": "0.0.0.0 within Docker only",
+      "default_port": 5092,
+      "container_port": 5091,
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "recipe": "prototypes/science-platform/container/Dockerfile",
+      "base_image": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80"
+    }
+  },
+  "builds": {
+    "science-release": {
+      "cwd": "prototypes/platform-feasibility/science",
+      "inputs": [
+        "prototypes/platform-feasibility/science/Cargo.toml",
+        "prototypes/platform-feasibility/science/Cargo.lock",
+        "prototypes/platform-feasibility/science/src/*.rs"
+      ],
+      "command": [
+        "{cargo}",
+        "+1.91.1",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "outputs": [
+        "{worker}"
+      ]
+    },
+    "host-release": {
+      "cwd": "prototypes/platform-feasibility/host",
+      "inputs": [
+        "prototypes/platform-feasibility/host/*.cs",
+        "prototypes/platform-feasibility/host/*.csproj",
+        "prototypes/platform-feasibility/host/global.json",
+        "prototypes/platform-feasibility/host/packages.lock.json"
+      ],
+      "command": [
+        "{dotnet}",
+        "build",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "--nologo"
+      ],
+      "outputs": [
+        "{host_dll}",
+        "{root}/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.runtimeconfig.json",
+        "{root}/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.deps.json"
+      ]
+    }
+  },
+  "components": [
+    {
+      "id": "legacy-orbit-host",
+      "maturity": "legacy-fixture",
+      "depends_on": [],
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "cwd": "prototypes/platform-feasibility/host",
+      "command": [
+        "{dotnet}",
+        "{host_dll}"
+      ],
+      "environment": {
+        "GENESIS_SMOKE_WORKER": "{worker}",
+        "GENESIS_PORT": "{port}",
+        "GENESIS_FEASIBILITY_FIXTURES": "0",
+        "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+        "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+        "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+      },
+      "default_port": 5091,
+      "health": "/health",
+      "identity": "/identity",
+      "capabilities": [
+        "legacy-health",
+        "legacy-fixed-central-mass-orbit"
+      ],
+      "routes": [
+        "GET /health",
+        "GET /identity",
+        "POST /run",
+        "POST /jobs",
+        "GET /jobs/{id}",
+        "POST /jobs/{id}/cancel"
+      ]
+    }
+  ],
+  "suites": {
+    "unit": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server"
+    },
+    "reference": {
+      "available": true,
+      "builds": [
+        "science-release"
+      ],
+      "description": "Unchanged independent SciPy/analytical fixture"
+    },
+    "integration": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default"
+    },
+    "regression": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Existing01B host/job suites; prior tests unchanged"
+    },
+    "contract": {
+      "available": false,
+      "reason": "R0 scientific contracts not implemented"
+    },
+    "visual": {
+      "available": false,
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    "scenario": {
+      "available": false,
+      "reason": "R5 not implemented"
+    },
+    "agent": {
+      "available": false,
+      "reason": "R9 not implemented"
+    }
+  },
+  "visual": {
+    "available": false,
+    "sources": [
+      "fixture",
+      "live",
+      "reference"
+    ],
+    "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+  },
+  "limits": {
+    "readiness_s": 10,
+    "stop_s": 8,
+    "log_bytes": 524288,
+    "log_rotations": 2,
+    "test_deadline_s": 600
+  },
+  "source_filenames": [
+    "Dockerfile",
+    ".dockerignore",
+    "requirements.txt",
+    "requirements-lock.txt"
+  ]
+}

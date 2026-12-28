@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+  "build_id": "07beaecd83db165db6d7ce509e28b301df75e0532465c330c95d6056eaf74b61",
+  "pid": 1169,
+  "note": "New native checkout/output; same reviewed source, cached dependencies, no previous outputs deleted"
+}

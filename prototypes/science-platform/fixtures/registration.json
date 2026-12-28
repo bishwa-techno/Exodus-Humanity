@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "extends": "../manifest.json",
+  "description": "Synthetic registration example: no scientific computation",
+  "profiles": {
+    "wsl": {
+      "available": true,
+      "binding": "127.0.0.1",
+      "default_components": [
+        "synthetic-registration"
+      ]
+    },
+    "container": {
+      "available": false,
+      "reason": "Synthetic registration example has no container image; no fallback"
+    }
+  },
+  "components": [
+    {
+      "id": "synthetic-registration",
+      "maturity": "synthetic-test-only",
+      "depends_on": [],
+      "builds": [],
+      "cwd": "prototypes/science-platform/fixtures",
+      "command": [
+        "{python}",
+        "{root}/prototypes/science-platform/fixtures/synthetic_server.py"
+      ],
+      "environment": {
+        "GENESIS_PORT": "{port}",
+        "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+        "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+        "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+      },
+      "default_port": 0,
+      "health": "/health",
+      "identity": "/identity",
+      "capabilities": [
+        "synthetic-registration-example"
+      ],
+      "routes": [
+        "GET /synthetic-view"
+      ]
+    }
+  ],
+  "visual": {
+    "available": true,
+    "source": "fixture",
+    "component": "synthetic-registration",
+    "route": "/synthetic-view",
+    "description": "Synthetic extension-only HTML, not the Science Test Bench or scientific visualization"
+  }
+}

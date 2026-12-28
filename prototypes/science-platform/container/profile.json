@@ -1,0 +1,27 @@
+{
+  "status": "QUALIFIED_LOCAL_PREP",
+  "date": "2026-12-28",
+  "runtime": "Existing Docker Desktop Linux engine; explicit local desktop-linux named-pipe context",
+  "base": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80",
+  "packages": {
+    "time": "1.9-0.2build1",
+    "util-linux": "2.39.3-9ubuntu6.6 inherited immutable base"
+  },
+  "context": "Prepared Linux worker and host runtime artifacts only; no SDKs,source,secrets or venv",
+  "network": "Private bridge wildcard listener only in guarded Docker profile; host publication127.0.0.1:5092:5091 or chosen port; native remains loopback",
+  "user": "10001:10001",
+  "limits": {
+    "cpus": 2,
+    "memory_bytes": 536870912,
+    "pids": 64,
+    "read_only": true,
+    "tmpfs_tmp": "64m",
+    "cap_drop": "ALL",
+    "no_new_privileges": true,
+    "logs": "local driver,3 x512KiB"
+  },
+  "mounts": "None; no socket or source mounts",
+  "identity": "Immutable containerID,imageID,creation timestamp,exactname,workspace/stage/run labels plus health/identity",
+  "scope": "Legacy compatibility and effective quota configuration; no exhaustion,production,server-capacity or new science qualification",
+  "history": "Initially daemon unavailable; user started Desktop and authorized setup. First image permission failure retained; corrected runs pass. See PREP Docker report. No daemon/global WSL/network changes."
+}

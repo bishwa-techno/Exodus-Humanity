@@ -1,0 +1,1030 @@
+[
+  {
+    "id": "test_controller.UnitTests.test_boot_identity_guard",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.000665832000095179,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_bounded_log_rotation",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.0023094240000318678,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_command_identity_guard",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.0005856909999693016,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_command_shell_string_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00043807900010506273,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_dependency_cycle_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00035125600015817326,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.4973355489998994,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_duplicate_component_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.0002980159999879106,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_fingerprint_order_independent",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00026103200002580706,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_foreign_manifest_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.0003211599998849124,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.0006235110001853172,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_invalid_ports_rejected_without_binding",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00021590100004686974,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_missing_build_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00024079900003926014,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_missing_dependency_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.00034138399996663793,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_names_reject_path_escape",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.000315676999889547,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_pid_reuse_guard_no_signal",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.001113594999878842,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.025850326000181667,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_unavailable_profile_no_fallback",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.022426315000075192,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.UnitTests.test_unsupported_visual_never_starts",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.016594400000030873,
+      "lifecycle_events": []
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "unit-rust-fmt",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "fmt",
+        "--check"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.1823433170000044,
+      "output": "unit-rust-fmt.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "unit-rust-clippy",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.22378020800010745,
+      "output": "unit-rust-clippy.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "unit-rust-tests",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<user>/.cargo/bin/cargo",
+        "+1.91.1",
+        "test",
+        "--offline",
+        "--locked"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.08970045499995649,
+      "output": "unit-rust-tests.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "unit-host-terminal-state",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<user>/.local/dotnet/dotnet",
+        "<repo>/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll",
+        "--state-self-test"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/host",
+      "exit_code": 0,
+      "elapsed_s": 0.1500134740001613,
+      "output": "unit-host-terminal-state.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite unit",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "reference-pip-check",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.5253994770000645,
+      "output": "reference-pip-check.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite reference",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "reference-independent-pytest",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 1.0019502459999785,
+      "output": "reference-independent-pytest.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite reference",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "reference-orbit",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "<repo>/prototypes/platform-feasibility/science/.venv/bin/python",
+        "<repo>/prototypes/platform-feasibility/science/reference.py",
+        "--worker",
+        "<repo>/.local/target-science/release/genesis-science-smoke",
+        "--output",
+        "<repo>/.local/science/evidence/prep-20261228T140935Z-4c8006/reference.json"
+      ],
+      "cwd": "<repo>/prototypes/platform-feasibility/science",
+      "exit_code": 0,
+      "elapsed_s": 0.4434404179999092,
+      "output": "reference-orbit.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite reference",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_dead_service_record_can_stop_and_restart_safely",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.584434660999932,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "crash",
+          "components": [
+            {
+              "id": "synthetic-registration",
+              "pid": 536,
+              "supervisor_pid": 535,
+              "child_start": "140763",
+              "port": 51819,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "765042942841b87961f7562196b8a71e4554192c0e529801f23d8fd3789319fb"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "crash",
+          "survivors": []
+        },
+        {
+          "action": "start",
+          "instance": "crash",
+          "components": [
+            {
+              "id": "synthetic-registration",
+              "pid": 543,
+              "supervisor_pid": 542,
+              "child_start": "140792",
+              "port": 41101,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "796c67db780900b8f23d409f063ec3217ff3eb4022c87d9c497f85c558feb476"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "crash",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_failed_start_rolls_back_only_new_service",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.19213281499992263,
+      "lifecycle_events": [
+        {
+          "action": "startup-rollback",
+          "instance": "failed",
+          "new_supervisor_survives": false
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_failure_rollback_preserves_other_instance",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.7104737260001457,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "kept",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 561,
+              "supervisor_pid": 560,
+              "child_start": "140840",
+              "port": 44649,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "c1c116829af8ce7bb00a7c000952fc51ec8507eaf524130b55d2d3c38e79afc4"
+            }
+          ]
+        },
+        {
+          "action": "startup-rollback",
+          "instance": "fail",
+          "new_supervisor_survives": false
+        },
+        {
+          "action": "stop",
+          "instance": "kept",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_forged_child_parent_rejected",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.49726419299986446,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 596,
+              "supervisor_pid": 595,
+              "child_start": "140911",
+              "port": 56871,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "18186f4bce86703d3c370b44da9fb121d5aedb046d9fa77957f89e09a6c7525c"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_isolated_integration_keeps_user_instance",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.9282990760000303,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "kept",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 626,
+              "supervisor_pid": 625,
+              "child_start": "140960",
+              "port": 47227,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "d8f882052fdbeda0b1f5450d3191c91b4fc540a6ab333877ddb0c9354009ce01"
+            }
+          ]
+        },
+        {
+          "action": "start",
+          "instance": "isolated",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 653,
+              "supervisor_pid": 650,
+              "child_start": "140992",
+              "port": 46977,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "f8987f3e64cda3c412b539edc7981a19e9f0c283938d1c0d4d3d6b83057e5233"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "isolated",
+          "survivors": []
+        },
+        {
+          "action": "stop",
+          "instance": "kept",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_occupied_port_preserves_foreign_listener",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.02176448899990646,
+      "lifecycle_events": [
+        {
+          "action": "startup-rollback",
+          "instance": "user",
+          "new_supervisor_survives": false
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_output_logs_bounded_and_locatable",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.5072102960000393,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 687,
+              "supervisor_pid": 686,
+              "child_start": "141056",
+              "port": 59933,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "5333b9f624e796bb7f8100f9f689e9f2685c0d31224a6f39b2ee47bc58f3c108"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_profiles_fail_explicitly",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.5332972139999583,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 717,
+              "supervisor_pid": 716,
+              "child_start": "141107",
+              "port": 34159,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "8ae0902b9891d8f48ec0db5bdc1533a31437f1e1199f358b07b576464db44bc3"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_readiness_timeout_rolls_back",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.6731173460000264,
+      "lifecycle_events": [
+        {
+          "action": "startup-rollback",
+          "instance": "timeout",
+          "new_supervisor_survives": false
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_real_health_calculation_identity_and_clean_stop",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.530849574000058,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 765,
+              "supervisor_pid": 764,
+              "child_start": "141227",
+              "port": 41279,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "a7c90163bccdb95b3145f1e20f315e3eeba9f08d676a555030fd112cf382e7b2"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_repeat_start_reuses_pid_and_build",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.4504315750000387,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 798,
+              "supervisor_pid": 797,
+              "child_start": "141280",
+              "port": 42223,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "3d69c89c6df15a85abf59c1251f34ef8949025238792d722e8d7746665a7528f"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_repeat_stop_idempotent",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.5004674549998072,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 827,
+              "supervisor_pid": 826,
+              "child_start": "141325",
+              "port": 45303,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "76b8bd8e1e350cb5c3a4842dd8fdb16bb205ad34ef308e84a4dd2786afb2b90d"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_source_mismatch_not_silent_reuse",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.5176853920002031,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 857,
+              "supervisor_pid": 856,
+              "child_start": "141376",
+              "port": 45813,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "eaf67247391b1261aeafe051e4f418187bd56c22eee6500ef5b1336c71209a34"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_stale_start_identity_no_kill",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.5081756399999904,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 887,
+              "supervisor_pid": 886,
+              "child_start": "141427",
+              "port": 55363,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "ea3e0fce0f52b827872e72975308c87628f2da4d0eaac602827381e27cc9722e"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_stop_cleans_active_legacy_worker_subtree",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.6567036609999377,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "user",
+          "components": [
+            {
+              "id": "legacy-orbit-host",
+              "pid": 917,
+              "supervisor_pid": 916,
+              "child_start": "141478",
+              "port": 42427,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "759038a3bba52fba9cc0aa683729da348031128590d8c46243c89b5bb691efbb"
+            }
+          ]
+        },
+        {
+          "action": "active-worker-stop",
+          "worker_pids": [
+            943,
+            944
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "user",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "test_controller.IntegrationTests.test_synthetic_capability_and_ui_route_registration",
+    "status": "PASS",
+    "expected": "assertions and cleanup pass",
+    "observed": {
+      "elapsed_s": 0.30918159499992726,
+      "lifecycle_events": [
+        {
+          "action": "start",
+          "instance": "synthetic",
+          "components": [
+            {
+              "id": "synthetic-registration",
+              "pid": 955,
+              "supervisor_pid": 954,
+              "child_start": "141546",
+              "port": 33735,
+              "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+              "config_id": "13a45f6a837e1b6738ba66132f32b898bd5059d4073d111571d4e81d649e0f13"
+            }
+          ]
+        },
+        {
+          "action": "stop",
+          "instance": "synthetic",
+          "survivors": []
+        }
+      ]
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite integration",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "regression-01b-host",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "/usr/bin/python3",
+        "<repo>/scripts/feasibility/linux_server.py",
+        "--suite",
+        "host",
+        "--output",
+        "<repo>/.local/science/evidence/prep-20261228T140935Z-4c8006/legacy-host"
+      ],
+      "cwd": "<repo>",
+      "exit_code": 0,
+      "elapsed_s": 10.19114805199979,
+      "output": "regression-01b-host.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite regression",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  },
+  {
+    "id": "regression-01b-jobs",
+    "status": "PASS",
+    "expected": "exit0",
+    "observed": {
+      "command": [
+        "/usr/bin/python3",
+        "<repo>/scripts/feasibility/linux_server.py",
+        "--suite",
+        "jobs",
+        "--output",
+        "<repo>/.local/science/evidence/prep-20261228T140935Z-4c8006/legacy-jobs"
+      ],
+      "cwd": "<repo>",
+      "exit_code": 0,
+      "elapsed_s": 8.175838450000128,
+      "output": "regression-01b-jobs.log"
+    },
+    "source_commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+    "source_id": "66b32ccc36c790a5f7b2cd40e6cb77f6fe3fa3637ac07bef044d9375a92d333d",
+    "environment": "ExodusFeasibility WSL2 Ubuntu24.04.5 x86_64;Rust1.91.1/.NET10.0.401/Python3.12.3",
+    "command": "science-test.bat --suite regression",
+    "evidence": "../prep-20261228T140935Z-4c8006/summary.json"
+  }
+]

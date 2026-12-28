@@ -1,5 +1,7 @@
 # Session handoffs
 
+- [28 December PREP consolidated progress and review](PREP_Progress_and_Review_2026-12-28.md): current review package, environment loading commands, WSL/Docker shortcuts, evidence/source identities, visual-test scope, failures and next gates.
+
 - [5 December session checkpoint: coverage, visual launchers, phone smoke and shutdown fix](01A_Session_Checkpoint_2026-12-05.md)
 - [Current 01A engineering handoff](01A_Codex_Handoff.md)
 - [Ready-to-paste next-session prompt](../prompts/Next_Session_Resume.md)
@@ -14,3 +16,5 @@
 - [01B Linux handoff](01B_Codex_Handoff.md) and [27December checkpoint](01B_Session_Checkpoint_2026-12-27.md).
 
 - [Science Simulator context and preparation](Science_Simulator_Context_and_Preparation.md): current staged documents, actual paths, PREP scope and review gates.
+
+- [PREP engineering handoff](PREP_Codex_Handoff.md) and [28 December checkpoint](PREP_Session_Checkpoint_2026-12-28.md): latest execution state; earlier handoffs retained chronologically.

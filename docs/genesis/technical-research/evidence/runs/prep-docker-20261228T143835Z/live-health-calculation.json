@@ -1,0 +1,34 @@
+{
+  "health": {
+    "status": "ok",
+    "smokeOnly": true
+  },
+  "identity": {
+    "instance": "cd8374f0c33a",
+    "source": "41d19ce88354dfa818844bf2bde5f00ca0b74ad45e01eb9f5ad70811e268eda2",
+    "config": "f2f8321c70a1be063f0f5b729717352791bd0c391f08302d2a24e2470dfaa973",
+    "component": "legacy-orbit-host",
+    "stage": "PREP",
+    "maturity": "legacy-fixture"
+  },
+  "calculation": {
+    "runtime_ms": 0.433102,
+    "state": {
+      "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+      "max_energy_drift_relative": 1.3757483572776113e-12,
+      "period_error_relative": 7.84365585371205e-07,
+      "period_s": 31558196.018241078,
+      "position_error_relative": 4.928310453043971e-06,
+      "position_m": [
+        -2203532765.15878,
+        149581641123.92334
+      ],
+      "seed": 42,
+      "steps": 4096,
+      "velocity_m_s": [
+        -29781.46054959575,
+        -438.71977620677353
+      ]
+    }
+  }
+}

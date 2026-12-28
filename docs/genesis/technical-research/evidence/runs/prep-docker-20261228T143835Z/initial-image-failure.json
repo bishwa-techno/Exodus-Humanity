@@ -1,0 +1,20 @@
+{
+  "status": "FAILED_STARTUP_RETAINED",
+  "source_id": "4f8b5509fe819a4943c307e129ba2e706386bd8e4033f15a9fa7839eb1864e34",
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 155,
+    "Error": "",
+    "StartedAt": "2026-12-28T14:46:40.178038001Z",
+    "FinishedAt": "2026-12-28T14:46:40.418405238Z"
+  },
+  "diagnosis": "Disposable diagnostic confirmed nonroot Permission denied traversing0444 host directory; corrected COPY chmod0555",
+  "cleanup": "Owned failed container stopped/removed; no retained state record",
+  "log_limitation": "Initial backend did not retain stderr logs; exit state and explicit diagnostic are recorded, not reconstructed logs"
+}

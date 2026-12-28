@@ -56,3 +56,7 @@ python3 scripts/feasibility/linux_server.py --stop
 The launcher applies a hash-reviewed source snapshot, refusing unexpected Linux edits/base-commit mismatch. It never installs/updates prerequisites. Use one suite at a time per checkout; outputs/counts print under Linux `.local/01b/run-*`. Selectors assume a previously successful build, except`all`which builds first. `--stop` verifies the recorded owned host's PID/start time and requests graceful shutdown; no globalWSL/distro/process-name termination. No rendering tests are included.
 
 See [setup and exact environment](../../docs/genesis/technical-research/01B_Linux_Environment_Setup.md) for prerequisites,reviewed pins,reproduction/cache limits and future-server qualification.
+
+## Staged Science Simulator launchers
+
+Use [the common science runbook](science/README.md): science-doctor/start/status/stop/test/visual/run/logs.bat. PREP exposes only the legacy headless fixture; later accepted stages extend the same manifest/controller. Earlier platform scripts remain usable.

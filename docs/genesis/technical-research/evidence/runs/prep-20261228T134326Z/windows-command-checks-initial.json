@@ -1,0 +1,762 @@
+[
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-doctor.bat"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.6720000000204891,
+    "output": "{\n  \"status\": \"READY\",\n  \"stage\": \"PREP\",\n  \"tools\": {\n    \"rust\": {\n      \"exit\": 0,\n      \"output\": \"rustc 1.91.1 (ed61e7d7e 2025-11-07)\\n\"\n    },\n    \"dotnet\": {\n      \"exit\": 0,\n      \"output\": \"10.0.401\\n\"\n    },\n    \"python\": {\n      \"exit\": 0,\n      \"output\": \"Python 3.12.3\\n\"\n    },\n    \"node\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    },\n    \"container\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    }\n  },\n  \"source\": {\n    \"id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n    \"commit\": \"2bc861d55890b261e8c8b4328c9bcd7a9a3e472a\",\n    \"dirty\": true\n  },\n  \"profiles\": {\n    \"wsl\": {\n      \"available\": true,\n      \"binding\": \"127.0.0.1\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ]\n    },\n    \"container\": {\n      \"available\": false,\n      \"reason\": \"Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.\",\n      \"recipe\": \"prototypes/science-platform/container/Dockerfile\"\n    }\n  },\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"maturity\": \"legacy-fixture\",\n      \"depends_on\": [],\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"cwd\": \"prototypes/platform-feasibility/host\",\n      \"command\": [\n        \"{dotnet}\",\n        \"{host_dll}\"\n      ],\n      \"environment\": {\n        \"GENESIS_SMOKE_WORKER\": \"{worker}\",\n        \"GENESIS_PORT\": \"{port}\",\n        \"GENESIS_FEASIBILITY_FIXTURES\": \"0\",\n        \"GENESIS_LIFECYCLE_INSTANCE\": \"{run_id}\",\n        \"GENESIS_LIFECYCLE_SOURCE\": \"{source_id}\",\n        \"GENESIS_LIFECYCLE_CONFIG\": \"{config_id}\"\n      },\n      \"default_port\": 5091,\n      \"health\": \"/health\",\n      \"identity\": \"/identity\",\n      \"capabilities\": [\n        \"legacy-health\",\n        \"legacy-fixed-central-mass-orbit\"\n      ],\n      \"routes\": [\n        \"GET /health\",\n        \"GET /identity\",\n        \"POST /run\",\n        \"POST /jobs\",\n        \"GET /jobs/{id}\",\n        \"POST /jobs/{id}/cancel\"\n      ]\n    }\n  ],\n  \"suites\": {\n    \"unit\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server\"\n    },\n    \"reference\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\"\n      ],\n      \"description\": \"Unchanged independent SciPy/analytical fixture\"\n    },\n    \"integration\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default\"\n    },\n    \"regression\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Existing01B host/job suites; prior tests unchanged\"\n    },\n    \"contract\": {\n      \"available\": false,\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    \"visual\": {\n      \"available\": false,\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    \"scenario\": {\n      \"available\": false,\n      \"reason\": \"R5 not implemented\"\n    },\n    \"agent\": {\n      \"available\": false,\n      \"reason\": \"R9 not implemented\"\n    }\n  },\n  \"visual\": {\n    \"available\": false,\n    \"sources\": [\n      \"fixture\",\n      \"live\",\n      \"reference\"\n    ],\n    \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"\n  },\n  \"checkout\": \"/home/genesis/projects/Exodus-Humanity-science-2bc861d55890\",\n  \"science_python_ready\": true,\n  \"mutation\": \"none\",\n  \"current_instance\": {\n    \"status\": \"STOPPED\",\n    \"instance\": \"user\",\n    \"components\": [],\n    \"stage\": \"PREP\"\n  },\n  \"windows_node\": {\n    \"exit\": 0,\n    \"version\": \"v24.11.1\",\n    \"scope\": \"existing Windows visual tool; no Linux Node installed\"\n  }\n}\n",
+    "result": {
+      "status": "READY",
+      "stage": "PREP",
+      "tools": {
+        "rust": {
+          "exit": 0,
+          "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\n"
+        },
+        "dotnet": {
+          "exit": 0,
+          "output": "10.0.401\n"
+        },
+        "python": {
+          "exit": 0,
+          "output": "Python 3.12.3\n"
+        },
+        "node": {
+          "status": "UNAVAILABLE",
+          "reason": "FileNotFoundError"
+        },
+        "container": {
+          "status": "UNAVAILABLE",
+          "reason": "FileNotFoundError"
+        }
+      },
+      "source": {
+        "id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+        "commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+        "dirty": true
+      },
+      "profiles": {
+        "wsl": {
+          "available": true,
+          "binding": "127.0.0.1",
+          "default_components": [
+            "legacy-orbit-host"
+          ]
+        },
+        "container": {
+          "available": false,
+          "reason": "Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.",
+          "recipe": "prototypes/science-platform/container/Dockerfile"
+        }
+      },
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "maturity": "legacy-fixture",
+          "depends_on": [],
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "cwd": "prototypes/platform-feasibility/host",
+          "command": [
+            "{dotnet}",
+            "{host_dll}"
+          ],
+          "environment": {
+            "GENESIS_SMOKE_WORKER": "{worker}",
+            "GENESIS_PORT": "{port}",
+            "GENESIS_FEASIBILITY_FIXTURES": "0",
+            "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+            "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+            "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+          },
+          "default_port": 5091,
+          "health": "/health",
+          "identity": "/identity",
+          "capabilities": [
+            "legacy-health",
+            "legacy-fixed-central-mass-orbit"
+          ],
+          "routes": [
+            "GET /health",
+            "GET /identity",
+            "POST /run",
+            "POST /jobs",
+            "GET /jobs/{id}",
+            "POST /jobs/{id}/cancel"
+          ]
+        }
+      ],
+      "suites": {
+        "unit": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server"
+        },
+        "reference": {
+          "available": true,
+          "builds": [
+            "science-release"
+          ],
+          "description": "Unchanged independent SciPy/analytical fixture"
+        },
+        "integration": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default"
+        },
+        "regression": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Existing01B host/job suites; prior tests unchanged"
+        },
+        "contract": {
+          "available": false,
+          "reason": "R0 scientific contracts not implemented"
+        },
+        "visual": {
+          "available": false,
+          "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+        },
+        "scenario": {
+          "available": false,
+          "reason": "R5 not implemented"
+        },
+        "agent": {
+          "available": false,
+          "reason": "R9 not implemented"
+        }
+      },
+      "visual": {
+        "available": false,
+        "sources": [
+          "fixture",
+          "live",
+          "reference"
+        ],
+        "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+      },
+      "checkout": "/home/genesis/projects/Exodus-Humanity-science-2bc861d55890",
+      "science_python_ready": true,
+      "mutation": "none",
+      "current_instance": {
+        "status": "STOPPED",
+        "instance": "user",
+        "components": [],
+        "stage": "PREP"
+      },
+      "windows_node": {
+        "exit": 0,
+        "version": "v24.11.1",
+        "scope": "existing Windows visual tool; no Linux Node installed"
+      }
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-stop.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.34399999998277053,
+    "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"already_stopped\": true\n}\n",
+    "result": {
+      "status": "STOPPED",
+      "instance": "prep-demo-aeac9f5c",
+      "already_stopped": true
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-start.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--port",
+      "0"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.202999999979511,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": false,\n  \"builds\": [\n    {\n      \"task\": \"science-release\",\n      \"status\": \"CACHED\"\n    },\n    {\n      \"task\": \"host-release\",\n      \"status\": \"CACHED\"\n    }\n  ],\n  \"stop_command\": \"science-stop.bat --instance prep-demo-aeac9f5c\"\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json",
+      "reused": false,
+      "builds": [
+        {
+          "task": "science-release",
+          "status": "CACHED"
+        },
+        {
+          "task": "host-release",
+          "status": "CACHED"
+        }
+      ],
+      "stop_command": "science-stop.bat --instance prep-demo-aeac9f5c"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-start.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--port",
+      "0"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.7970000000204891,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": true\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json",
+      "reused": true
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.39000000001396984,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\"\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-logs.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--component",
+      "legacy-orbit-host"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.35999999998603016,
+    "output": "{\n  \"status\": \"OK\",\n  \"logs\": [\n    {\n      \"component\": \"legacy-orbit-host\",\n      \"path\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host/service.log\",\n      \"tail\": \"\"\n    }\n  ]\n}\n",
+    "result": {
+      "status": "OK",
+      "logs": [
+        {
+          "component": "legacy-orbit-host",
+          "path": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host/service.log",
+          "tail": ""
+        }
+      ]
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-run.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.8279999999795109,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\",\n  \"reused\": true,\n  \"mode\": \"HEADLESS\",\n  \"visual\": \"NOT AVAILABLE until R1\",\n  \"message\": \"Current implemented legacy service set started; no bench yet.\"\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json",
+      "reused": true,
+      "mode": "HEADLESS",
+      "visual": "NOT AVAILABLE until R1",
+      "message": "Current implemented legacy service set started; no bench yet."
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "unit"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 1.5160000000032596,
+    "output": "test_controller.UnitTests.test_boot_identity_guard PASS\ntest_controller.UnitTests.test_bounded_log_rotation PASS\ntest_controller.UnitTests.test_command_identity_guard PASS\ntest_controller.UnitTests.test_command_shell_string_rejected PASS\ntest_controller.UnitTests.test_dependency_cycle_rejected PASS\ntest_controller.UnitTests.test_duplicate_component_rejected PASS\ntest_controller.UnitTests.test_fingerprint_order_independent PASS\ntest_controller.UnitTests.test_foreign_manifest_rejected PASS\ntest_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers PASS\ntest_controller.UnitTests.test_missing_build_rejected PASS\ntest_controller.UnitTests.test_missing_dependency_rejected PASS\ntest_controller.UnitTests.test_names_reject_path_escape PASS\ntest_controller.UnitTests.test_pid_reuse_guard_no_signal PASS\ntest_controller.UnitTests.test_unavailable_profile_no_fallback PASS\ntest_controller.UnitTests.test_unsupported_visual_never_starts PASS\nunit-rust-fmt PASS\nunit-rust-clippy PASS\nunit-rust-tests PASS\nunit-host-terminal-state PASS\nunit-no-service-instance-created PASS\n{\n  \"status\": \"PASS\",\n  \"run_id\": \"prep-20261228T135903Z-2ae37d\",\n  \"selection\": \"unit\",\n  \"profile\": \"wsl\",\n  \"counts\": {\n    \"PASS\": 20,\n    \"FAIL\": 0,\n    \"BLOCKED\": 0,\n    \"NOT RUN\": 0\n  },\n  \"source\": {\n    \"id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n    \"commit\": \"2bc861d55890b261e8c8b4328c9bcd7a9a3e472a\",\n    \"dirty\": true\n  },\n  \"duration_s\": 0.47309332700001505,\n  \"unavailable\": {\n    \"contract\": \"R0 scientific contracts not implemented\",\n    \"visual\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\",\n    \"scenario\": \"R5 not implemented\",\n    \"agent\": \"R9 not implemented\"\n  },\n  \"container\": \"BLOCKED optional runtime unavailable; no parity claim\",\n  \"results\": \"/home/genesis/projects/Exodus-Humanity-science-2bc861d55890/.local/science/evidence/prep-20261228T135903Z-2ae37d\"\n}\nEvidence: docs/genesis/technical-research/evidence/runs/prep-20261228T135903Z-2ae37d\n",
+    "result": {
+      "status": "PASS",
+      "run_id": "prep-20261228T135903Z-2ae37d",
+      "selection": "unit",
+      "profile": "wsl",
+      "counts": {
+        "PASS": 20,
+        "FAIL": 0,
+        "BLOCKED": 0,
+        "NOT RUN": 0
+      },
+      "source": {
+        "id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+        "commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+        "dirty": true
+      },
+      "duration_s": 0.47309332700001505,
+      "unavailable": {
+        "contract": "R0 scientific contracts not implemented",
+        "visual": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately",
+        "scenario": "R5 not implemented",
+        "agent": "R9 not implemented"
+      },
+      "container": "BLOCKED optional runtime unavailable; no parity claim",
+      "results": "/home/genesis/projects/Exodus-Humanity-science-2bc861d55890/.local/science/evidence/prep-20261228T135903Z-2ae37d"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.375,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\"\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-visual.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--source",
+      "fixture"
+    ],
+    "exit_code": 3,
+    "expected_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 0.8119999999762513,
+    "output": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"}\n",
+    "result": {
+      "status": "NOT AVAILABLE",
+      "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "contract"
+    ],
+    "exit_code": 3,
+    "expected_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 1.047000000020489,
+    "output": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"R0 scientific contracts not implemented\"}\nEvidence: docs/genesis/technical-research/evidence/runs/prep-20261228T135903Z-2ae37d\n",
+    "result": {
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-start.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--profile",
+      "missing"
+    ],
+    "exit_code": 2,
+    "expected_exit": 2,
+    "status": "PASS",
+    "elapsed_s": 0.8130000000237487,
+    "output": "{\"status\": \"BLOCKED\", \"reason\": \"Unknown profile: missing\"}\n",
+    "result": {
+      "status": "BLOCKED",
+      "reason": "Unknown profile: missing"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-start.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--profile",
+      "container"
+    ],
+    "exit_code": 3,
+    "expected_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 0.7969999999622814,
+    "output": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.\"}\n",
+    "result": {
+      "status": "NOT AVAILABLE",
+      "reason": "Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified."
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-stop.bat",
+      "--instance",
+      "prep-demo-aeac9f5c",
+      "--profile",
+      "container"
+    ],
+    "exit_code": 3,
+    "expected_exit": 3,
+    "status": "PASS",
+    "elapsed_s": 0.35999999998603016,
+    "output": "{\"status\": \"NOT AVAILABLE\", \"reason\": \"Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.\"}\n",
+    "result": {
+      "status": "NOT AVAILABLE",
+      "reason": "Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified."
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.375,
+    "output": "{\n  \"status\": \"RUNNING\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"status\": \"RUNNING\",\n      \"port\": 39527,\n      \"endpoint\": \"http://127.0.0.1:39527\",\n      \"pid\": 9122,\n      \"maturity\": \"legacy-fixture\",\n      \"log_directory\": \"/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host\",\n      \"source_id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n      \"build_id\": \"b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92\"\n    }\n  ],\n  \"stage\": \"PREP\",\n  \"manifest\": \"prototypes/science-platform/manifest.json\"\n}\n",
+    "result": {
+      "status": "RUNNING",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "status": "RUNNING",
+          "port": 39527,
+          "endpoint": "http://127.0.0.1:39527",
+          "pid": 9122,
+          "maturity": "legacy-fixture",
+          "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/prep-demo-aeac9f5c/15054d05586e4ca5886622a0d8b93db1/legacy-orbit-host",
+          "source_id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+          "build_id": "b100b14672cc14f6ea5236f3800fe10e8dd98887ab3bc2164af3bb9549249f92"
+        }
+      ],
+      "stage": "PREP",
+      "manifest": "prototypes/science-platform/manifest.json"
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-doctor.bat",
+      "--profile",
+      "container"
+    ],
+    "exit_code": 2,
+    "expected_exit": 2,
+    "status": "PASS",
+    "elapsed_s": 0.6560000000172295,
+    "output": "{\n  \"status\": \"BLOCKED\",\n  \"stage\": \"PREP\",\n  \"tools\": {\n    \"rust\": {\n      \"exit\": 0,\n      \"output\": \"rustc 1.91.1 (ed61e7d7e 2025-11-07)\\n\"\n    },\n    \"dotnet\": {\n      \"exit\": 0,\n      \"output\": \"10.0.401\\n\"\n    },\n    \"python\": {\n      \"exit\": 0,\n      \"output\": \"Python 3.12.3\\n\"\n    },\n    \"node\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    },\n    \"container\": {\n      \"status\": \"UNAVAILABLE\",\n      \"reason\": \"FileNotFoundError\"\n    }\n  },\n  \"source\": {\n    \"id\": \"f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236\",\n    \"commit\": \"2bc861d55890b261e8c8b4328c9bcd7a9a3e472a\",\n    \"dirty\": true\n  },\n  \"profiles\": {\n    \"wsl\": {\n      \"available\": true,\n      \"binding\": \"127.0.0.1\",\n      \"default_components\": [\n        \"legacy-orbit-host\"\n      ]\n    },\n    \"container\": {\n      \"available\": false,\n      \"reason\": \"Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.\",\n      \"recipe\": \"prototypes/science-platform/container/Dockerfile\"\n    }\n  },\n  \"components\": [\n    {\n      \"id\": \"legacy-orbit-host\",\n      \"maturity\": \"legacy-fixture\",\n      \"depends_on\": [],\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"cwd\": \"prototypes/platform-feasibility/host\",\n      \"command\": [\n        \"{dotnet}\",\n        \"{host_dll}\"\n      ],\n      \"environment\": {\n        \"GENESIS_SMOKE_WORKER\": \"{worker}\",\n        \"GENESIS_PORT\": \"{port}\",\n        \"GENESIS_FEASIBILITY_FIXTURES\": \"0\",\n        \"GENESIS_LIFECYCLE_INSTANCE\": \"{run_id}\",\n        \"GENESIS_LIFECYCLE_SOURCE\": \"{source_id}\",\n        \"GENESIS_LIFECYCLE_CONFIG\": \"{config_id}\"\n      },\n      \"default_port\": 5091,\n      \"health\": \"/health\",\n      \"identity\": \"/identity\",\n      \"capabilities\": [\n        \"legacy-health\",\n        \"legacy-fixed-central-mass-orbit\"\n      ],\n      \"routes\": [\n        \"GET /health\",\n        \"GET /identity\",\n        \"POST /run\",\n        \"POST /jobs\",\n        \"GET /jobs/{id}\",\n        \"POST /jobs/{id}/cancel\"\n      ]\n    }\n  ],\n  \"suites\": {\n    \"unit\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server\"\n    },\n    \"reference\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\"\n      ],\n      \"description\": \"Unchanged independent SciPy/analytical fixture\"\n    },\n    \"integration\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default\"\n    },\n    \"regression\": {\n      \"available\": true,\n      \"builds\": [\n        \"science-release\",\n        \"host-release\"\n      ],\n      \"description\": \"Existing01B host/job suites; prior tests unchanged\"\n    },\n    \"contract\": {\n      \"available\": false,\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    \"visual\": {\n      \"available\": false,\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    \"scenario\": {\n      \"available\": false,\n      \"reason\": \"R5 not implemented\"\n    },\n    \"agent\": {\n      \"available\": false,\n      \"reason\": \"R9 not implemented\"\n    }\n  },\n  \"visual\": {\n    \"available\": false,\n    \"sources\": [\n      \"fixture\",\n      \"live\",\n      \"reference\"\n    ],\n    \"reason\": \"No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim.\"\n  },\n  \"checkout\": \"/home/genesis/projects/Exodus-Humanity-science-2bc861d55890\",\n  \"science_python_ready\": true,\n  \"mutation\": \"none\",\n  \"current_instance\": {\n    \"status\": \"STOPPED\",\n    \"instance\": \"user\",\n    \"components\": [],\n    \"stage\": \"PREP\"\n  },\n  \"windows_node\": {\n    \"exit\": 0,\n    \"version\": \"v24.11.1\",\n    \"scope\": \"existing Windows visual tool; no Linux Node installed\"\n  }\n}\n",
+    "result": {
+      "status": "BLOCKED",
+      "stage": "PREP",
+      "tools": {
+        "rust": {
+          "exit": 0,
+          "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\n"
+        },
+        "dotnet": {
+          "exit": 0,
+          "output": "10.0.401\n"
+        },
+        "python": {
+          "exit": 0,
+          "output": "Python 3.12.3\n"
+        },
+        "node": {
+          "status": "UNAVAILABLE",
+          "reason": "FileNotFoundError"
+        },
+        "container": {
+          "status": "UNAVAILABLE",
+          "reason": "FileNotFoundError"
+        }
+      },
+      "source": {
+        "id": "f2288c2dea50149f6101070c87e1f05e69d9a76789c6218c3a8799959cc7e236",
+        "commit": "2bc861d55890b261e8c8b4328c9bcd7a9a3e472a",
+        "dirty": true
+      },
+      "profiles": {
+        "wsl": {
+          "available": true,
+          "binding": "127.0.0.1",
+          "default_components": [
+            "legacy-orbit-host"
+          ]
+        },
+        "container": {
+          "available": false,
+          "reason": "Optional runtime qualification blocked: Docker daemon unavailable; no Podman. Recipe is unbuilt/unqualified.",
+          "recipe": "prototypes/science-platform/container/Dockerfile"
+        }
+      },
+      "components": [
+        {
+          "id": "legacy-orbit-host",
+          "maturity": "legacy-fixture",
+          "depends_on": [],
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "cwd": "prototypes/platform-feasibility/host",
+          "command": [
+            "{dotnet}",
+            "{host_dll}"
+          ],
+          "environment": {
+            "GENESIS_SMOKE_WORKER": "{worker}",
+            "GENESIS_PORT": "{port}",
+            "GENESIS_FEASIBILITY_FIXTURES": "0",
+            "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+            "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+            "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+          },
+          "default_port": 5091,
+          "health": "/health",
+          "identity": "/identity",
+          "capabilities": [
+            "legacy-health",
+            "legacy-fixed-central-mass-orbit"
+          ],
+          "routes": [
+            "GET /health",
+            "GET /identity",
+            "POST /run",
+            "POST /jobs",
+            "GET /jobs/{id}",
+            "POST /jobs/{id}/cancel"
+          ]
+        }
+      ],
+      "suites": {
+        "unit": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server"
+        },
+        "reference": {
+          "available": true,
+          "builds": [
+            "science-release"
+          ],
+          "description": "Unchanged independent SciPy/analytical fixture"
+        },
+        "integration": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default"
+        },
+        "regression": {
+          "available": true,
+          "builds": [
+            "science-release",
+            "host-release"
+          ],
+          "description": "Existing01B host/job suites; prior tests unchanged"
+        },
+        "contract": {
+          "available": false,
+          "reason": "R0 scientific contracts not implemented"
+        },
+        "visual": {
+          "available": false,
+          "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+        },
+        "scenario": {
+          "available": false,
+          "reason": "R5 not implemented"
+        },
+        "agent": {
+          "available": false,
+          "reason": "R9 not implemented"
+        }
+      },
+      "visual": {
+        "available": false,
+        "sources": [
+          "fixture",
+          "live",
+          "reference"
+        ],
+        "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+      },
+      "checkout": "/home/genesis/projects/Exodus-Humanity-science-2bc861d55890",
+      "science_python_ready": true,
+      "mutation": "none",
+      "current_instance": {
+        "status": "STOPPED",
+        "instance": "user",
+        "components": [],
+        "stage": "PREP"
+      },
+      "windows_node": {
+        "exit": 0,
+        "version": "v24.11.1",
+        "scope": "existing Windows visual tool; no Linux Node installed"
+      }
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-stop.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.4369999999762513,
+    "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"already_stopped\": false\n}\n",
+    "result": {
+      "status": "STOPPED",
+      "instance": "prep-demo-aeac9f5c",
+      "already_stopped": false
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-stop.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.3440000000409782,
+    "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"already_stopped\": true\n}\n",
+    "result": {
+      "status": "STOPPED",
+      "instance": "prep-demo-aeac9f5c",
+      "already_stopped": true
+    }
+  },
+  {
+    "command": [
+      "scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "prep-demo-aeac9f5c"
+    ],
+    "exit_code": 0,
+    "expected_exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.34399999998277053,
+    "output": "{\n  \"status\": \"STOPPED\",\n  \"instance\": \"prep-demo-aeac9f5c\",\n  \"components\": [],\n  \"stage\": \"PREP\"\n}\n",
+    "result": {
+      "status": "STOPPED",
+      "instance": "prep-demo-aeac9f5c",
+      "components": [],
+      "stage": "PREP"
+    }
+  }
+]

@@ -1,3 +1,15 @@
+# Latest resume - PREP review,28 December 2026
+
+Read rootAGENTS/README, [PREP handoff](../handoffs/PREP_Codex_Handoff.md), [dated checkpoint](../handoffs/PREP_Session_Checkpoint_2026-12-28.md), [report](../../technical-research/PREP_Environment_and_Launchers_Report.md), common execution contract and current science architecture/plan.
+
+PREP native execution complete for review:43suitechecksPASS,22WindowscommandoutcomesPASS,5two-instancecyclesPASS. One earlier exec-identity race/failure and ownership-verified orphan recovery are preserved; stableidentity and unconditionalcleanup fixes pass. Optional Docker profile subsequently qualified after user started/authorized Desktop; read PREP_Docker_Profile_Report.md for final runs/commands. WSL remains default; TestBench/contract/scenario/agent capabilities unavailable until their stages. Old01B/clientqualifications remainopen. No newphysics,production,cloudorautomaticR0.
+
+Saved branchfeasibility/science-prep,HEAD2bc861d55890b261e8c8b4328c9bcd7a9a3e472a plus uncommittedsource/docs/evidence. InspectliveGit/processstate;preserveallchangesandfailedruns. Do notreset/clean/commit/merge/pushwithoutapplicableauthorization. User/architecture reviewmustacceptPREPbeforeR0. Commandsandcurrentnativecheckoutareinrunbook/handoff. Do notleaveownedservicesrunningunlessrequested;neverglobalprocesskill/distroshutdownforcleanup.
+
+---
+
+## Historical resume context
+
 # Latest context - Genesis Science Simulator preparation
 
 Read [Science Simulator context and preparation](../handoffs/Science_Simulator_Context_and_Preparation.md) before the historical resume text below. The supplied [stage README](GenesisScienceSimulatorPrompts/science/README.md), [common contract](GenesisScienceSimulatorPrompts/science/00_COMMON_EXECUTION_CONTRACT.md), architecture v0.2 and incremental plan v0.1 have been read and their paths validated. Existing prompt location is `GenesisScienceSimulatorPrompts/science/`; do not relocate files merely to match suggested paths.

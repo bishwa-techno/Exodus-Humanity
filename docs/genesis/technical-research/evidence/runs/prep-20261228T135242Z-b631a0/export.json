@@ -1,0 +1,17 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "integration-tests.log",
+      "original_sha256": "ea9a597e6921bb9a57aa49dd3111a913f6272863761ea2e4edb95ef90141d3ce",
+      "sanitized_sha256": "ea9a597e6921bb9a57aa49dd3111a913f6272863761ea2e4edb95ef90141d3ce",
+      "bytes": 1819
+    },
+    {
+      "file": "summary.json",
+      "original_sha256": "d3358758be7713d1eae2ff2e9ebd97efcbfb42cc6ff03d08d78d55f6f22bb0fe",
+      "sanitized_sha256": "a1f32aeeaab3df933a7e7bfee0a03ebb2a79c8ede00be2796bb2dec43c94466d",
+      "bytes": 8263
+    }
+  ]
+}
