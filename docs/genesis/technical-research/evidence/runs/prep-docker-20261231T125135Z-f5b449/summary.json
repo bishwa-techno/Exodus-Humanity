@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "run_id": "prep-docker-20261231T125135Z-f5b449",
+  "suite": "integration",
+  "checks": [
+    {
+      "name": "health-and-identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "idempotent-start",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "resource-config",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "nonroot-readonly-no-host-mounts",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "least-privilege",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "loopback-publication",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "effective-cgroup-and-uid",
+      "status": "PASS",
+      "detail": "536870912\n200000 100000\n64\n10001"
+    },
+    {
+      "name": "readonly-enforcement-tmp-writable",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "legacy-calculation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "native-container-scientific-state-parity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid",
+      "status": "PASS",
+      "detail": 400
+    },
+    {
+      "name": "oversized",
+      "status": "PASS",
+      "detail": 413
+    },
+    {
+      "name": "timeout",
+      "status": "PASS",
+      "detail": 504
+    },
+    {
+      "name": "timeout-recovery",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "occupied-port-preserved",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "isolated-second-instance",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "failed-readiness-rolls-back-only-owned-container",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "changed-identity-refuses-operation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "active-worker-before-stop",
+      "status": "PASS",
+      "detail": "PID                 COMMAND\n631                 /sbin/docker-init -- dotnet /opt/genesis/host/HostSmoke.dll\n655                 dotnet /opt/genesis/host/HostSmoke.dll\n989                 /usr/bin/time -f GENESIS_RESOURCE %U %S -- /opt/genesis/worker --delay-test\n991                 /opt/genesis/worker --delay-test"
+    },
+    {
+      "name": "owned-stop-removes-namespace",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "repeated-stop",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "source_id": "998f777894a553cac3fa7a09a0ec37e00b691fa46d05779385f67f3e7bdc3124",
+  "scope": "local PREP container; legacy fixture only; no R0 or production qualification"
+}

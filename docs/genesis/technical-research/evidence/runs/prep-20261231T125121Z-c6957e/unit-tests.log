@@ -1,0 +1,52 @@
+test_boot_identity_guard (test_controller.UnitTests.test_boot_identity_guard) ... ok
+test_bounded_log_rotation (test_controller.UnitTests.test_bounded_log_rotation) ... ok
+test_command_identity_guard (test_controller.UnitTests.test_command_identity_guard) ... ok
+test_command_shell_string_rejected (test_controller.UnitTests.test_command_shell_string_rejected) ... ok
+test_dependency_cycle_rejected (test_controller.UnitTests.test_dependency_cycle_rejected) ... ok
+test_doctor_has_no_runtime_or_source_mutation (test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation) ... ok
+test_duplicate_component_rejected (test_controller.UnitTests.test_duplicate_component_rejected) ... ok
+test_fingerprint_order_independent (test_controller.UnitTests.test_fingerprint_order_independent) ... ok
+test_foreign_manifest_rejected (test_controller.UnitTests.test_foreign_manifest_rejected) ... ok
+test_inheritance_registers_synthetic_without_wrappers (test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers) ... ok
+test_invalid_ports_rejected_without_binding (test_controller.UnitTests.test_invalid_ports_rejected_without_binding) ... ok
+test_missing_build_rejected (test_controller.UnitTests.test_missing_build_rejected) ... ok
+test_missing_dependency_rejected (test_controller.UnitTests.test_missing_dependency_rejected) ... ok
+test_names_reject_path_escape (test_controller.UnitTests.test_names_reject_path_escape) ... ok
+test_pid_reuse_guard_no_signal (test_controller.UnitTests.test_pid_reuse_guard_no_signal) ... ok
+test_transient_empty_exec_command_is_not_frozen (test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen) ... ok
+test_unavailable_profile_no_fallback (test_controller.UnitTests.test_unavailable_profile_no_fallback) ... ok
+test_unsupported_visual_never_starts (test_controller.UnitTests.test_unsupported_visual_never_starts) ... ok
+test_bridge_export_failure_overrides_child_success (test_remediation.SuiteTests.test_bridge_export_failure_overrides_child_success) ... ok
+test_failure_and_exception_cannot_pass (test_remediation.SuiteTests.test_failure_and_exception_cannot_pass) ... ok
+test_future_suites_remain_unavailable (test_remediation.SuiteTests.test_future_suites_remain_unavailable) ... ok
+test_missing_declared_result_or_log_blocks_export (test_remediation.SuiteTests.test_missing_declared_result_or_log_blocks_export) ... ok
+test_missing_export_pointer_is_non_success (test_remediation.SuiteTests.test_missing_export_pointer_is_non_success) ... ok
+test_missing_handler_rejected (test_remediation.SuiteTests.test_missing_handler_rejected) ... ok
+test_optional_skip_requires_justification (test_remediation.SuiteTests.test_optional_skip_requires_justification) ... ok
+test_profile_selection_no_cross_profile_claim (test_remediation.SuiteTests.test_profile_selection_no_cross_profile_claim) ... ok
+test_required_skip_blocked_expected_failure_cannot_pass (test_remediation.SuiteTests.test_required_skip_blocked_expected_failure_cannot_pass) ... ok
+test_stub_direct_and_all_execute (test_remediation.SuiteTests.test_stub_direct_and_all_execute) ... ok
+test_successful_child_without_current_evidence_cannot_pass (test_remediation.SuiteTests.test_successful_child_without_current_evidence_cannot_pass) ... ok
+test_zero_assertions_cannot_pass (test_remediation.SuiteTests.test_zero_assertions_cannot_pass) ... ok
+test_add_modify_delete_rename_and_untracked_removal (test_remediation.SnapshotTests.test_add_modify_delete_rename_and_untracked_removal) ... ok
+test_clean_rebuild_does_not_resurrect_baseline_deleted_source (test_remediation.SnapshotTests.test_clean_rebuild_does_not_resurrect_baseline_deleted_source) ... ok
+test_concurrent_sync_lock_refuses_second_process (test_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process) ... ok
+test_extra_managed_file_blocks_build_verification (test_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification) ... ok
+test_interrupted_apply_retains_backups_and_blocks (test_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks) ... ok
+test_native_conflict_and_unrelated_file_preserved (test_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved) ... ok
+test_policy_removed_root_cannot_hide_native_edit (test_remediation.SnapshotTests.test_policy_removed_root_cannot_hide_native_edit) ... ok
+test_rollback_refuses_user_edit (test_remediation.SnapshotTests.test_rollback_refuses_user_edit) ... ok
+test_symlink_parent_and_extra_entries_rejected (test_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected) ... ok
+test_tampered_and_partial_transfer_rejected (test_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected) ... ok
+test_controller_rejects_changed_captured_source_before_build (test_remediation.DoctorTests.test_controller_rejects_changed_captured_source_before_build) ... ok
+test_missing_scientific_venv_is_blocked (test_remediation.DoctorTests.test_missing_scientific_venv_is_blocked) ... ok
+test_python_below_minimum_is_blocked (test_remediation.DoctorTests.test_python_below_minimum_is_blocked) ... ok
+test_wrong_sdk_is_blocked (test_remediation.DoctorTests.test_wrong_sdk_is_blocked) ... ok
+test_blocked_profile_cannot_claim_runtime_suite (test_remediation.KubernetesStaticTests.test_blocked_profile_cannot_claim_runtime_suite) ... ok
+test_kind_configuration_is_single_node_loopback (test_remediation.KubernetesStaticTests.test_kind_configuration_is_single_node_loopback) ... ok
+test_template_preserves_single_replica_and_security (test_remediation.KubernetesStaticTests.test_template_preserves_single_replica_and_security) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 3.675s
+
+OK

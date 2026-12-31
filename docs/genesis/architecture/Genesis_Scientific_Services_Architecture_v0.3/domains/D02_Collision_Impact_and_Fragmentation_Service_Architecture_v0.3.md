@@ -1,0 +1,16 @@
+# Collision, Impact and Fragmentation Service
+**Domain:** D02 | **Version:** 0.3 | **Date:** 31 December 2026 | **Status:** proposed, not implemented or approved solver
+
+Shared contracts, evidence, runtime and deployment conventions: [Domain catalogue](../05_Genesis_Scientific_Domain_Service_Architectures_v0.3.md), [Umbrella](../01_Genesis_Umbrella_Scientific_Service_Architecture_v0.3.md), [Calculation Service](../03_Genesis_Scientific_Calculation_Service_Architecture_v0.3.md), [Simulation Service](../04_Genesis_Scientific_Simulation_Service_Architecture_v0.3.md), [Stage plan](../06_Genesis_Science_Stagewise_Development_Plan_v0.2.md).
+
+**Mission.** Resolve significant physical encounters and return bounded, parameterized outcomes. Separate *detecting the contact* (D01) from resolving material/physical consequences. Not a research-grade shock or SPH simulation.
+
+**Components.** Encounter-state validator; regime classifier; energy/momentum/material budget; candidate scaling-law outcome model; remnant/debris representation builder; transfer/event proposal output; diagnostics. The model must distinguish hit-and-run, partial accretion, disruption, merger, crater or unsupported encounter. No universal rule that any intersecting path destroys a body.
+
+**State and dependencies.** Contact time and relative state, mass/radius/geometry, impact angle, spin/material and applicable model assumptions from D01/D05. Outputs: remnant states, explicit fragments and aggregate debris, species/material inventories, deposited heat, ejecta and energy/momentum ledger; event/validity and uncertainty. D01 must recalculate affected trajectory; D05–D10 consume accepted deposition, outgassing/material exchanges.
+
+**Candidate mathematics.** Reduced mass μ=m₁m₂/(m₁+m₂); relative kinetic energy Q_E=½ μ v_rel²; specific impact energy Q_R=Q_E/(m₁+m₂). Regime selection requires mass ratio, impact geometry, material/strength/gravity regime, not Q_R alone. Leinhardt–Stewart scaling laws for gravity-dominated bodies are a candidate ([paper](https://doi.org/10.1088/0004-637X/745/1/79)). Material fragmentation and small strength-dominated objects need other models. Conservation checks must include escaped material, external impulses, thermal/dissipated terms and declared numerical error.
+
+**Direct vs simulation.** Direct: return contact candidate or supported collision outcome proposal for supplied encounter; no state write. Simulation: validate and accept event, replace/remove/add entities only with mass ledger and lineage, invalidate affected models, replan. Promotion/demotion of fragments tracks relevant mass, momentum, angular momentum and distribution, explicitly loses microscale detail.
+
+**Stages and proof.** R0 event and transfer descriptors. R4 supported one detailed encounter, contact/no-contact, grazing, between-samples crossing, outcome calculation with reference cases before expanded regimes, bounded fragments and rejection of invalid/unsupported material. Implement agreed interventions through common validated event mechanism (deflection, trajectory alteration, removal, comet creation). R5 accepted state publication/replay, R6/R7 environmental consequences. No prescribed fragment count without model/budget; 50-fragment example is illustrative.

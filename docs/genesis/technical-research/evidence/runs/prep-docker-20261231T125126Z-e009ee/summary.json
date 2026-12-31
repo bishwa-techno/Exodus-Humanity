@@ -1,0 +1,44 @@
+{
+  "status": "FAIL",
+  "run_id": "prep-docker-20261231T125126Z-e009ee",
+  "suite": "reference",
+  "checks": [
+    {
+      "name": "health-and-identity",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "idempotent-start",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "resource-config",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "nonroot-readonly-no-host-mounts",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "least-privilege",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "loopback-publication",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "execution",
+      "status": "FAIL",
+      "detail": "[WinError 5] Access is denied: 'D:\\\\Exodus\\\\Exodus-Humanity\\\\docs\\\\genesis\\\\technical-research\\\\evidence\\\\runs\\\\prep-docker-20261231T125126Z-e009ee\\\\checks.json.tmp-42380' -> 'D:\\\\Exodus\\\\Exodus-Humanity\\\\docs\\\\genesis\\\\technical-research\\\\evidence\\\\runs\\\\prep-docker-20261231T125126Z-e009ee\\\\checks.json'"
+    }
+  ],
+  "source_id": "998f777894a553cac3fa7a09a0ec37e00b691fa46d05779385f67f3e7bdc3124",
+  "scope": "local PREP container; legacy fixture only; no R0 or production qualification"
+}

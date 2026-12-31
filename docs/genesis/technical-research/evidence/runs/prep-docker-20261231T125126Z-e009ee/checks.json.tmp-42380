@@ -1,0 +1,32 @@
+[
+  {
+    "name": "health-and-identity",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "idempotent-start",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "resource-config",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "nonroot-readonly-no-host-mounts",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "least-privilege",
+    "status": "PASS",
+    "detail": null
+  },
+  {
+    "name": "loopback-publication",
+    "status": "PASS",
+    "detail": null
+  }
+]
