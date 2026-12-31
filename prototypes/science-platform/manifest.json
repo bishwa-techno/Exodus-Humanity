@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "stage": "R0",
-  "description": "R0 read-only scientific foundation/fixtures; legacy PREP preserved; no numerical service or solver",
+  "stage": "R0-R",
+  "description": "R0-R structural authority, invariant and per-effect descriptor hardening; no production service",
   "source_roots": [
     "scripts/feasibility/science/",
     "prototypes/science-platform/",
@@ -118,7 +118,8 @@
         "prototypes/science-platform/foundation/Cargo.toml",
         "prototypes/science-platform/foundation/Cargo.lock",
         "prototypes/science-platform/foundation/src/*.rs",
-        "prototypes/science-platform/foundation/tests/*.rs"
+        "prototypes/science-platform/foundation/tests/*.rs",
+        "prototypes/science-platform/foundation/schemas/*.json"
       ],
       "command": [
         "{cargo}",
@@ -137,7 +138,8 @@
       "inputs": [
         "prototypes/science-platform/foundation/dotnet/*.cs",
         "prototypes/science-platform/foundation/dotnet/*.csproj",
-        "prototypes/science-platform/foundation/dotnet/*.json"
+        "prototypes/science-platform/foundation/dotnet/*.json",
+        "prototypes/science-platform/foundation/schemas/*.json"
       ],
       "command": [
         "{dotnet}",
@@ -152,7 +154,9 @@
       "outputs": [
         "{root}/.local/science/r0-codec/FoundationCodec.dll",
         "{root}/.local/science/r0-codec/FoundationCodec.runtimeconfig.json",
-        "{root}/.local/science/r0-codec/FoundationCodec.deps.json"
+        "{root}/.local/science/r0-codec/FoundationCodec.deps.json",
+        "{root}/.local/science/r0-codec/foundation-v1.schema.json",
+        "{root}/.local/science/r0-codec/foundation-v2.schema.json"
       ]
     },
     "foundation-recorded": {
@@ -161,7 +165,11 @@
         "prototypes/science-platform/foundation/fixtures/*.json",
         "prototypes/science-platform/foundation/*.py",
         "prototypes/science-platform/visual-foundation/*",
-        "scripts/feasibility/science/r0.py"
+        "scripts/feasibility/science/r0.py",
+        "prototypes/science-platform/foundation/fixtures/extensions/*.json",
+        "prototypes/science-platform/foundation/corpus/*.json",
+        "prototypes/science-platform/foundation/schemas/*.json",
+        "scripts/feasibility/science/hardening.py"
       ],
       "command": [
         "{python}",
@@ -172,7 +180,8 @@
       ],
       "outputs": [
         "{root}/.local/science/r0/report.json",
-        "{root}/.local/science/r0/meta.json"
+        "{root}/.local/science/r0/meta.json",
+        "{root}/.local/science/r0/hardening-report.json"
       ]
     }
   },
@@ -399,6 +408,23 @@
       "required": true,
       "order": 7,
       "description": "R0 visual-fixture actual fixture checks; no live solver"
+    },
+    "hardening": {
+      "available": true,
+      "handler": "hardening",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 8,
+      "description": "R0-R actual shared structural/authority corpus; direct Rust/.NET in Docker, native Python separate"
     }
   },
   "visual": {

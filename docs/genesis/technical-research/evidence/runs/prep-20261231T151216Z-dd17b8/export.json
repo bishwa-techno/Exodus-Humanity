@@ -1,0 +1,83 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "legacy-host/host-55161.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "legacy-host/pids-55161.jsonl",
+      "original_sha256": "97ac93aff2762a655b3869e7059d4425e0a2857f6e978aee9b9abec4467c3e4f",
+      "sanitized_sha256": "97ac93aff2762a655b3869e7059d4425e0a2857f6e978aee9b9abec4467c3e4f",
+      "bytes": 94
+    },
+    {
+      "file": "legacy-host/summary.json",
+      "original_sha256": "ff8f03c82c08c3bf0ec549bdd5fb4e8c28d7ed303c4c432069d462e85ce94c51",
+      "sanitized_sha256": "ff8f03c82c08c3bf0ec549bdd5fb4e8c28d7ed303c4c432069d462e85ce94c51",
+      "bytes": 7295
+    },
+    {
+      "file": "legacy-jobs/host-50811.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "legacy-jobs/host-52169.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "legacy-jobs/host-56241.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "legacy-jobs/pids-52169.jsonl",
+      "original_sha256": "b9c3dfa59fce0f9c223ee1c9df777116709783b62157bd7e98a467433692967c",
+      "sanitized_sha256": "b9c3dfa59fce0f9c223ee1c9df777116709783b62157bd7e98a467433692967c",
+      "bytes": 47
+    },
+    {
+      "file": "legacy-jobs/pids-56241.jsonl",
+      "original_sha256": "d0773f3349bc1d896d51f7c9740858f2dff71a9ad2ce9e14b74971307bd03117",
+      "sanitized_sha256": "d0773f3349bc1d896d51f7c9740858f2dff71a9ad2ce9e14b74971307bd03117",
+      "bytes": 141
+    },
+    {
+      "file": "legacy-jobs/summary.json",
+      "original_sha256": "b45192cafb4a0cb6e6de7496ec72660628814d9b11666d606099ebf7ec720939",
+      "sanitized_sha256": "b45192cafb4a0cb6e6de7496ec72660628814d9b11666d606099ebf7ec720939",
+      "bytes": 7609
+    },
+    {
+      "file": "regression-01b-host.log",
+      "original_sha256": "8a8cc0e8afacefbc28bde36dfff9a935b0fb1118ff32e8db9a6c52286d1a9430",
+      "sanitized_sha256": "8a8cc0e8afacefbc28bde36dfff9a935b0fb1118ff32e8db9a6c52286d1a9430",
+      "bytes": 883
+    },
+    {
+      "file": "regression-01b-jobs.log",
+      "original_sha256": "87b20e81544b1217f52c27a7ea37ccc4c022d2f3d7d8f070abc116a501289397",
+      "sanitized_sha256": "87b20e81544b1217f52c27a7ea37ccc4c022d2f3d7d8f070abc116a501289397",
+      "bytes": 576
+    },
+    {
+      "file": "regression-result.json",
+      "original_sha256": "4732dfa3c0131d7a3d2a14fe263e1ed33c9477236b51c2ae1cc1803cd2138e9a",
+      "sanitized_sha256": "4732dfa3c0131d7a3d2a14fe263e1ed33c9477236b51c2ae1cc1803cd2138e9a",
+      "bytes": 1222
+    },
+    {
+      "file": "summary.json",
+      "original_sha256": "376cd830f75e32dec26029e75e38a184f2d34cc7f2f6bca412f518c64be3a4a1",
+      "sanitized_sha256": "38b21acdf803c624147c1a67431a3190050c61c9ea6a4a6c98997b4385b93b70",
+      "bytes": 15813
+    }
+  ]
+}

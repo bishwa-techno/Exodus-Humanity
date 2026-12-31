@@ -1,0 +1,305 @@
+{
+  "suite": "jobs",
+  "counts": {
+    "PASS": 16,
+    "FAIL": 0,
+    "BLOCKED": 0,
+    "NOT RUN": 0
+  },
+  "checks": [
+    {
+      "id": "S6-queued-duplicate-cancel",
+      "status": "PASS",
+      "expected": "Cancelled",
+      "observed": {
+        "id": "246980adc49f4828a993929d96221364",
+        "state": "Cancelled",
+        "queueMs": null,
+        "endToEndMs": 1.5004,
+        "outcome": null
+      }
+    },
+    {
+      "id": "S6-overload",
+      "status": "PASS",
+      "expected": "explicit429 at capacity",
+      "observed": [
+        202,
+        202,
+        429
+      ]
+    },
+    {
+      "id": "S6-queue-deadline",
+      "status": "PASS",
+      "expected": "queued jobs expire without worker launch",
+      "observed": [
+        {
+          "id": "d12db7c826324600894a512beb9fe579",
+          "state": "TimedOut",
+          "queueMs": null,
+          "endToEndMs": 504.5586,
+          "outcome": null
+        },
+        {
+          "id": "bbb3ddfb7fb94a9e9e57b551140c5762",
+          "state": "TimedOut",
+          "queueMs": null,
+          "endToEndMs": 503.6723,
+          "outcome": null
+        }
+      ]
+    },
+    {
+      "id": "S6-running-cancel",
+      "status": "PASS",
+      "expected": "Cancelled after cleanup",
+      "observed": {
+        "id": "40a1366a7b794ac1853d023a5ff76944",
+        "state": "Cancelled",
+        "queueMs": 0.8521,
+        "endToEndMs": 848.2237,
+        "outcome": {
+          "kind": "Cancelled",
+          "httpStatus": 499,
+          "output": "",
+          "elapsedMs": 843.6993,
+          "cpuMs": null,
+          "pid": 27940,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-caps",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 4,
+          "terminal": 4,
+          "concurrency": 1,
+          "capacity": 2,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 1,
+          "started": 1,
+          "cleanupFailures": 0
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-Failed",
+      "status": "PASS",
+      "expected": "Failed",
+      "observed": {
+        "id": "e1f67390ee384c309035abf37847c93f",
+        "state": "Failed",
+        "queueMs": 1.0237,
+        "endToEndMs": 48.3411,
+        "outcome": {
+          "kind": "WorkerExit",
+          "httpStatus": 502,
+          "output": "",
+          "elapsedMs": 43.4218,
+          "cpuMs": 20,
+          "pid": 27972,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-Failed",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "Failed"
+    },
+    {
+      "id": "S6-terminal-TimedOut",
+      "status": "PASS",
+      "expected": "TimedOut",
+      "observed": {
+        "id": "727810b292f445709f0ca5d8e47dd889",
+        "state": "TimedOut",
+        "queueMs": 0.0707,
+        "endToEndMs": 2018.0075,
+        "outcome": {
+          "kind": "TimedOut",
+          "httpStatus": 504,
+          "output": "",
+          "elapsedMs": 2017.8607,
+          "cpuMs": null,
+          "pid": 27975,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-TimedOut",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "TimedOut"
+    },
+    {
+      "id": "S6-terminal-Completed",
+      "status": "PASS",
+      "expected": "Completed",
+      "observed": {
+        "id": "84be15ce55e34a7896d0050d7436f452",
+        "state": "Completed",
+        "queueMs": 0.0926,
+        "endToEndMs": 8.5854,
+        "outcome": {
+          "kind": "Completed",
+          "httpStatus": 200,
+          "output": "{\"runtime_ms\":0.298956,\"state\":{\"max_angular_momentum_drift_relative\":7.181769384128766e-15,\"max_energy_drift_relative\":1.3757483572776113e-12,\"period_error_relative\":7.84365585371205e-7,\"period_s\":31558196.018241078,\"position_error_relative\":4.928310453043971e-6,\"position_m\":[-2203532765.15878,149581641123.92334],\"seed\":42,\"steps\":4096,\"velocity_m_s\":[-29781.46054959575,-438.71977620677353]}}\n",
+          "elapsedMs": 8.4466,
+          "cpuMs": 0,
+          "pid": 27977,
+          "cleaned": true
+        }
+      }
+    },
+    {
+      "id": "S6-terminal-immutable-Completed",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": "Completed"
+    },
+    {
+      "id": "S6-cancel-terminal-race",
+      "status": "PASS",
+      "expected": "assertion satisfied",
+      "observed": [
+        {
+          "delay_s": 0,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.03,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.07,
+          "cancel_reply": "CancellationRequested",
+          "terminal": "Cancelled"
+        },
+        {
+          "delay_s": 0.25,
+          "cancel_reply": "Completed",
+          "terminal": "Completed"
+        }
+      ]
+    },
+    {
+      "id": "S6-mixed-route-global-cap",
+      "status": "PASS",
+      "expected": "shared synchronous/asynchronous process cap2",
+      "observed": {
+        "jobs": {
+          "queued": 0,
+          "retained": 9,
+          "terminal": 9,
+          "concurrency": 2,
+          "capacity": 8,
+          "retention": 16,
+          "stopping": false
+        },
+        "workers": {
+          "active": 0,
+          "maximum": 2,
+          "started": 10,
+          "cleanupFailures": 0
+        }
+      }
+    },
+    {
+      "id": "S6-retention",
+      "status": "PASS",
+      "expected": "<=16 terminal records; oldest404",
+      "observed": {
+        "diagnostics": {
+          "jobs": {
+            "queued": 0,
+            "retained": 16,
+            "terminal": 16,
+            "concurrency": 2,
+            "capacity": 8,
+            "retention": 16,
+            "stopping": false
+          },
+          "workers": {
+            "active": 0,
+            "maximum": 2,
+            "started": 32,
+            "cleanupFailures": 0
+          }
+        },
+        "oldest_http": 404
+      }
+    },
+    {
+      "id": "S7-shutdown-tree-cleanup",
+      "status": "PASS",
+      "expected": "owned subtree exits during graceful host shutdown",
+      "observed": {
+        "observed": [
+          {
+            "pid": 28042,
+            "state": "S",
+            "ppid": 27947,
+            "group": 28042,
+            "session": 28042,
+            "cpu_s": 0.0,
+            "start": "584245",
+            "rss_bytes": 1310720
+          },
+          {
+            "pid": 28043,
+            "state": "S",
+            "ppid": 28042,
+            "group": 28042,
+            "session": 28042,
+            "cpu_s": 0.01,
+            "start": "584245",
+            "rss_bytes": 12976128
+          },
+          {
+            "pid": 28044,
+            "state": "S",
+            "ppid": 28043,
+            "group": 28042,
+            "session": 28042,
+            "cpu_s": 0.02,
+            "start": "584247",
+            "rss_bytes": 12845056
+          },
+          {
+            "pid": 28045,
+            "state": "S",
+            "ppid": 28044,
+            "group": 28042,
+            "session": 28042,
+            "cpu_s": 0.02,
+            "start": "584250",
+            "rss_bytes": 12845056
+          }
+        ],
+        "survivors": []
+      }
+    },
+    {
+      "id": "S7-new-host-recovery",
+      "status": "PASS",
+      "expected": 200,
+      "observed": 200
+    }
+  ],
+  "duration_s": 7.9171518980001565
+}

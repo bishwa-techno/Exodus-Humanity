@@ -1,0 +1,526 @@
+{
+  "suite": "contract",
+  "handler": "contract",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "foundation-rust-tests",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "test",
+          "--offline",
+          "--locked"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 0,
+        "elapsed_s": 4.791187290999915,
+        "output": "foundation-rust-tests.log"
+      },
+      "required": true
+    },
+    {
+      "id": "foundation-rust-fmt",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 0,
+        "elapsed_s": 0.09927917499999239,
+        "output": "foundation-rust-fmt.log"
+      },
+      "required": true
+    },
+    {
+      "id": "foundation-rust-clippy",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 0,
+        "elapsed_s": 2.372349492000012,
+        "output": "foundation-rust-clippy.log"
+      },
+      "required": true
+    },
+    {
+      "id": "r0-contract",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/science/r0.py",
+          "contract",
+          "--root",
+          "<repo>",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T150923Z-a1782c/r0-contract.json"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 0,
+        "elapsed_s": 2.5733650029999353,
+        "output": "r0-contract.log"
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "entities": 6,
+          "revision": "r1",
+          "sum_of_declared_mass_entries_kg": 1.0000000006000011e+20
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 9076,
+        "three_codec_elapsed_s": 0.09857477000014114
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s02-frames.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "relative_m": [
+            0.25,
+            4.0,
+            -3.0
+          ]
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 1043,
+        "three_codec_elapsed_s": 0.09383758200010561
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s03-time.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "base_ticks": "31557600000000000000000000",
+          "delta_ms": "1000000",
+          "delta_ns": "1"
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 854,
+        "three_codec_elapsed_s": 0.08812087999990581
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s04-composite.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "entities": 14,
+          "revision": "r1",
+          "sum_of_declared_mass_entries_kg": 10810.0
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 16005,
+        "three_codec_elapsed_s": 0.09783655899991572
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s05-trajectories.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "sample_counts": [
+            17,
+            17
+          ]
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 18574,
+        "three_codec_elapsed_s": 0.10036180199995215
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s06-context.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "cases": 10
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 12762,
+        "three_codec_elapsed_s": 0.10209052200002589
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s07-trials.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "cases": 11
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 5207,
+        "three_codec_elapsed_s": 0.09019882899997356
+      },
+      "required": true
+    },
+    {
+      "id": "codec-parity-s08-transfer.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "semantics": {
+          "cases": 2
+        },
+        "codecs": [
+          "Rust WSL",
+          "Python WSL",
+          ".NET WSL"
+        ],
+        "bytes": 1021,
+        "three_codec_elapsed_s": 0.08988072399984048
+      },
+      "required": true
+    },
+    {
+      "id": "reject-unknown-top-field",
+      "status": "PASS",
+      "expected": "E_SCHEMA",
+      "observed": {
+        "rust_error": {
+          "code": "E_SCHEMA",
+          "context": "unknown field `unknown`, expected one of `schema_version`, `fixture_id`, `evidence`, `provenance`, `payload` at line 1 column 4941",
+          "path": "document"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-version",
+      "status": "PASS",
+      "expected": "E_VERSION",
+      "observed": {
+        "rust_error": {
+          "code": "E_VERSION",
+          "context": "version 1 required",
+          "path": "schema_version"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-duplicate-entity",
+      "status": "PASS",
+      "expected": "E_DUPLICATE",
+      "observed": {
+        "rust_error": {
+          "code": "E_DUPLICATE",
+          "context": "duplicate entity or state ID",
+          "path": "entities"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-missing-relationship",
+      "status": "PASS",
+      "expected": "E_MISSING",
+      "observed": {
+        "rust_error": {
+          "code": "E_MISSING",
+          "context": "missing endpoint",
+          "path": "relationships"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-expired-component",
+      "status": "PASS",
+      "expected": "E_TIME",
+      "observed": {
+        "rust_error": {
+          "code": "E_TIME",
+          "context": "reversed interval",
+          "path": "validity"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-future-component",
+      "status": "PASS",
+      "expected": "E_EXPIRED",
+      "observed": {
+        "rust_error": {
+          "code": "E_EXPIRED",
+          "context": "outside coherent interval",
+          "path": "validity"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-frame-mismatch",
+      "status": "PASS",
+      "expected": "E_FRAME",
+      "observed": {
+        "rust_error": {
+          "code": "E_FRAME",
+          "context": "unknown/mismatched frame",
+          "path": "kinematics.frame"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-time-mismatch",
+      "status": "PASS",
+      "expected": "E_TIME",
+      "observed": {
+        "rust_error": {
+          "code": "E_TIME",
+          "context": "incoherent snapshot time",
+          "path": "kinematics.time"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-negative-mass",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": {
+        "rust_error": {
+          "code": "E_RANGE",
+          "context": "positive mass required",
+          "path": "mass"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-codec-summary-overflow",
+      "status": "PASS",
+      "expected": "E_FINITE",
+      "observed": {
+        "rust_error": {
+          "code": "E_FINITE",
+          "context": "finite f64 required",
+          "path": "value"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-unknown-nested-field",
+      "status": "PASS",
+      "expected": "E_SCHEMA",
+      "observed": {
+        "rust_error": {
+          "code": "E_SCHEMA",
+          "context": "unknown field `arbitrary_property`, expected one of `id`, `kind`, `state_id`, `mass_kg`, `kinematics`, `geometry`, `materials`, `representation`, `validity`, `provenance` at line 1 column 1164",
+          "path": "document"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-missing-nullable-field",
+      "status": "PASS",
+      "expected": "E_SCHEMA",
+      "observed": {
+        "rust_error": {
+          "code": "E_SCHEMA",
+          "context": "missing field `mass_kg` at line 1 column 1125",
+          "path": "document"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-unknown-request-field",
+      "status": "PASS",
+      "expected": "E_SCHEMA",
+      "observed": {
+        "rust_error": {
+          "code": "E_SCHEMA",
+          "context": "unknown field `unknown`, expected one of `subject`, `mode`, `explicit`, `excluded`, `override_policy`, `required`, `time`, `frame`, `budget` at line 1 column 3283",
+          "path": "document"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-rotating-frame",
+      "status": "PASS",
+      "expected": "E_FRAME",
+      "observed": {
+        "rust_error": {
+          "code": "E_FRAME",
+          "context": "only static inertial translations supported",
+          "path": "frame"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-time-canonical",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": {
+        "rust_error": {
+          "code": "E_CANONICAL_INTEGER",
+          "context": "noncanonical seconds",
+          "path": "time.seconds"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-time-overflow",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": {
+        "rust_error": {
+          "code": "E_CANONICAL_INTEGER",
+          "context": "canonical signed i64 string required",
+          "path": "time.seconds"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-time-nanos",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": {
+        "rust_error": {
+          "code": "E_RANGE",
+          "context": "fraction must be normalized",
+          "path": "time.nanos"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-nonmonotonic",
+      "status": "PASS",
+      "expected": "E_TIME",
+      "observed": {
+        "rust_error": {
+          "code": "E_TIME",
+          "context": "samples must be strictly increasing",
+          "path": "trajectory.samples"
+        },
+        "portable_boundary_rejection": true
+      },
+      "required": true
+    },
+    {
+      "id": "reject-expired-field",
+      "status": "PASS",
+      "expected": "E_COMPARE",
+      "observed": {
+        "rust_error": {
+          "code": "E_COMPARE",
+          "context": "one or more fixture assertions failed",
+          "path": "checks"
+        },
+        "portable_boundary_rejection": false
+      },
+      "required": true
+    },
+    {
+      "id": "document-byte-bound",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "1 MiB + 1 rejected before JSON parse",
+      "required": true
+    },
+    {
+      "id": "collection-bound",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "257th collection element rejects bounded Rust reader",
+      "required": true
+    }
+  ],
+  "elapsed_s": 9.83724875200005
+}

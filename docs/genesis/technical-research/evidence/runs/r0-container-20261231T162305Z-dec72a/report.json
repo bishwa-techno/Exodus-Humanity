@@ -1,0 +1,2850 @@
+{
+  "catalog_id": "genesis-r0-v1",
+  "failed": 0,
+  "fixtures": [
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s01-solar",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "SCIENTIFICALLY_VALID",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "synthetic-fixture",
+      "file": "s01-solar.json",
+      "fixture_id": "s01-solar",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "SCIENTIFICALLY_VALID",
+      "semantics": {
+        "entities": 6,
+        "revision": "r1",
+        "sum_of_declared_mass_entries_kg": 1.0000000006000011e+20
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s02-frames",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "translated-frame",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "relative-before-f32",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "boundary-fixture",
+      "file": "s02-frames.json",
+      "fixture_id": "s02-frames",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "relative_m": [
+          0.25,
+          4.0,
+          -3.0
+        ]
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s03-time",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CANONICAL_INTEGER",
+            "context": "noncanonical seconds",
+            "path": "time.seconds"
+          },
+          "expected": "E_CANONICAL_INTEGER",
+          "harness_status": "PASS",
+          "id": "reject-seconds-+1",
+          "observed": "E_CANONICAL_INTEGER",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CANONICAL_INTEGER",
+            "context": "noncanonical seconds",
+            "path": "time.seconds"
+          },
+          "expected": "E_CANONICAL_INTEGER",
+          "harness_status": "PASS",
+          "id": "reject-seconds-01",
+          "observed": "E_CANONICAL_INTEGER",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CANONICAL_INTEGER",
+            "context": "noncanonical seconds",
+            "path": "time.seconds"
+          },
+          "expected": "E_CANONICAL_INTEGER",
+          "harness_status": "PASS",
+          "id": "reject-seconds--0",
+          "observed": "E_CANONICAL_INTEGER",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CANONICAL_INTEGER",
+            "context": "canonical signed i64 required",
+            "path": "time.seconds"
+          },
+          "expected": "E_CANONICAL_INTEGER",
+          "harness_status": "PASS",
+          "id": "reject-seconds-9223372036854775808",
+          "observed": "E_CANONICAL_INTEGER",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "boundary-fixture",
+      "file": "s03-time.json",
+      "fixture_id": "s03-time",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "base_ticks": "31557600000000000000000000",
+        "delta_ms": "1000000",
+        "delta_ns": "1"
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s04-composite",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "SCIENTIFICALLY_VALID",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "synthetic-fixture",
+      "file": "s04-composite.json",
+      "fixture_id": "s04-composite",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "SCIENTIFICALLY_VALID",
+      "semantics": {
+        "entities": 14,
+        "revision": "r1",
+        "sum_of_declared_mass_entries_kg": 10810.0
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s05-trajectories",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-0",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-1",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-2",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-3",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-4",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-5",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-6",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-7",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-8",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-9",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-10",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-11",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-12",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-13",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-14",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-15",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "circle-ellipse-16",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-0",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-1",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-2",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-3",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-4",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-5",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-6",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-7",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-8",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-9",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-10",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-11",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-12",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-13",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-14",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-15",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "ellipse-ellipse-16",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "analytical-acceleration",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "analytical-reference",
+      "file": "s05-trajectories.json",
+      "fixture_id": "s05-trajectories",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "sample_counts": [
+          17,
+          17
+        ]
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s06-context",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "explicit",
+          "observed": "VALID",
+          "resolved": {
+            "excluded": {
+              "moon": "not selected by explicit context",
+              "star-field": "not selected by explicit context",
+              "unknown-field": "not selected by explicit context"
+            },
+            "sources": [
+              "star"
+            ],
+            "unknown": [
+              "unknown-field"
+            ]
+          },
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "automatic",
+          "observed": "VALID",
+          "resolved": {
+            "excluded": {
+              "moon": "physical source/aggregate overlap with star; deterministic precedence",
+              "star-field": "physical source/aggregate overlap with star; deterministic precedence"
+            },
+            "sources": [
+              "star",
+              "unknown-field"
+            ],
+            "unknown": [
+              "unknown-field"
+            ]
+          },
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "hybrid",
+          "observed": "VALID",
+          "resolved": {
+            "excluded": {
+              "moon": "physical source/aggregate overlap with star-field; deterministic precedence",
+              "star": "physical source/aggregate overlap with star-field; deterministic precedence"
+            },
+            "sources": [
+              "star-field",
+              "unknown-field"
+            ],
+            "unknown": [
+              "unknown-field"
+            ]
+          },
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "duplicate source",
+            "path": "context.explicit"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "duplicate",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DOUBLE_COUNT",
+            "context": "explicit physical source/aggregate overlap",
+            "path": "context"
+          },
+          "expected": "E_DOUBLE_COUNT",
+          "harness_status": "PASS",
+          "id": "double-count",
+          "observed": "E_DOUBLE_COUNT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DOUBLE_COUNT",
+            "context": "explicit physical source/aggregate overlap",
+            "path": "context"
+          },
+          "expected": "E_DOUBLE_COUNT",
+          "harness_status": "PASS",
+          "id": "aggregate-child",
+          "observed": "E_DOUBLE_COUNT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "source unavailable",
+            "path": "context.source"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "missing-source",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNKNOWN",
+            "context": "required field is unknown, not zero",
+            "path": "context.required"
+          },
+          "expected": "E_UNKNOWN",
+          "harness_status": "PASS",
+          "id": "unknown-required",
+          "observed": "E_UNKNOWN",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CONTEXT",
+            "context": "hybrid precedence must be explicit",
+            "path": "context.override_policy"
+          },
+          "expected": "E_CONTEXT",
+          "harness_status": "PASS",
+          "id": "ambiguous-hybrid",
+          "observed": "E_CONTEXT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "excluded",
+          "observed": "VALID",
+          "resolved": {
+            "excluded": {
+              "star": "explicit exclusion",
+              "star-field": "explicit exclusion"
+            },
+            "sources": [
+              "moon",
+              "unknown-field"
+            ],
+            "unknown": [
+              "unknown-field"
+            ]
+          },
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "synthetic-fixture",
+      "file": "s06-context.json",
+      "fixture_id": "s06-context",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "cases": 10
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s07-trials",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_SEMANTIC",
+            "context": "unit semantic mismatch",
+            "path": "semantic"
+          },
+          "expected": "E_SEMANTIC",
+          "harness_status": "PASS",
+          "id": "kilogram-not-force",
+          "observed": "E_SEMANTIC",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNIT",
+            "context": "unsupported unit",
+            "path": "unit"
+          },
+          "expected": "E_UNIT",
+          "harness_status": "PASS",
+          "id": "unknown-unit",
+          "observed": "E_UNIT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_RANGE",
+            "context": "positive mass required",
+            "path": "mass"
+          },
+          "expected": "E_RANGE",
+          "harness_status": "PASS",
+          "id": "negative-mass",
+          "observed": "E_RANGE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": false,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "deliberate-mismatch",
+          "observed": "MISMATCH (expected rejection/test success is not scientific agreement)",
+          "resolved": null,
+          "scientific_status": "REJECTED_COMPARISON",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": true,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "near-zero",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNIT",
+            "context": "unit mismatch",
+            "path": "comparison"
+          },
+          "expected": "E_UNIT",
+          "harness_status": "PASS",
+          "id": "unit-mismatch",
+          "observed": "E_UNIT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_RANGE",
+            "context": "nonnegative tolerance required",
+            "path": "tolerance"
+          },
+          "expected": "E_RANGE",
+          "harness_status": "PASS",
+          "id": "invalid-tolerance",
+          "observed": "E_RANGE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_TIME",
+            "context": "unsupported epoch/scale",
+            "path": "time"
+          },
+          "expected": "E_TIME",
+          "harness_status": "PASS",
+          "id": "bad-epoch",
+          "observed": "E_TIME",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MODEL",
+            "context": "unknown model/version",
+            "path": "request.model"
+          },
+          "expected": "E_MODEL",
+          "harness_status": "PASS",
+          "id": "unavailable-model",
+          "observed": "E_MODEL",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_BUDGET",
+            "context": "bounded positive work descriptors required",
+            "path": "budget"
+          },
+          "expected": "E_BUDGET",
+          "harness_status": "PASS",
+          "id": "bad-budget",
+          "observed": "E_BUDGET",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "valid-contract-unavailable-science",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "boundary-fixture",
+      "file": "s07-trials.json",
+      "fixture_id": "s07-trials",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "cases": 11
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "s08-transfer",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "balanced",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_BALANCE",
+            "context": "declared after-state must match representable debit and credit exactly",
+            "path": "transfer.after"
+          },
+          "expected": "E_BALANCE",
+          "harness_status": "PASS",
+          "id": "imbalanced",
+          "observed": "E_BALANCE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "synthetic-fixture",
+      "file": "s08-transfer.json",
+      "fixture_id": "s08-transfer",
+      "harness_status": "PASS",
+      "schema_version": 1,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "cases": 2
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    },
+    {
+      "checks": [
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DOUBLE_COUNT",
+            "context": "same effect and physical accounting contribution counted twice",
+            "path": "explicit"
+          },
+          "expected": "E_DOUBLE_COUNT",
+          "harness_status": "PASS",
+          "id": "same-effect-duplicate",
+          "observed": "E_DOUBLE_COUNT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "star-gravity",
+              "star-magnetic"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "distinct-effects",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "moon",
+                "frame": "root",
+                "id": "moon-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "moon-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "moon-magnetic",
+              "star-gravity"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "different-bodies-effects",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DOUBLE_COUNT",
+            "context": "same effect and physical accounting contribution counted twice",
+            "path": "explicit"
+          },
+          "expected": "E_DOUBLE_COUNT",
+          "harness_status": "PASS",
+          "id": "transitive-same-effect-overlap",
+          "observed": "E_DOUBLE_COUNT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "submoon",
+                "frame": "root",
+                "id": "submoon-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "submoon-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "star-gravity",
+              "submoon-magnetic"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "transitive-unrelated-effect",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "moon",
+                "frame": "root",
+                "id": "moon-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "moon-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "moon-magnetic",
+              "star-gravity"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "parent-child-unrelated-effect",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "moon",
+                "frame": "root",
+                "id": "moon-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "moon-gravity-representation",
+                "role": "resolved_entity",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "resolved_entity",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "moon-gravity",
+              "star-gravity"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "declared-nonaggregate-coverage",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ID_COLLISION",
+            "context": "contribution key collides with entity, including subject/massless entity",
+            "path": "contribution.id"
+          },
+          "expected": "E_ID_COLLISION",
+          "harness_status": "PASS",
+          "id": "collision-planet",
+          "observed": "E_ID_COLLISION",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ID_COLLISION",
+            "context": "contribution key collides with entity, including subject/massless entity",
+            "path": "contribution.id"
+          },
+          "expected": "E_ID_COLLISION",
+          "harness_status": "PASS",
+          "id": "collision-star",
+          "observed": "E_ID_COLLISION",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ID_COLLISION",
+            "context": "contribution key collides with entity, including subject/massless entity",
+            "path": "contribution.id"
+          },
+          "expected": "E_ID_COLLISION",
+          "harness_status": "PASS",
+          "id": "collision-massless-anchor",
+          "observed": "E_ID_COLLISION",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "duplicate contribution key",
+            "path": "contributors"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "duplicate-contribution-key",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "star-gravity"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "known-required",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNKNOWN",
+            "context": "required field is unknown, never zero",
+            "path": "required"
+          },
+          "expected": "E_UNKNOWN",
+          "harness_status": "PASS",
+          "id": "unknown-required",
+          "observed": "E_UNKNOWN",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "luminosity",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "thermal_irradiance",
+                "entity_id": "massless-anchor",
+                "frame": "root",
+                "id": "unknown-thermal",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "unknown-thermal-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "type": "unknown",
+                  "unit": "W/m2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "unknown-thermal"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [
+              "unknown-thermal"
+            ],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "unknown-is-not-zero",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "star-gravity"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "known-zero",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {
+              "moon-gravity": "same-effect accounting overlap with star-gravity; explicit/aggregate precedence",
+              "star-gravity-copy": "same-effect accounting overlap with star-gravity; explicit/aggregate precedence"
+            },
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "moon",
+                "frame": "root",
+                "id": "moon-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "moon-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-representation",
+                "role": "aggregate",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "luminosity",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "thermal_irradiance",
+                "entity_id": "massless-anchor",
+                "frame": "root",
+                "id": "unknown-thermal",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "unknown-thermal-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "type": "unknown",
+                  "unit": "W/m2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "moon-magnetic",
+              "star-gravity",
+              "star-magnetic",
+              "unknown-thermal"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [
+              "unknown-thermal"
+            ],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "automatic",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {
+              "moon-gravity": "same-effect accounting overlap with star-gravity-copy; explicit/aggregate precedence",
+              "star-gravity": "same-effect accounting overlap with star-gravity-copy; explicit/aggregate precedence"
+            },
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "moon",
+                "frame": "root",
+                "id": "moon-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "moon-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "mass",
+                  "region_id": "local-fixture",
+                  "scope": "subtree"
+                },
+                "effect": "gravitational_acceleration",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-gravity-copy",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-gravity-copy-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    0.0,
+                    -2.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "m/s2"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "star",
+                "frame": "root",
+                "id": "star-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "star-magnetic-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              },
+              {
+                "coverage": {
+                  "inventory_id": "luminosity",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "thermal_irradiance",
+                "entity_id": "massless-anchor",
+                "frame": "root",
+                "id": "unknown-thermal",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "unknown-thermal-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "type": "unknown",
+                  "unit": "W/m2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "moon-magnetic",
+              "star-gravity-copy",
+              "star-magnetic",
+              "unknown-thermal"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [
+              "unknown-thermal"
+            ],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "hybrid",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CONTEXT",
+            "context": "ambiguous inclusion/exclusion",
+            "path": "context"
+          },
+          "expected": "E_CONTEXT",
+          "harness_status": "PASS",
+          "id": "ambiguous-inclusion-exclusion",
+          "observed": "E_CONTEXT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "duplicate source key",
+            "path": "excluded"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "duplicate-exclusions",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "duplicate source key",
+            "path": "required"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "duplicate-required",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "duplicate source key",
+            "path": "explicit"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "duplicate-inclusion",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "source/coverage unavailable",
+            "path": "source.key"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "missing-required",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_BUDGET",
+            "context": "required source budget exceeded",
+            "path": "sources"
+          },
+          "expected": "E_BUDGET",
+          "harness_status": "PASS",
+          "id": "required-source-budget",
+          "observed": "E_BUDGET",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_FRAME",
+            "context": "frame mismatch",
+            "path": "context.frame"
+          },
+          "expected": "E_FRAME",
+          "harness_status": "PASS",
+          "id": "invalid-request-frame",
+          "observed": "E_FRAME",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_TIME",
+            "context": "snapshot time mismatch",
+            "path": "context.time"
+          },
+          "expected": "E_TIME",
+          "harness_status": "PASS",
+          "id": "invalid-request-time",
+          "observed": "E_TIME",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_FRAME",
+            "context": "frame mismatch",
+            "path": "contribution.frame"
+          },
+          "expected": "E_FRAME",
+          "harness_status": "PASS",
+          "id": "invalid-contributor-frame",
+          "observed": "E_FRAME",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_EXPIRED",
+            "context": "outside coherent interval",
+            "path": "validity"
+          },
+          "expected": "E_EXPIRED",
+          "harness_status": "PASS",
+          "id": "expired-contributor",
+          "observed": "E_EXPIRED",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_EFFECT",
+            "context": "effect capability unavailable",
+            "path": "contribution.effect"
+          },
+          "expected": "E_EFFECT",
+          "harness_status": "PASS",
+          "id": "unavailable-effect",
+          "observed": "E_EFFECT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNIT",
+            "context": "effect-specific quantity/unit required",
+            "path": "contribution.value"
+          },
+          "expected": "E_UNIT",
+          "harness_status": "PASS",
+          "id": "wrong-quantity-unit",
+          "observed": "E_UNIT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "missing physical entity",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "missing-physical-entity",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_COVERAGE",
+            "context": "only the declared uniform local fixture region is supported",
+            "path": "coverage.region_id"
+          },
+          "expected": "E_COVERAGE",
+          "harness_status": "PASS",
+          "id": "unavailable-coverage",
+          "observed": "E_COVERAGE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_CONTEXT",
+            "context": "world/timeline/revision mismatch",
+            "path": "context.scope"
+          },
+          "expected": "E_CONTEXT",
+          "harness_status": "PASS",
+          "id": "scope-world-mismatch",
+          "observed": "E_CONTEXT",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_SELF_SOURCE",
+            "context": "external gravity excludes self contribution",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_SELF_SOURCE",
+          "harness_status": "PASS",
+          "id": "external-gravity-excludes-self",
+          "observed": "E_SELF_SOURCE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "magnetic-source",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "magnetic_flux_density",
+                "entity_id": "planet",
+                "frame": "root",
+                "id": "subject-magnetic",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "subject-magnetic-representation",
+                "role": "subject_input",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "components": [
+                    1e-06,
+                    0.0,
+                    0.0
+                  ],
+                  "type": "vector",
+                  "unit": "T"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "subject-magnetic"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "declared-subject-input",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ROLE",
+            "context": "subject-generated descriptor needs explicit supported subject-input policy",
+            "path": "contribution.role"
+          },
+          "expected": "E_ROLE",
+          "harness_status": "PASS",
+          "id": "undeclared-subject-policy",
+          "observed": "E_ROLE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ROLE",
+            "context": "subject-generated descriptor needs explicit supported subject-input policy",
+            "path": "contribution.role"
+          },
+          "expected": "E_ROLE",
+          "harness_status": "PASS",
+          "id": "wrong-subject-role",
+          "observed": "E_ROLE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_ROLE",
+            "context": "subject-input role requires the subject entity",
+            "path": "contribution.role"
+          },
+          "expected": "E_ROLE",
+          "harness_status": "PASS",
+          "id": "wrong-background-role",
+          "observed": "E_ROLE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MODEL",
+            "context": "fixture model/version only",
+            "path": "contribution.model"
+          },
+          "expected": "E_MODEL",
+          "harness_status": "PASS",
+          "id": "unknown-model-version",
+          "observed": "E_MODEL",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_UNSUPPORTED",
+            "context": "descriptor inspection only; no force engine",
+            "path": "context.operation"
+          },
+          "expected": "E_UNSUPPORTED",
+          "harness_status": "PASS",
+          "id": "no-scientific-operation",
+          "observed": "E_UNSUPPORTED",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_COVERAGE",
+            "context": "unsupported inventory/effect mapping",
+            "path": "coverage.inventory_id"
+          },
+          "expected": "E_COVERAGE",
+          "harness_status": "PASS",
+          "id": "incompatible-inventory",
+          "observed": "E_COVERAGE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_DUPLICATE",
+            "context": "ambiguous duplicate representation key",
+            "path": "representation_id"
+          },
+          "expected": "E_DUPLICATE",
+          "harness_status": "PASS",
+          "id": "ambiguous-representation-id",
+          "observed": "E_DUPLICATE",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      ],
+      "evidence": "synthetic-fixture",
+      "file": "extensions/s09-effect-context-v2.json",
+      "fixture_id": "s09-effect-context-v2",
+      "harness_status": "PASS",
+      "schema_version": 2,
+      "scientific_status": "NOT_EVALUATED",
+      "semantics": {
+        "cases": 41
+      },
+      "structural_status": "STRUCTURALLY_VALID"
+    }
+  ],
+  "passed": 113,
+  "schema_version": 1,
+  "scientific_status": "NOT_EVALUATED",
+  "scope": "recorded fixture harness; individual authority status is explicit; no live physics",
+  "status": "PASS"
+}

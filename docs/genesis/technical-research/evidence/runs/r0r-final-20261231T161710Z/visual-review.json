@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+  "instance": "r0r-visual",
+  "url": "http://127.0.0.1:45121/",
+  "review_instance": "INTENTIONALLY RUNNING for manual V01-V07",
+  "browser_run": "r0r-browser-20261231T162506Z",
+  "manual_acceptance": "NOT RUN",
+  "commands": [
+    {
+      "command": [
+        "science-visual.bat",
+        "--source",
+        "fixture",
+        "--instance",
+        "r0r-visual"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "installed Chrome six-panel smoke",
+        "http://127.0.0.1:45121/"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "science-status.bat",
+        "--instance",
+        "r0r-visual"
+      ],
+      "exit": 0
+    }
+  ],
+  "stop_command": "scripts\\feasibility\\science\\science-stop.bat --instance r0r-visual"
+}

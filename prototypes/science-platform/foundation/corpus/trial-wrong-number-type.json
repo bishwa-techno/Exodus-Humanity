@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s07-trials",
+  "evidence": "boundary-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "trials",
+    "data": {
+      "cases": [
+        {
+          "type": "quantity",
+          "id": "kilogram-not-force",
+          "value": "1",
+          "unit": "kg",
+          "semantic": "force",
+          "expected_error": "E_SEMANTIC"
+        },
+        {
+          "type": "quantity",
+          "id": "unknown-unit",
+          "value": 1.0,
+          "unit": "parsec",
+          "semantic": "length",
+          "expected_error": "E_UNIT"
+        },
+        {
+          "type": "quantity",
+          "id": "negative-mass",
+          "value": -1.0,
+          "unit": "kg",
+          "semantic": "mass",
+          "expected_error": "E_RANGE"
+        },
+        {
+          "type": "compare",
+          "id": "deliberate-mismatch",
+          "actual": 2.0,
+          "reference": 1.0,
+          "unit": "m",
+          "reference_unit": "m",
+          "abs": 1e-12,
+          "rel": 1e-12,
+          "expected_match": false,
+          "expected_error": null
+        },
+        {
+          "type": "compare",
+          "id": "near-zero",
+          "actual": 1e-13,
+          "reference": 0.0,
+          "unit": "m",
+          "reference_unit": "m",
+          "abs": 1e-12,
+          "rel": 1e-12,
+          "expected_match": true,
+          "expected_error": null
+        },
+        {
+          "type": "compare",
+          "id": "unit-mismatch",
+          "actual": 1.0,
+          "reference": 1.0,
+          "unit": "kg",
+          "reference_unit": "N",
+          "abs": 0.0,
+          "rel": 0.0,
+          "expected_match": false,
+          "expected_error": "E_UNIT"
+        },
+        {
+          "type": "compare",
+          "id": "invalid-tolerance",
+          "actual": 1.0,
+          "reference": 1.0,
+          "unit": "m",
+          "reference_unit": "m",
+          "abs": -1.0,
+          "rel": 0.0,
+          "expected_match": false,
+          "expected_error": "E_RANGE"
+        },
+        {
+          "type": "timestamp",
+          "id": "bad-epoch",
+          "value": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "other",
+            "scale": "coordinate"
+          },
+          "expected_error": "E_TIME"
+        },
+        {
+          "type": "request",
+          "id": "unavailable-model",
+          "value": {
+            "request_id": "request-1",
+            "base_revision": "r1",
+            "model_id": "unknown-model",
+            "model_version": "1",
+            "operation": "describe",
+            "context": {
+              "subject": "planet",
+              "mode": "explicit",
+              "explicit": [],
+              "excluded": [],
+              "override_policy": null,
+              "required": [],
+              "time": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "frame": "root",
+              "budget": {
+                "max_sources": 64,
+                "max_samples": 256,
+                "max_work": 10000
+              }
+            }
+          },
+          "expected_error": "E_MODEL"
+        },
+        {
+          "type": "request",
+          "id": "bad-budget",
+          "value": {
+            "request_id": "request-1",
+            "base_revision": "r1",
+            "model_id": "fixture-model",
+            "model_version": "1",
+            "operation": "describe",
+            "context": {
+              "subject": "planet",
+              "mode": "explicit",
+              "explicit": [],
+              "excluded": [],
+              "override_policy": null,
+              "required": [],
+              "time": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "frame": "root",
+              "budget": {
+                "max_sources": 64,
+                "max_samples": 256,
+                "max_work": 0
+              }
+            }
+          },
+          "expected_error": "E_BUDGET"
+        },
+        {
+          "type": "request",
+          "id": "valid-contract-unavailable-science",
+          "value": {
+            "request_id": "request-1",
+            "base_revision": "r1",
+            "model_id": "fixture-model",
+            "model_version": "1",
+            "operation": "describe",
+            "context": {
+              "subject": "planet",
+              "mode": "explicit",
+              "explicit": [],
+              "excluded": [],
+              "override_policy": null,
+              "required": [],
+              "time": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "frame": "root",
+              "budget": {
+                "max_sources": 64,
+                "max_samples": 256,
+                "max_work": 10000
+              }
+            }
+          },
+          "expected_error": null
+        }
+      ]
+    }
+  }
+}

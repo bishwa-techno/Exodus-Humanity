@@ -1,6 +1,6 @@
 # Science feasibility foundation — PREP and R0
 
-R0 implementation and commands: [scientific foundation / inspector](foundation/README.md). The earlier PREP description below is historical: R0 now adds typed finite mathematical/time contracts, eight synthetic/analytical fixtures, independent boundary codecs and a small read-only fixture inspector. Full R1 graphics and R2 numerical solvers remain unavailable. Acceptance is recorded in the dated R0 review handoff; manual visual acceptance must not be inferred from automated checks.
+Current R0-R review: [hardening and acceptance handoff](../../docs/genesis/development-plan/handoffs/R0_R_Progress_and_Acceptance_2026-12-31.md). Commands: [scientific foundation / inspector](foundation/README.md). The required hardening suite checks structural parity, Rust scientific authority and v2 per-effect descriptors; original eight inputs remain unchanged. Manual V01–V07 and user acceptance are separate gates. The current manifest registers the foundation inspector and its suites. Following PREP sections are historical context; full R1 graphics/R2 solvers remain unavailable.
 
 Latest infrastructure review: [PREP-R remediation](../../docs/genesis/technical-research/PREP_R_Remediation_Report.md). Native/Docker use validated suite dispatch, complete source inventories and pending-start journals. The optional [Kubernetes experiment](kubernetes/README.md) is blocked by Windows API TLS interception and remains unavailable after owned-node teardown. No R0 science implementation or production approval.
 

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "run_id": "prep-r-container-20261231T161842Z-5845b3",
+  "profile": "container",
+  "selection": "hardening",
+  "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+  "suites": [
+    {
+      "suite": "hardening",
+      "handler": "hardening",
+      "elapsed_s": 61.26500000001397,
+      "status": "PASS",
+      "executed": 284,
+      "passed": 284,
+      "run_id": "r0-container-20261231T161842Z-d58a9b",
+      "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+      "scope": "Direct immutable Linux container Rust/.NET R0 fixtures; no SDK, UI or scientific solver"
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "executed_by_suite": {
+    "hardening": 284
+  }
+}

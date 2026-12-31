@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s01-solar",
+  "evidence": "synthetic-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "world",
+    "data": {
+      "universe_id": "synthetic-universe",
+      "world_id": "fixture-world",
+      "timeline_id": "single-timeline",
+      "revision": "r1",
+      "time": {
+        "seconds": "0",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "frame": {
+        "id": "root",
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation": "right-handed-inertial",
+        "dynamic": false
+      },
+      "entities": [
+        {
+          "id": "star",
+          "kind": "body",
+          "state_id": "star-state-r1",
+          "mass_kg": 1e+20,
+          "kinematics": {
+            "position_m": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "missing"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "planet-a",
+          "kind": "body",
+          "state_id": "planet-a-state-r1",
+          "mass_kg": 10000000000.0,
+          "kinematics": {
+            "position_m": [
+              10000000.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "planet-b",
+          "kind": "body",
+          "state_id": "planet-b-state-r1",
+          "mass_kg": 20000000000.0,
+          "kinematics": {
+            "position_m": [
+              0.0,
+              20000000.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "planet-c",
+          "kind": "body",
+          "state_id": "planet-c-state-r1",
+          "mass_kg": 30000000000.0,
+          "kinematics": {
+            "position_m": [
+              -30000000.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "moon",
+          "kind": "body",
+          "state_id": "moon-state-r1",
+          "mass_kg": 100000.0,
+          "kinematics": {
+            "position_m": [
+              10100000.0,
+              0.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "asteroid",
+          "kind": "body",
+          "state_id": "asteroid-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": {
+            "position_m": [
+              20000000.0,
+              10000000.0,
+              0.0
+            ],
+            "velocity_m_s": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "planet-a",
+          "to": "star",
+          "relation": "orbits"
+        },
+        {
+          "from": "planet-b",
+          "to": "star",
+          "relation": "orbits"
+        },
+        {
+          "from": "planet-c",
+          "to": "star",
+          "relation": "orbits"
+        },
+        {
+          "from": "asteroid",
+          "to": "star",
+          "relation": "orbits"
+        },
+        {
+          "from": "moon",
+          "to": "planet-a",
+          "relation": "orbits"
+        }
+      ],
+      "model": {
+        "id": "fixture-model",
+        "version": "1",
+        "assumptions": [
+          "synthetic static SI descriptor; no solver"
+        ],
+        "regime": "bounded fixtures only",
+        "fidelity": "descriptor",
+        "units": "SI",
+        "frame": "root",
+        "error_budget": 1e-12,
+        "provenance": "R0 prompt analytical definitions",
+        "available": false
+      }
+    }
+  }
+}

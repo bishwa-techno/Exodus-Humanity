@@ -1,5 +1,11 @@
 # Science feasibility launcher runbook — PREP / PREP-R / R0
 
+## R0-R hardening — 31 December 2026
+
+The current foundation adds a required `hardening` suite to both `all` profiles. Run `science-test.bat --suite hardening` for actual Rust/Python/.NET structural/authority corpus checks, or `science-docker.bat test --suite hardening` for direct Rust/.NET checks inside the restricted image. Complete projections and corpus/schema bytes are checked; scientific authority remains Rust-only. Original fixture/reference/PREP regression tests remain required.
+
+For manual review use `science-visual.bat --source fixture --instance r0r-visual`, then status/stop with that same instance. It displays the current recorded Rust report and shared corpus diagnostics, with separate structural, scientific and harness results and v2 contribution/effect metadata. Open the printed loopback URL. Preserve older user instances. See the [foundation runbook](../../../prototypes/science-platform/foundation/README.md) and [R0-R acceptance handoff](../../../docs/genesis/development-plan/handoffs/R0_R_Progress_and_Acceptance_2026-12-31.md). Automated browser captures do not close manual V01–V07, and no next-stage or production acceptance is implied.
+
 ## R0 implementation — 31 December 2026
 
 See the [R0 foundation runbook](../../../prototypes/science-platform/foundation/README.md) for the implemented finite SI/vector/frame/time library, strict typed fixture contracts, independent reference catalog and read-only inspector. New required suites are `contract`, `foundation-reference` and `visual-fixture`; the old `reference` suite remains unchanged. `science-visual.bat --source fixture --instance r0-visual` starts only the owned loopback inspector and prints its URL; `science-status.bat --instance r0-visual` and `science-stop.bat --instance r0-visual` inspect/stop it safely. No persistent Node development server is needed.

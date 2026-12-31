@@ -1,61 +1,81 @@
+//! Verified coordinate time is distinct from its untrusted wire DTO.
 use crate::{error, require, Result};
 use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct ScientificTime {
+pub struct TimeWire {
     pub seconds: String,
     pub nanos: u32,
     pub epoch: String,
     pub scale: String,
 }
-impl ScientificTime {
-    pub fn new(seconds: i64, nanos: u32) -> Result<Self> {
-        let out = Self {
-            seconds: seconds.to_string(),
-            nanos,
-            epoch: "genesis-epoch".into(),
-            scale: "coordinate".into(),
-        };
-        out.ticks()?;
-        Ok(out)
-    }
-    pub fn ticks(&self) -> Result<i128> {
-        let n = self.seconds.parse::<i64>().map_err(|_| {
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(try_from = "TimeWire", into = "TimeWire")]
+pub struct ScientificTime {
+    seconds: i64,
+    nanos: u32,
+}
+impl TryFrom<TimeWire> for ScientificTime {
+    type Error = crate::Error;
+    fn try_from(t: TimeWire) -> Result<Self> {
+        let seconds = t.seconds.parse::<i64>().map_err(|_| {
             error(
                 "E_CANONICAL_INTEGER",
                 "time.seconds",
-                "canonical signed i64 string required",
+                "canonical signed i64 required",
             )
         })?;
         require(
-            n.to_string() == self.seconds,
+            seconds.to_string() == t.seconds,
             "E_CANONICAL_INTEGER",
             "time.seconds",
             "noncanonical seconds",
         )?;
         require(
-            self.nanos < 1_000_000_000,
-            "E_RANGE",
-            "time.nanos",
-            "fraction must be normalized",
-        )?;
-        require(
-            self.epoch == "genesis-epoch" && self.scale == "coordinate",
+            t.epoch == "genesis-epoch" && t.scale == "coordinate",
             "E_TIME",
             "time",
-            "unsupported epoch or scale",
+            "unsupported epoch/scale",
         )?;
-        Ok(i128::from(n) * 1_000_000_000 + i128::from(self.nanos))
+        Self::new(seconds, t.nanos)
+    }
+}
+impl From<ScientificTime> for TimeWire {
+    fn from(t: ScientificTime) -> Self {
+        t.wire()
+    }
+}
+impl ScientificTime {
+    pub fn new(seconds: i64, nanos: u32) -> Result<Self> {
+        require(
+            nanos < 1_000_000_000,
+            "E_RANGE",
+            "time.nanos",
+            "normalized fraction required",
+        )?;
+        Ok(Self { seconds, nanos })
+    }
+    pub fn seconds(&self) -> i64 {
+        self.seconds
+    }
+    pub fn nanos(&self) -> u32 {
+        self.nanos
+    }
+    pub fn wire(&self) -> TimeWire {
+        TimeWire {
+            seconds: self.seconds.to_string(),
+            nanos: self.nanos,
+            epoch: "genesis-epoch".into(),
+            scale: "coordinate".into(),
+        }
+    }
+    pub fn ticks(&self) -> Result<i128> {
+        Ok(i128::from(self.seconds) * 1_000_000_000 + i128::from(self.nanos))
     }
     pub fn compatible(&self, other: &Self) -> Result<()> {
         self.ticks()?;
         other.ticks()?;
-        require(
-            self.epoch == other.epoch && self.scale == other.scale,
-            "E_TIME",
-            "time",
-            "epoch/scale mismatch",
-        )
+        Ok(())
     }
     pub fn difference(&self, other: &Self) -> Result<i128> {
         self.compatible(other)?;
@@ -67,7 +87,7 @@ impl ScientificTime {
             .checked_add(delta)
             .ok_or_else(|| error("E_OVERFLOW", "time", "duration overflow"))?;
         let seconds = i64::try_from(n.div_euclid(1_000_000_000))
-            .map_err(|_| error("E_OVERFLOW", "time", "i64 second overflow"))?;
+            .map_err(|_| error("E_OVERFLOW", "time", "i64 seconds overflow"))?;
         Self::new(seconds, n.rem_euclid(1_000_000_000) as u32)
     }
     pub fn local_seconds(&self, other: &Self) -> Result<f64> {
@@ -79,6 +99,29 @@ impl ScientificTime {
             "local f64 interval exceeds 2^20 seconds",
         )?;
         Ok(n as f64 / 1e9)
+    }
+}
+impl TimeWire {
+    pub fn verified(&self) -> Result<ScientificTime> {
+        self.clone().try_into()
+    }
+    pub fn new(seconds: i64, nanos: u32) -> Result<Self> {
+        Ok(ScientificTime::new(seconds, nanos)?.wire())
+    }
+    pub fn ticks(&self) -> Result<i128> {
+        self.verified()?.ticks()
+    }
+    pub fn compatible(&self, other: &Self) -> Result<()> {
+        self.verified()?.compatible(&other.verified()?)
+    }
+    pub fn difference(&self, other: &Self) -> Result<i128> {
+        self.verified()?.difference(&other.verified()?)
+    }
+    pub fn add_nanos(&self, n: i128) -> Result<Self> {
+        Ok(self.verified()?.add_nanos(n)?.wire())
+    }
+    pub fn local_seconds(&self, other: &Self) -> Result<f64> {
+        self.verified()?.local_seconds(&other.verified()?)
     }
 }
 #[cfg(test)]
@@ -101,8 +144,8 @@ mod tests {
     fn normalization_and_limits() {
         let zero = ScientificTime::new(0, 0).unwrap();
         let minus = zero.add_nanos(-1).unwrap();
-        assert_eq!(minus.seconds, "-1");
-        assert_eq!(minus.nanos, 999_999_999);
+        assert_eq!(minus.seconds(), -1);
+        assert_eq!(minus.nanos(), 999_999_999);
         assert_eq!(minus.add_nanos(1).unwrap(), zero);
         assert!(ScientificTime::new(i64::MAX, 999_999_999)
             .unwrap()
@@ -118,12 +161,24 @@ mod tests {
     #[test]
     fn canonical_strings() {
         for text in ["+1", "01", "-0", " 1", "1.0", "9223372036854775808", ""] {
-            let mut t = ScientificTime::new(0, 0).unwrap();
+            let mut t = TimeWire::new(0, 0).unwrap();
             t.seconds = text.into();
-            assert!(t.ticks().is_err(), "{text}");
+            assert!(t.verified().is_err());
         }
-        let mut t = ScientificTime::new(0, 0).unwrap();
+        let mut t = TimeWire::new(0, 0).unwrap();
         t.scale = "UTC".into();
-        assert!(t.ticks().is_err());
+        assert!(t.verified().is_err());
+    }
+    #[test]
+    fn invalid_equal_dtos_cannot_become_verified_time() {
+        let mut a = TimeWire::new(0, 0).unwrap();
+        a.nanos = 1_000_000_000;
+        let b = a.clone();
+        assert_eq!(a, b);
+        assert!(a.verified().is_err());
+        assert!(b.verified().is_err());
+        assert!(
+            serde_json::from_value::<ScientificTime>(serde_json::to_value(&a).unwrap()).is_err()
+        );
     }
 }

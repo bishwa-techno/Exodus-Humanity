@@ -1,0 +1,14 @@
+{
+  "suite": "integration",
+  "handler": "integration",
+  "elapsed_s": 30.31200000003446,
+  "status": "PASS",
+  "run_id": "prep-docker-20261231T151143Z-5212f6",
+  "source_id": "7b856f38127ec639b301eb656805a838ce5ea199271477b0683c60a018fa7172",
+  "reference_execution": "NOT RUN",
+  "publication_failure": null,
+  "not_run": [],
+  "scope": "local PREP container; legacy fixture only; no R0 or production qualification",
+  "passed": 21,
+  "failed": 0
+}

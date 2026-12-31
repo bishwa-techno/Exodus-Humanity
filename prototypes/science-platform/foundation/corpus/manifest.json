@@ -1,0 +1,647 @@
+{
+  "schema_version": 1,
+  "corpus_id": "r0r-structural-authority-v1",
+  "policy": "Structural status common; Rust alone supplies scientific status. Full projection, exact integers/strings and at most four f64 ULP transport difference.",
+  "cases": [
+    {
+      "id": "canonical-s01-solar",
+      "file": "canonical-s01-solar.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "SCIENTIFICALLY_VALID",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s02-frames",
+      "file": "canonical-s02-frames.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s03-time",
+      "file": "canonical-s03-time.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s04-composite",
+      "file": "canonical-s04-composite.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "SCIENTIFICALLY_VALID",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s05-trajectories",
+      "file": "canonical-s05-trajectories.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s06-context",
+      "file": "canonical-s06-context.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s07-trials",
+      "file": "canonical-s07-trials.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "canonical-s08-transfer",
+      "file": "canonical-s08-transfer.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Canonical unchanged v1 fixture"
+    },
+    {
+      "id": "fixture-provenance-int",
+      "file": "fixture-provenance-int.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "entity-provenance-int",
+      "file": "entity-provenance-int.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "missing-layer-reference",
+      "file": "missing-layer-reference.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_MISSING",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "overfull-material-inventory",
+      "file": "overfull-material-inventory.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_BALANCE",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "bool-not-number",
+      "file": "bool-not-number.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "number-not-string-id",
+      "file": "number-not-string-id.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "null-not-string",
+      "file": "null-not-string.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "missing-nullable",
+      "file": "missing-nullable.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unknown-nested",
+      "file": "unknown-nested.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "valid-explicit-null",
+      "file": "valid-explicit-null.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "SCIENTIFICALLY_VALID",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "wrong-material-bool",
+      "file": "wrong-material-bool.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "wrong-union-tag",
+      "file": "wrong-union-tag.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "missing-union-member",
+      "file": "missing-union-member.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "invalid-reference-token",
+      "file": "invalid-reference-token.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "uint64-max",
+      "file": "uint64-max.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "SCIENTIFICALLY_VALID",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "uint64-overflow",
+      "file": "uint64-overflow.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "uint-negative",
+      "file": "uint-negative.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "uint-bool",
+      "file": "uint-bool.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "uint-fraction",
+      "file": "uint-fraction.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "seconds-numeric",
+      "file": "seconds-numeric.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "seconds-leading-zero",
+      "file": "seconds-leading-zero.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "seconds-plus",
+      "file": "seconds-plus.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "seconds-negative-zero",
+      "file": "seconds-negative-zero.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "seconds-i64-overflow",
+      "file": "seconds-i64-overflow.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "nanos-bool",
+      "file": "nanos-bool.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "nanos-float-token",
+      "file": "nanos-float-token.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "nanos-negative",
+      "file": "nanos-negative.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "nanos-unnormalized",
+      "file": "nanos-unnormalized.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unknown-epoch",
+      "file": "unknown-epoch.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_TIME",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unicode-valid-provenance",
+      "file": "unicode-valid-provenance.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "SCIENTIFICALLY_VALID",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unicode-invalid-id",
+      "file": "unicode-invalid-id.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "identifier-too-long",
+      "file": "identifier-too-long.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "invalid-frame-id-type",
+      "file": "invalid-frame-id-type.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "vector-length",
+      "file": "vector-length.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "vector-invalid-array",
+      "file": "vector-invalid-array.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "vector-wrong-scalar",
+      "file": "vector-wrong-scalar.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "transfer-length",
+      "file": "transfer-length.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "trial-wrong-number-type",
+      "file": "trial-wrong-number-type.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "trial-wrong-bool-type",
+      "file": "trial-wrong-bool-type.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "request-nested-missing",
+      "file": "request-nested-missing.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "request-nested-unknown",
+      "file": "request-nested-unknown.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "context-mode-discriminator",
+      "file": "context-mode-discriminator.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "duplicate-entity-id",
+      "file": "duplicate-entity-id.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_DUPLICATE",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "negative-physical-mass",
+      "file": "negative-physical-mass.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_RANGE",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unsupported-model",
+      "file": "unsupported-model.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_UNSUPPORTED",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "rotating-frame-semantic",
+      "file": "rotating-frame-semantic.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_FRAME",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "frame-mismatch-semantic",
+      "file": "frame-mismatch-semantic.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_FRAME",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "entity-array-budget",
+      "file": "entity-array-budget.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "schema-version-bool",
+      "file": "schema-version-bool.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "schema-version-unsupported",
+      "file": "schema-version-unsupported.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "display-diagnostic-overflow",
+      "file": "display-diagnostic-overflow.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_FINITE",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "duplicate-json-key",
+      "file": "duplicate-json-key.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "nan",
+      "file": "nan.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "infinity",
+      "file": "infinity.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "numeric-overflow",
+      "file": "numeric-overflow.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "numeric-underflow-is-f64-zero",
+      "file": "numeric-underflow-is-f64-zero.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_RANGE",
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "unpaired-surrogate",
+      "file": "unpaired-surrogate.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "invalid-utf8",
+      "file": "invalid-utf8.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "utf8-bom",
+      "file": "utf8-bom.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "excess-depth",
+      "file": "excess-depth.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "oversize-bytes",
+      "file": "oversize-bytes.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "v1-reject-subject-id",
+      "file": "v1-reject-subject-id.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Legacy selector audit: invalid input must not satisfy an expected-success fixture"
+    },
+    {
+      "id": "v1-reject-null-mass-id",
+      "file": "v1-reject-null-mass-id.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Legacy selector audit: invalid input must not satisfy an expected-success fixture"
+    },
+    {
+      "id": "v1-reject-duplicate-excluded",
+      "file": "v1-reject-duplicate-excluded.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Legacy selector audit: invalid input must not satisfy an expected-success fixture"
+    },
+    {
+      "id": "v1-reject-duplicate-required",
+      "file": "v1-reject-duplicate-required.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Legacy selector audit: invalid input must not satisfy an expected-success fixture"
+    },
+    {
+      "id": "v1-reject-self-field",
+      "file": "v1-reject-self-field.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Legacy selector audit: invalid input must not satisfy an expected-success fixture"
+    },
+    {
+      "id": "effect-v2-extension",
+      "file": "effect-v2-extension.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Explicit v2 fixture: same-effect rejection and distinct-effect inclusion; descriptor-only"
+    },
+    {
+      "id": "v2-wrong-effect-tag",
+      "file": "v2-wrong-effect-tag.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "v2-wrong-value-shape",
+      "file": "v2-wrong-value-shape.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "v2-null-policy",
+      "file": "v2-null-policy.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "v2-standalone-no-world",
+      "file": "v2-standalone-no-world.json",
+      "structural_expected": "REJECTED_STRUCTURE",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "v2-duplicate-not-accepted",
+      "file": "v2-duplicate-not-accepted.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "R0-R deterministic mutation"
+    }
+  ]
+}

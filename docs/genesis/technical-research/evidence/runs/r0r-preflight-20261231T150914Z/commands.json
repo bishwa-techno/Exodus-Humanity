@@ -1,0 +1,45 @@
+[
+  {
+    "name": "doctor",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-doctor.bat",
+      "--sync"
+    ],
+    "exit": 0,
+    "elapsed_s": 6.73499999998603,
+    "log": "doctor.log"
+  },
+  {
+    "name": "wsl-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-wsl.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 88.56200000003446,
+    "log": "wsl-all.log"
+  },
+  {
+    "name": "docker-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 139.81299999996554,
+    "log": "docker-all.log"
+  }
+]

@@ -1,0 +1,11 @@
+# R0-R hardening addendum — 31 December 2026
+
+This additive record preserves the v0.3 package, Exodus flagship vision and Genesis Mode A baseline. R0-R is prototype hardening and acceptance, not production or R1/R2 approval. Working decisions are scoped `R0R-DEC01–03` in `docs/genesis/decisions/R0_R_Hardening_Decisions.md`; stage-plan DEC-06–11 remain reserved for later architectural decisions.
+
+Structural transport and scientific authority are distinct. The generated local schema and supplemental strict parsing rules govern all boundary readers; Python/.NET report scientific NOT_EVALUATED. Canonical Rust alone evaluates scientific admissibility and retains typed diagnostics. Fixture harness expectations may pass for rejected inputs; neither decoding nor an expected-negative PASS publishes state. Complete transport values are compared rather than only counts/sums.
+
+Verified mathematical time is private and separate from a deserializable DTO. Positions/displacements require validated construction; dimensions validate operands/results and cannot deserialize invalid domain state. Local frame syntax is not registry membership. f64 limitations and transfer representability are explicit; unknown is not zero and tolerance does not permit overdraft.
+
+Historical v1 context is a compatibility fixture with unspecified acceleration effect, not a universal gravity resolver. V2 explicitly separates physical entity, contribution/representation/model/effect, role, coverage, frame/time and immutable world scope. Same-effect overlapping contribution accounting rejects duplicates; distinct compatible effects are not merged or rejected solely for sharing an entity. Containment alone is not universal physical equivalence. This selects descriptors only and does not calculate a combined force.
+
+Promotion is proposed separately in `docs/genesis/development-plan/R0_Foundation_Promotion_Plan.md`: math/time, contracts and context can be refined into production-intended libraries only after technical/manual acceptance and review. Engineering references, corpus, launchers and viewer stay tools; legacy feasibility remains history. No library has been moved into root src, no service has been created, and no deployment topology is selected here.

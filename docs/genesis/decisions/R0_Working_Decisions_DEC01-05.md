@@ -2,6 +2,8 @@
 
 Status: working defaults authorized by the current R0 execution prompt, subject to review. Architecture v0.3 and stage plan v0.2 govern; the newer R0 prompt supersedes the old execution prompt. Genesis is distinct from Exodus.
 
+R0-R hardening supplement: [scoped R0R-DEC01–03](R0_R_Hardening_Decisions.md) separates structural decoding from Rust scientific authority, verified mathematical objects from wire DTOs, and v2 per-effect contribution accounting from the historical v1 selector. The historical choices below remain context; they do not claim comprehensive boundary agreement or universal cross-domain overlap semantics. Promotion remains a separately reviewed plan.
+
 ## DEC-01 — finite quantities
 
 Use finite f64, SI dimensions ordered length, mass, time, temperature, current, amount, luminous intensity. Exponents are bounded to ±16. Quantity semantics remain distinct even for equal dimensions (energy/torque, angle/ratio, absolute/delta temperature). Only explicit supported conversions are accepted. Positive physical mass; negative coordinates allowed; absolute kelvin nonnegative. Checked arithmetic rejects overflow, division by zero and zero normalization. Point-plus-point has no API. Comparator thresholds are fixture-specific, not R2 accuracy promises.

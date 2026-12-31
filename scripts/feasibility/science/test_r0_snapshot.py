@@ -13,7 +13,7 @@ def verify_immutable_view(root):
         for name in meta['hashes']:
             p=scratch/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p)
         name='scripts/feasibility/science/r0_server.py';p=scratch/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p)
-        for name in ['report.json','meta.json']:
+        for name in ['report.json','meta.json','hardening-report.json']:
             p=scratch/'.local/science/r0'/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/'.local/science/r0'/name,p)
         m=copy.deepcopy(read_json(root/'prototypes/science-platform/manifest.json'))
         component=next(c for c in m['components'] if c['id']=='foundation-inspector');component['builds']=[]

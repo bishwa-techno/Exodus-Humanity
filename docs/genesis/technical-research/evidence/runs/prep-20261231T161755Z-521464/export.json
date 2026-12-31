@@ -1,0 +1,29 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "foundation-reference-result.json",
+      "original_sha256": "700df81e170bb69fc08d9d0941ca56708d0e02bb056a9bff96025e01df29caaa",
+      "sanitized_sha256": "700df81e170bb69fc08d9d0941ca56708d0e02bb056a9bff96025e01df29caaa",
+      "bytes": 23807
+    },
+    {
+      "file": "r0-foundation-reference.json",
+      "original_sha256": "520314284e631543dd0acf62bf3cb15cbe84582f9c6c60b455b3a66a3b2aa767",
+      "sanitized_sha256": "520314284e631543dd0acf62bf3cb15cbe84582f9c6c60b455b3a66a3b2aa767",
+      "bytes": 20231
+    },
+    {
+      "file": "r0-foundation-reference.log",
+      "original_sha256": "b7dd69e7440ffc240a9d037e2126200024a91d6714bfe5dd942c276abd21448e",
+      "sanitized_sha256": "b7dd69e7440ffc240a9d037e2126200024a91d6714bfe5dd942c276abd21448e",
+      "bytes": 194
+    },
+    {
+      "file": "summary.json",
+      "original_sha256": "fd57d63c621d120b94d536094a8a64d22128aabf3a06d354947cbfe69bb4ab73",
+      "sanitized_sha256": "91c9eb2ab600bcd6bf61292b26d4b6149bbad11c5752b0b29ebd340e7e3cbdd3",
+      "bytes": 51532
+    }
+  ]
+}

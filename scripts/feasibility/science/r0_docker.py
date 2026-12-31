@@ -24,11 +24,32 @@ def run(b,entry):
             check('container-artifact-'+artifact,docker('exec',cid,'sha256sum','/opt/genesis/'+artifact).split()[0],artifacts[artifact])
         data=ROOT/'prototypes/science-platform/foundation/fixtures';catalog=read_json(data/'catalog.json')
         for file in ['catalog.json']+catalog['files']:check('fixture-byte-parity-'+file,docker('exec',cid,'sha256sum','/opt/genesis/fixtures/'+file).split()[0],hashlib.sha256((data/file).read_bytes()).hexdigest())
+        extra={'/opt/genesis/fixtures/extensions/s09-effect-context-v2.json':data/'extensions/s09-effect-context-v2.json'}
+        extra.update({'/opt/genesis/corpus/'+p.name:p for p in (data.parent/'corpus').glob('*.json')})
+        extra.update({'/opt/genesis/foundation-codec/'+p.name:p for p in (data.parent/'schemas').glob('*.json')})
+        observed={line.split()[1]:line.split()[0] for line in docker('exec',cid,'sha256sum',*sorted(extra)).splitlines()}
+        check('direct-extension-corpus-schema-byte-parity',observed,{name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in extra.items()})
         report=json.loads(docker('exec',cid,'/opt/genesis/foundation','report','/opt/genesis/fixtures'));check('direct-rust-report',report['status'],'PASS');publish_json(out/'report.json',report)
-        if mode=='contract':
+        if mode=='hardening':
+            import shutil
+            from docker_backend import CONTEXT
+            from hardening import run as corpus_run
+            def execute(language,operation,path):
+                filename=path.name
+                if filename!=str(path.relative_to(ROOT/'prototypes/science-platform/foundation/corpus')):raise ProbeError('Unexpected corpus path')
+                command=['/opt/genesis/foundation',operation,'/opt/genesis/corpus/'+filename] if language=='rust' else ['dotnet','/opt/genesis/foundation-codec/FoundationCodec.dll','/opt/genesis/corpus/'+filename]
+                started=time.monotonic();p=subprocess.run([shutil.which('docker'),'--context',CONTEXT,'exec',cid,*command],capture_output=True,text=True,encoding='utf-8',errors='strict',timeout=30)
+                try:value=json.loads(p.stdout)
+                except ValueError:raise ProbeError('Container reader supplied no JSON: '+p.stderr[-2000:])
+                return p.returncode,value,time.monotonic()-started
+            result=corpus_run(ROOT,out/'hardening-result.json',execute=execute,languages=('rust','dotnet'))
+            for row in result['checks']:check(row['id'],row['status'],'PASS')
+        elif mode=='contract':
             for file in catalog['files']:
                 rust=json.loads(docker('exec',cid,'/opt/genesis/foundation','validate','/opt/genesis/fixtures/'+file));net=json.loads(docker('exec',cid,'dotnet','/opt/genesis/foundation-codec/FoundationCodec.dll','/opt/genesis/fixtures/'+file))
-                check('direct-rust-dotnet-'+file,{'status':net['status'],'id':net['fixture_id'],'semantics':net['semantics']},{'status':'VALID','id':rust['fixture_id'],'semantics':rust['semantics']})
+                check('direct-rust-dotnet-'+file,{'structural':net['structural_status'],'scientific':net['scientific_status'],'id':net['fixture_id'],'semantics':net['semantics']},{'structural':'STRUCTURALLY_VALID','scientific':'NOT_EVALUATED','id':rust['fixture_id'],'semantics':rust['semantics']})
+                from hardening import transport_equal
+                transport_equal(rust['projection'],net['projection']);check('direct-full-transport-'+file,True,True)
         else:
             for fixture in report['fixtures']:
                 for row in fixture['checks']:check(fixture['fixture_id']+'/'+row['id'],row['status'],'PASS')

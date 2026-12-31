@@ -1,0 +1,402 @@
+r0r-hardening PASS
+canonical-s01-solar/rust-structure PASS
+canonical-s01-solar/python-structure PASS
+canonical-s01-solar/dotnet-structure PASS
+canonical-s01-solar/python-full-transport PASS
+canonical-s01-solar/dotnet-full-transport PASS
+canonical-s01-solar/rust-authority PASS
+canonical-s02-frames/rust-structure PASS
+canonical-s02-frames/python-structure PASS
+canonical-s02-frames/dotnet-structure PASS
+canonical-s02-frames/python-full-transport PASS
+canonical-s02-frames/dotnet-full-transport PASS
+canonical-s02-frames/rust-authority PASS
+canonical-s03-time/rust-structure PASS
+canonical-s03-time/python-structure PASS
+canonical-s03-time/dotnet-structure PASS
+canonical-s03-time/python-full-transport PASS
+canonical-s03-time/dotnet-full-transport PASS
+canonical-s03-time/rust-authority PASS
+canonical-s04-composite/rust-structure PASS
+canonical-s04-composite/python-structure PASS
+canonical-s04-composite/dotnet-structure PASS
+canonical-s04-composite/python-full-transport PASS
+canonical-s04-composite/dotnet-full-transport PASS
+canonical-s04-composite/rust-authority PASS
+canonical-s05-trajectories/rust-structure PASS
+canonical-s05-trajectories/python-structure PASS
+canonical-s05-trajectories/dotnet-structure PASS
+canonical-s05-trajectories/python-full-transport PASS
+canonical-s05-trajectories/dotnet-full-transport PASS
+canonical-s05-trajectories/rust-authority PASS
+canonical-s06-context/rust-structure PASS
+canonical-s06-context/python-structure PASS
+canonical-s06-context/dotnet-structure PASS
+canonical-s06-context/python-full-transport PASS
+canonical-s06-context/dotnet-full-transport PASS
+canonical-s06-context/rust-authority PASS
+canonical-s07-trials/rust-structure PASS
+canonical-s07-trials/python-structure PASS
+canonical-s07-trials/dotnet-structure PASS
+canonical-s07-trials/python-full-transport PASS
+canonical-s07-trials/dotnet-full-transport PASS
+canonical-s07-trials/rust-authority PASS
+canonical-s08-transfer/rust-structure PASS
+canonical-s08-transfer/python-structure PASS
+canonical-s08-transfer/dotnet-structure PASS
+canonical-s08-transfer/python-full-transport PASS
+canonical-s08-transfer/dotnet-full-transport PASS
+canonical-s08-transfer/rust-authority PASS
+fixture-provenance-int/rust-structure PASS
+fixture-provenance-int/python-structure PASS
+fixture-provenance-int/dotnet-structure PASS
+fixture-provenance-int/rust-authority PASS
+entity-provenance-int/rust-structure PASS
+entity-provenance-int/python-structure PASS
+entity-provenance-int/dotnet-structure PASS
+entity-provenance-int/rust-authority PASS
+missing-layer-reference/rust-structure PASS
+missing-layer-reference/python-structure PASS
+missing-layer-reference/dotnet-structure PASS
+missing-layer-reference/python-full-transport PASS
+missing-layer-reference/dotnet-full-transport PASS
+missing-layer-reference/rust-authority PASS
+overfull-material-inventory/rust-structure PASS
+overfull-material-inventory/python-structure PASS
+overfull-material-inventory/dotnet-structure PASS
+overfull-material-inventory/python-full-transport PASS
+overfull-material-inventory/dotnet-full-transport PASS
+overfull-material-inventory/rust-authority PASS
+bool-not-number/rust-structure PASS
+bool-not-number/python-structure PASS
+bool-not-number/dotnet-structure PASS
+bool-not-number/rust-authority PASS
+number-not-string-id/rust-structure PASS
+number-not-string-id/python-structure PASS
+number-not-string-id/dotnet-structure PASS
+number-not-string-id/rust-authority PASS
+null-not-string/rust-structure PASS
+null-not-string/python-structure PASS
+null-not-string/dotnet-structure PASS
+null-not-string/rust-authority PASS
+missing-nullable/rust-structure PASS
+missing-nullable/python-structure PASS
+missing-nullable/dotnet-structure PASS
+missing-nullable/rust-authority PASS
+unknown-nested/rust-structure PASS
+unknown-nested/python-structure PASS
+unknown-nested/dotnet-structure PASS
+unknown-nested/rust-authority PASS
+valid-explicit-null/rust-structure PASS
+valid-explicit-null/python-structure PASS
+valid-explicit-null/dotnet-structure PASS
+valid-explicit-null/python-full-transport PASS
+valid-explicit-null/dotnet-full-transport PASS
+valid-explicit-null/rust-authority PASS
+wrong-material-bool/rust-structure PASS
+wrong-material-bool/python-structure PASS
+wrong-material-bool/dotnet-structure PASS
+wrong-material-bool/rust-authority PASS
+wrong-union-tag/rust-structure PASS
+wrong-union-tag/python-structure PASS
+wrong-union-tag/dotnet-structure PASS
+wrong-union-tag/rust-authority PASS
+missing-union-member/rust-structure PASS
+missing-union-member/python-structure PASS
+missing-union-member/dotnet-structure PASS
+missing-union-member/rust-authority PASS
+invalid-reference-token/rust-structure PASS
+invalid-reference-token/python-structure PASS
+invalid-reference-token/dotnet-structure PASS
+invalid-reference-token/rust-authority PASS
+uint64-max/rust-structure PASS
+uint64-max/python-structure PASS
+uint64-max/dotnet-structure PASS
+uint64-max/python-full-transport PASS
+uint64-max/dotnet-full-transport PASS
+uint64-max/rust-authority PASS
+uint64-overflow/rust-structure PASS
+uint64-overflow/python-structure PASS
+uint64-overflow/dotnet-structure PASS
+uint64-overflow/rust-authority PASS
+uint-negative/rust-structure PASS
+uint-negative/python-structure PASS
+uint-negative/dotnet-structure PASS
+uint-negative/rust-authority PASS
+uint-bool/rust-structure PASS
+uint-bool/python-structure PASS
+uint-bool/dotnet-structure PASS
+uint-bool/rust-authority PASS
+uint-fraction/rust-structure PASS
+uint-fraction/python-structure PASS
+uint-fraction/dotnet-structure PASS
+uint-fraction/rust-authority PASS
+seconds-numeric/rust-structure PASS
+seconds-numeric/python-structure PASS
+seconds-numeric/dotnet-structure PASS
+seconds-numeric/rust-authority PASS
+seconds-leading-zero/rust-structure PASS
+seconds-leading-zero/python-structure PASS
+seconds-leading-zero/dotnet-structure PASS
+seconds-leading-zero/rust-authority PASS
+seconds-plus/rust-structure PASS
+seconds-plus/python-structure PASS
+seconds-plus/dotnet-structure PASS
+seconds-plus/rust-authority PASS
+seconds-negative-zero/rust-structure PASS
+seconds-negative-zero/python-structure PASS
+seconds-negative-zero/dotnet-structure PASS
+seconds-negative-zero/rust-authority PASS
+seconds-i64-overflow/rust-structure PASS
+seconds-i64-overflow/python-structure PASS
+seconds-i64-overflow/dotnet-structure PASS
+seconds-i64-overflow/rust-authority PASS
+nanos-bool/rust-structure PASS
+nanos-bool/python-structure PASS
+nanos-bool/dotnet-structure PASS
+nanos-bool/rust-authority PASS
+nanos-float-token/rust-structure PASS
+nanos-float-token/python-structure PASS
+nanos-float-token/dotnet-structure PASS
+nanos-float-token/rust-authority PASS
+nanos-negative/rust-structure PASS
+nanos-negative/python-structure PASS
+nanos-negative/dotnet-structure PASS
+nanos-negative/rust-authority PASS
+nanos-unnormalized/rust-structure PASS
+nanos-unnormalized/python-structure PASS
+nanos-unnormalized/dotnet-structure PASS
+nanos-unnormalized/rust-authority PASS
+unknown-epoch/rust-structure PASS
+unknown-epoch/python-structure PASS
+unknown-epoch/dotnet-structure PASS
+unknown-epoch/python-full-transport PASS
+unknown-epoch/dotnet-full-transport PASS
+unknown-epoch/rust-authority PASS
+unicode-valid-provenance/rust-structure PASS
+unicode-valid-provenance/python-structure PASS
+unicode-valid-provenance/dotnet-structure PASS
+unicode-valid-provenance/python-full-transport PASS
+unicode-valid-provenance/dotnet-full-transport PASS
+unicode-valid-provenance/rust-authority PASS
+unicode-invalid-id/rust-structure PASS
+unicode-invalid-id/python-structure PASS
+unicode-invalid-id/dotnet-structure PASS
+unicode-invalid-id/rust-authority PASS
+identifier-too-long/rust-structure PASS
+identifier-too-long/python-structure PASS
+identifier-too-long/dotnet-structure PASS
+identifier-too-long/rust-authority PASS
+invalid-frame-id-type/rust-structure PASS
+invalid-frame-id-type/python-structure PASS
+invalid-frame-id-type/dotnet-structure PASS
+invalid-frame-id-type/rust-authority PASS
+vector-length/rust-structure PASS
+vector-length/python-structure PASS
+vector-length/dotnet-structure PASS
+vector-length/rust-authority PASS
+vector-invalid-array/rust-structure PASS
+vector-invalid-array/python-structure PASS
+vector-invalid-array/dotnet-structure PASS
+vector-invalid-array/rust-authority PASS
+vector-wrong-scalar/rust-structure PASS
+vector-wrong-scalar/python-structure PASS
+vector-wrong-scalar/dotnet-structure PASS
+vector-wrong-scalar/rust-authority PASS
+transfer-length/rust-structure PASS
+transfer-length/python-structure PASS
+transfer-length/dotnet-structure PASS
+transfer-length/rust-authority PASS
+trial-wrong-number-type/rust-structure PASS
+trial-wrong-number-type/python-structure PASS
+trial-wrong-number-type/dotnet-structure PASS
+trial-wrong-number-type/rust-authority PASS
+trial-wrong-bool-type/rust-structure PASS
+trial-wrong-bool-type/python-structure PASS
+trial-wrong-bool-type/dotnet-structure PASS
+trial-wrong-bool-type/rust-authority PASS
+request-nested-missing/rust-structure PASS
+request-nested-missing/python-structure PASS
+request-nested-missing/dotnet-structure PASS
+request-nested-missing/rust-authority PASS
+request-nested-unknown/rust-structure PASS
+request-nested-unknown/python-structure PASS
+request-nested-unknown/dotnet-structure PASS
+request-nested-unknown/rust-authority PASS
+context-mode-discriminator/rust-structure PASS
+context-mode-discriminator/python-structure PASS
+context-mode-discriminator/dotnet-structure PASS
+context-mode-discriminator/rust-authority PASS
+duplicate-entity-id/rust-structure PASS
+duplicate-entity-id/python-structure PASS
+duplicate-entity-id/dotnet-structure PASS
+duplicate-entity-id/python-full-transport PASS
+duplicate-entity-id/dotnet-full-transport PASS
+duplicate-entity-id/rust-authority PASS
+negative-physical-mass/rust-structure PASS
+negative-physical-mass/python-structure PASS
+negative-physical-mass/dotnet-structure PASS
+negative-physical-mass/python-full-transport PASS
+negative-physical-mass/dotnet-full-transport PASS
+negative-physical-mass/rust-authority PASS
+unsupported-model/rust-structure PASS
+unsupported-model/python-structure PASS
+unsupported-model/dotnet-structure PASS
+unsupported-model/python-full-transport PASS
+unsupported-model/dotnet-full-transport PASS
+unsupported-model/rust-authority PASS
+rotating-frame-semantic/rust-structure PASS
+rotating-frame-semantic/python-structure PASS
+rotating-frame-semantic/dotnet-structure PASS
+rotating-frame-semantic/python-full-transport PASS
+rotating-frame-semantic/dotnet-full-transport PASS
+rotating-frame-semantic/rust-authority PASS
+frame-mismatch-semantic/rust-structure PASS
+frame-mismatch-semantic/python-structure PASS
+frame-mismatch-semantic/dotnet-structure PASS
+frame-mismatch-semantic/python-full-transport PASS
+frame-mismatch-semantic/dotnet-full-transport PASS
+frame-mismatch-semantic/rust-authority PASS
+entity-array-budget/rust-structure PASS
+entity-array-budget/python-structure PASS
+entity-array-budget/dotnet-structure PASS
+entity-array-budget/rust-authority PASS
+schema-version-bool/rust-structure PASS
+schema-version-bool/python-structure PASS
+schema-version-bool/dotnet-structure PASS
+schema-version-bool/rust-authority PASS
+schema-version-unsupported/rust-structure PASS
+schema-version-unsupported/python-structure PASS
+schema-version-unsupported/dotnet-structure PASS
+schema-version-unsupported/rust-authority PASS
+display-diagnostic-overflow/rust-structure PASS
+display-diagnostic-overflow/python-structure PASS
+display-diagnostic-overflow/dotnet-structure PASS
+display-diagnostic-overflow/python-full-transport PASS
+display-diagnostic-overflow/dotnet-full-transport PASS
+display-diagnostic-overflow/rust-authority PASS
+duplicate-json-key/rust-structure PASS
+duplicate-json-key/python-structure PASS
+duplicate-json-key/dotnet-structure PASS
+duplicate-json-key/rust-authority PASS
+nan/rust-structure PASS
+nan/python-structure PASS
+nan/dotnet-structure PASS
+nan/rust-authority PASS
+infinity/rust-structure PASS
+infinity/python-structure PASS
+infinity/dotnet-structure PASS
+infinity/rust-authority PASS
+numeric-overflow/rust-structure PASS
+numeric-overflow/python-structure PASS
+numeric-overflow/dotnet-structure PASS
+numeric-overflow/rust-authority PASS
+numeric-underflow-is-f64-zero/rust-structure PASS
+numeric-underflow-is-f64-zero/python-structure PASS
+numeric-underflow-is-f64-zero/dotnet-structure PASS
+numeric-underflow-is-f64-zero/python-full-transport PASS
+numeric-underflow-is-f64-zero/dotnet-full-transport PASS
+numeric-underflow-is-f64-zero/rust-authority PASS
+unpaired-surrogate/rust-structure PASS
+unpaired-surrogate/python-structure PASS
+unpaired-surrogate/dotnet-structure PASS
+unpaired-surrogate/rust-authority PASS
+invalid-utf8/rust-structure PASS
+invalid-utf8/python-structure PASS
+invalid-utf8/dotnet-structure PASS
+invalid-utf8/rust-authority PASS
+utf8-bom/rust-structure PASS
+utf8-bom/python-structure PASS
+utf8-bom/dotnet-structure PASS
+utf8-bom/rust-authority PASS
+excess-depth/rust-structure PASS
+excess-depth/python-structure PASS
+excess-depth/dotnet-structure PASS
+excess-depth/rust-authority PASS
+oversize-bytes/rust-structure PASS
+oversize-bytes/python-structure PASS
+oversize-bytes/dotnet-structure PASS
+oversize-bytes/rust-authority PASS
+effect-v2-extension/rust-structure PASS
+effect-v2-extension/python-structure PASS
+effect-v2-extension/dotnet-structure PASS
+effect-v2-extension/python-full-transport PASS
+effect-v2-extension/dotnet-full-transport PASS
+effect-v2-extension/rust-authority PASS
+v2-wrong-effect-tag/rust-structure PASS
+v2-wrong-effect-tag/python-structure PASS
+v2-wrong-effect-tag/dotnet-structure PASS
+v2-wrong-effect-tag/rust-authority PASS
+v2-wrong-value-shape/rust-structure PASS
+v2-wrong-value-shape/python-structure PASS
+v2-wrong-value-shape/dotnet-structure PASS
+v2-wrong-value-shape/rust-authority PASS
+v2-null-policy/rust-structure PASS
+v2-null-policy/python-structure PASS
+v2-null-policy/dotnet-structure PASS
+v2-null-policy/rust-authority PASS
+v2-standalone-no-world/rust-structure PASS
+v2-standalone-no-world/python-structure PASS
+v2-standalone-no-world/dotnet-structure PASS
+v2-standalone-no-world/rust-authority PASS
+v2-duplicate-not-accepted/rust-structure PASS
+v2-duplicate-not-accepted/python-structure PASS
+v2-duplicate-not-accepted/dotnet-structure PASS
+v2-duplicate-not-accepted/python-full-transport PASS
+v2-duplicate-not-accepted/dotnet-full-transport PASS
+v2-duplicate-not-accepted/rust-authority PASS
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T161200Z-475779",
+  "selection": "hardening",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 347,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "2d0ee3785ae120190b418cbe36ae9214230db93385ea3c1563ad3cead1a5a660",
+    "commit": "74254de6794b9065f1083c4d0cd2044a49431437",
+    "dirty": true
+  },
+  "duration_s": 11.08271482300006,
+  "suite_results": {
+    "hardening": "hardening-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/science/evidence/prep-20261231T161200Z-475779"
+}
+Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T161200Z-475779

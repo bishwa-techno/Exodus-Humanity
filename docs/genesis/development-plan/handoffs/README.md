@@ -1,5 +1,8 @@
 # Session handoffs
 
+- [31 December R0-R hardening and acceptance](R0_R_Progress_and_Acceptance_2026-12-31.md): current review findings, changes, environment commands, exact evidence, manual gates and promotion proposal. Read this after earlier PREP/R0 handoffs; their source identities remain historical.
+- [R0-R next-session resume](R0_R_Next_Session_Resume_2026-12-31.md): current source, review instance, reproduction commands and outstanding gates.
+
 - [28 December PREP-R remediation progress and review](PREP_R_Progress_and_Review_2026-12-28.md): latest branch/source, PR-01–05, native/Docker evidence, blocked Kubernetes TLS study, environment commands, cleanup and acceptance gates.
 
 - [28 December PREP consolidated progress and review](PREP_Progress_and_Review_2026-12-28.md): current review package, environment loading commands, WSL/Docker shortcuts, evidence/source identities, visual-test scope, failures and next gates.

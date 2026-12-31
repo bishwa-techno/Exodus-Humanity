@@ -11,10 +11,13 @@ if meta['source_id']!=os.environ['GENESIS_LIFECYCLE_SOURCE']:raise RuntimeError(
 for name,expected in meta['hashes'].items():
     if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:raise RuntimeError('Stale fixture/viewer bytes')
 if hashlib.sha256((GENERATED/'report.json').read_bytes()).hexdigest()!=meta['report_sha256']:raise RuntimeError('Changed recorded report')
+if hashlib.sha256((GENERATED/'hardening-report.json').read_bytes()).hexdigest()!=meta['hardening_sha256']:raise RuntimeError('Changed structural/authority report')
 identity=dict(instance=os.environ['GENESIS_LIFECYCLE_INSTANCE'],source=os.environ['GENESIS_LIFECYCLE_SOURCE'],config=os.environ['GENESIS_LIFECYCLE_CONFIG'],component='foundation-inspector')
 files={'/':UI/'index.html',**{'/'+n:UI/n for n in ['app.mjs','adapter.mjs','style.css']},'/report.json':GENERATED/'report.json','/meta.json':GENERATED/'meta.json'}
 catalog=json.loads((DATA/'catalog.json').read_text())
 files.update({'/data/'+n:DATA/n for n in ['catalog.json']+catalog['files']})
+files['/data/extensions/s09-effect-context-v2.json']=DATA/'extensions/s09-effect-context-v2.json'
+files['/hardening-report.json']=GENERATED/'hardening-report.json'
 # Serve the validated immutable bytes, never a later edit under an old source ID.
 payloads={route:(p.read_bytes(),{'.json':'application/json','.mjs':'text/javascript','.css':'text/css','.html':'text/html'}[p.suffix]) for route,p in files.items()}
 class Handler(BaseHTTPRequestHandler):

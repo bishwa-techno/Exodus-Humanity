@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
-import {catalog,freeze,ticks,timeLabel,relative,trajectory,advance,diagnostic} from './adapter.mjs';
+import {catalog,freeze,ticks,timeLabel,relative,trajectory,advance,diagnostic,authority,contributionRows} from './adapter.mjs';
 const root=process.argv[2],read=n=>JSON.parse(fs.readFileSync(path.join(root,n),'utf8'));let passed=0;
 function test(id,fn){fn();passed++;console.log(JSON.stringify({id,status:'PASS'}));}
 test('eight canonical files',()=>assert.equal(catalog(read('catalog.json')).files.length,8));const t=read('s03-time.json').payload.data;
@@ -12,4 +12,13 @@ test('recorded playback end',()=>{for(const x of tracks){const v=trajectory(x);a
 test('nonmonotonic expired playback',()=>{const x=structuredClone(tracks[0]);x.samples[1].time=x.samples[0].time;assert.throws(()=>trajectory(x));const y=structuredClone(tracks[0]);y.validity.until=y.samples[1].time;assert.throws(()=>trajectory(y));});
 test('mismatch remains red diagnostic',()=>{assert.equal(diagnostic({status:'PASS',comparison_match:false}),'MISMATCH');assert.match(diagnostic({status:'PASS',error:{code:'E_TIME'}}),/REJECTION/);});
 test('canonical mapping and unknown',()=>{const w=read('s01-solar.json').payload.data;assert.equal(w.entities.length,6);assert.equal(w.entities.find(e=>e.id==='moon').kinematics.frame,'root');assert.equal(read('s06-context.json').payload.data.fields.find(f=>f.id==='unknown-field').acceleration_m_s2,null);});
-console.log(JSON.stringify({status:'PASS',passed,scope:'Windows Node adapter, not manual browser acceptance'}));
+const effects=read('extensions/s09-effect-context-v2.json').payload.data;
+if(!process.argv[3])throw Error('Current canonical recorded report path is required for R0-R mapping checks');
+const report=JSON.parse(fs.readFileSync(process.argv[3],'utf8')),recorded=report.fixtures.find(f=>f.fixture_id==='s09-effect-context-v2');
+function effectCase(id){const trial=effects.cases.find(c=>c.id===id),check=recorded.checks.find(c=>c.id===id);return {trial,check,rows:contributionRows(trial,check)};}
+test('authority never inferred from harness PASS',()=>{const a=authority({status:'PASS',structural_status:'STRUCTURALLY_VALID',scientific_status:'NOT_EVALUATED'});assert.equal(a.science,'NOT_EVALUATED');assert.equal(a.css,'unknown');assert.equal(authority({status:'PASS',structural_status:'REJECTED_STRUCTURE'}).css,'bad');});
+test('actual distinct effect contributions stay distinct',()=>{const {rows,check}=effectCase('distinct-effects');assert.equal(check.status,'PASS');assert.equal(check.scientific_status,'NOT_EVALUATED');assert.equal(rows.filter(r=>r.participation==='INCLUDED').length,2);assert.deepEqual(new Set(rows.map(r=>r.unit)),new Set(['m/s2','T']));assert(rows.every(r=>r.entity==='star'));});
+test('actual same effect rejection is not accepted data',()=>{const {rows,check}=effectCase('same-effect-duplicate');assert.equal(check.error.code,'E_DOUBLE_COUNT');assert.equal(check.scientific_status,'REJECTED_SEMANTICS');assert(rows.every(r=>r.participation==='REJECTED_CONTEXT'));});
+test('required unknown and known zero remain distinct',()=>{const unknown=effectCase('unknown-required'),zero=effectCase('known-zero');assert.equal(unknown.check.error.code,'E_UNKNOWN');assert.equal(unknown.rows[0].quantity,'UNKNOWN');assert.equal(zero.rows[0].quantity,'[0,0,0]');assert.equal(zero.rows[0].known,true);});
+test('transitive accounting and descriptor immutability',()=>{assert.equal(effectCase('transitive-same-effect-overlap').check.error.code,'E_DOUBLE_COUNT');assert.equal(effectCase('transitive-unrelated-effect').rows.filter(r=>r.participation==='INCLUDED').length,2);const before=JSON.stringify(effects);effectCase('hybrid');assert.equal(JSON.stringify(effects),before);});
+console.log(JSON.stringify({status:'PASS',passed,scope:'Windows Node adapter using actual canonical recorded outcomes, not manual browser acceptance'}));

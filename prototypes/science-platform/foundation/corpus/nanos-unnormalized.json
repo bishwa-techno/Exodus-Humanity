@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s03-time",
+  "evidence": "boundary-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "time",
+    "data": {
+      "base": {
+        "seconds": "31557600000000000",
+        "nanos": 1000000000,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "plus_ns": {
+        "seconds": "31557600000000000",
+        "nanos": 1,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "plus_ms": {
+        "seconds": "31557600000000000",
+        "nanos": 1000000,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "expected_ns": "1",
+      "expected_ms": "1000000",
+      "invalid_seconds": [
+        "+1",
+        "01",
+        "-0",
+        "9223372036854775808"
+      ]
+    }
+  }
+}

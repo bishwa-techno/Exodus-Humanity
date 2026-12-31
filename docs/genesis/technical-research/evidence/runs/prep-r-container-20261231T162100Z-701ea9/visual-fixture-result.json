@@ -1,0 +1,10 @@
+{
+  "suite": "visual-fixture",
+  "handler": "visual-fixture",
+  "elapsed_s": 6.578000000095926,
+  "status": "PASS",
+  "executed": 25,
+  "scope": "Explicit WSL/Windows Node delegation; no Docker UI, Node or GPU claim",
+  "native_run": "prep-20261231T162316Z-594536",
+  "run_id": "r0-container-20261231T162312Z-7c347f"
+}

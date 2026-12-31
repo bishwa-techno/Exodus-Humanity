@@ -103,7 +103,7 @@ def run_tests(b,selection):
         return run_recovery(b)
     handlers={name:legacy for name in ['unit','reference','integration','regression']};handlers.update({'synthetic-probe':synthetic,'docker-recovery':recovery})
     from r0_docker import run as foundation_run
-    for name in ['contract','foundation-reference','visual-fixture']:handlers[name]=lambda entry:foundation_run(b,entry)
+    for name in ['contract','foundation-reference','visual-fixture','hardening']:handlers[name]=lambda entry:foundation_run(b,entry)
     plan,deferred=select_suites(b.manifest,selection,'container',handlers)
     records=[];run='prep-r-container-'+time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-'+uuid.uuid4().hex[:6]
     folder=ROOT/'docs/genesis/technical-research/evidence/runs'/run;folder.mkdir(parents=True)

@@ -1,0 +1,57 @@
+suite-exception FAIL
+{
+  "status": "FAIL",
+  "run_id": "prep-20261231T161601Z-d4166f",
+  "selection": "contract",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "23e0a33d7af7808819c463ef018f3f07632e13067da728603e27ecb089c4aa4e",
+    "commit": "74254de6794b9065f1083c4d0cd2044a49431437",
+    "dirty": true
+  },
+  "duration_s": 14.293945617000645,
+  "suite_results": {
+    "contract": "contract-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/science/evidence/prep-20261231T161601Z-d4166f"
+}
+{"status": "BLOCKED", "tests_exit": 1, "evidence_export_exit": 1, "source_changed": false, "original_evidence": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/science/evidence", "reason": "Required current-run evidence/source validation failed; test success does not imply qualification"}
+Required command/suite evidence absent: contract-result.json

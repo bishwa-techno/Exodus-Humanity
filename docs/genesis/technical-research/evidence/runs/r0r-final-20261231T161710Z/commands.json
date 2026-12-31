@@ -1,0 +1,197 @@
+[
+  {
+    "name": "doctor",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-doctor.bat",
+      "--sync"
+    ],
+    "exit": 0,
+    "elapsed_s": 4.140999999945052,
+    "log": "doctor.log"
+  },
+  {
+    "name": "contract",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "contract"
+    ],
+    "exit": 0,
+    "elapsed_s": 37.56200000003446,
+    "log": "contract.log",
+    "run_id": "prep-20261231T161717Z-566638",
+    "counts": {
+      "PASS": 33,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "foundation-reference",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "foundation-reference"
+    ],
+    "exit": 0,
+    "elapsed_s": 4.85999999998603,
+    "log": "foundation-reference.log",
+    "run_id": "prep-20261231T161755Z-521464",
+    "counts": {
+      "PASS": 128,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "visual-fixture",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "visual-fixture"
+    ],
+    "exit": 0,
+    "elapsed_s": 6.530999999959022,
+    "log": "visual-fixture.log",
+    "run_id": "prep-20261231T161800Z-0625e0",
+    "counts": {
+      "PASS": 25,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "hardening",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+      "--suite",
+      "hardening"
+    ],
+    "exit": 0,
+    "elapsed_s": 15.859000000054948,
+    "log": "hardening.log",
+    "run_id": "prep-20261231T161807Z-8e98ee",
+    "counts": {
+      "PASS": 377,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "docker-contract",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "contract"
+    ],
+    "exit": 0,
+    "elapsed_s": 22.031000000075437,
+    "log": "docker-contract.log",
+    "run_id": "prep-r-container-20261231T161820Z-7a39a9",
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "docker-hardening",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "hardening"
+    ],
+    "exit": 0,
+    "elapsed_s": 62.76599999994505,
+    "log": "docker-hardening.log",
+    "run_id": "prep-r-container-20261231T161842Z-5845b3",
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "wsl-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-wsl.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 73.89000000001397,
+    "log": "wsl-all.log",
+    "run_id": "prep-20261231T161947Z-ad40b2",
+    "counts": {
+      "PASS": 654,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIP": 0,
+      "EXPECTED_FAILURE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "NOT RUN": 0
+    },
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  },
+  {
+    "name": "docker-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 200.85899999993853,
+    "log": "docker-all.log",
+    "run_id": "prep-r-container-20261231T162100Z-701ea9",
+    "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+  }
+]

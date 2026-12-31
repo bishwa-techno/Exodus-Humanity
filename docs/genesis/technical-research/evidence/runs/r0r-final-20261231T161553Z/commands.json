@@ -1,0 +1,15 @@
+[
+  {
+    "name": "doctor",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-doctor.bat",
+      "--sync"
+    ],
+    "exit": 0,
+    "elapsed_s": 4.483999999938533,
+    "log": "doctor.log"
+  }
+]

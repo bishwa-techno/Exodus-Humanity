@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:genesis:r0:foundation:v1",
-  "title": "Genesis R0 structural fixture contracts v1",
-  "description": "Strict structural schema; 1 MiB transport limit and semantic constraints enforced separately. Negative trials intentionally contain invalid semantic input. No scientific model execution.",
+  "title": "Genesis structural fixture contracts v1",
+  "description": "Local structural subset plus strict Unicode/duplicate-key/finite/lexical-integer rules; 1 MiB and depth 64. Scientific admissibility belongs only to Rust. V1 type/schema bug fixes preserve canonical S01-S08; v2 is an explicit effect-accounting extension.",
   "allOf": [
     {
       "$ref": "#/$defs/Fixture"
@@ -21,18 +21,21 @@
       "properties": {
         "universe_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "world_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "entity_ids": {
           "type": "array",
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         },
         "model_ids": {
@@ -40,7 +43,8 @@
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         }
       }
@@ -59,29 +63,34 @@
       "properties": {
         "world_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "timeline_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "time": {
           "$ref": "#/$defs/ScientificTime"
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "state_refs": {
           "type": "array",
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         }
       }
@@ -101,15 +110,18 @@
       "properties": {
         "scenario_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "model_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "model_version": {
           "type": "string",
@@ -137,11 +149,13 @@
       ],
       "properties": {
         "schema_version": {
+          "type": "integer",
           "const": 1
         },
         "catalog_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "files": {
           "type": "array",
@@ -165,11 +179,13 @@
       ],
       "properties": {
         "schema_version": {
+          "type": "integer",
           "const": 1
         },
         "fixture_id": {
           "type": "string",
-          "pattern": "^[a-z0-9_.-]{1,64}$"
+          "pattern": "^[a-z0-9_.-]{1,64}$",
+          "maxLength": 64
         },
         "evidence": {
           "type": "string",
@@ -196,7 +212,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "origin_m": {
           "type": "array",
@@ -248,19 +265,23 @@
       "properties": {
         "universe_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "world_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "timeline_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "time": {
           "$ref": "#/$defs/ScientificTime"
@@ -270,7 +291,7 @@
         },
         "entities": {
           "type": "array",
-          "maxItems": 256,
+          "maxItems": 64,
           "items": {
             "$ref": "#/$defs/Entity"
           }
@@ -305,15 +326,18 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "kind": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "state_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "mass_kg": {
           "anyOf": [
@@ -392,7 +416,8 @@
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "time": {
           "$ref": "#/$defs/ScientificTime"
@@ -429,7 +454,8 @@
       "properties": {
         "species": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "mass_kg": {
           "anyOf": [
@@ -465,11 +491,13 @@
       "properties": {
         "from": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "to": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "relation": {
           "type": "string",
@@ -495,7 +523,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "version": {
           "type": "string",
@@ -523,7 +552,8 @@
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "error_budget": {
           "type": "number"
@@ -567,11 +597,13 @@
         },
         "from": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "to": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "expected_m": {
           "type": "array",
@@ -684,15 +716,18 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "validity": {
           "$ref": "#/$defs/Validity"
@@ -781,11 +816,13 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "source_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "acceleration_m_s2": {
           "anyOf": [
@@ -804,7 +841,8 @@
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "validity": {
           "$ref": "#/$defs/Validity"
@@ -855,7 +893,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "request": {
           "$ref": "#/$defs/ContextRequest"
@@ -865,7 +904,8 @@
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         },
         "expected_error": {
@@ -898,7 +938,8 @@
       "properties": {
         "subject": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "mode": {
           "$ref": "#/$defs/ContextMode"
@@ -908,7 +949,8 @@
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         },
         "excluded": {
@@ -916,7 +958,8 @@
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         },
         "override_policy": {
@@ -935,7 +978,8 @@
           "maxItems": 256,
           "items": {
             "type": "string",
-            "maxLength": 1048576
+            "pattern": "^[a-z0-9_.-]{1,64}$",
+            "maxLength": 64
           }
         },
         "time": {
@@ -943,7 +987,8 @@
         },
         "frame": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "budget": {
           "$ref": "#/$defs/Budget"
@@ -990,15 +1035,18 @@
       "properties": {
         "request_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "model_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "model_version": {
           "type": "string",
@@ -1026,11 +1074,13 @@
       "properties": {
         "request_id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "status": {
           "type": "string",
@@ -1059,18 +1109,21 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "time": {
           "$ref": "#/$defs/ScientificTime"
         },
         "kind": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "evidence": {
           "type": "string",
@@ -1088,7 +1141,8 @@
       "properties": {
         "base_revision": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "proposals": {
           "type": "array",
@@ -1116,19 +1170,23 @@
       "properties": {
         "id": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "from": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "to": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "species": {
           "type": "string",
-          "maxLength": 1048576
+          "maxLength": 64,
+          "pattern": "^[a-z0-9_.-]{1,64}$"
         },
         "unit": {
           "type": "string",
@@ -1195,7 +1253,8 @@
         "seconds": {
           "type": "string",
           "pattern": "^(0|-?[1-9][0-9]*)$",
-          "maxLength": 20
+          "maxLength": 20,
+          "format": "canonical-i64"
         },
         "nanos": {
           "type": "integer",
@@ -1203,12 +1262,19 @@
           "maximum": 999999999
         },
         "epoch": {
-          "const": "genesis-epoch"
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]{1,64}$",
+          "maxLength": 64
         },
         "scale": {
-          "const": "coordinate"
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]{1,64}$",
+          "maxLength": 64
         }
       }
+    },
+    "TimeWire": {
+      "$ref": "#/$defs/ScientificTime"
     },
     "ContextMode": {
       "enum": [
@@ -1363,7 +1429,8 @@
               "maxItems": 256,
               "items": {
                 "type": "string",
-                "maxLength": 1048576
+                "pattern": "^[a-z0-9_.-]{1,64}$",
+                "maxLength": 64
               }
             }
           }
@@ -1443,7 +1510,8 @@
               "maxItems": 256,
               "items": {
                 "type": "string",
-                "maxLength": 1048576
+                "pattern": "^[a-z0-9_.-]{1,64}$",
+                "maxLength": 64
               }
             }
           }
@@ -1469,7 +1537,8 @@
             },
             "id": {
               "type": "string",
-              "maxLength": 1048576
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]{1,64}$"
             },
             "value": {
               "type": "number"
@@ -1516,7 +1585,8 @@
             },
             "id": {
               "type": "string",
-              "maxLength": 1048576
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]{1,64}$"
             },
             "actual": {
               "type": "number"
@@ -1569,7 +1639,8 @@
             },
             "id": {
               "type": "string",
-              "maxLength": 1048576
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]{1,64}$"
             },
             "value": {
               "$ref": "#/$defs/ScientificTime"
@@ -1602,7 +1673,8 @@
             },
             "id": {
               "type": "string",
-              "maxLength": 1048576
+              "maxLength": 64,
+              "pattern": "^[a-z0-9_.-]{1,64}$"
             },
             "value": {
               "$ref": "#/$defs/CalculationRequest"

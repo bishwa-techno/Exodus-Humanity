@@ -1,0 +1,197 @@
+{
+  "suite": "visual-fixture",
+  "status": "PASS",
+  "passed": 25,
+  "failed": 0,
+  "elapsed_s": 1.8581377820000853,
+  "checks": [
+    {
+      "id": "windows-node/eight canonical files",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/exact huge age fine increments",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/invalid timestamps",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/precision before projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/immutable finite projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/recorded playback end",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/nonmonotonic expired playback",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/mismatch remains red diagnostic",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/canonical mapping and unknown",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/authority never inferred from harness PASS",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/actual distinct effect contributions stay distinct",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/actual same effect rejection is not accepted data",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/required unknown and known zero remain distinct",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/transitive accounting and descriptor immutability",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "node-nonempty",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": 14
+    },
+    {
+      "id": "identity-mutation-foundation/fixtures/s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/fixtures/s01-solar.json",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "948962e9611bf0f1bec04f2db8984f85e11878b9b26f5c78467e058a0fb2c6f1",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-visual-foundation/app.mjs",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/visual-foundation/app.mjs",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "2ef9a4e53cb3a7f7273ad1b0406e8eef0a406dd5dc2a8de018e5d70f8dc07775",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-foundation/src/wire.rs",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/src/wire.rs",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "5cb17205af810ac94e875918f9f013d3748fa56b9a1555e39e41a1290e27e26b",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-foundation/schemas/foundation-v2.schema.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/schemas/foundation-v2.schema.json",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "a2c9bcb5cc44f99d688a4d008b37657db23f03abaeebe0f325c7a0b409f856c8",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-foundation/corpus/manifest.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/corpus/manifest.json",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "30d35f0655e4e493e1da7043f56afaec8fa8860127c592c0da696f4ce867d4a3",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-foundation/fixtures/extensions/s09-effect-context-v2.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/fixtures/extensions/s09-effect-context-v2.json",
+        "before_source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "mutated_source": "f83c0405baeb7671bfcd6a3b03b37a52d0099d0a0ac6713de46c9ecd5b477ae2",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "managed-readonly-http-assets",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "all declared assets HTTP 200; traversal 404; loopback-owned inspector"
+    },
+    {
+      "id": "idempotent-inspector-start",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": true
+    },
+    {
+      "id": "managed-stop-no-survivors",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "STOPPED"
+    },
+    {
+      "id": "actual-isolated-fixture-mutation-immutable-serving-stale-restart",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "immutable_http_bytes": true,
+        "source_mutation_refused": true,
+        "status": "OUTDATED_SOURCE",
+        "restart_refused": true,
+        "owned_cleanup": true,
+        "scope": "isolated copied fixture source guard, not canonical scientific evidence"
+      }
+    }
+  ],
+  "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3"
+}

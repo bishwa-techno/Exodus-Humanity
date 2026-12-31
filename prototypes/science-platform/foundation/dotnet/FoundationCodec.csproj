@@ -1,3 +1,4 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><RestorePackagesWithLockFile>true</RestorePackagesWithLockFile></PropertyGroup>
+  <ItemGroup><None Include="../schemas/foundation-v1.schema.json" Link="foundation-v1.schema.json" CopyToOutputDirectory="PreserveNewest"/><None Include="../schemas/foundation-v2.schema.json" Link="foundation-v2.schema.json" CopyToOutputDirectory="PreserveNewest"/></ItemGroup>
 </Project>

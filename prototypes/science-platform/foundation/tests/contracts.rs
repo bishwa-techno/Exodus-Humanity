@@ -89,7 +89,7 @@ fn immutable_registry_and_contract_requests() {
 
 #[test]
 fn scenario_and_event_are_noncommitting_descriptors() {
-    let t = ScientificTime::new(0, 0).unwrap();
+    let t = ScientificTime::new(0, 0).unwrap().wire();
     let q = ScenarioRequest {
         scenario_id: "scenario-1".into(),
         base_revision: "r1".into(),

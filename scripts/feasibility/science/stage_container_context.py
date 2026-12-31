@@ -9,7 +9,9 @@ with source_lock(c.root):
  files=[(Path(c.values['worker']),'worker')]+[(Path(c.expand(value)),'host/'+Path(c.expand(value)).name) for value in c.manifest['builds']['host-release']['outputs']]
  files += [(c.root/'.local/target-science/release/genesis-foundation','foundation')]
  files += [(Path(c.expand(value)),'foundation-codec/'+Path(c.expand(value)).name) for value in c.manifest['builds']['foundation-codec']['outputs']]
- files += [(p,'fixtures/'+p.name) for p in sorted((c.root/'prototypes/science-platform/foundation/fixtures').glob('*.json'))]
+ fixture_root=c.root/'prototypes/science-platform/foundation/fixtures'
+ files += [(p,'fixtures/'+p.relative_to(fixture_root).as_posix()) for p in sorted(fixture_root.rglob('*.json'))]
+ files += [(p,'corpus/'+p.name) for p in sorted((c.root/'prototypes/science-platform/foundation/corpus').glob('*.json'))]
  files += [(p,'schemas/'+p.name) for p in sorted((c.root/'prototypes/science-platform/foundation/schemas').glob('*.json'))]
  allowed={name for _,name in files}|{'artifacts.json','Dockerfile','.dockerignore','image-id.txt'}
  for item in dest.rglob('*'):

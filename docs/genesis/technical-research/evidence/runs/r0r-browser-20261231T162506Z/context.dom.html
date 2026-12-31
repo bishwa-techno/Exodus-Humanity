@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source 65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3 | report SHA256 b0a4ae7e8841c305b95ecd5a2d7bce90ccef286504614718755e6723e6f76b88</small></header><nav><button data-panel="objects" aria-pressed="false">Objects</button><button data-panel="frames" aria-pressed="false">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="false">Reference playback</button><button data-panel="context" aria-pressed="true">Environment</button><button data-panel="systems" aria-pressed="false">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="v2:same-effect-duplicate">v2 / explicit / same-effect-duplicate</option><option value="v2:distinct-effects">v2 / explicit / distinct-effects</option><option value="v2:different-bodies-effects">v2 / explicit / different-bodies-effects</option><option value="v2:transitive-same-effect-overlap">v2 / explicit / transitive-same-effect-overlap</option><option value="v2:transitive-unrelated-effect">v2 / explicit / transitive-unrelated-effect</option><option value="v2:parent-child-unrelated-effect">v2 / explicit / parent-child-unrelated-effect</option><option value="v2:declared-nonaggregate-coverage">v2 / explicit / declared-nonaggregate-coverage</option><option value="v2:collision-planet">v2 / explicit / collision-planet</option><option value="v2:collision-star">v2 / explicit / collision-star</option><option value="v2:collision-massless-anchor">v2 / explicit / collision-massless-anchor</option><option value="v2:duplicate-contribution-key">v2 / explicit / duplicate-contribution-key</option><option value="v2:known-required">v2 / explicit / known-required</option><option value="v2:unknown-required">v2 / explicit / unknown-required</option><option value="v2:unknown-is-not-zero">v2 / explicit / unknown-is-not-zero</option><option value="v2:known-zero">v2 / explicit / known-zero</option><option value="v2:automatic">v2 / automatic / automatic</option><option value="v2:hybrid">v2 / hybrid / hybrid</option><option value="v2:ambiguous-inclusion-exclusion">v2 / explicit / ambiguous-inclusion-exclusion</option><option value="v2:duplicate-exclusions">v2 / explicit / duplicate-exclusions</option><option value="v2:duplicate-required">v2 / explicit / duplicate-required</option><option value="v2:duplicate-inclusion">v2 / explicit / duplicate-inclusion</option><option value="v2:missing-required">v2 / explicit / missing-required</option><option value="v2:required-source-budget">v2 / explicit / required-source-budget</option><option value="v2:invalid-request-frame">v2 / explicit / invalid-request-frame</option><option value="v2:invalid-request-time">v2 / explicit / invalid-request-time</option><option value="v2:invalid-contributor-frame">v2 / explicit / invalid-contributor-frame</option><option value="v2:expired-contributor">v2 / explicit / expired-contributor</option><option value="v2:unavailable-effect">v2 / explicit / unavailable-effect</option><option value="v2:wrong-quantity-unit">v2 / explicit / wrong-quantity-unit</option><option value="v2:missing-physical-entity">v2 / explicit / missing-physical-entity</option><option value="v2:unavailable-coverage">v2 / explicit / unavailable-coverage</option><option value="v2:scope-world-mismatch">v2 / explicit / scope-world-mismatch</option><option value="v2:external-gravity-excludes-self">v2 / explicit / external-gravity-excludes-self</option><option value="v2:declared-subject-input">v2 / explicit / declared-subject-input</option><option value="v2:undeclared-subject-policy">v2 / explicit / undeclared-subject-policy</option><option value="v2:wrong-subject-role">v2 / explicit / wrong-subject-role</option><option value="v2:wrong-background-role">v2 / explicit / wrong-background-role</option><option value="v2:unknown-model-version">v2 / explicit / unknown-model-version</option><option value="v2:no-scientific-operation">v2 / explicit / no-scientific-operation</option><option value="v2:incompatible-inventory">v2 / explicit / incompatible-inventory</option><option value="v2:ambiguous-representation-id">v2 / explicit / ambiguous-representation-id</option><option value="v1:explicit">v1 legacy unspecified effect / explicit</option><option value="v1:automatic">v1 legacy unspecified effect / automatic</option><option value="v1:hybrid">v1 legacy unspecified effect / hybrid</option><option value="v1:duplicate">v1 legacy unspecified effect / duplicate</option><option value="v1:double-count">v1 legacy unspecified effect / double-count</option><option value="v1:aggregate-child">v1 legacy unspecified effect / aggregate-child</option><option value="v1:missing-source">v1 legacy unspecified effect / missing-source</option><option value="v1:unknown-required">v1 legacy unspecified effect / unknown-required</option><option value="v1:ambiguous-hybrid">v1 legacy unspecified effect / ambiguous-hybrid</option><option value="v1:excluded">v1 legacy unspecified effect / excluded</option></select></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "fixture": "s09-effect-context-v2",
+  "evidence": "SYNTHETIC DESCRIPTORS ONLY. Magnetic T and irradiation W/m2 are not force results. No vector sum or physics execution.",
+  "request": {
+    "world_id": "fixture-world",
+    "timeline_id": "single-timeline",
+    "base_revision": "r1",
+    "subject": "planet",
+    "operation": "inspect-effects",
+    "mode": "explicit",
+    "explicit": [
+      "star-gravity",
+      "star-magnetic"
+    ],
+    "excluded": [],
+    "required": [],
+    "allow_subject_inputs": false,
+    "time": {
+      "seconds": "0",
+      "nanos": 0,
+      "epoch": "genesis-epoch",
+      "scale": "coordinate"
+    },
+    "frame": "root",
+    "budget": {
+      "max_sources": 64,
+      "max_samples": 256,
+      "max_work": 10000
+    }
+  },
+  "actual_recorded_validator": {
+    "comparison_match": null,
+    "effect_resolution": {
+      "excluded": {},
+      "included": [
+        {
+          "coverage": {
+            "inventory_id": "mass",
+            "region_id": "local-fixture",
+            "scope": "subtree"
+          },
+          "effect": "gravitational_acceleration",
+          "entity_id": "star",
+          "frame": "root",
+          "id": "star-gravity",
+          "model_id": "fixture-effects",
+          "model_version": "2",
+          "representation_id": "star-gravity-representation",
+          "role": "aggregate",
+          "validity": {
+            "from": {
+              "epoch": "genesis-epoch",
+              "nanos": 0,
+              "scale": "coordinate",
+              "seconds": "0"
+            },
+            "until": {
+              "epoch": "genesis-epoch",
+              "nanos": 0,
+              "scale": "coordinate",
+              "seconds": "100000"
+            }
+          },
+          "value": {
+            "components": [
+              0,
+              -2,
+              0
+            ],
+            "type": "vector",
+            "unit": "m/s2"
+          }
+        },
+        {
+          "coverage": {
+            "inventory_id": "magnetic-source",
+            "region_id": "local-fixture",
+            "scope": "entity"
+          },
+          "effect": "magnetic_flux_density",
+          "entity_id": "star",
+          "frame": "root",
+          "id": "star-magnetic",
+          "model_id": "fixture-effects",
+          "model_version": "2",
+          "representation_id": "star-magnetic-representation",
+          "role": "prescribed_field",
+          "validity": {
+            "from": {
+              "epoch": "genesis-epoch",
+              "nanos": 0,
+              "scale": "coordinate",
+              "seconds": "0"
+            },
+            "until": {
+              "epoch": "genesis-epoch",
+              "nanos": 0,
+              "scale": "coordinate",
+              "seconds": "100000"
+            }
+          },
+          "value": {
+            "components": [
+              0.000001,
+              0,
+              0
+            ],
+            "type": "vector",
+            "unit": "T"
+          }
+        }
+      ],
+      "revision": "r1",
+      "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+      "sources": [
+        "star-gravity",
+        "star-magnetic"
+      ],
+      "status": "DESCRIPTORS_ONLY",
+      "timeline_id": "single-timeline",
+      "unknown": [],
+      "world_id": "fixture-world"
+    },
+    "error": null,
+    "expected": "VALID",
+    "harness_status": "PASS",
+    "id": "distinct-effects",
+    "observed": "VALID",
+    "resolved": null,
+    "scientific_status": "NOT_EVALUATED",
+    "status": "PASS",
+    "structural_status": "STRUCTURALLY_VALID"
+  },
+  "authority": {
+    "wire": "STRUCTURALLY_VALID",
+    "science": "NOT_EVALUATED",
+    "harness": "PASS",
+    "css": "unknown"
+  },
+  "units": "Only provided gravity vectors plotted, 60 plot units per m/s2. UNKNOWN is never zero."
+}</pre><section id="results"><table><tr><th>Contribution / physical entity</th><th>Effect / representation</th><th>Role / participation</th><th>Value / unit</th><th>Actual reason</th></tr><tr><td>star-gravity / star</td><td>gravitational_acceleration / star-gravity-representation</td><td>aggregate / INCLUDED</td><td>[0,-2,0] m/s2</td><td>selected descriptor; no calculation</td></tr><tr><td>star-magnetic / star</td><td>magnetic_flux_density / star-magnetic-representation</td><td>prescribed_field / INCLUDED</td><td>[0.000001,0,0] T</td><td>selected descriptor; no calculation</td></tr></table></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

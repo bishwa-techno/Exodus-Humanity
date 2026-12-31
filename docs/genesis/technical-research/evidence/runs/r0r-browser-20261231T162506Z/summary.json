@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+  "report_sha256": "b0a4ae7e8841c305b95ecd5a2d7bce90ccef286504614718755e6723e6f76b88",
+  "hardening_sha256": "88e8e0d5dcc352c6dec079b396371dda6da8e4803f1f8f4e009aa950e0364897",
+  "browser": "159.0.8154.113",
+  "viewport": [
+    1280,
+    1000
+  ],
+  "checks": [
+    {
+      "panel": "objects",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "objects.png",
+      "dom": "objects.dom.html"
+    },
+    {
+      "panel": "frames",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "frames.png",
+      "dom": "frames.dom.html"
+    },
+    {
+      "panel": "trajectory",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "trajectory.png",
+      "dom": "trajectory.dom.html"
+    },
+    {
+      "panel": "context",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "context.png",
+      "dom": "context.dom.html"
+    },
+    {
+      "panel": "systems",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "systems.png",
+      "dom": "systems.dom.html"
+    },
+    {
+      "panel": "validation",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "validation.png",
+      "dom": "validation.dom.html"
+    }
+  ],
+  "manual_acceptance": "NOT RUN",
+  "scope": "installed Chrome headless screenshots and selected-panel DOM; no manual/resize/console interaction acceptance"
+}

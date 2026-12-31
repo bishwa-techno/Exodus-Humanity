@@ -17,9 +17,12 @@ def prepare(root):
     base,data,binary,_,_=settings(root);report=execute([binary,'report',data]);
     if report['status']!='PASS':raise ProbeError('R0 fixture report failed')
     out=root/'.local/science/r0';write_json(out/'report.json',report)
+    from hardening import run as hardening_run
+    hardening=hardening_run(root,out/'hardening-report.json')
+    if hardening['status']!='PASS':raise ProbeError('R0-R structural/authority corpus failed; inspect hardening-report.json')
     m=read_json(root/'prototypes/science-platform/manifest.json');source=source_identity(root,m)
-    names=[n for n in source['files'] if n.startswith(('prototypes/science-platform/foundation/fixtures/','prototypes/science-platform/visual-foundation/'))]
-    meta={'schema_version':1,'catalog_id':report['catalog_id'],'source_id':source['id'],'base_commit':source['commit'],'evidence':'recorded Rust validation, synthetic and analytical fixtures; no live physics','hashes':{n:source['files'][n] for n in names},'report_sha256':hashlib.sha256((out/'report.json').read_bytes()).hexdigest(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()};write_json(out/'meta.json',meta);return {'status':'PASS','checks':report['passed'],'source_id':source['id']}
+    names=[n for n in source['files'] if n.startswith(('prototypes/science-platform/foundation/fixtures/','prototypes/science-platform/foundation/corpus/','prototypes/science-platform/foundation/schemas/','prototypes/science-platform/visual-foundation/'))]
+    meta={'schema_version':1,'catalog_id':report['catalog_id'],'source_id':source['id'],'base_commit':source['commit'],'evidence':'recorded Rust authority and independent structural corpus; synthetic/reference only','hashes':{n:source['files'][n] for n in names},'report_sha256':hashlib.sha256((out/'report.json').read_bytes()).hexdigest(),'hardening_sha256':hashlib.sha256((out/'hardening-report.json').read_bytes()).hexdigest(),'binary_sha256':hashlib.sha256(binary.read_bytes()).hexdigest()};write_json(out/'meta.json',meta);return {'status':'PASS','checks':report['passed'],'source_id':source['id']}
 def run(root,mode,out):
     started=time.monotonic();base,data,binary,dotnet,dll=settings(root);codec=module(base/'codec.py','r0_independent_codec');checks=[]
     def check(id,fn,expected='assertions satisfied'):
@@ -43,7 +46,8 @@ def run(root,mode,out):
     if mode=='contract':
         for name in read_json(data/'catalog.json')['files']:
             def parity(name=name):
-                begin=time.perf_counter();rust=execute([binary,'validate',data/name]);py=codec.load(data/name);net=execute([dotnet,dll,data/name]);equal(py.fixture_id,rust['fixture_id']);equal(net['fixture_id'],rust['fixture_id']);equal(py.summary(),rust['semantics']);equal(net['semantics'],rust['semantics']);return {'semantics':rust['semantics'],'codecs':['Rust WSL','Python WSL','.NET WSL'],'bytes':(data/name).stat().st_size,'three_codec_elapsed_s':time.perf_counter()-begin}
+                from hardening import transport_equal
+                begin=time.perf_counter();rust=execute([binary,'validate',data/name]);py=codec.load(data/name);net=execute([dotnet,dll,data/name]);equal(py.fixture_id,rust['fixture_id']);equal(net['fixture_id'],rust['fixture_id']);equal(py.summary(),rust['semantics']);equal(net['semantics'],rust['semantics']);equal(net['structural_status'],'STRUCTURALLY_VALID');equal(net['scientific_status'],'NOT_EVALUATED');transport_equal(py.projection(),rust['projection']);transport_equal(net['projection'],rust['projection']);return {'semantics':rust['semantics'],'full_transport':'all fields compared','independent_readers':'structural only, scientific NOT_EVALUATED','codecs':['Rust WSL','Python WSL','.NET WSL'],'bytes':(data/name).stat().st_size,'three_codec_elapsed_s':time.perf_counter()-begin}
             check('codec-parity-'+name,parity)
         solar=read_json(data/'s01-solar.json');track=read_json(data/'s05-trajectories.json');timefixture=read_json(data/'s03-time.json');ctx=read_json(data/'s06-context.json')
         mutations=[]
@@ -74,11 +78,11 @@ def run(root,mode,out):
                 with tempfile.TemporaryDirectory(dir=root/'.local/science') as temp:
                     p=Path(temp)/'negative.json';p.write_text(json.dumps(value,allow_nan=False));rust=execute([binary,'validate',p],1);equal(rust['status'],'REJECTED');equal(rust['error']['code'],code)
                     if portable:
-                        try:codec.load(p)
-                        except (ValueError,TypeError,KeyError):pass
-                        else:raise AssertionError('Python accepted invalid boundary')
-                        equal(execute([dotnet,dll,p],1)['status'],'REJECTED')
-                    return {'rust_error':rust['error'],'portable_boundary_rejection':portable}
+                        structural_bad=id in {'unknown-top-field','version','unknown-nested-field','missing-nullable-field','unknown-request-field','time-canonical','time-overflow','time-nanos'}
+                        expected='REJECTED_STRUCTURE' if structural_bad else 'STRUCTURALLY_VALID'
+                        result=execute([sys.executable,base/'codec.py',p],1 if structural_bad else 0);net=execute([dotnet,dll,p],1 if structural_bad else 0)
+                        for reader in [result,net]:equal(reader['structural_status'],expected);equal(reader['scientific_status'],'NOT_EVALUATED')
+                    return {'rust_error':rust['error'],'portable_boundary_classification':'structure versus canonical semantics','structural_bad':structural_bad if portable else None,'no_scientific_publication':not rust.get('publication_performed',False)}
             check('reject-'+id,negative,code)
         def large():
             with tempfile.TemporaryDirectory(dir=root/'.local/science') as temp:
@@ -95,7 +99,13 @@ def run(root,mode,out):
             def reproduction(name=name,value=value):reference_equal(read_json(data/name),value);return {'file':name,'bytes':(data/name).stat().st_size,'semantic_reproduction':True,'float_abs_tol':1e-12,'float_rel_tol':1e-12,'integers_ids_exact':True}
             check('reference-reproduction-'+name,reproduction)
         schema=module(base/'schema_generate.py','r0_wire_schema')
-        check('wire-schema-reproduction',lambda:equal(read_json(base/'schemas/foundation-v1.schema.json'),schema.generate()) is not None)
+        for version in (1,2):check('wire-schema-reproduction-v'+str(version),lambda version=version:equal(read_json(base/f'schemas/foundation-v{version}.schema.json'),schema.generate(version)) is not None)
+        effects=module(base/'effects_generate.py','r0r_effect_reference')
+        check('v2-effect-fixture-reproduction',lambda:equal(read_json(data/'extensions/s09-effect-context-v2.json'),effects.generate()) is not None)
+        corpus=module(base/'corpus_generate.py','r0r_shared_corpus');files,corpus_manifest=corpus.generate()
+        def corpus_reproduces():
+            equal(read_json(base/'corpus/manifest.json'),corpus_manifest);equal(all((base/'corpus'/n).read_bytes()==raw for n,raw in files.items()),True);return 'manifest and every raw corpus input reproduced exactly'
+        check('shared-corpus-regeneration',corpus_reproduces)
         actual=execute([binary,'report',data]);
         for fixture in actual['fixtures']:
             for row in fixture['checks']:
@@ -108,15 +118,21 @@ def run(root,mode,out):
         from pathlib import PureWindowsPath
         windows_root=str(PureWindowsPath(bridge['bridge']).parents[3]);windows_script=str(PureWindowsPath(windows_root)/'prototypes/science-platform/visual-foundation/test-adapter.mjs');windows_data=str(PureWindowsPath(windows_root)/'prototypes/science-platform/foundation/fixtures')
         node='/mnt/c/Program Files/nodejs/node.exe'
-        p=subprocess.run([node,windows_script,windows_data],capture_output=True,text=True,timeout=30)
+        import uuid
+        relative_report='.local/science/node-canonical-'+uuid.uuid4().hex+'.json';windows_report=str(PureWindowsPath(windows_root)/PureWindowsPath(relative_report));drive=PureWindowsPath(windows_root).drive[0].lower();mounted_root=Path('/mnt/'+drive+PureWindowsPath(windows_root).as_posix()[2:]);report_copy=mounted_root/relative_report
+        raw=(root/'.local/science/r0/report.json').read_bytes();meta=read_json(root/'.local/science/r0/meta.json')
+        if hashlib.sha256(raw).hexdigest()!=meta['report_sha256']:raise ProbeError('Node mapping report is stale')
+        report_copy.write_bytes(raw)
+        try:p=subprocess.run([node,windows_script,windows_data,windows_report],capture_output=True,text=True,timeout=30)
+        finally:report_copy.unlink(missing_ok=True)
         if p.returncode:raise ProbeError(p.stdout+p.stderr)
         rows=[json.loads(line) for line in p.stdout.splitlines() if line.startswith('{')]
         for row in rows[:-1]:check('windows-node/'+row['id'],lambda row=row:equal(row['status'],'PASS'))
-        check('node-nonempty',lambda:equal(rows[-1]['passed'],9))
+        check('node-nonempty',lambda:equal(rows[-1]['passed'],14))
         # Validate source-policy coverage without changing the actual approved checkout.
         from runtime import fingerprint
         m=read_json(root/'prototypes/science-platform/manifest.json');source=source_identity(root,m)
-        for suffix in ['foundation/fixtures/s01-solar.json','visual-foundation/app.mjs']:
+        for suffix in ['foundation/fixtures/s01-solar.json','visual-foundation/app.mjs','foundation/src/wire.rs','foundation/schemas/foundation-v2.schema.json','foundation/corpus/manifest.json','foundation/fixtures/extensions/s09-effect-context-v2.json']:
             n='prototypes/science-platform/'+suffix
             def mutation(n=n):
                 hashes=dict(source['files']);old=hashes[n];hashes[n]=hashlib.sha256((root/n).read_bytes()+b'\n').hexdigest();new=fingerprint({'commit':source['commit'],'files':hashes});
@@ -130,7 +146,7 @@ def run(root,mode,out):
         try:
             result=c.visual(instance);port=result['components'][0]['port']
             def httpcheck():
-                for route in ['/','/app.mjs','/adapter.mjs','/style.css','/report.json','/meta.json']+['/data/'+n for n in ['catalog.json']+read_json(data/'catalog.json')['files']]:
+                for route in ['/','/app.mjs','/adapter.mjs','/style.css','/report.json','/hardening-report.json','/meta.json','/data/extensions/s09-effect-context-v2.json']+['/data/'+n for n in ['catalog.json']+read_json(data/'catalog.json')['files']]:
                     with urllib.request.urlopen(f'http://127.0.0.1:{port}'+route,timeout=3) as r:need=r.status==200 and bool(r.read());equal(need,True)
                 try:urllib.request.urlopen(f'http://127.0.0.1:{port}/../Cargo.toml',timeout=3)
                 except urllib.error.HTTPError as e:equal(e.code,404)

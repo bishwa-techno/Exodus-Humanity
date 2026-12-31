@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s06-context",
+  "evidence": "synthetic-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "context",
+    "data": {
+      "world": {
+        "universe_id": "synthetic-universe",
+        "world_id": "fixture-world",
+        "timeline_id": "single-timeline",
+        "revision": "r1",
+        "time": {
+          "seconds": "0",
+          "nanos": 0,
+          "epoch": "genesis-epoch",
+          "scale": "coordinate"
+        },
+        "frame": {
+          "id": "root",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "orientation": "right-handed-inertial",
+          "dynamic": false
+        },
+        "entities": [
+          {
+            "id": "planet",
+            "kind": "body",
+            "state_id": "planet-state-r1",
+            "mass_kg": 100.0,
+            "kinematics": null,
+            "geometry": {
+              "shape": "sphere",
+              "radius_m": 1.0
+            },
+            "materials": [],
+            "representation": {
+              "type": "lumped"
+            },
+            "validity": {
+              "from": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "until": {
+                "seconds": "100000",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              }
+            },
+            "provenance": "synthetic fixture, not a prediction"
+          },
+          {
+            "id": "star",
+            "kind": "body",
+            "state_id": "star-state-r1",
+            "mass_kg": 1000.0,
+            "kinematics": null,
+            "geometry": {
+              "shape": "sphere",
+              "radius_m": 1.0
+            },
+            "materials": [],
+            "representation": {
+              "type": "lumped"
+            },
+            "validity": {
+              "from": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "until": {
+                "seconds": "100000",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              }
+            },
+            "provenance": "synthetic fixture, not a prediction"
+          },
+          {
+            "id": "moon",
+            "kind": "body",
+            "state_id": "moon-state-r1",
+            "mass_kg": 1.0,
+            "kinematics": null,
+            "geometry": {
+              "shape": "sphere",
+              "radius_m": 1.0
+            },
+            "materials": [],
+            "representation": {
+              "type": "lumped"
+            },
+            "validity": {
+              "from": {
+                "seconds": "0",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              },
+              "until": {
+                "seconds": "100000",
+                "nanos": 0,
+                "epoch": "genesis-epoch",
+                "scale": "coordinate"
+              }
+            },
+            "provenance": "synthetic fixture, not a prediction"
+          }
+        ],
+        "relationships": [
+          {
+            "from": "moon",
+            "to": "star",
+            "relation": "component_of"
+          }
+        ],
+        "model": {
+          "id": "fixture-model",
+          "version": "1",
+          "assumptions": [
+            "synthetic static SI descriptor; no solver"
+          ],
+          "regime": "bounded fixtures only",
+          "fidelity": "descriptor",
+          "units": "SI",
+          "frame": "root",
+          "error_budget": 1e-12,
+          "provenance": "R0 prompt analytical definitions",
+          "available": false
+        }
+      },
+      "fields": [
+        {
+          "id": "star-field",
+          "source_id": "planet",
+          "acceleration_m_s2": [
+            0.0,
+            -2.0,
+            0.0
+          ],
+          "frame": "root",
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "coverage": "uniform synthetic local region"
+        },
+        {
+          "id": "unknown-field",
+          "source_id": "planet",
+          "acceleration_m_s2": null,
+          "frame": "root",
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "coverage": "unknown"
+        }
+      ],
+      "cases": [
+        {
+          "id": "automatic",
+          "request": {
+            "subject": "planet",
+            "mode": "automatic",
+            "explicit": [],
+            "excluded": [],
+            "override_policy": null,
+            "required": [],
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "frame": "root",
+            "budget": {
+              "max_sources": 64,
+              "max_samples": 256,
+              "max_work": 10000
+            }
+          },
+          "expected_sources": [
+            "star",
+            "star-field",
+            "unknown-field"
+          ],
+          "expected_error": null
+        }
+      ]
+    }
+  }
+}

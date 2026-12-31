@@ -151,6 +151,8 @@ Each accepted gate produces dated report, source/artifact IDs, expected vs obser
 
 ## 9. Reference study plan (candidate tools, not adopted)
 
+R0-R review record (31 December 2026): [execution addendum](R0_R_Execution_Addendum_2026-12-31.md), [acceptance handoff](handoffs/R0_R_Progress_and_Acceptance_2026-12-31.md) and [proposed foundation promotion plan](R0_Foundation_Promotion_Plan.md). These preserve this stage plan and reserve its DEC-06–11 identifiers. R0-R manual/user acceptance and post-commit qualification remain separate gates; the proposal authorizes no promotion or R1/R2 work.
+
 - R2/R3 analytical two-body and independent numerical reference; compare existing legacy fixture without changing its thresholds.
 - R4 impact scaling literature and reference test cases; inspect supported regimes.
 - R6/R7 evaluate VPLanet for coupled planetary evolution, MESA stellar track data, Climlab energy balance, PHREEQC aqueous geochemistry. Pin data/code and confirm license and applicability, not necessarily runtime dependencies.

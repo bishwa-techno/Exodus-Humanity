@@ -1,0 +1,397 @@
+{
+  "status": "READY",
+  "blockers": [],
+  "stage": "R0-R",
+  "tools": {
+    "rust": {
+      "exit": 0,
+      "output": "rustc 1.91.1 (ed61e7d7e 2025-11-07)\n"
+    },
+    "dotnet": {
+      "exit": 0,
+      "output": "10.0.401\n"
+    },
+    "python": {
+      "exit": 0,
+      "output": "Python 3.12.3\n"
+    },
+    "node": {
+      "status": "UNAVAILABLE",
+      "reason": "FileNotFoundError"
+    },
+    "container": {
+      "status": "UNAVAILABLE",
+      "reason": "FileNotFoundError"
+    }
+  },
+  "scientific_venv": {
+    "python": "3.12.3",
+    "versions": {
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pytest": "8.4.2",
+      "iniconfig": "2.3.1",
+      "packaging": "26.4",
+      "pluggy": "1.7.0",
+      "Pygments": "2.21.0"
+    },
+    "status": "READY",
+    "pip_check_exit": 0
+  },
+  "environment": {
+    "os": "Ubuntu 24.04.5 LTS",
+    "version": "24.04",
+    "kernel": "6.6.87.2-microsoft-standard-WSL2",
+    "architecture": "x86_64",
+    "logical_cpus": 6,
+    "memory_total_kib": 6068968,
+    "filesystem": "Linux native checkout"
+  },
+  "paths": {
+    "root": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b",
+    "python": "/usr/bin/python3",
+    "cargo": "/home/genesis/.cargo/bin/cargo",
+    "dotnet": "/home/genesis/.local/dotnet/dotnet",
+    "worker": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/target-science/release/genesis-science-smoke",
+    "host_dll": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.dll"
+  },
+  "ports": [
+    {
+      "component": "legacy-orbit-host",
+      "default_port": 5091,
+      "available_now": true,
+      "note": "read-only observation; startup rechecks ownership/collision"
+    },
+    {
+      "component": "foundation-inspector",
+      "port": "auto",
+      "status": "allocated at start"
+    }
+  ],
+  "source": {
+    "id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+    "commit": "74254de6794b9065f1083c4d0cd2044a49431437",
+    "dirty": true
+  },
+  "profiles": {
+    "wsl": {
+      "available": true,
+      "binding": "127.0.0.1",
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "backend": "native"
+    },
+    "container": {
+      "available": true,
+      "backend": "docker-desktop",
+      "qualification": "Local PREP legacy lifecycle plus direct R0 headless Rust/.NET fixture codecs; visual adapter explicitly delegated; no production/science-model approval",
+      "binding": "127.0.0.1",
+      "internal_binding": "0.0.0.0 within Docker only",
+      "default_port": 5092,
+      "container_port": 5091,
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "recipe": "prototypes/science-platform/container/Dockerfile",
+      "base_image": "mcr.microsoft.com/dotnet/aspnet:10.0.12-noble@sha256:0fa044f682cb7d93a5a90401a00c626c66f7b00b86922be9441f869eae039f80"
+    },
+    "kubernetes": {
+      "available": false,
+      "backend": "kind",
+      "qualification": "BLOCKED_TLS_INTERCEPTION",
+      "default_components": [
+        "legacy-orbit-host"
+      ],
+      "binding": "127.0.0.1",
+      "default_port": 5093,
+      "setup": "Explicit cluster-create only; no doctor/start cluster creation",
+      "pins": "prototypes/science-platform/kubernetes/pins.json",
+      "reason": "Windows kubectl receives Norton Web/Mail Shield Untrusted Root instead of node CA; no AV/trust changes or TLS bypass authorized; local cluster torn down"
+    }
+  },
+  "components": [
+    {
+      "id": "legacy-orbit-host",
+      "maturity": "legacy-fixture",
+      "depends_on": [],
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "cwd": "prototypes/platform-feasibility/host",
+      "command": [
+        "{dotnet}",
+        "{host_dll}"
+      ],
+      "environment": {
+        "GENESIS_SMOKE_WORKER": "{worker}",
+        "GENESIS_PORT": "{port}",
+        "GENESIS_FEASIBILITY_FIXTURES": "0",
+        "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+        "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+        "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+      },
+      "default_port": 5091,
+      "health": "/health",
+      "identity": "/identity",
+      "capabilities": [
+        "legacy-health",
+        "legacy-fixed-central-mass-orbit"
+      ],
+      "routes": [
+        "GET /health",
+        "GET /identity",
+        "POST /run",
+        "POST /jobs",
+        "GET /jobs/{id}",
+        "POST /jobs/{id}/cancel"
+      ]
+    },
+    {
+      "id": "foundation-inspector",
+      "maturity": "r0-recorded-fixture",
+      "depends_on": [],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "{root}/scripts/feasibility/science/r0_server.py"
+      ],
+      "environment": {
+        "GENESIS_PORT": "{port}",
+        "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+        "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+        "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+      },
+      "default_port": 0,
+      "health": "/health",
+      "identity": "/identity",
+      "capabilities": [
+        "r0-readonly-fixture-inspector"
+      ],
+      "routes": [
+        "GET /",
+        "GET /data/catalog.json",
+        "GET /report.json"
+      ]
+    }
+  ],
+  "suites": {
+    "unit": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Offline launcher unit tests, Rust unit/fmt/clippy and existing host terminal-state selftest; no server",
+      "handler": "unit",
+      "profiles": [
+        "wsl",
+        "container",
+        "kubernetes"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 0
+    },
+    "reference": {
+      "available": true,
+      "builds": [
+        "science-release"
+      ],
+      "description": "Unchanged independent SciPy/analytical fixture",
+      "handler": "reference",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 1
+    },
+    "integration": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Managed isolated lifecycle and HTTP fixtures; never attach to user instance by default",
+      "handler": "integration",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 2
+    },
+    "regression": {
+      "available": true,
+      "builds": [
+        "science-release",
+        "host-release"
+      ],
+      "description": "Existing01B host/job suites; prior tests unchanged",
+      "handler": "regression",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 3
+    },
+    "contract": {
+      "available": true,
+      "handler": "contract",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 5,
+      "description": "R0 contract actual fixture checks; no live solver"
+    },
+    "visual": {
+      "available": false,
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    "scenario": {
+      "available": false,
+      "reason": "R5 not implemented"
+    },
+    "agent": {
+      "available": false,
+      "reason": "R9 not implemented"
+    },
+    "docker-recovery": {
+      "available": true,
+      "handler": "docker-recovery",
+      "profiles": [
+        "container"
+      ],
+      "builds": [],
+      "include_all": true,
+      "required": true,
+      "order": 4,
+      "description": "Injected create/inspect/state/interrupt failures and remote-context guard; real isolated containers"
+    },
+    "kubernetes-runtime": {
+      "available": false,
+      "handler": "kubernetes-runtime",
+      "profiles": [
+        "kubernetes"
+      ],
+      "builds": [],
+      "include_all": true,
+      "required": true,
+      "order": 10,
+      "description": "K01-K10,K12 local legacy fixture qualification, not production science",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    },
+    "foundation-reference": {
+      "available": true,
+      "handler": "foundation-reference",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 6,
+      "description": "R0 foundation-reference actual fixture checks; no live solver"
+    },
+    "visual-fixture": {
+      "available": true,
+      "handler": "visual-fixture",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 7,
+      "description": "R0 visual-fixture actual fixture checks; no live solver"
+    },
+    "hardening": {
+      "available": true,
+      "handler": "hardening",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 8,
+      "description": "R0-R actual shared structural/authority corpus; direct Rust/.NET in Docker, native Python separate"
+    }
+  },
+  "visual": {
+    "available": true,
+    "source": "fixture",
+    "component": "foundation-inspector",
+    "route": "/",
+    "profiles": [
+      "wsl"
+    ],
+    "description": "R0 recorded fixture inspector only; R1 live/full graphics unavailable"
+  },
+  "checkout": "/home/genesis/projects/Exodus-Humanity-science-74254de6794b",
+  "science_python_ready": true,
+  "mutation": "none",
+  "warnings": [
+    "Linux Node absent; R0 adapter explicitly uses existing Windows Node"
+  ],
+  "current_instance": {
+    "status": "ATTENTION",
+    "instance": "user",
+    "components": [
+      {
+        "id": "legacy-orbit-host",
+        "status": "STALE_IDENTITY",
+        "port": 5091,
+        "endpoint": "http://127.0.0.1:5091",
+        "pid": 400,
+        "maturity": "legacy-fixture",
+        "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/user/1a7baf0698f44f9aaa3477cc85f0e1ef/legacy-orbit-host",
+        "source_id": "e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b",
+        "build_id": "e319cd3ebb3a345ec8b87a647a076e716079a82985559d24762779d77f7092fb"
+      }
+    ],
+    "stage": "R0-R",
+    "manifest": "prototypes/science-platform/manifest.json"
+  },
+  "windows_source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+  "native_source_id": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+  "windows_node": {
+    "exit": 0,
+    "version": "v24.11.1",
+    "scope": "existing Windows visual tool; no Linux Node installed"
+  }
+}

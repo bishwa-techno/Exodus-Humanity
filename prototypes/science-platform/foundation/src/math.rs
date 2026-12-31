@@ -8,7 +8,7 @@
 //! ```
 //! ```compile_fail
 //! use genesis_foundation::{math::*,time::ScientificTime};
-//! let p=Position{coordinates:Vec3::new([0.;3]).unwrap(),frame:"root".into(),time:ScientificTime::new(0,0).unwrap()};
+//! let p=Position::new(Vec3::new([0.;3]).unwrap(),"root",ScientificTime::new(0,0).unwrap()).unwrap();
 //! let invalid=p.clone()+p;
 //! ```
 use crate::{error, require, Result};
@@ -20,9 +20,39 @@ pub fn finite(x: f64) -> Result<f64> {
     Ok(x)
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Dimension(pub [i8; 7]);
+#[serde(try_from = "[i8;7]", into = "[i8;7]")]
+pub struct Dimension([i8; 7]);
+impl TryFrom<[i8; 7]> for Dimension {
+    type Error = crate::Error;
+    fn try_from(x: [i8; 7]) -> Result<Self> {
+        Self::new(x)
+    }
+}
+impl From<Dimension> for [i8; 7] {
+    fn from(x: Dimension) -> Self {
+        x.0
+    }
+}
 impl Dimension {
+    pub fn new(exponents: [i8; 7]) -> Result<Self> {
+        let value = Self(exponents);
+        value.validate()?;
+        Ok(value)
+    }
+    pub fn exponents(self) -> [i8; 7] {
+        self.0
+    }
+    fn validate(self) -> Result<()> {
+        require(
+            self.0.iter().all(|x| (-16..=16).contains(x)),
+            "E_DIMENSION",
+            "dimension",
+            "operand exponents outside ±16",
+        )
+    }
     pub fn combine(self, other: Self, divide: bool) -> Result<Self> {
+        self.validate()?;
+        other.validate()?;
         let mut out = [0; 7];
         for (i, item) in out.iter_mut().enumerate() {
             let n = i16::from(self.0[i])
@@ -42,7 +72,10 @@ impl Dimension {
         Ok(Self(out))
     }
 }
-pub trait Semantic: Copy {
+mod sealed {
+    pub trait Sealed {}
+}
+pub trait Semantic: Copy + sealed::Sealed {
     const NAME: &'static str;
     const DIM: Dimension;
 }
@@ -50,6 +83,7 @@ pub trait Additive: Semantic {}
 macro_rules! semantics {
     ($($name:ident,$text:literal,$dim:expr;)+) => {$ (
         #[derive(Debug, Clone, Copy, PartialEq)] pub struct $name;
+        impl sealed::Sealed for $name{}
         impl Semantic for $name { const NAME:&'static str=$text; const DIM:Dimension=Dimension($dim); }
     )+};
 }
@@ -82,6 +116,7 @@ pub struct Quantity<S: Semantic> {
 }
 impl<S: Semantic> Quantity<S> {
     pub fn new(value: f64) -> Result<Self> {
+        S::DIM.validate()?;
         finite(value)?;
         if S::NAME == "mass" {
             require(
@@ -134,8 +169,21 @@ impl<S: Additive> Quantity<S> {
 }
 #[derive(Debug, Clone, Copy)]
 pub struct Derived {
-    pub value: f64,
-    pub dimension: Dimension,
+    value: f64,
+    dimension: Dimension,
+}
+impl Derived {
+    pub fn new(value: f64, dimension: Dimension) -> Result<Self> {
+        finite(value)?;
+        dimension.validate()?;
+        Ok(Self { value, dimension })
+    }
+    pub fn value(self) -> f64 {
+        self.value
+    }
+    pub fn dimension(self) -> Dimension {
+        self.dimension
+    }
 }
 pub fn convert(value: f64, unit: &str, semantic: &str) -> Result<f64> {
     finite(value)?;
@@ -237,18 +285,79 @@ impl<S: Semantic> Vec3<S> {
 }
 #[derive(Debug, Clone, PartialEq)]
 pub struct Position {
-    pub coordinates: Vec3<Length>,
-    pub frame: String,
-    pub time: crate::time::ScientificTime,
+    coordinates: Vec3<Length>,
+    frame: String,
+    time: crate::time::ScientificTime,
 }
 #[derive(Debug, Clone, PartialEq)]
 pub struct Displacement {
-    pub vector: Vec3<Length>,
-    pub frame: String,
-    pub time: crate::time::ScientificTime,
+    vector: Vec3<Length>,
+    frame: String,
+    time: crate::time::ScientificTime,
+}
+fn frame_id(s: &str) -> Result<()> {
+    require(
+        !s.is_empty()
+            && s.len() <= 64
+            && s.bytes()
+                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b"_.-".contains(&b)),
+        "E_FRAME",
+        "frame",
+        "valid local frame identifier required; registry membership is separate",
+    )
+}
+impl Displacement {
+    pub fn new(
+        vector: Vec3<Length>,
+        frame: impl Into<String>,
+        time: crate::time::ScientificTime,
+    ) -> Result<Self> {
+        let frame = frame.into();
+        frame_id(&frame)?;
+        time.ticks()?;
+        Ok(Self {
+            vector,
+            frame,
+            time,
+        })
+    }
+    pub fn vector(&self) -> Vec3<Length> {
+        self.vector
+    }
+    pub fn frame(&self) -> &str {
+        &self.frame
+    }
+    pub fn time(&self) -> &crate::time::ScientificTime {
+        &self.time
+    }
 }
 impl Position {
+    pub fn new(
+        coordinates: Vec3<Length>,
+        frame: impl Into<String>,
+        time: crate::time::ScientificTime,
+    ) -> Result<Self> {
+        let frame = frame.into();
+        frame_id(&frame)?;
+        time.ticks()?;
+        Ok(Self {
+            coordinates,
+            frame,
+            time,
+        })
+    }
+    pub fn coordinates(&self) -> Vec3<Length> {
+        self.coordinates
+    }
+    pub fn frame(&self) -> &str {
+        &self.frame
+    }
+    pub fn time(&self) -> &crate::time::ScientificTime {
+        &self.time
+    }
     pub fn difference(&self, other: &Self) -> Result<Displacement> {
+        frame_id(&self.frame)?;
+        frame_id(&other.frame)?;
         require(
             self.frame == other.frame,
             "E_FRAME",
@@ -269,6 +378,9 @@ impl Position {
         })
     }
     pub fn displaced(&self, d: &Displacement) -> Result<Self> {
+        frame_id(&self.frame)?;
+        frame_id(&d.frame)?;
+        self.time.compatible(&d.time)?;
         require(
             self.frame == d.frame,
             "E_FRAME",
@@ -345,6 +457,9 @@ mod tests {
     }
     #[test]
     fn dimensions_checked() {
+        assert!(Dimension([17, 0, 0, 0, 0, 0, 0])
+            .combine(Dimension([-17, 0, 0, 0, 0, 0, 0]), false)
+            .is_err());
         let v = Quantity::<Length>::new(6.)
             .unwrap()
             .divide(Quantity::<Duration>::new(2.).unwrap())

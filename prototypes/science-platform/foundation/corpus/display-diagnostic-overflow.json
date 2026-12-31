@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s02-frames",
+  "evidence": "boundary-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "frames",
+    "data": {
+      "frames": [
+        {
+          "id": "root",
+          "origin_m": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "orientation": "right-handed-inertial",
+          "dynamic": false
+        },
+        {
+          "id": "local",
+          "origin_m": [
+            1000000000000.0,
+            0.0,
+            0.0
+          ],
+          "orientation": "right-handed-inertial",
+          "dynamic": false
+        }
+      ],
+      "point_m": [
+        1e+308,
+        0.0,
+        0.0
+      ],
+      "from": "root",
+      "to": "local",
+      "expected_m": [
+        0.25,
+        4.0,
+        -3.0
+      ],
+      "camera_m": [
+        -1e+308,
+        0.0,
+        0.0
+      ],
+      "expected_relative_m": [
+        0.25,
+        4.0,
+        -3.0
+      ]
+    }
+  }
+}

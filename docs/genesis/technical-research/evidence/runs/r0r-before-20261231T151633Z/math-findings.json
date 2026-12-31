@@ -1,0 +1,5 @@
+{
+  "invalid_equal_time_accepted": true,
+  "invalid_dimensions_cancelled_to_valid": true,
+  "positive_transfer_from_empty_source_accepted": true
+}

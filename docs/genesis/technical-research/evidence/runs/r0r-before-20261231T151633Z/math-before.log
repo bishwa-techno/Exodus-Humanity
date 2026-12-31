@@ -1,0 +1,6 @@
+{"invalid_equal_time_accepted":true,"invalid_dimensions_cancelled_to_valid":true,"positive_transfer_from_empty_source_accepted":true}
+     Locking 12 packages to latest compatible versions
+   Compiling genesis-foundation v0.1.0 (/home/genesis/projects/Exodus-Humanity-science-74254de6794b/prototypes/science-platform/foundation)
+   Compiling r0r-before-probe v0.0.0 (/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/science/r0r-before-crate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.05s
+     Running `/home/genesis/projects/Exodus-Humanity-science-74254de6794b/.local/target-science/debug/r0r-before-probe`

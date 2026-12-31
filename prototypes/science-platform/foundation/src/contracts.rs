@@ -1,6 +1,6 @@
 //! Bounded version-one fixture contracts. Unknown fields reject; no state commits.
 use crate::math::{compare, convert, finite, translate};
-use crate::time::ScientificTime;
+use crate::time::TimeWire as ScientificTime;
 use crate::{error, require, Result};
 use serde::de::{SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer, Serialize};
@@ -241,6 +241,7 @@ pub struct Check {
     pub error: Option<crate::Error>,
     pub comparison_match: Option<bool>,
     pub resolved: Option<ResolvedContext>,
+    pub effect_resolution: Option<crate::effects::Resolution>,
 }
 // Reports serialize errors; no deserialization of implementation diagnostics is required.
 
@@ -590,16 +591,22 @@ pub fn resolve(world: &World, fields: &[Field], q: &ContextRequest) -> Result<Re
     for f in fields {
         id(&f.id, "field.id")?;
         require(
-            !physical.contains_key(&f.id),
-            "E_DUPLICATE",
+            !physical.contains_key(&f.id) && !world.entities.0.iter().any(|e| e.id == f.id),
+            "E_ID_COLLISION",
             "fields",
-            "duplicate source ID",
+            "source ID collides with an entity or another field",
         )?;
         require(
             world.entities.0.iter().any(|e| e.id == f.source_id),
             "E_MISSING",
             "field.source",
             "missing physical source",
+        )?;
+        require(
+            f.source_id != q.subject || f.acceleration_m_s2.is_none(),
+            "E_SELF_SOURCE",
+            "field.source",
+            "v1 permits only unknown subject metadata, not a known subject-generated acceleration; use explicit v2 accounting",
         )?;
         require(
             f.frame == q.frame,
@@ -623,6 +630,18 @@ pub fn resolve(world: &World, fields: &[Field], q: &ContextRequest) -> Result<Re
         physical.insert(f.id.clone(), f.source_id.clone());
     }
     let mut explicit = BTreeSet::new();
+    for (name, values) in [("excluded", &q.excluded.0), ("required", &q.required.0)] {
+        let mut unique = BTreeSet::new();
+        for value in values {
+            id(value, name)?;
+            require(
+                unique.insert(value),
+                "E_DUPLICATE",
+                name,
+                "duplicate context entry",
+            )?;
+        }
+    }
     for s in &q.explicit.0 {
         require(
             explicit.insert(s.clone()),
@@ -855,6 +874,31 @@ pub fn transfer(t: &TransferProposal) -> Result<()> {
         )?;
     }
     require(
+        t.amount <= t.before[0],
+        "E_BALANCE",
+        "transfer.amount",
+        "amount is not on hand; tolerance cannot authorize overdraft",
+    )?;
+    let debit = finite(t.before[0] - t.amount)?;
+    let credit = finite(t.before[1] + t.amount)?;
+    if t.amount > 0. {
+        require(
+            debit < t.before[0]
+                && credit > t.before[1]
+                && t.before[0] - debit == t.amount
+                && credit - t.before[1] == t.amount,
+            "E_PRECISION",
+            "transfer",
+            "debit/credit not exactly observable at this f64 resolution",
+        )?;
+    }
+    require(
+        t.after == [debit, credit],
+        "E_BALANCE",
+        "transfer.after",
+        "declared after-state must match representable debit and credit exactly",
+    )?;
+    require(
         compare(
             t.before[0] + t.before[1],
             t.after[0] + t.after[1],
@@ -903,7 +947,7 @@ pub fn trajectory(t: &Trajectory) -> Result<()> {
     }
     Ok(())
 }
-fn trial_result(
+pub(crate) fn trial_result(
     id: &str,
     result: Result<()>,
     expected: Option<&str>,
@@ -919,6 +963,7 @@ fn trial_result(
         error: result.err(),
         comparison_match: comparison,
         resolved: None,
+        effect_resolution: None,
     }
 }
 pub fn validate(f: &Fixture) -> Result<Vec<Check>> {
@@ -1155,6 +1200,7 @@ pub fn validate(f: &Fixture) -> Result<Vec<Check>> {
 }
 fn check_label(_row: &mut Check) {} // Presentation never changes the harness status.
 pub fn parse(bytes: &[u8]) -> Result<Fixture> {
+    crate::wire::decode(bytes)?;
     require(
         bytes.len() <= 1_048_576,
         "E_BUDGET",

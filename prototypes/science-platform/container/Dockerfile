@@ -8,8 +8,9 @@ COPY --chmod=0555 foundation /opt/genesis/foundation
 COPY --chmod=0444 foundation-codec/ /opt/genesis/foundation-codec/
 COPY --chmod=0444 fixtures/ /opt/genesis/fixtures/
 COPY --chmod=0444 schemas/ /opt/genesis/schemas/
+COPY --chmod=0444 corpus/ /opt/genesis/corpus/
 # Read-only payload files; their containing directories must remain traversable.
-RUN chmod 0555 /opt/genesis/foundation-codec /opt/genesis/fixtures /opt/genesis/schemas
+RUN chmod 0555 /opt/genesis/foundation-codec /opt/genesis/fixtures /opt/genesis/fixtures/extensions /opt/genesis/schemas /opt/genesis/corpus
 ENV HOME=/tmp DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_EnableDiagnostics=0 GENESIS_SMOKE_WORKER=/opt/genesis/worker GENESIS_PORT=5091 GENESIS_CONTAINER_PROFILE=1
 USER 10001:10001
 WORKDIR /opt/genesis/host

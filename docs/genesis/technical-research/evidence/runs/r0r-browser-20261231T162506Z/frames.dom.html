@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source 65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3 | report SHA256 b0a4ae7e8841c305b95ecd5a2d7bce90ccef286504614718755e6723e6f76b88</small></header><nav><button data-panel="objects" aria-pressed="false">Objects</button><button data-panel="frames" aria-pressed="true">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="false">Reference playback</button><button data-panel="context" aria-pressed="false">Environment</button><button data-panel="systems" aria-pressed="false">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="camera">Camera-relative origin</option><option value="root">Root origin</option></select></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "fixture": "s02-frames",
+  "origin_m": [
+    1000000000000,
+    0,
+    0
+  ],
+  "point_m": [
+    1000000000000.25,
+    4,
+    -3
+  ],
+  "computed_m": [
+    0.25,
+    4,
+    -3
+  ],
+  "expected_camera_relative_m": [
+    0.25,
+    4,
+    -3
+  ],
+  "naive_f32_offset": 0,
+  "correct_before_f32": 0.25,
+  "exact_time": {
+    "base": "31557600000000000 s + 0 ns [genesis-epoch/coordinate]",
+    "plus_ns": "31557600000000000 s + 1 ns [genesis-epoch/coordinate]",
+    "plus_ms": "31557600000000000 s + 1000000 ns [genesis-epoch/coordinate]"
+  },
+  "immutable": true,
+  "display_scale": ".02 m/pixel"
+}</pre><section id="results"></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

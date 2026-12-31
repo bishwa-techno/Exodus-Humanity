@@ -101,9 +101,10 @@ def foundation_handler(context):
         # Lifecycle checks must share this process's re-entrant source lock.
         from r0 import run
         run(c.root,name,target)
+    elif name=='hardening':context['command']('r0r-hardening',[sys.executable,c.root/'scripts/feasibility/science/hardening.py','--root',c.root,'--output',target],timeout=180)
     else:context['command']('r0-'+name,[sys.executable,c.root/'scripts/feasibility/science/r0.py',name,'--root',c.root,'--output',target],timeout=180)
     if target.exists():
         result=json.loads(target.read_text())
         for row in result['checks']:context['check'](row['id'],row['status']=='PASS',row['observed'],row['expected'])
 
-for _name in ['contract','foundation-reference','visual-fixture']:HANDLERS[_name]=foundation_handler
+for _name in ['contract','foundation-reference','visual-fixture','hardening']:HANDLERS[_name]=foundation_handler

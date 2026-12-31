@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "executed": 32,
+  "passed": 32,
+  "run_id": "r0-container-20261231T161215Z-339481",
+  "source_id": "2d0ee3785ae120190b418cbe36ae9214230db93385ea3c1563ad3cead1a5a660",
+  "scope": "Direct immutable Linux container Rust/.NET R0 fixtures; no SDK, UI or scientific solver"
+}

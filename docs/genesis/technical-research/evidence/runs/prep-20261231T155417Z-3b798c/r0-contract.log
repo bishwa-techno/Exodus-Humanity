@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<repo>/scripts/feasibility/science/r0.py", line 165, in <module>
+    result=prepare(a.root) if a.mode=='prepare' else run(a.root,a.mode,a.output);print(json.dumps({k:v for k,v in result.items() if k!='checks'}));sys.exit(0 if result['status']=='PASS' else 1)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/r0.py", line 56, in run
+    mutate('unknown-top-field',solar,lambda v:v.update(unknown=1),'E_SCHEMA')
+  File "<repo>/scripts/feasibility/science/r0.py", line 55, in mutate
+    value=copy.deepcopy(original);fn(value);mutations.append((id,value,code,portable))
+          ^^^^
+NameError: cannot access free variable 'copy' where it is not associated with a value in enclosing scope. Did you forget to import 'copy'?

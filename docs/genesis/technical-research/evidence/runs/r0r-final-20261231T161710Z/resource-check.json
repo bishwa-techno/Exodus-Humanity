@@ -1,0 +1,39 @@
+{
+  "observed_utc": "2026-12-31T16:26:31.172473+00:00",
+  "instances": {
+    "r0r-visual": {
+      "port": 45121,
+      "status": "RESPONDING",
+      "identity": {
+        "instance": "7f43d0d140a64a6d89580880dae72ee7",
+        "source": "65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3",
+        "config": "9a20f147b221d396363ea6702dfbfe0b72e45deac07e1e28def0f9401461d967",
+        "component": "foundation-inspector"
+      }
+    },
+    "existing-r0-visual": {
+      "port": 41299,
+      "status": "RESPONDING",
+      "identity": {
+        "instance": "90bb5e06bf754e46b547707f5e841efc",
+        "source": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+        "config": "029da37f8ba2996fb70964e30fc640f5a143dfba48454a3d0a22d5e91aac3b19",
+        "component": "foundation-inspector"
+      }
+    },
+    "historical-user": {
+      "port": 5091,
+      "status": "NOT RESPONDING",
+      "detail": "URLError"
+    }
+  },
+  "owned_docker_containers": [],
+  "unrelated_containers": [
+    {
+      "name": "arcadedb-sandbox",
+      "state": "exited"
+    }
+  ],
+  "actions": "read-only inspection; no user/unrelated process stopped",
+  "review_instance": "r0r-visual intentionally running for manual review"
+}

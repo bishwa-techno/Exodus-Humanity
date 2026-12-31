@@ -4,6 +4,8 @@
 Start with the umbrella, then the data foundation, direct calculation and scenario simulation designs. The domain catalogue contains all twelve domain profiles; identical standalone profiles are supplied in domains/ for easier incremental Codex handoff. The separate plan is authoritative for proposed sequencing and acceptance. These draft documents supersede prior architecture planning *only after user acceptance*. They do not change the product baseline or authorize production coding. The next intended decision is review R0.1, followed by R0.2–R0.6 and stage-approved implementation; verify PREP-R post-commit first. WSL and Docker remain normal; local Kubernetes not qualified and nonblocking. No new repo edits.
 
 ## Core documents
+
+Additive R0-R implementation review: [hardening and promotion addendum](07_R0_R_Hardening_and_Promotion_Addendum.md). It records boundary authority, verified math and versioned effect-accounting choices without changing the product baseline or authorizing later stages.
  - [01_Genesis_Umbrella_Scientific_Service_Architecture_v0.3.md](01_Genesis_Umbrella_Scientific_Service_Architecture_v0.3.md)
  - [02_Genesis_Scientific_Data_and_Mathematical_Foundation_v0.3.md](02_Genesis_Scientific_Data_and_Mathematical_Foundation_v0.3.md)
  - [03_Genesis_Scientific_Calculation_Service_Architecture_v0.3.md](03_Genesis_Scientific_Calculation_Service_Architecture_v0.3.md)
