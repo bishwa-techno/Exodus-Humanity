@@ -33,7 +33,7 @@ class SuiteTests(unittest.TestCase):
         with self.assertRaisesRegex(ProbeError,'no registered handler'):select_suites(self.base,'all','wsl',HANDLERS)
     def test_future_suites_remain_unavailable(self):
         from suites import HANDLERS
-        for name in ('contract','visual','scenario','agent'):
+        for name in ('visual','scenario','agent'):
             with self.assertRaises(Unavailable):select_suites(self.base,name,'wsl',HANDLERS)
     def test_profile_selection_no_cross_profile_claim(self):
         from suites import HANDLERS

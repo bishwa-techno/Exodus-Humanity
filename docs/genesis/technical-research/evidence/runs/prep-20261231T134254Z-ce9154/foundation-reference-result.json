@@ -1,0 +1,642 @@
+{
+  "suite": "foundation-reference",
+  "handler": "foundation-reference",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "r0-foundation-reference",
+      "status": "FAIL",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/science/r0.py",
+          "foundation-reference",
+          "--root",
+          "<repo>",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T134254Z-ce9154/r0-foundation-reference.json"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 1,
+        "elapsed_s": 0.11334949600006894,
+        "output": "r0-foundation-reference.log"
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-catalog.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "catalog.json",
+        "bytes": 269,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s01-solar.json",
+        "bytes": 9076,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s02-frames.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s02-frames.json",
+        "bytes": 1043,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s03-time.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s03-time.json",
+        "bytes": 854,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s04-composite.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s04-composite.json",
+        "bytes": 16005,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s05-trajectories.json",
+      "status": "FAIL",
+      "expected": "assertions satisfied",
+      "observed": "AssertionError(({'schema_version': 1, 'fixture_id': 's05-trajectories', 'evidence': 'analytical-reference', 'provenance': 'reference_generate.py v1; independent Python stdlib; R0 DEC-05', 'payload': {'kind': 'trajectory', 'data': {'trajectories': [{'id': 'circle', 'frame': 'root', 'base_revision': 'r1', 'validity': {'from': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'until': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}}, 'mu_m3_s2': 1000000.0, 'semi_major_m': 1000.0, 'eccentricity': 0.0, 'samples': [{'time': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [1000.0, 0.0, 0.0], 'velocity_m_s': [-0.0, 31.622776601683793, 0.0]}, {'time': {'seconds': '12', 'nanos': 418235332, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [923.8795325112867, 382.6834323650898, 0.0], 'velocity_m_s': [-12.101512690846803, 29.215636063472477, 0.0]}, {'time': {'seconds': '24', 'nanos': 836470664, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [707.1067811865476, 707.1067811865476, 0.0], 'velocity_m_s': [-22.360679774997898, 22.360679774997898, 0.0]}, {'time': {'seconds': '37', 'nanos': 254705997, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [382.68343236508986, 923.8795325112867, 0.0], 'velocity_m_s': [-29.215636063472477, 12.101512690846805, 0.0]}, {'time': {'seconds': '49', 'nanos': 672941329, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [6.123233995736766e-14, 1000.0, 0.0], 'velocity_m_s': [-31.622776601683793, 1.9363366072701934e-15, 0.0]}, {'time': {'seconds': '62', 'nanos': 91176661, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-382.68343236508974, 923.8795325112867, 0.0], 'velocity_m_s': [-29.215636063472477, -12.101512690846802, 0.0]}, {'time': {'seconds': '74', 'nanos': 509411993, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-707.1067811865474, 707.1067811865476, 0.0], 'velocity_m_s': [-22.360679774997898, -22.360679774997894, 0.0]}, {'time': {'seconds': '86', 'nanos': 927647326, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-923.8795325112867, 382.6834323650899, 0.0], 'velocity_m_s': [-12.101512690846807, -29.215636063472477, 0.0]}, {'time': {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1000.0, 1.2246467991473532e-13, 0.0], 'velocity_m_s': [-3.872673214540387e-15, -31.622776601683793, 0.0]}, {'time': {'seconds': '111', 'nanos': 764117990, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-923.8795325112868, -382.6834323650897, 0.0], 'velocity_m_s': [12.1015126908468, -29.21563606347248, 0.0]}, {'time': {'seconds': '124', 'nanos': 182353322, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-707.1067811865477, -707.1067811865474, 0.0], 'velocity_m_s': [22.360679774997894, -22.3606797749979, 0.0]}, {'time': {'seconds': '136', 'nanos': 600588655, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-382.6834323650903, -923.8795325112865, 0.0], 'velocity_m_s': [29.21563606347247, -12.10151269084682, 0.0]}, {'time': {'seconds': '149', 'nanos': 18823987, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1.8369701987210297e-13, -1000.0, 0.0], 'velocity_m_s': [31.622776601683793, -5.80900982181058e-15, 0.0]}, {'time': {'seconds': '161', 'nanos': 437059319, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [382.68343236509, -923.8795325112866, 0.0], 'velocity_m_s': [29.215636063472473, 12.10151269084681, 0.0]}, {'time': {'seconds': '173', 'nanos': 855294651, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [707.1067811865473, -707.1067811865477, 0.0], 'velocity_m_s': [22.3606797749979, 22.36067977499789, 0.0]}, {'time': {'seconds': '186', 'nanos': 273529984, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [923.8795325112865, -382.68343236509037, 0.0], 'velocity_m_s': [12.101512690846821, 29.21563606347247, 0.0]}, {'time': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [1000.0, -2.4492935982947065e-13, 0.0], 'velocity_m_s': [7.745346429080774e-15, 31.622776601683793, 0.0]}]}, {'id': 'ellipse', 'frame': 'root', 'base_revision': 'r1', 'validity': {'from': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'until': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}}, 'mu_m3_s2': 1000000.0, 'semi_major_m': 1000.0, 'eccentricity': 0.3, 'samples': [{'time': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [700.0, 0.0, 0.0], 'velocity_m_s': [-0.0, 43.09458036856673, 0.0]}, {'time': {'seconds': '8', 'nanos': 787781525, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [623.8795325112867, 365.0567278658495, 0.0], 'velocity_m_s': [-16.74170952038738, 38.556373960173765, 0.0]}, {'time': {'seconds': '18', 'nanos': 128266732, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [407.1067811865476, 674.5368781616022, 0.0], 'velocity_m_s': [-28.38125263377012, 27.073989472671258, 0.0]}, {'time': {'seconds': '28', 'nanos': 490015178, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [82.68343236508984, 881.324903449278, 0.0], 'velocity_m_s': [-33.004747026392934, 13.041316026067435, 0.0]}, {'time': {'seconds': '40', 'nanos': 186108348, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-299.99999999999994, 953.9392014169457, 0.0], 'velocity_m_s': [-31.622776601683793, 1.8471473968137262e-15, 0.0]}, {'time': {'seconds': '53', 'nanos': 326485842, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-682.6834323650896, 881.324903449278, 0.0], 'velocity_m_s': [-26.20694676187897, -10.35527024420706, 0.0]}, {'time': {'seconds': '67', 'nanos': 801208061, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1007.1067811865476, 674.5368781616022, 0.0], 'velocity_m_s': [-18.44739610968097, -17.597694313091136, 0.0]}, {'time': {'seconds': '83', 'nanos': 297193518, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1223.8795325112867, 365.0567278658496, 0.0], 'velocity_m_s': [-9.475301542891723, -21.821742231774866, 0.0]}, {'time': {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1300.0, 1.1682385895964447e-13, 0.0], 'velocity_m_s': [-2.9789793958002977e-15, -23.204774044612854, 0.0]}, {'time': {'seconds': '115', 'nanos': 394571797, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1223.8795325112867, -365.0567278658494, 0.0], 'velocity_m_s': [9.475301542891717, -21.821742231774866, 0.0]}, {'time': {'seconds': '130', 'nanos': 890557255, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1007.1067811865478, -674.5368781616021, 0.0], 'velocity_m_s': [18.44739610968097, -17.597694313091143, 0.0]}, {'time': {'seconds': '145', 'nanos': 365279474, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-682.6834323650903, -881.3249034492778, 0.0], 'velocity_m_s': [26.20694676187896, -10.355270244207073, 0.0]}, {'time': {'seconds': '158', 'nanos': 505656967, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-300.00000000000017, -953.9392014169457, 0.0], 'velocity_m_s': [31.622776601683793, -5.541442190441179e-15, 0.0]}, {'time': {'seconds': '170', 'nanos': 201750138, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [82.68343236509001, -881.3249034492779, 0.0], 'velocity_m_s': [33.004747026392934, 13.041316026067443, 0.0]}, {'time': {'seconds': '180', 'nanos': 563498584, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [407.1067811865474, -674.5368781616023, 0.0], 'velocity_m_s': [28.381252633770124, 27.073989472671247, 0.0]}, {'time': {'seconds': '189', 'nanos': 903983791, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [623.8795325112865, -365.05672786585006, 0.0], 'velocity_m_s': [16.7417095203874, 38.556373960173744, 0.0]}, {'time': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [700.0, -2.3364771791928894e-13, 0.0], 'velocity_m_s': [1.1064780612972535e-14, 43.09458036856673, 0.0]}]}], 'acceleration': {'mass_kg': 10000000000.0, 'distance_m': 1000.0, 'g_m3_kg_s2': 6.6743e-11, 'expected_m_s2': 6.6743e-07, 'abs_tolerance': 1e-18, 'rel_tolerance': 1e-12}}}}, {'schema_version': 1, 'fixture_id': 's05-trajectories', 'evidence': 'analytical-reference', 'provenance': 'reference_generate.py v1; independent Python stdlib; R0 DEC-05', 'payload': {'kind': 'trajectory', 'data': {'trajectories': [{'id': 'circle', 'frame': 'root', 'base_revision': 'r1', 'validity': {'from': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'until': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}}, 'mu_m3_s2': 1000000.0, 'semi_major_m': 1000.0, 'eccentricity': 0.0, 'samples': [{'time': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [1000.0, 0.0, 0.0], 'velocity_m_s': [-0.0, 31.622776601683793, 0.0]}, {'time': {'seconds': '12', 'nanos': 418235332, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [923.8795325112867, 382.6834323650898, 0.0], 'velocity_m_s': [-12.101512690846803, 29.215636063472477, 0.0]}, {'time': {'seconds': '24', 'nanos': 836470664, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [707.1067811865476, 707.1067811865474, 0.0], 'velocity_m_s': [-22.360679774997894, 22.360679774997898, 0.0]}, {'time': {'seconds': '37', 'nanos': 254705997, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [382.68343236508986, 923.8795325112867, 0.0], 'velocity_m_s': [-29.215636063472477, 12.101512690846805, 0.0]}, {'time': {'seconds': '49', 'nanos': 672941329, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [6.123233995736766e-14, 1000.0, 0.0], 'velocity_m_s': [-31.622776601683793, 1.9363366072701934e-15, 0.0]}, {'time': {'seconds': '62', 'nanos': 91176661, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-382.68343236508974, 923.8795325112867, 0.0], 'velocity_m_s': [-29.215636063472477, -12.101512690846802, 0.0]}, {'time': {'seconds': '74', 'nanos': 509411993, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-707.1067811865474, 707.1067811865476, 0.0], 'velocity_m_s': [-22.360679774997898, -22.360679774997894, 0.0]}, {'time': {'seconds': '86', 'nanos': 927647326, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-923.8795325112867, 382.6834323650899, 0.0], 'velocity_m_s': [-12.101512690846807, -29.215636063472477, 0.0]}, {'time': {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1000.0, 1.2246467991473532e-13, 0.0], 'velocity_m_s': [-3.872673214540387e-15, -31.622776601683793, 0.0]}, {'time': {'seconds': '111', 'nanos': 764117990, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-923.8795325112868, -382.6834323650897, 0.0], 'velocity_m_s': [12.1015126908468, -29.21563606347248, 0.0]}, {'time': {'seconds': '124', 'nanos': 182353322, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-707.1067811865477, -707.1067811865474, 0.0], 'velocity_m_s': [22.360679774997894, -22.3606797749979, 0.0]}, {'time': {'seconds': '136', 'nanos': 600588655, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-382.6834323650903, -923.8795325112865, 0.0], 'velocity_m_s': [29.21563606347247, -12.10151269084682, 0.0]}, {'time': {'seconds': '149', 'nanos': 18823987, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1.8369701987210297e-13, -1000.0, 0.0], 'velocity_m_s': [31.622776601683793, -5.80900982181058e-15, 0.0]}, {'time': {'seconds': '161', 'nanos': 437059319, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [382.68343236509, -923.8795325112866, 0.0], 'velocity_m_s': [29.215636063472473, 12.10151269084681, 0.0]}, {'time': {'seconds': '173', 'nanos': 855294651, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [707.1067811865473, -707.1067811865477, 0.0], 'velocity_m_s': [22.3606797749979, 22.36067977499789, 0.0]}, {'time': {'seconds': '186', 'nanos': 273529984, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [923.8795325112865, -382.68343236509037, 0.0], 'velocity_m_s': [12.101512690846821, 29.21563606347247, 0.0]}, {'time': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [1000.0, -2.4492935982947065e-13, 0.0], 'velocity_m_s': [7.745346429080774e-15, 31.622776601683793, 0.0]}]}, {'id': 'ellipse', 'frame': 'root', 'base_revision': 'r1', 'validity': {'from': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'until': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}}, 'mu_m3_s2': 1000000.0, 'semi_major_m': 1000.0, 'eccentricity': 0.3, 'samples': [{'time': {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [700.0, 0.0, 0.0], 'velocity_m_s': [-0.0, 43.09458036856673, 0.0]}, {'time': {'seconds': '8', 'nanos': 787781525, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [623.8795325112867, 365.0567278658495, 0.0], 'velocity_m_s': [-16.74170952038738, 38.556373960173765, 0.0]}, {'time': {'seconds': '18', 'nanos': 128266732, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [407.1067811865476, 674.5368781616021, 0.0], 'velocity_m_s': [-28.381252633770114, 27.073989472671258, 0.0]}, {'time': {'seconds': '28', 'nanos': 490015178, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [82.68343236508984, 881.324903449278, 0.0], 'velocity_m_s': [-33.004747026392934, 13.041316026067435, 0.0]}, {'time': {'seconds': '40', 'nanos': 186108348, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-299.99999999999994, 953.9392014169457, 0.0], 'velocity_m_s': [-31.622776601683793, 1.8471473968137262e-15, 0.0]}, {'time': {'seconds': '53', 'nanos': 326485842, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-682.6834323650896, 881.324903449278, 0.0], 'velocity_m_s': [-26.20694676187897, -10.35527024420706, 0.0]}, {'time': {'seconds': '67', 'nanos': 801208061, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1007.1067811865476, 674.5368781616022, 0.0], 'velocity_m_s': [-18.44739610968097, -17.597694313091136, 0.0]}, {'time': {'seconds': '83', 'nanos': 297193518, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1223.8795325112867, 365.0567278658496, 0.0], 'velocity_m_s': [-9.475301542891723, -21.821742231774866, 0.0]}, {'time': {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1300.0, 1.1682385895964447e-13, 0.0], 'velocity_m_s': [-2.9789793958002977e-15, -23.204774044612854, 0.0]}, {'time': {'seconds': '115', 'nanos': 394571797, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1223.8795325112867, -365.0567278658494, 0.0], 'velocity_m_s': [9.475301542891717, -21.821742231774866, 0.0]}, {'time': {'seconds': '130', 'nanos': 890557255, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-1007.1067811865478, -674.5368781616021, 0.0], 'velocity_m_s': [18.44739610968097, -17.597694313091143, 0.0]}, {'time': {'seconds': '145', 'nanos': 365279474, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-682.6834323650903, -881.3249034492778, 0.0], 'velocity_m_s': [26.20694676187896, -10.355270244207073, 0.0]}, {'time': {'seconds': '158', 'nanos': 505656967, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [-300.00000000000017, -953.9392014169457, 0.0], 'velocity_m_s': [31.622776601683793, -5.541442190441179e-15, 0.0]}, {'time': {'seconds': '170', 'nanos': 201750138, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [82.68343236509001, -881.3249034492779, 0.0], 'velocity_m_s': [33.004747026392934, 13.041316026067443, 0.0]}, {'time': {'seconds': '180', 'nanos': 563498584, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [407.1067811865474, -674.5368781616023, 0.0], 'velocity_m_s': [28.381252633770124, 27.073989472671247, 0.0]}, {'time': {'seconds': '189', 'nanos': 903983791, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [623.8795325112865, -365.05672786585006, 0.0], 'velocity_m_s': [16.7417095203874, 38.556373960173744, 0.0]}, {'time': {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}, 'position_m': [700.0, -2.3364771791928894e-13, 0.0], 'velocity_m_s': [1.1064780612972535e-14, 43.09458036856673, 0.0]}]}], 'acceleration': {'mass_kg': 10000000000.0, 'distance_m': 1000.0, 'g_m3_kg_s2': 6.6743e-11, 'expected_m_s2': 6.6743e-07, 'abs_tolerance': 1e-18, 'rel_tolerance': 1e-12}}}}))",
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s06-context.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s06-context.json",
+        "bytes": 12762,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s07-trials.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s07-trials.json",
+        "bytes": 5207,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "reference-reproduction-s08-transfer.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s08-transfer.json",
+        "bytes": 1021,
+        "semantic_reproduction": true
+      },
+      "required": true
+    },
+    {
+      "id": "wire-schema-reproduction",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": true,
+      "required": true
+    },
+    {
+      "id": "s01-solar/s01-solar",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s02-frames/s02-frames",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s02-frames/translated-frame",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s02-frames/relative-before-f32",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s03-time/s03-time",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s03-time/reject-seconds-+1",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s03-time/reject-seconds-01",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s03-time/reject-seconds--0",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s03-time/reject-seconds-9223372036854775808",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s04-composite/s04-composite",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/s05-trajectories",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-0",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-1",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-2",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-3",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-4",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-5",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-6",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-7",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-8",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-9",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-10",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-11",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-12",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-13",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-14",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-15",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-16",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-0",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-1",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-2",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-3",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-4",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-5",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-6",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-7",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-8",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-9",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-10",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-11",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-12",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-13",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-14",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-15",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-16",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s05-trajectories/analytical-acceleration",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/s06-context",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/explicit",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/automatic",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/hybrid",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/duplicate",
+      "status": "PASS",
+      "expected": "E_DUPLICATE",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/double-count",
+      "status": "PASS",
+      "expected": "E_DOUBLE_COUNT",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/aggregate-child",
+      "status": "PASS",
+      "expected": "E_DOUBLE_COUNT",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/missing-source",
+      "status": "PASS",
+      "expected": "E_MISSING",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/unknown-required",
+      "status": "PASS",
+      "expected": "E_UNKNOWN",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/ambiguous-hybrid",
+      "status": "PASS",
+      "expected": "E_CONTEXT",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s06-context/excluded",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/s07-trials",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/kilogram-not-force",
+      "status": "PASS",
+      "expected": "E_SEMANTIC",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/unknown-unit",
+      "status": "PASS",
+      "expected": "E_UNIT",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/negative-mass",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/deliberate-mismatch",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/near-zero",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/unit-mismatch",
+      "status": "PASS",
+      "expected": "E_UNIT",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/invalid-tolerance",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/bad-epoch",
+      "status": "PASS",
+      "expected": "E_TIME",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/unavailable-model",
+      "status": "PASS",
+      "expected": "E_MODEL",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/bad-budget",
+      "status": "PASS",
+      "expected": "E_BUDGET",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s07-trials/valid-contract-unavailable-science",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s08-transfer/s08-transfer",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s08-transfer/balanced",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "s08-transfer/imbalanced",
+      "status": "PASS",
+      "expected": "E_BALANCE",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "deliberate-mismatch-observed",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": false,
+      "required": true
+    }
+  ],
+  "elapsed_s": 0.11408351699992636
+}

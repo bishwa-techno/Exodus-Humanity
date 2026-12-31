@@ -1,0 +1,110 @@
+{
+  "suite": "visual-fixture",
+  "status": "PASS",
+  "passed": 15,
+  "failed": 0,
+  "elapsed_s": 0.8914550530000156,
+  "checks": [
+    {
+      "id": "windows-node/eight canonical files",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/exact huge age fine increments",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/invalid timestamps",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/precision before projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/immutable finite projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/recorded playback end",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/nonmonotonic expired playback",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/mismatch remains red diagnostic",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "windows-node/canonical mapping and unknown",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS"
+    },
+    {
+      "id": "node-nonempty",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": 9
+    },
+    {
+      "id": "identity-mutation-foundation/fixtures/s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/fixtures/s01-solar.json",
+        "before_source": "6a148c5385ae3b45edb75bb948dbbf84e457a3c1efcb272954da46aa922a7711",
+        "mutated_source": "5b7878359e9aa19d221c510f82908f2a8ac5a036fd068c168052513bd486d58d",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "identity-mutation-visual-foundation/app.mjs",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/visual-foundation/app.mjs",
+        "before_source": "6a148c5385ae3b45edb75bb948dbbf84e457a3c1efcb272954da46aa922a7711",
+        "mutated_source": "3865ae8473f4235efe42cf44be3e275670e77f3298c2c72d8c12e0bed5220c5d",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      }
+    },
+    {
+      "id": "managed-readonly-http-assets",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "all declared assets HTTP 200; traversal 404; loopback-owned inspector"
+    },
+    {
+      "id": "idempotent-inspector-start",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": true
+    },
+    {
+      "id": "managed-stop-no-survivors",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "STOPPED"
+    }
+  ],
+  "source_id": "6a148c5385ae3b45edb75bb948dbbf84e457a3c1efcb272954da46aa922a7711"
+}

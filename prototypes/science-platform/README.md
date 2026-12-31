@@ -1,4 +1,6 @@
-# Science feasibility foundation - PREP
+# Science feasibility foundation — PREP and R0
+
+R0 implementation and commands: [scientific foundation / inspector](foundation/README.md). The earlier PREP description below is historical: R0 now adds typed finite mathematical/time contracts, eight synthetic/analytical fixtures, independent boundary codecs and a small read-only fixture inspector. Full R1 graphics and R2 numerical solvers remain unavailable. Acceptance is recorded in the dated R0 review handoff; manual visual acceptance must not be inferred from automated checks.
 
 Latest infrastructure review: [PREP-R remediation](../../docs/genesis/technical-research/PREP_R_Remediation_Report.md). Native/Docker use validated suite dispatch, complete source inventories and pending-start journals. The optional [Kubernetes experiment](kubernetes/README.md) is blocked by Windows API TLS interception and remains unavailable after owned-node teardown. No R0 science implementation or production approval.
 

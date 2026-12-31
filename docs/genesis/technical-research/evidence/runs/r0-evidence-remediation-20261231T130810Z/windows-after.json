@@ -1,0 +1,337 @@
+{
+  "mode": "after",
+  "scope": "Fresh owned files, same Windows Python and D: volume; no real target ACL changes or external handle manipulation",
+  "original_files": [
+    {
+      "file": "checks.json",
+      "sha256": "f3a7aa9dcb788d64b678c2890c5e88d2425669ec540c0b7d584a1b9a73354b09",
+      "bytes": 456,
+      "mtime_ns": 1798721494345075000,
+      "attributes": 32,
+      "readable": true,
+      "writable_observation": true
+    },
+    {
+      "file": "checks.json.tmp-42380",
+      "sha256": "2a96dded795325531f9d889e33f17d09a71984a55cae1ab2bbf658f9ac0a73e2",
+      "bytes": 547,
+      "mtime_ns": 1798721494346439300,
+      "attributes": 32,
+      "readable": true,
+      "writable_observation": true
+    }
+  ],
+  "operations": [
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-0.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-1.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.01600000006146729,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-2.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015999999945051968,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-3.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015000000013969839,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-4.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015999999945051968,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-5.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-6.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-7.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-8.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-9.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-10.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.01600000006146729,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-11.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015999999945051968,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-12.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015000000013969839,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-13.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.015999999945051968,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-14.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-15.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-16.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-17.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-18.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-19.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-0.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.17199999990407377,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-1.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1720000000204891,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-2.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1720000000204891,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-3.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1720000000204891,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-4.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1720000000204891,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-5.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.17099999997299165,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-6.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1559999999590218,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-7.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.17199999990407377,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-8.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.1720000000204891,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-9.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.15700000000651926,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "controlled-deny-delete-180ms",
+      "file": "controlled-share.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.35999999998603016,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    }
+  ],
+  "retry_audit": "{\"attempts\": 3, \"elapsed_s\": 0.1559999999590218, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-0.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.15700000000651926, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-1.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1720000000204891, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-2.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.15600000007543713, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-3.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1720000000204891, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-4.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1559999999590218, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-5.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1559999999590218, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-6.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1559999999590218, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-7.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.1720000000204891, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-8.json\"}\n{\"attempts\": 3, \"elapsed_s\": 0.15700000000651926, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.15000000000000002, \"target\": \"reader-9.json\"}\n{\"attempts\": 4, \"elapsed_s\": 0.35999999998603016, \"errors\": [{\"attempt\": 1, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 2, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}, {\"attempt\": 3, \"errno\": 13, \"exception\": \"PermissionError\", \"winerror\": 5}], \"event\": \"atomic-replace-retry\", \"published\": true, \"sleep_s\": 0.35000000000000003, \"target\": \"controlled-share.json\"}\n"
+}

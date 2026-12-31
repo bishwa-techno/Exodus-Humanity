@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source 303f507953ce1869dc036db5cacefd6a35be0e58258c213083b598cf4f55e376 | report SHA256 5d0a5fde8e25873e7eda527777f65a01328d607f41d8d34306a451e05e747d60</small></header><nav><button data-panel="objects" aria-pressed="false">Objects</button><button data-panel="frames" aria-pressed="false">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="false">Reference playback</button><button data-panel="context" aria-pressed="true">Environment</button><button data-panel="systems" aria-pressed="false">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="explicit">explicit</option><option value="automatic">automatic</option><option value="hybrid">hybrid</option><option value="duplicate">duplicate</option><option value="double-count">double-count</option><option value="aggregate-child">aggregate-child</option><option value="missing-source">missing-source</option><option value="unknown-required">unknown-required</option><option value="ambiguous-hybrid">ambiguous-hybrid</option><option value="excluded">excluded</option></select></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "fixture": "s06-context",
+  "request": {
+    "subject": "planet",
+    "mode": "hybrid",
+    "explicit": [
+      "star-field"
+    ],
+    "excluded": [],
+    "override_policy": "prefer_explicit",
+    "required": [],
+    "time": {
+      "seconds": "0",
+      "nanos": 0,
+      "epoch": "genesis-epoch",
+      "scale": "coordinate"
+    },
+    "frame": "root",
+    "budget": {
+      "max_sources": 64,
+      "max_samples": 256,
+      "max_work": 10000
+    }
+  },
+  "actual_recorded_validator": {
+    "comparison_match": null,
+    "error": null,
+    "expected": "VALID",
+    "id": "hybrid",
+    "observed": "VALID",
+    "resolved": {
+      "excluded": {
+        "moon": "aggregate/component mass counted once",
+        "star": "one physical source; hybrid/automatic precedence"
+      },
+      "sources": [
+        "star-field",
+        "unknown-field"
+      ],
+      "unknown": [
+        "unknown-field"
+      ]
+    },
+    "status": "PASS"
+  },
+  "actual_resolved_sources": {
+    "excluded": {
+      "moon": "aggregate/component mass counted once",
+      "star": "one physical source; hybrid/automatic precedence"
+    },
+    "sources": [
+      "star-field",
+      "unknown-field"
+    ],
+    "unknown": [
+      "unknown-field"
+    ]
+  },
+  "fixture_expected_sources": [
+    "star-field",
+    "unknown-field"
+  ],
+  "fields": [
+    {
+      "id": "star-field",
+      "source_id": "star",
+      "acceleration_m_s2": [
+        0,
+        -2,
+        0
+      ],
+      "frame": "root",
+      "validity": {
+        "from": {
+          "seconds": "0",
+          "nanos": 0,
+          "epoch": "genesis-epoch",
+          "scale": "coordinate"
+        },
+        "until": {
+          "seconds": "100000",
+          "nanos": 0,
+          "epoch": "genesis-epoch",
+          "scale": "coordinate"
+        }
+      },
+      "coverage": "uniform synthetic local region"
+    },
+    {
+      "id": "unknown-field",
+      "source_id": "planet",
+      "acceleration_m_s2": null,
+      "frame": "root",
+      "validity": {
+        "from": {
+          "seconds": "0",
+          "nanos": 0,
+          "epoch": "genesis-epoch",
+          "scale": "coordinate"
+        },
+        "until": {
+          "seconds": "100000",
+          "nanos": 0,
+          "epoch": "genesis-epoch",
+          "scale": "coordinate"
+        }
+      },
+      "coverage": "unknown"
+    }
+  ],
+  "note": "null is UNKNOWN, never zero; vectors 60 pixels per m/sÃ‚Â²"
+}</pre><section id="results"><table><tr><th>Source</th><th>Participation / exclusion</th></tr><tr><td>planet</td><td>subject</td></tr><tr><td>star</td><td>one physical source; hybrid/automatic precedence</td></tr><tr><td>moon</td><td>aggregate/component mass counted once</td></tr><tr><td>star-field</td><td>included</td></tr><tr><td>unknown-field</td><td>UNKNOWN</td></tr></table></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

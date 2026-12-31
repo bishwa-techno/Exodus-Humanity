@@ -1,0 +1,137 @@
+{
+  "suite": "visual-fixture",
+  "handler": "visual-fixture",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "windows-node/eight canonical files",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/exact huge age fine increments",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/invalid timestamps",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/precision before projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/immutable finite projection",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/recorded playback end",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/nonmonotonic expired playback",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/mismatch remains red diagnostic",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "windows-node/canonical mapping and unknown",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "PASS",
+      "required": true
+    },
+    {
+      "id": "node-nonempty",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": 9,
+      "required": true
+    },
+    {
+      "id": "identity-mutation-foundation/fixtures/s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/foundation/fixtures/s01-solar.json",
+        "before_source": "9ef53ea5cfbde2e939e61833074078d4bd013fce3a87ebf39d9ce0d16a964b03",
+        "mutated_source": "1c7dca94e23821dadaa033e9e4c7d566156d422d3897eb8a774e40c2da903394",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      },
+      "required": true
+    },
+    {
+      "id": "identity-mutation-visual-foundation/app.mjs",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "prototypes/science-platform/visual-foundation/app.mjs",
+        "before_source": "9ef53ea5cfbde2e939e61833074078d4bd013fce3a87ebf39d9ce0d16a964b03",
+        "mutated_source": "81c9d7dbdede7055c010c831eed72ab9e745b648f919c99e80028a5a7b6a65ec",
+        "scope": "raw-byte mutation calculation; production snapshot not modified"
+      },
+      "required": true
+    },
+    {
+      "id": "managed-readonly-http-assets",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "all declared assets HTTP 200; traversal 404; loopback-owned inspector",
+      "required": true
+    },
+    {
+      "id": "idempotent-inspector-start",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": true,
+      "required": true
+    },
+    {
+      "id": "managed-stop-no-survivors",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": "STOPPED",
+      "required": true
+    },
+    {
+      "id": "actual-isolated-fixture-mutation-immutable-serving-stale-restart",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "immutable_http_bytes": true,
+        "source_mutation_refused": true,
+        "status": "OUTDATED_SOURCE",
+        "restart_refused": true,
+        "owned_cleanup": true,
+        "scope": "isolated copied fixture source guard, not canonical scientific evidence"
+      },
+      "required": true
+    }
+  ],
+  "elapsed_s": 1.2806349949999003
+}

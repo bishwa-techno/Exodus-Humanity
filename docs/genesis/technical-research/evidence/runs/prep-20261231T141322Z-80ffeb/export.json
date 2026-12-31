@@ -1,0 +1,23 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "r0-visual-fixture.json",
+      "original_sha256": "6eed56d11c46326c48677b04289706927405bbaa885afe60dcb93e0e2e4f1631",
+      "sanitized_sha256": "6eed56d11c46326c48677b04289706927405bbaa885afe60dcb93e0e2e4f1631",
+      "bytes": 3776
+    },
+    {
+      "file": "summary.json",
+      "original_sha256": "dd528ca2a1a3ba4a261db28440327acaea96c4d7804b76645af08c2075df87f6",
+      "sanitized_sha256": "b94f62253e6997ef0e5a996bc8887238e4dab68b6b7ec2ecd91d4563a240758a",
+      "bytes": 17899
+    },
+    {
+      "file": "visual-fixture-result.json",
+      "original_sha256": "0bf019789ebec94990275130d56a6bb553dd978afd8e2770fc8241fdf6bbf888",
+      "sanitized_sha256": "0bf019789ebec94990275130d56a6bb553dd978afd8e2770fc8241fdf6bbf888",
+      "bytes": 4077
+    }
+  ]
+}

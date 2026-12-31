@@ -61,6 +61,11 @@ def legacy_handler(context):
         klass=test_controller.UnitTests if name=='unit' else test_controller.IntegrationTests
         import test_remediation
         suite=unittest.defaultTestLoader.loadTestsFromTestCase(klass)
+        if name=='unit':
+            import test_evidence
+            suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(test_evidence.EvidenceTests))
+            import test_visual_readiness
+            suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(test_visual_readiness.ReadinessTests))
         for added in ([test_remediation.SuiteTests,test_remediation.SnapshotTests,test_remediation.DoctorTests,test_remediation.KubernetesStaticTests] if name=='unit' else [test_remediation.LifecycleTests]):suite.addTests(unittest.defaultTestLoader.loadTestsFromTestCase(added))
         with (out/(name+'-tests.log')).open('w') as stream:unittest.TextTestRunner(stream=stream,verbosity=2,resultclass=Result).run(suite)
     if name=='unit':
@@ -85,3 +90,20 @@ def synthetic_handler(context):
 
 HANDLERS={name:legacy_handler for name in ['unit','reference','integration','regression']}
 HANDLERS['synthetic-probe']=synthetic_handler
+
+def foundation_handler(context):
+    c=context['c'];name=context['name'];base=c.root/'prototypes/science-platform/foundation'
+    if name=='contract':
+        for label,args in [('rust-tests',['test','--offline','--locked']),('rust-fmt',['fmt','--check']),('rust-clippy',['clippy','--offline','--locked','--all-targets','--','-D','warnings'])]:
+            context['command']('foundation-'+label,[context['cargo'],'+1.91.1',*args],base)
+    target=context['out']/('r0-'+name+'.json')
+    if name=='visual-fixture':
+        # Lifecycle checks must share this process's re-entrant source lock.
+        from r0 import run
+        run(c.root,name,target)
+    else:context['command']('r0-'+name,[sys.executable,c.root/'scripts/feasibility/science/r0.py',name,'--root',c.root,'--output',target],timeout=180)
+    if target.exists():
+        result=json.loads(target.read_text())
+        for row in result['checks']:context['check'](row['id'],row['status']=='PASS',row['observed'],row['expected'])
+
+for _name in ['contract','foundation-reference','visual-fixture']:HANDLERS[_name]=foundation_handler

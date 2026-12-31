@@ -1,0 +1,14 @@
+{
+  "suite": "reference",
+  "handler": "reference",
+  "elapsed_s": 33.5,
+  "status": "PASS",
+  "run_id": "prep-docker-20261231T131534Z-83471f",
+  "source_id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+  "reference_execution": "PASS",
+  "publication_failure": null,
+  "not_run": [],
+  "scope": "local PREP container; legacy fixture only; no R0 or production qualification",
+  "passed": 22,
+  "failed": 0
+}

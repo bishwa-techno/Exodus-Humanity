@@ -5,6 +5,12 @@ from controller import Controller,ROOT
 from runtime import *
 
 class UnitTests(unittest.TestCase):
+    def test_failed_visual_cleanup_cannot_stop_newer_transaction(self):
+        c=Controller(workspace='unit-visual-cleanup')
+        with tempfile.TemporaryDirectory() as d:
+            c.state=Path(d);path=c.location('isolated')/'state.json';write_json(path,{'run_id':'newer','components':[]});before=path.read_bytes()
+            with self.assertRaisesRegex(ProbeError,'Different start transaction'):c.stop('isolated',expected_run='older')
+            self.assertEqual(path.read_bytes(),before)
     def setUp(self):self.m=load_manifest(ROOT/'prototypes/science-platform/manifest.json',ROOT)
     def test_names_reject_path_escape(self):
         for name in ['../other','/tmp/x','UPPER','a/b','a'*49]:
@@ -55,7 +61,7 @@ class UnitTests(unittest.TestCase):
             self.assertLessEqual(sum(p.stat().st_size for p in Path(d).iterdir()),3072);self.assertLessEqual(len(list(Path(d).iterdir())),3)
     def test_unsupported_visual_never_starts(self):
         c=Controller(workspace='unit-check');c.start=lambda *a,**k:(_ for _ in ()).throw(AssertionError('service unexpectedly launched'))
-        with self.assertRaises(Unavailable):c.visual()
+        with self.assertRaises(Unavailable):c.visual(source='live')
     def test_doctor_has_no_runtime_or_source_mutation(self):
         c=Controller(workspace='prep-doctor-unit');before=c.source['id'];existed=c.state.exists();result=c.doctor();self.assertEqual(result['mutation'],'none');self.assertEqual(c.state.exists(),existed);self.assertEqual(source_identity(ROOT,c.manifest)['id'],before);self.assertIn('kernel',result['environment']);self.assertIn('ports',result)
     def test_unavailable_profile_no_fallback(self):

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "run_id": "prep-r-container-20261231T130813Z-f10d68",
+  "profile": "container",
+  "selection": "reference",
+  "source_id": "4b477a6adc5bc4e7238c9ccdef83b5abaedc7534dfe88d154208f2c34a9f0a8e",
+  "suites": [
+    {
+      "suite": "reference",
+      "handler": "reference",
+      "elapsed_s": 65.68700000003446,
+      "status": "PASS",
+      "run_id": "prep-docker-20261231T130813Z-ed0e36",
+      "source_id": "4b477a6adc5bc4e7238c9ccdef83b5abaedc7534dfe88d154208f2c34a9f0a8e",
+      "scope": "local PREP container; legacy fixture only; no R0 or production qualification",
+      "passed": 22,
+      "failed": 0
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "executed_by_suite": {
+    "reference": 22
+  }
+}

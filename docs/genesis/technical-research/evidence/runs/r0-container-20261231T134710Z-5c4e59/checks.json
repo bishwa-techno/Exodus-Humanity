@@ -1,0 +1,14 @@
+[
+  {
+    "id": "source-bound-container",
+    "status": "PASS",
+    "observed": "a92539d5dc124073c5f34baa6e1966b694fbb39caf3cc4ec18e9e326823f7bc6",
+    "expected": "a92539d5dc124073c5f34baa6e1966b694fbb39caf3cc4ec18e9e326823f7bc6"
+  },
+  {
+    "id": "container-artifact-foundation",
+    "status": "PASS",
+    "observed": "1cf3406aafca7d18a27aa01f36939581847d17af95f3b9cad5e7bab05cfc3868",
+    "expected": "1cf3406aafca7d18a27aa01f36939581847d17af95f3b9cad5e7bab05cfc3868"
+  }
+]

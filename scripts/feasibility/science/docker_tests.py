@@ -2,7 +2,10 @@
 import json,socket,subprocess,sys,time,uuid,urllib.error,urllib.request
 from unittest.mock import patch
 from docker_backend import ROOT,LOCAL,docker,engine,request
-from runtime import ProbeError,Unavailable,read_json,write_json
+from runtime import ProbeError,Unavailable,read_json,write_json as state_write_json
+from evidence import publish_json as write_json,PublicationError
+
+RUNTIME_CHECKS=['health-and-identity','idempotent-start','resource-config','nonroot-readonly-no-host-mounts','least-privilege','loopback-publication','effective-cgroup-and-uid','readonly-enforcement-tmp-writable','unchanged-independent-reference','legacy-calculation','native-container-scientific-state-parity','invalid','oversized','timeout','timeout-recovery','occupied-port-preserved','isolated-second-instance','failed-readiness-rolls-back-only-owned-container','changed-identity-refuses-operation','active-worker-before-stop','owned-stop-removes-namespace','repeated-stop']
 
 def _run_legacy(b,suite):
     if suite not in ('all','integration','reference','unit','regression'):raise Unavailable('Suite belongs to a future science stage')
@@ -12,7 +15,7 @@ def _run_legacy(b,suite):
         return {'status':'PASS' if p.returncode==0 else 'FAIL','suite':'shared-'+suite+'-via-wsl','exit':p.returncode,'output':p.stdout[-3000:]}
     run='prep-docker-'+time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-'+uuid.uuid4().hex[:6]
     evidence=ROOT/'docs/genesis/technical-research/evidence/runs'/run;evidence.mkdir(parents=True)
-    rows=[];name='test-'+uuid.uuid4().hex[:8];second=name+'-second';record=None
+    rows=[];name='test-'+uuid.uuid4().hex[:8];second=name+'-second';record=None;reference_state='NOT RUN';publication_failure=None
     def check(label,test,detail=None):
         passed=bool(test);rows.append({'name':label,'status':'PASS' if passed else 'FAIL','detail':detail});write_json(evidence/'checks.json',rows)
         if not passed:raise ProbeError('Check failed: '+label)
@@ -32,7 +35,9 @@ def _run_legacy(b,suite):
         if suite in ('reference','all','regression'):
             python=ROOT/'prototypes/platform-feasibility/science/.venv/Scripts/python.exe'
             if not python.exists():raise ProbeError('Existing Windows scientific venv absent; no automatic installation')
+            reference_state='STARTED'
             p=subprocess.run([str(python),str(PathHere/'docker_reference.py'),record['id'],str(evidence/'reference.json')],capture_output=True,text=True,timeout=120)
+            reference_state='PASS' if p.returncode==0 else 'FAIL'
             check('unchanged-independent-reference',p.returncode==0,p.stdout[-1500:]+p.stderr[-1500:])
         response=request(port,'/run',{'steps':4096,'seed':42});write_json(evidence/'calculation.json',response);check('legacy-calculation',response.get('state') is not None)
         native=read_json(ROOT/'.local/science/bridge.json')
@@ -71,13 +76,16 @@ def _run_legacy(b,suite):
             check('active-worker-before-stop','--delay-test' in processes,processes[-2000:])
             check('owned-stop-removes-namespace',b.stop(name)['status']=='STOPPED')
         check('repeated-stop',b.stop(name)['mutation']=='none')
+    except PublicationError as e:
+        publication_failure=e.diagnostic;rows.append({'name':'evidence-publication','status':'FAIL','category':'EVIDENCE_PUBLICATION','detail':e.diagnostic})
     except Exception as e:rows.append({'name':'execution','status':'FAIL','detail':str(e)})
     finally:
         for instance in (second,name):
             try:b.stop(instance)
             except Exception as e:rows.append({'name':'cleanup','status':'FAIL','detail':str(e)})
-    result={'status':'PASS' if all(r['status']=='PASS' for r in rows) else 'FAIL','run_id':run,'suite':suite,'checks':rows,'source_id':b.source['id'],'scope':'local PREP container; legacy fixture only; no R0 or production qualification'}
-    write_json(evidence/'summary.json',result);write_json(LOCAL/'latest-test.json',{'run_id':run,'status':result['status']})
+    expected=[check for check in RUNTIME_CHECKS if suite in ('reference','all','regression') or check!='unchanged-independent-reference'];executed={row['name'] for row in rows}
+    result={'status':'PASS' if all(r['status']=='PASS' for r in rows) and set(expected)<=executed else 'FAIL','run_id':run,'suite':suite,'checks':rows,'source_id':b.source['id'],'reference_execution':reference_state,'publication_failure':publication_failure,'not_run':[{'name':check,'status':'NOT RUN','reason':'Execution ended before this check'} for check in expected if check not in executed],'scope':'local PREP container; legacy fixture only; no R0 or production qualification'}
+    write_json(evidence/'summary.json',result);state_write_json(LOCAL/'latest-test.json',{'run_id':run,'status':result['status']})
     return {k:v for k,v in result.items() if k!='checks'}|{'passed':sum(r['status']=='PASS' for r in rows),'failed':sum(r['status']=='FAIL' for r in rows)}
 PathHere=__import__('pathlib').Path(__file__).resolve().parent
 
@@ -94,6 +102,8 @@ def run_tests(b,selection):
         from test_docker_recovery import run_recovery
         return run_recovery(b)
     handlers={name:legacy for name in ['unit','reference','integration','regression']};handlers.update({'synthetic-probe':synthetic,'docker-recovery':recovery})
+    from r0_docker import run as foundation_run
+    for name in ['contract','foundation-reference','visual-fixture']:handlers[name]=lambda entry:foundation_run(b,entry)
     plan,deferred=select_suites(b.manifest,selection,'container',handlers)
     records=[];run='prep-r-container-'+time.strftime('%Y%m%dT%H%M%SZ',time.gmtime())+'-'+uuid.uuid4().hex[:6]
     folder=ROOT/'docs/genesis/technical-research/evidence/runs'/run;folder.mkdir(parents=True)

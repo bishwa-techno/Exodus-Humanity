@@ -1,0 +1,36 @@
+    Checking genesis-foundation v0.1.0 (<repo>/prototypes/science-platform/foundation)
+error: large size difference between variants
+  --> src/contracts.rs:79:1
+   |
+79 | / pub enum Trial{
+80 | |     Quantity{id:String,value:f64,unit:String,semantic:String,expected_error:Option<String>},
+81 | |     Compare{id:String,actual:f64,reference:f64,unit:String,reference_unit:String,abs:f64,rel:f64,expected_match:bool,expected_error:Option<String>},
+   | |     ----------------------------------------------------------------------------------------------------------------------------------------------- the second-largest variant contains at least 129 bytes
+82 | |     Timestamp{id:String,value:ScientificTime,expected_error:Option<String>},
+83 | |     Request{id:String,value:CalculationRequest,expected_error:Option<String>},
+   | |     ------------------------------------------------------------------------- the largest variant contains at least 408 bytes
+84 | | }
+   | |_^ the entire enum is at least 408 bytes
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#large_enum_variant
+   = note: `-D clippy::large-enum-variant` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`
+help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum
+   |
+83 -     Request{id:String,value:CalculationRequest,expected_error:Option<String>},
+83 +     Request{id:String,value:Box<CalculationRequest>,expected_error:Option<String>},
+   |
+
+error: casting float literal to `f32` is unnecessary
+   --> src/math.rs:138:167
+    |
+138 | ...unwrap(),[0.25,2.,-3.]);assert_eq!((p[0] as f32)-(1e12 as f32),0.);assert_eq!(p,saved);assert_eq!(translate(translate([2.,3.,4.],[10.,...
+    |                                                     ^^^^^^^^^^^^^ help: try: `1e12_f32`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.91.0/index.html#unnecessary_cast
+    = note: `-D clippy::unnecessary-cast` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_cast)]`
+
+error: could not compile `genesis-foundation` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `genesis-foundation` (lib test) due to 2 previous errors

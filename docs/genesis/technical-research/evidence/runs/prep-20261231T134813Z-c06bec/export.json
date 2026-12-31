@@ -1,0 +1,47 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "summary.json",
+      "original_sha256": "8bdc1e64a229b814389ddb77bc6f206c86dacfe8997d1416b17c9282d79cdea5",
+      "sanitized_sha256": "031dfa6cc4883fc5ef159bb5a36ee5dbf4e605f36ba78cf05b38c9631fd4a3d5",
+      "bytes": 33601
+    },
+    {
+      "file": "unit-host-terminal-state.log",
+      "original_sha256": "bfcc83597d3d59c03ba753bffa8f9734b85f2820b202053e64e5f7c04d90393e",
+      "sanitized_sha256": "bfcc83597d3d59c03ba753bffa8f9734b85f2820b202053e64e5f7c04d90393e",
+      "bytes": 44
+    },
+    {
+      "file": "unit-result.json",
+      "original_sha256": "4fd9460da986af9fd5384ac7102213219d57963f9df81fe7c152864433f931f3",
+      "sanitized_sha256": "4fd9460da986af9fd5384ac7102213219d57963f9df81fe7c152864433f931f3",
+      "bytes": 18577
+    },
+    {
+      "file": "unit-rust-clippy.log",
+      "original_sha256": "e2bf6e0d8eea490bcc635df534fd007fd27b94f0589fdbae9ea642c666189eb0",
+      "sanitized_sha256": "e2bf6e0d8eea490bcc635df534fd007fd27b94f0589fdbae9ea642c666189eb0",
+      "bytes": 163
+    },
+    {
+      "file": "unit-rust-fmt.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sanitized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "file": "unit-rust-tests.log",
+      "original_sha256": "55b7f79d6c1bea53bddb10b5b88692424c4d493b7cc59e487aaff952331f3bf2",
+      "sanitized_sha256": "55b7f79d6c1bea53bddb10b5b88692424c4d493b7cc59e487aaff952331f3bf2",
+      "bytes": 487
+    },
+    {
+      "file": "unit-tests.log",
+      "original_sha256": "278c1ad523b38108211dee9cb596e842e0c3212f6508042db8c6006424f9783c",
+      "sanitized_sha256": "278c1ad523b38108211dee9cb596e842e0c3212f6508042db8c6006424f9783c",
+      "bytes": 6993
+    }
+  ]
+}

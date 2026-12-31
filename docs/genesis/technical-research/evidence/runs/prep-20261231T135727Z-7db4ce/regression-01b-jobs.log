@@ -1,0 +1,17 @@
+S6-queued-duplicate-cancel PASS
+S6-overload PASS
+S6-queue-deadline PASS
+S6-running-cancel PASS
+S6-caps PASS
+S6-terminal-Failed PASS
+S6-terminal-immutable-Failed PASS
+S6-terminal-TimedOut PASS
+S6-terminal-immutable-TimedOut PASS
+S6-terminal-Completed PASS
+S6-terminal-immutable-Completed PASS
+S6-cancel-terminal-race PASS
+S6-mixed-route-global-cap PASS
+S6-retention PASS
+S7-shutdown-tree-cleanup PASS
+S7-new-host-recovery PASS
+{"results": "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce/legacy-jobs", "counts": {"PASS": 16, "FAIL": 0, "BLOCKED": 0, "NOT RUN": 0}}

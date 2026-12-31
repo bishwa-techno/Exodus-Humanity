@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s08-transfer",
+  "evidence": "synthetic-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "transfer",
+    "data": {
+      "base_revision": "r1",
+      "proposals": [
+        {
+          "id": "balanced",
+          "from": "ocean",
+          "to": "atmosphere",
+          "species": "water",
+          "unit": "kg",
+          "before": [
+            100.0,
+            10.0
+          ],
+          "after": [
+            95.0,
+            15.0
+          ],
+          "amount": 5.0,
+          "expected_error": null
+        },
+        {
+          "id": "imbalanced",
+          "from": "ocean",
+          "to": "atmosphere",
+          "species": "water",
+          "unit": "kg",
+          "before": [
+            100.0,
+            10.0
+          ],
+          "after": [
+            95.0,
+            16.0
+          ],
+          "amount": 5.0,
+          "expected_error": "E_BALANCE"
+        }
+      ]
+    }
+  }
+}

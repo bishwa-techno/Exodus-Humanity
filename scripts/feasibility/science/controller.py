@@ -105,7 +105,7 @@ class Controller:
             if not all(p.exists() for p in outputs):raise ProbeError('Build did not produce declared outputs')
             old[name]={'input':signature,'outputs':{str(p):digest(p.read_bytes()) for p in outputs},'command':rec};write_json(receipts,old);done.append({'task':name,'status':'BUILT'})
         return done
-    def start(self,instance='user',profile='wsl',port=None,rebuild=False):
+    def start(self,instance='user',profile='wsl',port=None,rebuild=False,component_ids=None):
         profile_data=self.profile(profile);directory=self.location(instance)
         with source_lock(self.root),instance_lock(directory):
             self.assert_snapshot()
@@ -113,14 +113,14 @@ class Controller:
             state_path=directory/'state.json'
             if state_path.exists():
                 state=read_json(state_path);current=self.status(instance)
-                if current['status']=='RUNNING' and state['profile']==profile and state['manifest_id']==fingerprint(self.manifest) and (port in (None,0) or state['components'][0]['port']==port) and not rebuild:return current|{'reused':True}
+                if current['status']=='RUNNING' and state['profile']==profile and state['manifest_id']==fingerprint(self.manifest) and set(component_ids or profile_data['default_components'])<=set(c['id'] for c in state['components']) and (port in (None,0) or state['components'][0]['port']==port) and not rebuild:return current|{'reused':True}
                 if any(same_process(c['supervisor']) or same_process(c['child']) for c in state['components']):
                     if not rebuild:raise ProbeError('Existing instance needs attention or a rebuild. Inspect status; stop it or use --rebuild for owned components.')
                     self._stop(directory,state)
                 else:
                     # Only archive our metadata; never signal a reused/foreign PID.
                     self._stop(directory,state)
-            components=ordered_components(self.manifest,profile_data['default_components']);builds=self.builds([name for c in components for name in c.get('builds',[])],rebuild)
+            components=ordered_components(self.manifest,component_ids or profile_data['default_components']);builds=self.builds([name for c in components for name in c.get('builds',[])],rebuild)
             records=[];run_id=uuid.uuid4().hex;state={'profile':profile,'manifest_id':fingerprint(self.manifest),'source':self.source,'run_id':run_id,'components':records}
             pending={'operation':run_id,'profile':profile,'instance':instance,'components':[],'phase':'PLANNED'};write_json(directory/'pending.json',pending)
             try:
@@ -196,10 +196,14 @@ class Controller:
             if not result.exists() or read_json(result)['owned_survivors']:raise ProbeError('Supervisor cleanup result unavailable or survivors recorded')
         self.events.append({'action':'stop','instance':directory.name,'survivors':[r['id'] for r in state['components'] if same_process(r['child']) or same_process(r['supervisor'])]})
         write_json(directory/('stopped-'+state['run_id']+'.json'),state);(directory/'state.json').unlink(missing_ok=True)
-    def stop(self,instance='user',profile='wsl'):
+    def stop(self,instance='user',profile='wsl',expected_run=None):
         self.profile(profile)
         directory=self.location(instance)
         with instance_lock(directory):
+            if expected_run:
+                pending=directory/'pending.json';state=directory/'state.json'
+                if pending.exists() and read_json(pending)['operation']!=expected_run:raise ProbeError('Different start transaction; refusing cleanup')
+                if state.exists() and read_json(state)['run_id']!=expected_run:raise ProbeError('Different start transaction; refusing cleanup')
             self._recover_pending(directory)
             path=directory/'state.json'
             if not path.exists():return {'status':'STOPPED','instance':instance,'already_stopped':True}
@@ -208,7 +212,8 @@ class Controller:
         visual=self.manifest['visual']
         if not visual.get('available'):raise Unavailable(visual['reason'])
         if source!=visual.get('source'):raise Unavailable('This registered visual supports only '+visual.get('source','fixture'))
-        result=self.start(instance,profile);component=next(c for c in result['components'] if c['id']==visual['component']);return result|{'url':component['endpoint']+visual['route'],'source':source,'description':visual.get('description','')}
+        if profile not in visual.get('profiles',['wsl']):raise Unavailable('R0 inspector UI is WSL only; Docker headless codecs are separate')
+        result=self.start(instance,profile,component_ids=[visual['component']]);component=next(c for c in result['components'] if c['id']==visual['component']);descriptor=next(c for c in self.manifest['components'] if c['id']==visual['component']);identity_path=descriptor['identity'];return result|{'url':component['endpoint']+visual['route'],'identity_url':component['endpoint']+identity_path,'identity':self.http(component['port'],identity_path)[1],'source':source,'description':visual.get('description','')}
     def logs(self,instance='user',component=None):
         directory=self.location(instance);path=directory/'state.json'
         if not path.exists():return {'status':'STOPPED','log_root':str(directory)}
@@ -252,7 +257,7 @@ class Controller:
         except (OSError,ValueError,subprocess.SubprocessError):blockers.append('Scientific venv unavailable or invalid')
         try:verify(self.root,self.manifest)
         except ProbeError as e:blockers.append(str(e))
-        return {'status':'READY' if profile=='wsl' and not blockers else 'BLOCKED','blockers':blockers,'stage':'PREP-R','tools':rows,'scientific_venv':dependency,'environment':environment,'paths':self.values,'ports':ports,'source':self.source,'profiles':self.manifest['profiles'],'components':self.manifest['components'],'suites':self.manifest['suites'],'visual':self.manifest['visual'],'checkout':str(self.root),'science_python_ready':dependency.get('status')=='READY','mutation':'none','warnings':['Linux Node absent/optional until visual stage'] if rows['node'].get('exit')!=0 else []}
+        return {'status':'READY' if profile=='wsl' and not blockers else 'BLOCKED','blockers':blockers,'stage':self.manifest['stage'],'tools':rows,'scientific_venv':dependency,'environment':environment,'paths':self.values,'ports':ports,'source':self.source,'profiles':self.manifest['profiles'],'components':self.manifest['components'],'suites':self.manifest['suites'],'visual':self.manifest['visual'],'checkout':str(self.root),'science_python_ready':dependency.get('status')=='READY','mutation':'none','warnings':['Linux Node absent; R0 adapter explicitly uses existing Windows Node'] if rows['node'].get('exit')!=0 else []}
 
 
 def fresh_controller(c):
@@ -275,7 +280,7 @@ def fresh_controller(c):
     return result
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('action',choices=['doctor','start','status','stop','test','visual','run','logs','cluster-create','cluster-delete']);p.add_argument('--profile',default='wsl');p.add_argument('--instance',default='user');p.add_argument('--workspace');p.add_argument('--manifest');p.add_argument('--port',type=int);p.add_argument('--rebuild',action='store_true');p.add_argument('--clean-rebuild',action='store_true');p.add_argument('--suite',default='all');p.add_argument('--source',default='fixture');p.add_argument('--component');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['doctor','start','status','stop','test','visual','run','logs','cluster-create','cluster-delete']);p.add_argument('--profile',default='wsl');p.add_argument('--instance',default='user');p.add_argument('--workspace');p.add_argument('--manifest');p.add_argument('--port',type=int);p.add_argument('--rebuild',action='store_true');p.add_argument('--clean-rebuild',action='store_true');p.add_argument('--suite',default='all');p.add_argument('--source',default='fixture');p.add_argument('--component');p.add_argument('--expected-run');a=p.parse_args()
     try:
         if a.profile in ('container','kubernetes'):
             config=read_json(ROOT/'.local/science/windows-bridge.json')
@@ -289,12 +294,13 @@ def main():
             c.stop(a.instance,a.profile);c=prepared;a.rebuild=True
         if a.action=='doctor':result=c.doctor(a.profile)|{'current_instance':c.status(a.instance)}
         elif a.action=='status':c.profile(a.profile);result=c.status(a.instance)
-        elif a.action=='stop':result=c.stop(a.instance,a.profile)
+        elif a.action=='stop':result=c.stop(a.instance,a.profile,a.expected_run)
         elif a.action=='start':result=c.start(a.instance,a.profile,a.port,a.rebuild)
         elif a.action=='visual':result=c.visual(a.instance,a.profile,a.source)
         elif a.action=='logs':c.profile(a.profile);result=c.logs(a.instance,a.component)
         elif a.action=='run':
-            result=c.start(a.instance,a.profile,a.port,a.rebuild)
+            visual_component=[c.manifest['visual']['component']] if c.manifest['visual'].get('available') else []
+            result=c.start(a.instance,a.profile,a.port,a.rebuild,component_ids=list(dict.fromkeys(c.profile(a.profile)['default_components']+visual_component)))
             if c.manifest['visual'].get('available'):result=c.visual(a.instance,a.profile,a.source)
             else:result|={'mode':'HEADLESS','visual':'NOT AVAILABLE until R1','message':'Current implemented legacy service set started; no bench yet.'}
         else:

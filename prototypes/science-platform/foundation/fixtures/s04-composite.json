@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "fixture_id": "s04-composite",
+  "evidence": "synthetic-fixture",
+  "provenance": "reference_generate.py v1; independent Python stdlib; R0 DEC-05",
+  "payload": {
+    "kind": "world",
+    "data": {
+      "universe_id": "synthetic-universe",
+      "world_id": "fixture-world",
+      "timeline_id": "single-timeline",
+      "revision": "r1",
+      "time": {
+        "seconds": "0",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "frame": {
+        "id": "root",
+        "origin_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "orientation": "right-handed-inertial",
+        "dynamic": false
+      },
+      "entities": [
+        {
+          "id": "planet",
+          "kind": "body",
+          "state_id": "planet-state-r1",
+          "mass_kg": 10000.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "layered",
+            "layer_ids": [
+              "atmosphere",
+              "ocean",
+              "land-1",
+              "land-2",
+              "land-3",
+              "land-4",
+              "land-5",
+              "land-6"
+            ]
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "atmosphere",
+          "kind": "atmosphere",
+          "state_id": "atmosphere-state-r1",
+          "mass_kg": 10.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "nitrogen",
+              "mass_kg": 8.0,
+              "basis": "mass",
+              "phase": "gas",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "ocean",
+          "kind": "ocean",
+          "state_id": "ocean-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "layered",
+            "layer_ids": [
+              "ocean-1",
+              "ocean-2"
+            ]
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "ocean-1",
+          "kind": "zone",
+          "state_id": "ocean-1-state-r1",
+          "mass_kg": 40.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "ocean-2",
+          "kind": "zone",
+          "state_id": "ocean-2-state-r1",
+          "mass_kg": 60.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-1",
+          "kind": "geological-region",
+          "state_id": "land-1-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-2",
+          "kind": "geological-region",
+          "state_id": "land-2-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-3",
+          "kind": "geological-region",
+          "state_id": "land-3-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-4",
+          "kind": "geological-region",
+          "state_id": "land-4-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-5",
+          "kind": "geological-region",
+          "state_id": "land-5-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "land-6",
+          "kind": "geological-region",
+          "state_id": "land-6-state-r1",
+          "mass_kg": 100.0,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [
+            {
+              "species": "silicate",
+              "mass_kg": null,
+              "basis": "mass",
+              "phase": "solid",
+              "unknown_remainder": true
+            }
+          ],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "surface-field",
+          "kind": "field",
+          "state_id": "surface-field-state-r1",
+          "mass_kg": null,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "spatial_field",
+            "unit": "K",
+            "values": [
+              270.0,
+              280.0,
+              290.0,
+              300.0,
+              310.0,
+              320.0
+            ],
+            "coverage": "six synthetic regions"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "hypothetical-ecology",
+          "kind": "hypothetical-descriptor",
+          "state_id": "hypothetical-ecology-state-r1",
+          "mass_kg": null,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "population",
+            "count": null,
+            "hypothetical": true
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        {
+          "id": "material-network",
+          "kind": "network",
+          "state_id": "material-network-state-r1",
+          "mass_kg": null,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1.0
+          },
+          "materials": [],
+          "representation": {
+            "type": "network",
+            "node_ids": [
+              "ocean",
+              "atmosphere"
+            ]
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        }
+      ],
+      "relationships": [
+        {
+          "from": "atmosphere",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "ocean",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-1",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-2",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-3",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-4",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-5",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "land-6",
+          "to": "planet",
+          "relation": "component_of"
+        },
+        {
+          "from": "ocean-1",
+          "to": "ocean",
+          "relation": "component_of"
+        },
+        {
+          "from": "ocean-2",
+          "to": "ocean",
+          "relation": "component_of"
+        }
+      ],
+      "model": {
+        "id": "fixture-model",
+        "version": "1",
+        "assumptions": [
+          "synthetic static SI descriptor; no solver"
+        ],
+        "regime": "bounded fixtures only",
+        "fidelity": "descriptor",
+        "units": "SI",
+        "frame": "root",
+        "error_budget": 1e-12,
+        "provenance": "R0 prompt analytical definitions",
+        "available": false
+      }
+    }
+  }
+}

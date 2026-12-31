@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "stage": "PREP",
-  "description": "Legacy01B fixture lifecycle only; no new Calculation/Simulation Service or scientific contracts",
+  "stage": "R0",
+  "description": "R0 read-only scientific foundation/fixtures; legacy PREP preserved; no numerical service or solver",
   "source_roots": [
     "scripts/feasibility/science/",
     "prototypes/science-platform/",
@@ -22,7 +22,11 @@
     ".yaml",
     ".yml",
     ".cfg",
-    ".ini"
+    ".ini",
+    ".mjs",
+    ".js",
+    ".html",
+    ".css"
   ],
   "pins": {
     "rust": "1.91.1",
@@ -41,7 +45,7 @@
     "container": {
       "available": true,
       "backend": "docker-desktop",
-      "qualification": "Local PREP legacy fixture only; no production or representative-science approval",
+      "qualification": "Local PREP legacy lifecycle plus direct R0 headless Rust/.NET fixture codecs; visual adapter explicitly delegated; no production/science-model approval",
       "binding": "127.0.0.1",
       "internal_binding": "0.0.0.0 within Docker only",
       "default_port": 5092,
@@ -107,6 +111,69 @@
         "{root}/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.runtimeconfig.json",
         "{root}/prototypes/platform-feasibility/host/bin/Release/net10.0/HostSmoke.deps.json"
       ]
+    },
+    "foundation-release": {
+      "cwd": "prototypes/science-platform/foundation",
+      "inputs": [
+        "prototypes/science-platform/foundation/Cargo.toml",
+        "prototypes/science-platform/foundation/Cargo.lock",
+        "prototypes/science-platform/foundation/src/*.rs",
+        "prototypes/science-platform/foundation/tests/*.rs"
+      ],
+      "command": [
+        "{cargo}",
+        "+1.91.1",
+        "build",
+        "--release",
+        "--locked",
+        "--offline"
+      ],
+      "outputs": [
+        "{root}/.local/target-science/release/genesis-foundation"
+      ]
+    },
+    "foundation-codec": {
+      "cwd": "prototypes/science-platform/foundation/dotnet",
+      "inputs": [
+        "prototypes/science-platform/foundation/dotnet/*.cs",
+        "prototypes/science-platform/foundation/dotnet/*.csproj",
+        "prototypes/science-platform/foundation/dotnet/*.json"
+      ],
+      "command": [
+        "{dotnet}",
+        "build",
+        "-c",
+        "Release",
+        "-p:RestoreLockedMode=true",
+        "--nologo",
+        "--output",
+        "{root}/.local/science/r0-codec"
+      ],
+      "outputs": [
+        "{root}/.local/science/r0-codec/FoundationCodec.dll",
+        "{root}/.local/science/r0-codec/FoundationCodec.runtimeconfig.json",
+        "{root}/.local/science/r0-codec/FoundationCodec.deps.json"
+      ]
+    },
+    "foundation-recorded": {
+      "cwd": ".",
+      "inputs": [
+        "prototypes/science-platform/foundation/fixtures/*.json",
+        "prototypes/science-platform/foundation/*.py",
+        "prototypes/science-platform/visual-foundation/*",
+        "scripts/feasibility/science/r0.py"
+      ],
+      "command": [
+        "{python}",
+        "{root}/scripts/feasibility/science/r0.py",
+        "prepare",
+        "--root",
+        "{root}"
+      ],
+      "outputs": [
+        "{root}/.local/science/r0/report.json",
+        "{root}/.local/science/r0/meta.json"
+      ]
     }
   },
   "components": [
@@ -145,6 +212,38 @@
         "POST /jobs",
         "GET /jobs/{id}",
         "POST /jobs/{id}/cancel"
+      ]
+    },
+    {
+      "id": "foundation-inspector",
+      "maturity": "r0-recorded-fixture",
+      "depends_on": [],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "cwd": ".",
+      "command": [
+        "{python}",
+        "{root}/scripts/feasibility/science/r0_server.py"
+      ],
+      "environment": {
+        "GENESIS_PORT": "{port}",
+        "GENESIS_LIFECYCLE_INSTANCE": "{run_id}",
+        "GENESIS_LIFECYCLE_SOURCE": "{source_id}",
+        "GENESIS_LIFECYCLE_CONFIG": "{config_id}"
+      },
+      "default_port": 0,
+      "health": "/health",
+      "identity": "/identity",
+      "capabilities": [
+        "r0-readonly-fixture-inspector"
+      ],
+      "routes": [
+        "GET /",
+        "GET /data/catalog.json",
+        "GET /report.json"
       ]
     }
   ],
@@ -214,12 +313,25 @@
       "order": 3
     },
     "contract": {
-      "available": false,
-      "reason": "R0 scientific contracts not implemented"
+      "available": true,
+      "handler": "contract",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 5,
+      "description": "R0 contract actual fixture checks; no live solver"
     },
     "visual": {
       "available": false,
-      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
     },
     "scenario": {
       "available": false,
@@ -253,16 +365,51 @@
       "order": 10,
       "description": "K01-K10,K12 local legacy fixture qualification, not production science",
       "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    },
+    "foundation-reference": {
+      "available": true,
+      "handler": "foundation-reference",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 6,
+      "description": "R0 foundation-reference actual fixture checks; no live solver"
+    },
+    "visual-fixture": {
+      "available": true,
+      "handler": "visual-fixture",
+      "profiles": [
+        "wsl",
+        "container"
+      ],
+      "builds": [
+        "foundation-release",
+        "foundation-codec",
+        "foundation-recorded"
+      ],
+      "include_all": true,
+      "required": true,
+      "order": 7,
+      "description": "R0 visual-fixture actual fixture checks; no live solver"
     }
   },
   "visual": {
-    "available": false,
-    "sources": [
-      "fixture",
-      "live",
-      "reference"
+    "available": true,
+    "source": "fixture",
+    "component": "foundation-inspector",
+    "route": "/",
+    "profiles": [
+      "wsl"
     ],
-    "reason": "No Science Test Bench yet. Use existing browser-visual.bat for separately labelled legacy rendering; no new recorded-science playback claim."
+    "description": "R0 recorded fixture inspector only; R1 live/full graphics unavailable"
   },
   "limits": {
     "readiness_s": 10,

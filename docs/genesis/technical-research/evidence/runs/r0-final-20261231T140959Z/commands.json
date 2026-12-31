@@ -1,0 +1,87 @@
+[
+  {
+    "name": "wsl-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-wsl.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 65.59399999992456,
+    "log": "wsl-all.log"
+  },
+  {
+    "name": "docker-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "elapsed_s": 139.10999999998603,
+    "log": "docker-all.log"
+  },
+  {
+    "name": "visual-start",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-visual.bat",
+      "--source",
+      "fixture",
+      "--instance",
+      "r0-browser-9e84dc"
+    ],
+    "exit": 0,
+    "elapsed_s": 4.01500000001397,
+    "log": "visual-start.log"
+  },
+  {
+    "name": "browser-smoke",
+    "command": [
+      "<user>\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "<repo>\\.local\\science\\browser_smoke.py",
+      "http://127.0.0.1:47259/"
+    ],
+    "exit": 0,
+    "elapsed_s": 5.0,
+    "log": "browser-smoke.log"
+  },
+  {
+    "name": "visual-status",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "r0-browser-9e84dc"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.9070000000065193,
+    "log": "visual-status.log"
+  },
+  {
+    "name": "visual-stop",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-stop.bat",
+      "--instance",
+      "r0-browser-9e84dc"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.4529999999795109,
+    "log": "visual-stop.log"
+  }
+]

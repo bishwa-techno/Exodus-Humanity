@@ -1,0 +1,48 @@
+{
+  "suite": "regression",
+  "handler": "regression",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "regression-01b-host",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/linux_server.py",
+          "--suite",
+          "host",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T135949Z-e8764a/legacy-host"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 0,
+        "elapsed_s": 10.149890931999835,
+        "output": "regression-01b-host.log"
+      },
+      "required": true
+    },
+    {
+      "id": "regression-01b-jobs",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/linux_server.py",
+          "--suite",
+          "jobs",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T135949Z-e8764a/legacy-jobs"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 0,
+        "elapsed_s": 7.956670813000073,
+        "output": "regression-01b-jobs.log"
+      },
+      "required": true
+    }
+  ],
+  "elapsed_s": 18.106838607999862
+}

@@ -1,0 +1,2068 @@
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:1:
+ //! Bounded version-one fixture contracts. Unknown fields reject; no state commits.
+-use crate::{error,require,Result};
+-use crate::math::{finite,compare,convert,translate};
++use crate::math::{compare, convert, finite, translate};
+ use crate::time::ScientificTime;
+-use serde::{Deserialize,Serialize,Deserializer};
+-use serde::de::{Visitor,SeqAccess};
+-use std::{collections::{BTreeMap,BTreeSet},fmt};
++use crate::{error, require, Result};
++use serde::de::{SeqAccess, Visitor};
++use serde::{Deserialize, Deserializer, Serialize};
++use std::{
++    collections::{BTreeMap, BTreeSet},
++    fmt,
++};
+ 
+-#[derive(Debug,Clone,Serialize)]
++#[derive(Debug, Clone, Serialize)]
+ #[serde(transparent)]
+ pub struct List<T>(pub Vec<T>);
+-impl<'de,T:Deserialize<'de>> Deserialize<'de> for List<T> {
+-    fn deserialize<D:Deserializer<'de>>(d:D)->std::result::Result<Self,D::Error>{
++impl<'de, T: Deserialize<'de>> Deserialize<'de> for List<T> {
++    fn deserialize<D: Deserializer<'de>>(d: D) -> std::result::Result<Self, D::Error> {
+         struct Bounded<T>(std::marker::PhantomData<T>);
+-        impl<'de,T:Deserialize<'de>> Visitor<'de> for Bounded<T>{
+-            type Value=List<T>;
+-            fn expecting(&self,f:&mut fmt::Formatter)->fmt::Result{f.write_str("array with at most 256 items")}
+-            fn visit_seq<A:SeqAccess<'de>>(self,mut s:A)->std::result::Result<Self::Value,A::Error>{
+-                if s.size_hint().is_some_and(|n|n>256){return Err(serde::de::Error::custom("E_BUDGET: collection exceeds 256"));}
+-                let mut out=Vec::new();
+-                while let Some(v)=s.next_element()? {if out.len()==256{return Err(serde::de::Error::custom("E_BUDGET: collection exceeds 256"));}out.push(v);}
++        impl<'de, T: Deserialize<'de>> Visitor<'de> for Bounded<T> {
++            type Value = List<T>;
++            fn expecting(&self, f: &mut fmt::Formatter) -> fmt::Result {
++                f.write_str("array with at most 256 items")
++            }
++            fn visit_seq<A: SeqAccess<'de>>(
++                self,
++                mut s: A,
++            ) -> std::result::Result<Self::Value, A::Error> {
++                if s.size_hint().is_some_and(|n| n > 256) {
++                    return Err(serde::de::Error::custom("E_BUDGET: collection exceeds 256"));
++                }
++                let mut out = Vec::new();
++                while let Some(v) = s.next_element()? {
++                    if out.len() == 256 {
++                        return Err(serde::de::Error::custom("E_BUDGET: collection exceeds 256"));
++                    }
++                    out.push(v);
++                }
+                 Ok(List(out))
+             }
+         }
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:32:
+     };
+ }
+ contract!(Catalog{schema_version:u32, catalog_id:String, files:List<String>});
+-contract!(Fixture{schema_version:u32, fixture_id:String, evidence:String, provenance:String, payload:Payload});
+-#[derive(Debug,Clone,Serialize,Deserialize)]
+-#[serde(tag="kind",content="data",rename_all="snake_case",deny_unknown_fields)]
+-pub enum Payload {World(World),Frames(FrameFixture),Time(TimeFixture),Trajectory(Trajectories),Context(ContextFixture),Trials(Trials),Transfer(TransferFixture)}
+-contract!(Frame{id:String,origin_m:[f64;3],orientation:String,dynamic:bool});
+-contract!(Validity{from:ScientificTime,until:ScientificTime});
++contract!(Fixture {
++    schema_version: u32,
++    fixture_id: String,
++    evidence: String,
++    provenance: String,
++    payload: Payload
++});
++#[derive(Debug, Clone, Serialize, Deserialize)]
++#[serde(
++    tag = "kind",
++    content = "data",
++    rename_all = "snake_case",
++    deny_unknown_fields
++)]
++pub enum Payload {
++    World(World),
++    Frames(FrameFixture),
++    Time(TimeFixture),
++    Trajectory(Trajectories),
++    Context(ContextFixture),
++    Trials(Trials),
++    Transfer(TransferFixture),
++}
++contract!(Frame {
++    id: String,
++    origin_m: [f64; 3],
++    orientation: String,
++    dynamic: bool
++});
++contract!(Validity {
++    from: ScientificTime,
++    until: ScientificTime
++});
+ contract!(World{universe_id:String,world_id:String,timeline_id:String,revision:String,time:ScientificTime,frame:Frame,entities:List<Entity>,relationships:List<Relationship>,model:Model});
+ contract!(Entity{id:String,kind:String,state_id:String,mass_kg:Option<f64>,kinematics:Option<Kinematics>,geometry:Option<Geometry>,materials:List<Material>,representation:Representation,validity:Validity,provenance:String});
+-contract!(Kinematics{position_m:[f64;3],velocity_m_s:[f64;3],frame:String,time:ScientificTime});
+-contract!(Geometry{shape:String,radius_m:f64});
++contract!(Kinematics {
++    position_m: [f64; 3],
++    velocity_m_s: [f64; 3],
++    frame: String,
++    time: ScientificTime
++});
++contract!(Geometry {
++    shape: String,
++    radius_m: f64
++});
+ contract!(Material{species:String,mass_kg:Option<f64>,basis:String,phase:String,unknown_remainder:bool});
+-#[derive(Debug,Clone,Serialize,Deserialize)]
+-#[serde(tag="type",rename_all="snake_case",deny_unknown_fields)]
++#[derive(Debug, Clone, Serialize, Deserialize)]
++#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum Representation {
+     Lumped,
+-    Layered{layer_ids:List<String>},
+-    SpatialField{unit:String,values:List<f64>,coverage:String},
+-    Population{count:Option<u64>,hypothetical:bool},
+-    Network{node_ids:List<String>},
++    Layered {
++        layer_ids: List<String>,
++    },
++    SpatialField {
++        unit: String,
++        values: List<f64>,
++        coverage: String,
++    },
++    Population {
++        count: Option<u64>,
++        hypothetical: bool,
++    },
++    Network {
++        node_ids: List<String>,
++    },
+ }
+-contract!(Relationship{from:String,to:String,relation:String});
++contract!(Relationship {
++    from: String,
++    to: String,
++    relation: String
++});
+ contract!(Model{id:String,version:String,assumptions:List<String>,regime:String,fidelity:String,units:String,frame:String,error_budget:f64,provenance:String,available:bool});
+ contract!(FrameFixture{frames:List<Frame>,point_m:[f64;3],from:String,to:String,expected_m:[f64;3],camera_m:[f64;3],expected_relative_m:[f64;3]});
+ contract!(TimeFixture{base:ScientificTime,plus_ns:ScientificTime,plus_ms:ScientificTime,expected_ns:String,expected_ms:String,invalid_seconds:List<String>});
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:59:
+-contract!(Sample{time:ScientificTime,position_m:[f64;3],velocity_m_s:[f64;3]});
++contract!(Sample {
++    time: ScientificTime,
++    position_m: [f64; 3],
++    velocity_m_s: [f64; 3]
++});
+ contract!(Trajectory{id:String,frame:String,base_revision:String,validity:Validity,mu_m3_s2:f64,semi_major_m:f64,eccentricity:f64,samples:List<Sample>});
+-contract!(AccelerationReference{mass_kg:f64,distance_m:f64,g_m3_kg_s2:f64,expected_m_s2:f64,abs_tolerance:f64,rel_tolerance:f64});
++contract!(AccelerationReference {
++    mass_kg: f64,
++    distance_m: f64,
++    g_m3_kg_s2: f64,
++    expected_m_s2: f64,
++    abs_tolerance: f64,
++    rel_tolerance: f64
++});
+ contract!(Trajectories{trajectories:List<Trajectory>,acceleration:AccelerationReference});
+ contract!(Field{id:String,source_id:String,acceleration_m_s2:Option<[f64;3]>,frame:String,validity:Validity,coverage:String});
+ contract!(ContextFixture{world:World,fields:List<Field>,cases:List<ContextCase>});
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:65:
+ contract!(ContextCase{id:String,request:ContextRequest,expected_sources:List<String>,expected_error:Option<String>});
+ contract!(ContextRequest{subject:String,mode:ContextMode,explicit:List<String>,excluded:List<String>,override_policy:Option<String>,required:List<String>,time:ScientificTime,frame:String,budget:Budget});
+-#[derive(Debug,Clone,Serialize,Deserialize,PartialEq)]
+-#[serde(rename_all="snake_case")]
+-pub enum ContextMode{Explicit,Automatic,Hybrid}
+-contract!(Budget{max_sources:u32,max_samples:u32,max_work:u32});
+-contract!(CalculationRequest{request_id:String,base_revision:String,model_id:String,model_version:String,operation:String,context:ContextRequest});
+-contract!(CalculationResult{request_id:String,base_revision:String,status:String,evidence:String,diagnostic:String});
+-contract!(EventCandidate{id:String,base_revision:String,time:ScientificTime,kind:String,evidence:String});
++#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
++#[serde(rename_all = "snake_case")]
++pub enum ContextMode {
++    Explicit,
++    Automatic,
++    Hybrid,
++}
++contract!(Budget {
++    max_sources: u32,
++    max_samples: u32,
++    max_work: u32
++});
++contract!(CalculationRequest {
++    request_id: String,
++    base_revision: String,
++    model_id: String,
++    model_version: String,
++    operation: String,
++    context: ContextRequest
++});
++contract!(CalculationResult {
++    request_id: String,
++    base_revision: String,
++    status: String,
++    evidence: String,
++    diagnostic: String
++});
++contract!(EventCandidate {
++    id: String,
++    base_revision: String,
++    time: ScientificTime,
++    kind: String,
++    evidence: String
++});
+ contract!(TransferFixture{base_revision:String,proposals:List<TransferProposal>});
+ contract!(TransferProposal{id:String,from:String,to:String,species:String,unit:String,before:[f64;2],after:[f64;2],amount:f64,expected_error:Option<String>});
+ contract!(Trials{cases:List<Trial>});
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:77:
+-#[derive(Debug,Clone,Serialize,Deserialize)]
+-#[serde(tag="type",rename_all="snake_case",deny_unknown_fields)]
+-pub enum Trial{
+-    Quantity{id:String,value:f64,unit:String,semantic:String,expected_error:Option<String>},
+-    Compare{id:String,actual:f64,reference:f64,unit:String,reference_unit:String,abs:f64,rel:f64,expected_match:bool,expected_error:Option<String>},
+-    Timestamp{id:String,value:ScientificTime,expected_error:Option<String>},
+-    Request{id:String,value:CalculationRequest,expected_error:Option<String>},
++#[derive(Debug, Clone, Serialize, Deserialize)]
++#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
++pub enum Trial {
++    Quantity {
++        id: String,
++        value: f64,
++        unit: String,
++        semantic: String,
++        expected_error: Option<String>,
++    },
++    Compare {
++        id: String,
++        actual: f64,
++        reference: f64,
++        unit: String,
++        reference_unit: String,
++        abs: f64,
++        rel: f64,
++        expected_match: bool,
++        expected_error: Option<String>,
++    },
++    Timestamp {
++        id: String,
++        value: ScientificTime,
++        expected_error: Option<String>,
++    },
++    Request {
++        id: String,
++        value: CalculationRequest,
++        expected_error: Option<String>,
++    },
+ }
+-#[derive(Debug,Clone,Serialize)]
+-pub struct Check{pub id:String,pub status:String,pub expected:String,pub observed:String,pub error:Option<crate::Error>,pub comparison_match:Option<bool>}
++#[derive(Debug, Clone, Serialize)]
++pub struct Check {
++    pub id: String,
++    pub status: String,
++    pub expected: String,
++    pub observed: String,
++    pub error: Option<crate::Error>,
++    pub comparison_match: Option<bool>,
++}
+ // Reports serialize errors; no deserialization of implementation diagnostics is required.
+ 
+-pub fn id(value:&str,path:&str)->Result<()>{require(!value.is_empty()&&value.len()<=64&&value.bytes().all(|c|c.is_ascii_lowercase()||c.is_ascii_digit()||b"-_.".contains(&c)),"E_ID",path,"lowercase bounded stable identifier required")}
+-fn vector(v:[f64;3])->Result<()>{for x in v{finite(x)?;}Ok(())}
+-pub fn valid_at(v:&Validity,t:&ScientificTime)->Result<()>{
+-    require(v.until.difference(&v.from)?>=0,"E_TIME","validity","reversed interval")?;
+-    require(t.difference(&v.from)?>=0&&v.until.difference(t)?>=0,"E_EXPIRED","validity","outside coherent interval")
++pub fn id(value: &str, path: &str) -> Result<()> {
++    require(
++        !value.is_empty()
++            && value.len() <= 64
++            && value
++                .bytes()
++                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || b"-_.".contains(&c)),
++        "E_ID",
++        path,
++        "lowercase bounded stable identifier required",
++    )
+ }
+-fn frame(f:&Frame)->Result<()>{id(&f.id,"frame.id")?;vector(f.origin_m)?;require(f.orientation=="right-handed-inertial"&&!f.dynamic,"E_FRAME","frame","only static inertial translations supported")}
+-fn budget(b:&Budget)->Result<()>{require((1..=64).contains(&b.max_sources)&&(1..=256).contains(&b.max_samples)&&(1..=100000).contains(&b.max_work),"E_BUDGET","budget","bounded positive work descriptors required")}
+-impl World{
+-    pub fn validate(&self)->Result<()>{
+-        for x in [&self.universe_id,&self.world_id,&self.timeline_id,&self.revision]{id(x,"world.identity")?;}
+-        self.time.ticks()?;frame(&self.frame)?;
+-        require(!self.entities.0.is_empty()&&self.entities.0.len()<=64,"E_BUDGET","entities","1..64 entities required")?;
+-        let mut ids=BTreeSet::new();let mut states=BTreeSet::new();
+-        for e in &self.entities.0{
+-            id(&e.id,"entity.id")?;id(&e.kind,"entity.kind")?;id(&e.state_id,"state.id")?;
+-            require(ids.insert(e.id.clone())&&states.insert(e.state_id.clone()),"E_DUPLICATE","entities","duplicate entity or state ID")?;
+-            valid_at(&e.validity,&self.time)?;
+-            if let Some(m)=e.mass_kg{convert(m,"kg","mass")?;}
+-            if let Some(k)=&e.kinematics{vector(k.position_m)?;vector(k.velocity_m_s)?;require(k.frame==self.frame.id,"E_FRAME","kinematics.frame","unknown/mismatched frame")?;require(k.time==self.time,"E_TIME","kinematics.time","incoherent snapshot time")?;}
+-            if let Some(g)=&e.geometry{require(g.shape=="sphere"&&finite(g.radius_m)?>0.,"E_RANGE","geometry","only positive-radius sphere supported")?;}
+-            let mut species=BTreeSet::new();let mut total=0.;
+-            for m in &e.materials.0{
+-                id(&m.species,"material.species")?;require(species.insert(&m.species),"E_DUPLICATE","materials","duplicate species authority")?;
+-                require(m.basis=="mass"&&["solid","liquid","gas","unknown"].contains(&m.phase.as_str()),"E_UNIT","material","mass basis and known phase required")?;
+-                if let Some(x)=m.mass_kg{finite(x)?;require(x>=0.,"E_RANGE","material.mass","nonnegative inventory required")?;total=finite(total+x)?;}
+-                else{require(m.unknown_remainder,"E_MISSING","material.mass","unknown inventory must be explicit")?;}
++fn vector(v: [f64; 3]) -> Result<()> {
++    for x in v {
++        finite(x)?;
++    }
++    Ok(())
++}
++pub fn valid_at(v: &Validity, t: &ScientificTime) -> Result<()> {
++    require(
++        v.until.difference(&v.from)? >= 0,
++        "E_TIME",
++        "validity",
++        "reversed interval",
++    )?;
++    require(
++        t.difference(&v.from)? >= 0 && v.until.difference(t)? >= 0,
++        "E_EXPIRED",
++        "validity",
++        "outside coherent interval",
++    )
++}
++fn frame(f: &Frame) -> Result<()> {
++    id(&f.id, "frame.id")?;
++    vector(f.origin_m)?;
++    require(
++        f.orientation == "right-handed-inertial" && !f.dynamic,
++        "E_FRAME",
++        "frame",
++        "only static inertial translations supported",
++    )
++}
++fn budget(b: &Budget) -> Result<()> {
++    require(
++        (1..=64).contains(&b.max_sources)
++            && (1..=256).contains(&b.max_samples)
++            && (1..=100000).contains(&b.max_work),
++        "E_BUDGET",
++        "budget",
++        "bounded positive work descriptors required",
++    )
++}
++impl World {
++    pub fn validate(&self) -> Result<()> {
++        for x in [
++            &self.universe_id,
++            &self.world_id,
++            &self.timeline_id,
++            &self.revision,
++        ] {
++            id(x, "world.identity")?;
++        }
++        self.time.ticks()?;
++        frame(&self.frame)?;
++        require(
++            !self.entities.0.is_empty() && self.entities.0.len() <= 64,
++            "E_BUDGET",
++            "entities",
++            "1..64 entities required",
++        )?;
++        let mut ids = BTreeSet::new();
++        let mut states = BTreeSet::new();
++        for e in &self.entities.0 {
++            id(&e.id, "entity.id")?;
++            id(&e.kind, "entity.kind")?;
++            id(&e.state_id, "state.id")?;
++            require(
++                ids.insert(e.id.clone()) && states.insert(e.state_id.clone()),
++                "E_DUPLICATE",
++                "entities",
++                "duplicate entity or state ID",
++            )?;
++            valid_at(&e.validity, &self.time)?;
++            if let Some(m) = e.mass_kg {
++                convert(m, "kg", "mass")?;
+             }
+-            if let Some(m)=e.mass_kg{require(total<=m,"E_BALANCE","materials","inventory exceeds authoritative mass")?;}
+-            match &e.representation{
+-                Representation::SpatialField{unit,values,coverage}=>{require(unit=="K"&&!coverage.is_empty()&&!values.0.is_empty(),"E_UNIT","field","synthetic kelvin field with declared coverage required")?;for x in &values.0{convert(*x,"K","absolute_temperature")?;}},
+-                Representation::Population{hypothetical,..}=>require(*hypothetical,"E_UNSUPPORTED","population","hypothetical descriptor only")?,
+-                _=>{},
++            if let Some(k) = &e.kinematics {
++                vector(k.position_m)?;
++                vector(k.velocity_m_s)?;
++                require(
++                    k.frame == self.frame.id,
++                    "E_FRAME",
++                    "kinematics.frame",
++                    "unknown/mismatched frame",
++                )?;
++                require(
++                    k.time == self.time,
++                    "E_TIME",
++                    "kinematics.time",
++                    "incoherent snapshot time",
++                )?;
+             }
++            if let Some(g) = &e.geometry {
++                require(
++                    g.shape == "sphere" && finite(g.radius_m)? > 0.,
++                    "E_RANGE",
++                    "geometry",
++                    "only positive-radius sphere supported",
++                )?;
++            }
++            let mut species = BTreeSet::new();
++            let mut total = 0.;
++            for m in &e.materials.0 {
++                id(&m.species, "material.species")?;
++                require(
++                    species.insert(&m.species),
++                    "E_DUPLICATE",
++                    "materials",
++                    "duplicate species authority",
++                )?;
++                require(
++                    m.basis == "mass"
++                        && ["solid", "liquid", "gas", "unknown"].contains(&m.phase.as_str()),
++                    "E_UNIT",
++                    "material",
++                    "mass basis and known phase required",
++                )?;
++                if let Some(x) = m.mass_kg {
++                    finite(x)?;
++                    require(
++                        x >= 0.,
++                        "E_RANGE",
++                        "material.mass",
++                        "nonnegative inventory required",
++                    )?;
++                    total = finite(total + x)?;
++                } else {
++                    require(
++                        m.unknown_remainder,
++                        "E_MISSING",
++                        "material.mass",
++                        "unknown inventory must be explicit",
++                    )?;
++                }
++            }
++            if let Some(m) = e.mass_kg {
++                require(
++                    total <= m,
++                    "E_BALANCE",
++                    "materials",
++                    "inventory exceeds authoritative mass",
++                )?;
++            }
++            match &e.representation {
++                Representation::SpatialField {
++                    unit,
++                    values,
++                    coverage,
++                } => {
++                    require(
++                        unit == "K" && !coverage.is_empty() && !values.0.is_empty(),
++                        "E_UNIT",
++                        "field",
++                        "synthetic kelvin field with declared coverage required",
++                    )?;
++                    for x in &values.0 {
++                        convert(*x, "K", "absolute_temperature")?;
++                    }
++                }
++                Representation::Population { hypothetical, .. } => require(
++                    *hypothetical,
++                    "E_UNSUPPORTED",
++                    "population",
++                    "hypothetical descriptor only",
++                )?,
++                _ => {}
++            }
+         }
+-        let mut rels=BTreeSet::new();
+-        for r in &self.relationships.0{
+-            require(ids.contains(&r.from)&&ids.contains(&r.to),"E_MISSING","relationships","missing endpoint")?;
+-            require(r.from!=r.to&&["component_of","orbits","depends_on"].contains(&r.relation.as_str()),"E_RELATION","relationships","unsupported or self relationship")?;
+-            require(rels.insert((&r.from,&r.to,&r.relation)),"E_DUPLICATE","relationships","duplicate relationship")?;
++        let mut rels = BTreeSet::new();
++        for r in &self.relationships.0 {
++            require(
++                ids.contains(&r.from) && ids.contains(&r.to),
++                "E_MISSING",
++                "relationships",
++                "missing endpoint",
++            )?;
++            require(
++                r.from != r.to
++                    && ["component_of", "orbits", "depends_on"].contains(&r.relation.as_str()),
++                "E_RELATION",
++                "relationships",
++                "unsupported or self relationship",
++            )?;
++            require(
++                rels.insert((&r.from, &r.to, &r.relation)),
++                "E_DUPLICATE",
++                "relationships",
++                "duplicate relationship",
++            )?;
+         }
+-        for e in &self.entities.0{match &e.representation{
+-            Representation::Layered{layer_ids}|Representation::Network{node_ids:layer_ids}=>for child in &layer_ids.0{require(ids.contains(child),"E_MISSING","representation","missing component")?;},_=>{}
+-        }}
++        for e in &self.entities.0 {
++            match &e.representation {
++                Representation::Layered { layer_ids }
++                | Representation::Network {
++                    node_ids: layer_ids,
++                } => {
++                    for child in &layer_ids.0 {
++                        require(
++                            ids.contains(child),
++                            "E_MISSING",
++                            "representation",
++                            "missing component",
++                        )?;
++                    }
++                }
++                _ => {}
++            }
++        }
+         // Containment must be acyclic, even when its nodes carry no mass.
+-        for start in &ids{let mut seen=BTreeSet::new();let mut pending=vec![start.as_str()];while let Some(n)=pending.pop(){require(seen.insert(n),"E_RELATION","containment","cycle or multiple containment paths")?;for r in &self.relationships.0{if r.relation=="component_of"&&r.from==n{pending.push(&r.to);}}}}
+-        let m=&self.model;id(&m.id,"model.id")?;require(m.version=="1"&&m.units=="SI"&&m.frame==self.frame.id&&!m.regime.is_empty()&&!m.fidelity.is_empty()&&!m.assumptions.0.is_empty()&&!m.provenance.is_empty()&&finite(m.error_budget)?>=0.,"E_MODEL","model","version, regime, units, frame, assumptions and evidence required")?;
+-        require(!m.available,"E_UNSUPPORTED","model.available","R0 describes models; no science solver available")?;Ok(())
++        for start in &ids {
++            let mut seen = BTreeSet::new();
++            let mut pending = vec![start.as_str()];
++            while let Some(n) = pending.pop() {
++                require(
++                    seen.insert(n),
++                    "E_RELATION",
++                    "containment",
++                    "cycle or multiple containment paths",
++                )?;
++                for r in &self.relationships.0 {
++                    if r.relation == "component_of" && r.from == n {
++                        pending.push(&r.to);
++                    }
++                }
++            }
++        }
++        let m = &self.model;
++        id(&m.id, "model.id")?;
++        require(
++            m.version == "1"
++                && m.units == "SI"
++                && m.frame == self.frame.id
++                && !m.regime.is_empty()
++                && !m.fidelity.is_empty()
++                && !m.assumptions.0.is_empty()
++                && !m.provenance.is_empty()
++                && finite(m.error_budget)? >= 0.,
++            "E_MODEL",
++            "model",
++            "version, regime, units, frame, assumptions and evidence required",
++        )?;
++        require(
++            !m.available,
++            "E_UNSUPPORTED",
++            "model.available",
++            "R0 describes models; no science solver available",
++        )?;
++        Ok(())
+     }
+ }
+ /// Owns an immutable, validated snapshot. No mutable accessor or commit operation.
+Diff in <repo>/prototypes/science-platform/foundation/src/contracts.rs:140:
+-pub struct Registry{world:World}
+-impl Registry{
+-    pub fn new(world:World)->Result<Self>{world.validate()?;Ok(Self{world})}
+-    pub fn world(&self)->&World{&self.world}
+-    pub fn entity(&self,name:&str)->Result<&Entity>{self.world.entities.0.iter().find(|e|e.id==name).ok_or_else(||error("E_MISSING","entity","unknown entity"))}
++pub struct Registry {
++    world: World,
+ }
+-#[derive(Debug,Serialize)] pub struct ResolvedContext{pub sources:Vec<String>,pub excluded:BTreeMap<String,String>,pub unknown:Vec<String>}
+-pub fn resolve(world:&World,fields:&[Field],q:&ContextRequest)->Result<ResolvedContext>{
+-    world.validate()?;budget(&q.budget)?;id(&q.subject,"context.subject")?;
+-    require(q.frame==world.frame.id,"E_FRAME","context.frame","frame mismatch")?;
+-    require(q.time==world.time,"E_TIME","context.time","revision timestamp mismatch")?;
+-    require(world.entities.0.iter().any(|e|e.id==q.subject),"E_MISSING","subject","subject not found")?;
+-    let mut candidates=BTreeSet::new();let mut physical=BTreeMap::new();let mut unknown=Vec::new();
+-    for e in &world.entities.0{if e.id!=q.subject&&e.mass_kg.is_some(){candidates.insert(e.id.clone());physical.insert(e.id.clone(),e.id.clone());}}
+-    for f in fields{
+-        id(&f.id,"field.id")?;require(!physical.contains_key(&f.id),"E_DUPLICATE","fields","duplicate source ID")?;
+-        require(world.entities.0.iter().any(|e|e.id==f.source_id),"E_MISSING","field.source","missing physical source")?;
+-        require(f.frame==q.frame,"E_FRAME","field.frame","frame mismatch")?;valid_at(&f.validity,&q.time)?;
+-        require(!f.coverage.is_empty(),"E_MISSING","field.coverage","coverage required")?;
+-        if let Some(v)=f.acceleration_m_s2{vector(v)?;}else{unknown.push(f.id.clone());}
+-        candidates.insert(f.id.clone());physical.insert(f.id.clone(),f.source_id.clone());
++impl Registry {
++    pub fn new(world: World) -> Result<Self> {
++        world.validate()?;
++        Ok(Self { world })
+     }
+-    let mut explicit=BTreeSet::new();for s in &q.explicit.0{require(explicit.insert(s.clone()),"E_DUPLICATE","context.explicit","duplicate source")?;require(candidates.contains(s),"E_MISSING","context.source","source unavailable")?;}
+-    require(q.mode!=ContextMode::Automatic||explicit.is_empty(),"E_CONTEXT","context","automatic request cannot contain overrides")?;
+-    if q.mode==ContextMode::Hybrid{require(q.override_policy.as_deref()==Some("prefer_explicit"),"E_CONTEXT","context.override_policy","hybrid precedence must be explicit")?;}
+-    let mut selected=if q.mode==ContextMode::Explicit{explicit.clone()}else{candidates.clone()};let mut excluded=BTreeMap::new();
+-    for s in &q.excluded.0{require(candidates.contains(s),"E_MISSING","context.excluded","unknown exclusion")?;require(!explicit.contains(s),"E_CONTEXT","context.excluded","ambiguous include/exclude")?;selected.remove(s);excluded.insert(s.clone(),"explicit exclusion".into());}
+-    if q.mode!=ContextMode::Explicit{
++    pub fn world(&self) -> &World {
++        &self.world
++    }
++    pub fn entity(&self, name: &str) -> Result<&Entity> {
++        self.world
++            .entities
++            .0
++            .iter()
++            .find(|e| e.id == name)
++            .ok_or_else(|| error("E_MISSING", "entity", "unknown entity"))
++    }
++}
++#[derive(Debug, Serialize)]
++pub struct ResolvedContext {
++    pub sources: Vec<String>,
++    pub excluded: BTreeMap<String, String>,
++    pub unknown: Vec<String>,
++}
++pub fn resolve(world: &World, fields: &[Field], q: &ContextRequest) -> Result<ResolvedContext> {
++    world.validate()?;
++    budget(&q.budget)?;
++    id(&q.subject, "context.subject")?;
++    require(
++        q.frame == world.frame.id,
++        "E_FRAME",
++        "context.frame",
++        "frame mismatch",
++    )?;
++    require(
++        q.time == world.time,
++        "E_TIME",
++        "context.time",
++        "revision timestamp mismatch",
++    )?;
++    require(
++        world.entities.0.iter().any(|e| e.id == q.subject),
++        "E_MISSING",
++        "subject",
++        "subject not found",
++    )?;
++    let mut candidates = BTreeSet::new();
++    let mut physical = BTreeMap::new();
++    let mut unknown = Vec::new();
++    for e in &world.entities.0 {
++        if e.id != q.subject && e.mass_kg.is_some() {
++            candidates.insert(e.id.clone());
++            physical.insert(e.id.clone(), e.id.clone());
++        }
++    }
++    for f in fields {
++        id(&f.id, "field.id")?;
++        require(
++            !physical.contains_key(&f.id),
++            "E_DUPLICATE",
++            "fields",
++            "duplicate source ID",
++        )?;
++        require(
++            world.entities.0.iter().any(|e| e.id == f.source_id),
++            "E_MISSING",
++            "field.source",
++            "missing physical source",
++        )?;
++        require(
++            f.frame == q.frame,
++            "E_FRAME",
++            "field.frame",
++            "frame mismatch",
++        )?;
++        valid_at(&f.validity, &q.time)?;
++        require(
++            !f.coverage.is_empty(),
++            "E_MISSING",
++            "field.coverage",
++            "coverage required",
++        )?;
++        if let Some(v) = f.acceleration_m_s2 {
++            vector(v)?;
++        } else {
++            unknown.push(f.id.clone());
++        }
++        candidates.insert(f.id.clone());
++        physical.insert(f.id.clone(), f.source_id.clone());
++    }
++    let mut explicit = BTreeSet::new();
++    for s in &q.explicit.0 {
++        require(
++            explicit.insert(s.clone()),
++            "E_DUPLICATE",
++            "context.explicit",
++            "duplicate source",
++        )?;
++        require(
++            candidates.contains(s),
++            "E_MISSING",
++            "context.source",
++            "source unavailable",
++        )?;
++    }
++    require(
++        q.mode != ContextMode::Automatic || explicit.is_empty(),
++        "E_CONTEXT",
++        "context",
++        "automatic request cannot contain overrides",
++    )?;
++    if q.mode == ContextMode::Hybrid {
++        require(
++            q.override_policy.as_deref() == Some("prefer_explicit"),
++            "E_CONTEXT",
++            "context.override_policy",
++            "hybrid precedence must be explicit",
++        )?;
++    }
++    let mut selected = if q.mode == ContextMode::Explicit {
++        explicit.clone()
++    } else {
++        candidates.clone()
++    };
++    let mut excluded = BTreeMap::new();
++    for s in &q.excluded.0 {
++        require(
++            candidates.contains(s),
++            "E_MISSING",
++            "context.excluded",
++            "unknown exclusion",
++        )?;
++        require(
++            !explicit.contains(s),
++            "E_CONTEXT",
++            "context.excluded",
++            "ambiguous include/exclude",
++        )?;
++        selected.remove(s);
++        excluded.insert(s.clone(), "explicit exclusion".into());
++    }
++    if q.mode != ContextMode::Explicit {
+         // Prefer a source entity over its field unless a hybrid explicit field overrides it.
+-        for f in fields{let remove=if explicit.contains(&f.id){&f.source_id}else{&f.id};if selected.contains(&f.id)&&selected.contains(&f.source_id){selected.remove(remove);excluded.insert(remove.clone(),"one physical source; hybrid/automatic precedence".into());}}
+-        for r in &world.relationships.0{if r.relation=="component_of"{
+-            let child=selected.iter().find(|s|physical[*s]==r.from).cloned();
+-            let parent=selected.iter().find(|s|physical[*s]==r.to).cloned();
+-            if let (Some(child),Some(parent))=(child,parent){let remove=if explicit.contains(&child){parent}else{child};selected.remove(&remove);excluded.insert(remove,"aggregate/component mass counted once".into());}
+-        }}
++        for f in fields {
++            let remove = if explicit.contains(&f.id) {
++                &f.source_id
++            } else {
++                &f.id
++            };
++            if selected.contains(&f.id) && selected.contains(&f.source_id) {
++                selected.remove(remove);
++                excluded.insert(
++                    remove.clone(),
++                    "one physical source; hybrid/automatic precedence".into(),
++                );
++            }
++        }
++        for r in &world.relationships.0 {
++            if r.relation == "component_of" {
++                let child = selected.iter().find(|s| physical[*s] == r.from).cloned();
++                let parent = selected.iter().find(|s| physical[*s] == r.to).cloned();
++                if let (Some(child), Some(parent)) = (child, parent) {
++                    let remove = if explicit.contains(&child) {
++                        parent
++                    } else {
++                        child
++                    };
++                    selected.remove(&remove);
++                    excluded.insert(remove, "aggregate/component mass counted once".into());
++                }
++            }
++        }
+     }
+-    let mut seen=BTreeSet::new();for s in &selected{require(seen.insert(&physical[s]),"E_DOUBLE_COUNT","context","entity and field share physical source")?;}
+-    for r in &world.relationships.0{if r.relation=="component_of"{require(!(selected.iter().any(|s|physical[s]==r.from)&&selected.iter().any(|s|physical[s]==r.to)),"E_DOUBLE_COUNT","context","aggregate and component both selected")?;}}
+-    for s in &q.required.0{require(selected.contains(s),"E_MISSING","context.required","required source excluded/missing")?;require(!unknown.contains(s),"E_UNKNOWN","context.required","required field is unknown, not zero")?;}
+-    require(selected.len()<=q.budget.max_sources as usize,"E_BUDGET","context.sources","source count exceeds budget")?;
+-    for s in candidates{if !selected.contains(&s){excluded.entry(s).or_insert("not selected by explicit context".into());}}
+-    Ok(ResolvedContext{sources:selected.into_iter().collect(),excluded,unknown})
++    let mut seen = BTreeSet::new();
++    for s in &selected {
++        require(
++            seen.insert(&physical[s]),
++            "E_DOUBLE_COUNT",
++            "context",
++            "entity and field share physical source",
++        )?;
++    }
++    for r in &world.relationships.0 {
++        if r.relation == "component_of" {
++            require(
++                !(selected.iter().any(|s| physical[s] == r.from)
++                    && selected.iter().any(|s| physical[s] == r.to)),
++                "E_DOUBLE_COUNT",
++                "context",
++                "aggregate and component both selected",
++            )?;
++        }
++    }
++    for s in &q.required.0 {
++        require(
++            selected.contains(s),
++            "E_MISSING",
++            "context.required",
++            "required source excluded/missing",
++        )?;
++        require(
++            !unknown.contains(s),
++            "E_UNKNOWN",
++            "context.required",
++            "required field is unknown, not zero",
++        )?;
++    }
++    require(
++        selected.len() <= q.budget.max_sources as usize,
++        "E_BUDGET",
++        "context.sources",
++        "source count exceeds budget",
++    )?;
++    for s in candidates {
++        if !selected.contains(&s) {
++            excluded
++                .entry(s)
++                .or_insert("not selected by explicit context".into());
++        }
++    }
++    Ok(ResolvedContext {
++        sources: selected.into_iter().collect(),
++        excluded,
++        unknown,
++    })
+ }
+-pub fn request(q:&CalculationRequest)->Result<CalculationResult>{
+-    id(&q.request_id,"request.id")?;id(&q.base_revision,"request.revision")?;budget(&q.context.budget)?;
+-    require(q.model_id=="fixture-model"&&q.model_version=="1","E_MODEL","request.model","unknown model/version")?;
+-    require(q.operation=="describe","E_UNSUPPORTED","request.operation","numerical operations unavailable in R0")?;
+-    Ok(CalculationResult{request_id:q.request_id.clone(),base_revision:q.base_revision.clone(),status:"unavailable".into(),evidence:"contract-only".into(),diagnostic:"No scientific calculation or commit implemented".into()})
++pub fn request(q: &CalculationRequest) -> Result<CalculationResult> {
++    id(&q.request_id, "request.id")?;
++    id(&q.base_revision, "request.revision")?;
++    budget(&q.context.budget)?;
++    require(
++        q.model_id == "fixture-model" && q.model_version == "1",
++        "E_MODEL",
++        "request.model",
++        "unknown model/version",
++    )?;
++    require(
++        q.operation == "describe",
++        "E_UNSUPPORTED",
++        "request.operation",
++        "numerical operations unavailable in R0",
++    )?;
++    Ok(CalculationResult {
++        request_id: q.request_id.clone(),
++        base_revision: q.base_revision.clone(),
++        status: "unavailable".into(),
++        evidence: "contract-only".into(),
++        diagnostic: "No scientific calculation or commit implemented".into(),
++    })
+ }
+-pub fn transfer(t:&TransferProposal)->Result<()>{
+-    id(&t.id,"transfer.id")?;id(&t.from,"transfer.from")?;id(&t.to,"transfer.to")?;id(&t.species,"transfer.species")?;
+-    require(t.from!=t.to&&t.unit=="kg","E_UNIT","transfer","distinct endpoints and kg required")?;
+-    for x in t.before.into_iter().chain(t.after).chain([t.amount]){require(finite(x)?>=0.,"E_RANGE","transfer","nonnegative inventory required")?;}
+-    require(compare(t.before[0]+t.before[1],t.after[0]+t.after[1],1e-12,1e-12)?&&compare(t.before[0]-t.amount,t.after[0],1e-12,1e-12)?&&compare(t.before[1]+t.amount,t.after[1],1e-12,1e-12)?,"E_BALANCE","transfer","proposal is not balanced")
++pub fn transfer(t: &TransferProposal) -> Result<()> {
++    id(&t.id, "transfer.id")?;
++    id(&t.from, "transfer.from")?;
++    id(&t.to, "transfer.to")?;
++    id(&t.species, "transfer.species")?;
++    require(
++        t.from != t.to && t.unit == "kg",
++        "E_UNIT",
++        "transfer",
++        "distinct endpoints and kg required",
++    )?;
++    for x in t.before.into_iter().chain(t.after).chain([t.amount]) {
++        require(
++            finite(x)? >= 0.,
++            "E_RANGE",
++            "transfer",
++            "nonnegative inventory required",
++        )?;
++    }
++    require(
++        compare(
++            t.before[0] + t.before[1],
++            t.after[0] + t.after[1],
++            1e-12,
++            1e-12,
++        )? && compare(t.before[0] - t.amount, t.after[0], 1e-12, 1e-12)?
++            && compare(t.before[1] + t.amount, t.after[1], 1e-12, 1e-12)?,
++        "E_BALANCE",
++        "transfer",
++        "proposal is not balanced",
++    )
+ }
+-pub fn trajectory(t:&Trajectory)->Result<()>{
+-    id(&t.id,"trajectory.id")?;id(&t.frame,"trajectory.frame")?;id(&t.base_revision,"trajectory.revision")?;
+-    require(t.samples.0.len()>=2,"E_MISSING","trajectory.samples","at least two recorded samples required")?;
+-    require(finite(t.mu_m3_s2)?>0.&&finite(t.semi_major_m)?>0.&&(0.0..1.0).contains(&finite(t.eccentricity)?),"E_RANGE","trajectory.inputs","elliptic reference regime only")?;
+-    let mut last=None;for s in &t.samples.0{valid_at(&t.validity,&s.time)?;vector(s.position_m)?;vector(s.velocity_m_s)?;let n=s.time.ticks()?;if let Some(old)=last{require(n>old,"E_TIME","trajectory.samples","samples must be strictly increasing")?;}last=Some(n);}Ok(())
++pub fn trajectory(t: &Trajectory) -> Result<()> {
++    id(&t.id, "trajectory.id")?;
++    id(&t.frame, "trajectory.frame")?;
++    id(&t.base_revision, "trajectory.revision")?;
++    require(
++        t.samples.0.len() >= 2,
++        "E_MISSING",
++        "trajectory.samples",
++        "at least two recorded samples required",
++    )?;
++    require(
++        finite(t.mu_m3_s2)? > 0.
++            && finite(t.semi_major_m)? > 0.
++            && (0.0..1.0).contains(&finite(t.eccentricity)?),
++        "E_RANGE",
++        "trajectory.inputs",
++        "elliptic reference regime only",
++    )?;
++    let mut last = None;
++    for s in &t.samples.0 {
++        valid_at(&t.validity, &s.time)?;
++        vector(s.position_m)?;
++        vector(s.velocity_m_s)?;
++        let n = s.time.ticks()?;
++        if let Some(old) = last {
++            require(
++                n > old,
++                "E_TIME",
++                "trajectory.samples",
++                "samples must be strictly increasing",
++            )?;
++        }
++        last = Some(n);
++    }
++    Ok(())
+ }
+-fn trial_result(id:&str,result:Result<()>,expected:Option<&str>,comparison:Option<bool>)->Check{
+-    let observed=result.as_ref().err().map(|e|e.code).unwrap_or("VALID");
+-    let want=expected.unwrap_or("VALID");
+-    Check{id:id.into(),status:if observed==want{"PASS"}else{"FAIL"}.into(),expected:want.into(),observed:observed.into(),error:result.err(),comparison_match:comparison}
++fn trial_result(
++    id: &str,
++    result: Result<()>,
++    expected: Option<&str>,
++    comparison: Option<bool>,
++) -> Check {
++    let observed = result.as_ref().err().map(|e| e.code).unwrap_or("VALID");
++    let want = expected.unwrap_or("VALID");
++    Check {
++        id: id.into(),
++        status: if observed == want { "PASS" } else { "FAIL" }.into(),
++        expected: want.into(),
++        observed: observed.into(),
++        error: result.err(),
++        comparison_match: comparison,
++    }
+ }
+-pub fn validate(f:&Fixture)->Result<Vec<Check>>{
+-    require(f.schema_version==1,"E_VERSION","schema_version","version 1 required")?;id(&f.fixture_id,"fixture_id")?;
+-    require(["synthetic-fixture","analytical-reference","boundary-fixture"].contains(&f.evidence.as_str())&&!f.provenance.is_empty(),"E_EVIDENCE","evidence","explicit evidence/provenance required")?;
+-    let mut checks=Vec::new();
+-    match &f.payload{
+-        Payload::World(w)=>w.validate()?,
+-        Payload::Frames(f)=>{
+-            for x in &f.frames.0{frame(x)?;}
+-            let from=f.frames.0.iter().find(|x|x.id==f.from).ok_or_else(||error("E_FRAME","from","unknown frame"))?;
+-            let to=f.frames.0.iter().find(|x|x.id==f.to).ok_or_else(||error("E_FRAME","to","unknown frame"))?;
+-            for (name,actual,expected) in [("translated-frame",translate(f.point_m,from.origin_m,to.origin_m)?,f.expected_m),("relative-before-f32",translate(f.point_m,[0.;3],f.camera_m)?,f.expected_relative_m)]{
+-                let ok=actual.iter().zip(expected).all(|(a,b)|compare(*a,b,1e-12,1e-12).unwrap_or(false));
+-                checks.push(trial_result(name,require(ok,"E_COMPARE",name,"coordinate mismatch"),None,Some(ok)));
++pub fn validate(f: &Fixture) -> Result<Vec<Check>> {
++    require(
++        f.schema_version == 1,
++        "E_VERSION",
++        "schema_version",
++        "version 1 required",
++    )?;
++    id(&f.fixture_id, "fixture_id")?;
++    require(
++        [
++            "synthetic-fixture",
++            "analytical-reference",
++            "boundary-fixture",
++        ]
++        .contains(&f.evidence.as_str())
++            && !f.provenance.is_empty(),
++        "E_EVIDENCE",
++        "evidence",
++        "explicit evidence/provenance required",
++    )?;
++    let mut checks = Vec::new();
++    match &f.payload {
++        Payload::World(w) => w.validate()?,
++        Payload::Frames(f) => {
++            for x in &f.frames.0 {
++                frame(x)?;
+             }
+-        },
+-        Payload::Time(t)=>{
+-            require(t.plus_ns.difference(&t.base)?.to_string()==t.expected_ns&&t.plus_ms.difference(&t.base)?.to_string()==t.expected_ms,"E_TIME","time","exact fine delta mismatch")?;
+-            for text in &t.invalid_seconds.0{let mut bad=t.base.clone();bad.seconds=text.clone();checks.push(trial_result(&format!("reject-seconds-{text}"),bad.ticks().map(|_|()),Some("E_CANONICAL_INTEGER"),None));}
+-        },
+-        Payload::Trajectory(f)=>{
+-            for t in &f.trajectories.0{trajectory(t)?;
++            let from = f
++                .frames
++                .0
++                .iter()
++                .find(|x| x.id == f.from)
++                .ok_or_else(|| error("E_FRAME", "from", "unknown frame"))?;
++            let to = f
++                .frames
++                .0
++                .iter()
++                .find(|x| x.id == f.to)
++                .ok_or_else(|| error("E_FRAME", "to", "unknown frame"))?;
++            for (name, actual, expected) in [
++                (
++                    "translated-frame",
++                    translate(f.point_m, from.origin_m, to.origin_m)?,
++                    f.expected_m,
++                ),
++                (
++                    "relative-before-f32",
++                    translate(f.point_m, [0.; 3], f.camera_m)?,
++                    f.expected_relative_m,
++                ),
++            ] {
++                let ok = actual
++                    .iter()
++                    .zip(expected)
++                    .all(|(a, b)| compare(*a, b, 1e-12, 1e-12).unwrap_or(false));
++                checks.push(trial_result(
++                    name,
++                    require(ok, "E_COMPARE", name, "coordinate mismatch"),
++                    None,
++                    Some(ok),
++                ));
++            }
++        }
++        Payload::Time(t) => {
++            require(
++                t.plus_ns.difference(&t.base)?.to_string() == t.expected_ns
++                    && t.plus_ms.difference(&t.base)?.to_string() == t.expected_ms,
++                "E_TIME",
++                "time",
++                "exact fine delta mismatch",
++            )?;
++            for text in &t.invalid_seconds.0 {
++                let mut bad = t.base.clone();
++                bad.seconds = text.clone();
++                checks.push(trial_result(
++                    &format!("reject-seconds-{text}"),
++                    bad.ticks().map(|_| ()),
++                    Some("E_CANONICAL_INTEGER"),
++                    None,
++                ));
++            }
++        }
++        Payload::Trajectory(f) => {
++            for t in &f.trajectories.0 {
++                trajectory(t)?;
+                 // Independent invariant check of analytical samples, not a propagation solver.
+-                for (i,s) in t.samples.0.iter().enumerate(){let [x,y,z]=s.position_m;let e=t.eccentricity;let a=t.semi_major_m;let ellipse=((x/a)+e).powi(2)+(y/(a*(1.-e*e).sqrt())).powi(2);let ok=compare(ellipse,1.,1e-12,1e-12)?&&z==0.;checks.push(trial_result(&format!("{}-ellipse-{i}",t.id),require(ok,"E_COMPARE","trajectory","ellipse invariant mismatch"),None,Some(ok)));}
++                for (i, s) in t.samples.0.iter().enumerate() {
++                    let [x, y, z] = s.position_m;
++                    let e = t.eccentricity;
++                    let a = t.semi_major_m;
++                    let ellipse = ((x / a) + e).powi(2) + (y / (a * (1. - e * e).sqrt())).powi(2);
++                    let ok = compare(ellipse, 1., 1e-12, 1e-12)? && z == 0.;
++                    checks.push(trial_result(
++                        &format!("{}-ellipse-{i}", t.id),
++                        require(ok, "E_COMPARE", "trajectory", "ellipse invariant mismatch"),
++                        None,
++                        Some(ok),
++                    ));
++                }
+             }
+-            let a=&f.acceleration;let actual=finite(a.g_m3_kg_s2*a.mass_kg/(a.distance_m*a.distance_m))?;
+-            require(a.mass_kg>0.&&a.distance_m>0.&&a.g_m3_kg_s2>0.,"E_RANGE","acceleration","positive reference inputs")?;
+-            let ok=compare(actual,a.expected_m_s2,a.abs_tolerance,a.rel_tolerance)?;checks.push(trial_result("analytical-acceleration",require(ok,"E_COMPARE","acceleration","reference mismatch"),None,Some(ok)));
+-        },
+-        Payload::Context(f)=>{f.world.validate()?;for case in &f.cases.0{
+-            let result=resolve(&f.world,&f.fields.0,&case.request).and_then(|r|require(r.sources==case.expected_sources.0,"E_COMPARE","sources","resolved source set differs"));
+-            checks.push(trial_result(&case.id,result,case.expected_error.as_deref(),None));
+-        }},
+-        Payload::Trials(f)=>for c in &f.cases.0{let check=match c{
+-            Trial::Quantity{id,value,unit,semantic,expected_error}=>trial_result(id,convert(*value,unit,semantic).map(|_|()),expected_error.as_deref(),None),
+-            Trial::Compare{id,actual,reference,unit,reference_unit,abs,rel,expected_match,expected_error}=>{
+-                let mut matched=None;let result=(||{require(unit==reference_unit,"E_UNIT","comparison","unit mismatch")?;let ok=compare(*actual,*reference,*abs,*rel)?;matched=Some(ok);require(ok==*expected_match,"E_COMPARE","comparison","comparator missed expectation")})();
+-                let mut row=trial_result(id,result,expected_error.as_deref(),matched);if matched==Some(false){row.observed="MISMATCH (expected rejection/test success is not scientific agreement)".into();}check_label(&mut row);row
+-            },
+-            Trial::Timestamp{id,value,expected_error}=>trial_result(id,value.ticks().map(|_|()),expected_error.as_deref(),None),
+-            Trial::Request{id,value,expected_error}=>trial_result(id,request(value).map(|_|()),expected_error.as_deref(),None),
+-        };checks.push(check);},
+-        Payload::Transfer(f)=>{id(&f.base_revision,"base_revision")?;for p in &f.proposals.0{checks.push(trial_result(&p.id,transfer(p),p.expected_error.as_deref(),None));}},
++            let a = &f.acceleration;
++            let actual = finite(a.g_m3_kg_s2 * a.mass_kg / (a.distance_m * a.distance_m))?;
++            require(
++                a.mass_kg > 0. && a.distance_m > 0. && a.g_m3_kg_s2 > 0.,
++                "E_RANGE",
++                "acceleration",
++                "positive reference inputs",
++            )?;
++            let ok = compare(actual, a.expected_m_s2, a.abs_tolerance, a.rel_tolerance)?;
++            checks.push(trial_result(
++                "analytical-acceleration",
++                require(ok, "E_COMPARE", "acceleration", "reference mismatch"),
++                None,
++                Some(ok),
++            ));
++        }
++        Payload::Context(f) => {
++            f.world.validate()?;
++            for case in &f.cases.0 {
++                let result = resolve(&f.world, &f.fields.0, &case.request).and_then(|r| {
++                    require(
++                        r.sources == case.expected_sources.0,
++                        "E_COMPARE",
++                        "sources",
++                        "resolved source set differs",
++                    )
++                });
++                checks.push(trial_result(
++                    &case.id,
++                    result,
++                    case.expected_error.as_deref(),
++                    None,
++                ));
++            }
++        }
++        Payload::Trials(f) => {
++            for c in &f.cases.0 {
++                let check = match c {
++                    Trial::Quantity {
++                        id,
++                        value,
++                        unit,
++                        semantic,
++                        expected_error,
++                    } => trial_result(
++                        id,
++                        convert(*value, unit, semantic).map(|_| ()),
++                        expected_error.as_deref(),
++                        None,
++                    ),
++                    Trial::Compare {
++                        id,
++                        actual,
++                        reference,
++                        unit,
++                        reference_unit,
++                        abs,
++                        rel,
++                        expected_match,
++                        expected_error,
++                    } => {
++                        let mut matched = None;
++                        let result = (|| {
++                            require(
++                                unit == reference_unit,
++                                "E_UNIT",
++                                "comparison",
++                                "unit mismatch",
++                            )?;
++                            let ok = compare(*actual, *reference, *abs, *rel)?;
++                            matched = Some(ok);
++                            require(
++                                ok == *expected_match,
++                                "E_COMPARE",
++                                "comparison",
++                                "comparator missed expectation",
++                            )
++                        })();
++                        let mut row = trial_result(id, result, expected_error.as_deref(), matched);
++                        if matched == Some(false) {
++                            row.observed="MISMATCH (expected rejection/test success is not scientific agreement)".into();
++                        }
++                        check_label(&mut row);
++                        row
++                    }
++                    Trial::Timestamp {
++                        id,
++                        value,
++                        expected_error,
++                    } => trial_result(
++                        id,
++                        value.ticks().map(|_| ()),
++                        expected_error.as_deref(),
++                        None,
++                    ),
++                    Trial::Request {
++                        id,
++                        value,
++                        expected_error,
++                    } => trial_result(
++                        id,
++                        request(value).map(|_| ()),
++                        expected_error.as_deref(),
++                        None,
++                    ),
++                };
++                checks.push(check);
++            }
++        }
++        Payload::Transfer(f) => {
++            id(&f.base_revision, "base_revision")?;
++            for p in &f.proposals.0 {
++                checks.push(trial_result(
++                    &p.id,
++                    transfer(p),
++                    p.expected_error.as_deref(),
++                    None,
++                ));
++            }
++        }
+     }
+-    checks.insert(0,trial_result(&f.fixture_id,Ok(()),None,None));Ok(checks)
++    checks.insert(0, trial_result(&f.fixture_id, Ok(()), None, None));
++    Ok(checks)
+ }
+-fn check_label(_row:&mut Check){} // Presentation never changes the harness status.
+-pub fn parse(bytes:&[u8])->Result<Fixture>{
+-    require(bytes.len()<=1_048_576,"E_BUDGET","document","maximum 1 MiB JSON before parsing")?;
+-    serde_json::from_slice(bytes).map_err(|e|error("E_SCHEMA","document",&e.to_string()))
++fn check_label(_row: &mut Check) {} // Presentation never changes the harness status.
++pub fn parse(bytes: &[u8]) -> Result<Fixture> {
++    require(
++        bytes.len() <= 1_048_576,
++        "E_BUDGET",
++        "document",
++        "maximum 1 MiB JSON before parsing",
++    )?;
++    serde_json::from_slice(bytes).map_err(|e| error("E_SCHEMA", "document", &e.to_string()))
+ }
+ 
+Diff in <repo>/prototypes/science-platform/foundation/src/lib.rs:11:
+ }
+ pub type Result<T> = std::result::Result<T, Error>;
+ pub fn error(code: &'static str, path: &str, context: &str) -> Error {
+-    Error { code, path: path.into(), context: context.into() }
++    Error {
++        code,
++        path: path.into(),
++        context: context.into(),
++    }
+ }
+ pub fn require(ok: bool, code: &'static str, path: &str, context: &str) -> Result<()> {
+-    if ok { Ok(()) } else { Err(error(code,path,context)) }
++    if ok {
++        Ok(())
++    } else {
++        Err(error(code, path, context))
++    }
+ }
+ 
+Diff in <repo>/prototypes/science-platform/foundation/src/math.rs:3:
+ use std::marker::PhantomData;
+ 
+ pub fn finite(x: f64) -> Result<f64> {
+-    require(x.is_finite(), "E_FINITE", "value", "finite f64 required")?; Ok(x)
++    require(x.is_finite(), "E_FINITE", "value", "finite f64 required")?;
++    Ok(x)
+ }
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+ pub struct Dimension(pub [i8; 7]);
+Diff in <repo>/prototypes/science-platform/foundation/src/math.rs:10:
+ impl Dimension {
+     pub fn combine(self, other: Self, divide: bool) -> Result<Self> {
+-        let mut out=[0;7];
+-        for (i,item) in out.iter_mut().enumerate() {
+-            let n=i16::from(self.0[i])+if divide {-i16::from(other.0[i])} else {i16::from(other.0[i])};
+-            require((-16..=16).contains(&n),"E_DIMENSION","dimension","exponent outside ±16")?;
+-            *item=n as i8;
++        let mut out = [0; 7];
++        for (i, item) in out.iter_mut().enumerate() {
++            let n = i16::from(self.0[i])
++                + if divide {
++                    -i16::from(other.0[i])
++                } else {
++                    i16::from(other.0[i])
++                };
++            require(
++                (-16..=16).contains(&n),
++                "E_DIMENSION",
++                "dimension",
++                "exponent outside ±16",
++            )?;
++            *item = n as i8;
+         }
+         Ok(Self(out))
+     }
+Diff in <repo>/prototypes/science-platform/foundation/src/math.rs:20:
+ }
+-pub trait Semantic: Copy { const NAME: &'static str; const DIM: Dimension; }
++pub trait Semantic: Copy {
++    const NAME: &'static str;
++    const DIM: Dimension;
++}
+ pub trait Additive: Semantic {}
+ macro_rules! semantics {
+     ($($name:ident,$text:literal,$dim:expr;)+) => {$ (
+Diff in <repo>/prototypes/science-platform/foundation/src/math.rs:36:
+     Ratio,"ratio",[0,0,0,0,0,0,0]; Angle,"angle",[0,0,0,0,0,0,0];
+ }
+ macro_rules! additive { ($($t:ty),+) => {$(impl Additive for $t {})+}; }
+-additive!(Length,Duration,Velocity,Acceleration,Force,Energy,Torque,DeltaTemperature,Ratio,Angle);
++additive!(
++    Length,
++    Duration,
++    Velocity,
++    Acceleration,
++    Force,
++    Energy,
++    Torque,
++    DeltaTemperature,
++    Ratio,
++    Angle
++);
+ #[derive(Debug, Clone, Copy, PartialEq)]
+-pub struct Quantity<S: Semantic> { value:f64, marker:PhantomData<S> }
+-impl<S:Semantic> Quantity<S> {
+-    pub fn new(value:f64)->Result<Self> {
++pub struct Quantity<S: Semantic> {
++    value: f64,
++    marker: PhantomData<S>,
++}
++impl<S: Semantic> Quantity<S> {
++    pub fn new(value: f64) -> Result<Self> {
+         finite(value)?;
+-        if S::NAME=="mass" { require(value>0.,"E_RANGE","mass","physical mass must be positive")?; }
+-        if S::NAME=="absolute_temperature" { require(value>=0.,"E_RANGE","temperature","kelvin must be nonnegative")?; }
+-        Ok(Self{value,marker:PhantomData})
++        if S::NAME == "mass" {
++            require(
++                value > 0.,
++                "E_RANGE",
++                "mass",
++                "physical mass must be positive",
++            )?;
++        }
++        if S::NAME == "absolute_temperature" {
++            require(
++                value >= 0.,
++                "E_RANGE",
++                "temperature",
++                "kelvin must be nonnegative",
++            )?;
++        }
++        Ok(Self {
++            value,
++            marker: PhantomData,
++        })
+     }
+-    pub fn value(self)->f64 { self.value }
+-    pub fn from_unit(value:f64,unit:&str)->Result<Self> { Self::new(convert(value,unit,S::NAME)?) }
+-    pub fn multiply<T:Semantic>(self,rhs:Quantity<T>)->Result<Derived> {
+-        Ok(Derived{value:finite(self.value*rhs.value)?,dimension:S::DIM.combine(T::DIM,false)?})
++    pub fn value(self) -> f64 {
++        self.value
+     }
+-    pub fn divide<T:Semantic>(self,rhs:Quantity<T>)->Result<Derived> {
+-        require(rhs.value!=0.,"E_RANGE","divisor","division by zero")?;
+-        Ok(Derived{value:finite(self.value/rhs.value)?,dimension:S::DIM.combine(T::DIM,true)?})
++    pub fn from_unit(value: f64, unit: &str) -> Result<Self> {
++        Self::new(convert(value, unit, S::NAME)?)
+     }
++    pub fn multiply<T: Semantic>(self, rhs: Quantity<T>) -> Result<Derived> {
++        Ok(Derived {
++            value: finite(self.value * rhs.value)?,
++            dimension: S::DIM.combine(T::DIM, false)?,
++        })
++    }
++    pub fn divide<T: Semantic>(self, rhs: Quantity<T>) -> Result<Derived> {
++        require(rhs.value != 0., "E_RANGE", "divisor", "division by zero")?;
++        Ok(Derived {
++            value: finite(self.value / rhs.value)?,
++            dimension: S::DIM.combine(T::DIM, true)?,
++        })
++    }
+ }
+-impl<S:Additive> Quantity<S> {
+-    pub fn checked_add(self,rhs:Self)->Result<Self>{Self::new(finite(self.value+rhs.value)?)}
+-    pub fn checked_sub(self,rhs:Self)->Result<Self>{Self::new(finite(self.value-rhs.value)?)}
++impl<S: Additive> Quantity<S> {
++    pub fn checked_add(self, rhs: Self) -> Result<Self> {
++        Self::new(finite(self.value + rhs.value)?)
++    }
++    pub fn checked_sub(self, rhs: Self) -> Result<Self> {
++        Self::new(finite(self.value - rhs.value)?)
++    }
+ }
+-#[derive(Debug,Clone,Copy)] pub struct Derived {pub value:f64,pub dimension:Dimension}
+-pub fn convert(value:f64,unit:&str,semantic:&str)->Result<f64> {
++#[derive(Debug, Clone, Copy)]
++pub struct Derived {
++    pub value: f64,
++    pub dimension: Dimension,
++}
++pub fn convert(value: f64, unit: &str, semantic: &str) -> Result<f64> {
+     finite(value)?;
+-    let (kind,factor,offset)=match unit {
+-        "m"=>("length",1.,0.),"km"=>("length",1000.,0.),
+-        "kg"=>("mass",1.,0.),"g"=>("mass",0.001,0.),
+-        "s"=>("duration",1.,0.),"min"=>("duration",60.,0.),"h"=>("duration",3600.,0.),
+-        "m/s"=>("velocity",1.,0.),"m/s2"=>("acceleration",1.,0.),"N"=>("force",1.,0.),
+-        "J"=>("energy",1.,0.),"N*m"=>("torque",1.,0.),
+-        "K"=>("absolute_temperature",1.,0.),"degC"=>("absolute_temperature",1.,273.15),
+-        "delta_K"|"delta_degC"=>("delta_temperature",1.,0.),
+-        "1"=>("ratio",1.,0.),"rad"=>("angle",1.,0.),
+-        _=>return Err(error("E_UNIT","unit","unsupported unit")),
++    let (kind, factor, offset) = match unit {
++        "m" => ("length", 1., 0.),
++        "km" => ("length", 1000., 0.),
++        "kg" => ("mass", 1., 0.),
++        "g" => ("mass", 0.001, 0.),
++        "s" => ("duration", 1., 0.),
++        "min" => ("duration", 60., 0.),
++        "h" => ("duration", 3600., 0.),
++        "m/s" => ("velocity", 1., 0.),
++        "m/s2" => ("acceleration", 1., 0.),
++        "N" => ("force", 1., 0.),
++        "J" => ("energy", 1., 0.),
++        "N*m" => ("torque", 1., 0.),
++        "K" => ("absolute_temperature", 1., 0.),
++        "degC" => ("absolute_temperature", 1., 273.15),
++        "delta_K" | "delta_degC" => ("delta_temperature", 1., 0.),
++        "1" => ("ratio", 1., 0.),
++        "rad" => ("angle", 1., 0.),
++        _ => return Err(error("E_UNIT", "unit", "unsupported unit")),
+     };
+-    require(kind==semantic,"E_SEMANTIC","semantic","unit semantic mismatch")?;
+-    let result=finite(value*factor+offset)?;
+-    if kind=="mass" {require(result>0.,"E_RANGE","mass","positive mass required")?;}
+-    if kind=="absolute_temperature" {require(result>=0.,"E_RANGE","temperature","negative kelvin")?;}
++    require(
++        kind == semantic,
++        "E_SEMANTIC",
++        "semantic",
++        "unit semantic mismatch",
++    )?;
++    let result = finite(value * factor + offset)?;
++    if kind == "mass" {
++        require(result > 0., "E_RANGE", "mass", "positive mass required")?;
++    }
++    if kind == "absolute_temperature" {
++        require(result >= 0., "E_RANGE", "temperature", "negative kelvin")?;
++    }
+     Ok(result)
+ }
+-#[derive(Debug,Clone,Copy,PartialEq)] pub struct Vec3<S:Semantic> {raw:[f64;3],marker:PhantomData<S>}
+-impl<S:Semantic> Vec3<S> {
+-    pub fn new(raw:[f64;3])->Result<Self>{for x in raw {finite(x)?;} Ok(Self{raw,marker:PhantomData})}
+-    pub fn raw(self)->[f64;3]{self.raw}
+-    pub fn checked_add(self,rhs:Self)->Result<Self>{Self::new(std::array::from_fn(|i|self.raw[i]+rhs.raw[i]))}
+-    pub fn checked_sub(self,rhs:Self)->Result<Self>{Self::new(std::array::from_fn(|i|self.raw[i]-rhs.raw[i]))}
+-    pub fn scale(self,n:f64)->Result<Self>{finite(n)?;Self::new(self.raw.map(|x|x*n))}
+-    pub fn dot<T:Semantic>(self,rhs:Vec3<T>)->Result<Derived>{
+-        Ok(Derived{value:finite(self.raw.iter().zip(rhs.raw).try_fold(0.,|a,(x,y)|finite(a+finite(x*y)?))?)?,dimension:S::DIM.combine(T::DIM,false)?})
++#[derive(Debug, Clone, Copy, PartialEq)]
++pub struct Vec3<S: Semantic> {
++    raw: [f64; 3],
++    marker: PhantomData<S>,
++}
++impl<S: Semantic> Vec3<S> {
++    pub fn new(raw: [f64; 3]) -> Result<Self> {
++        for x in raw {
++            finite(x)?;
++        }
++        Ok(Self {
++            raw,
++            marker: PhantomData,
++        })
+     }
+-    pub fn cross<T:Semantic>(self,rhs:Vec3<T>)->Result<([f64;3],Dimension)>{
+-        let a=self.raw;let b=rhs.raw;
+-        let out=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+-        for x in out {finite(x)?;} Ok((out,S::DIM.combine(T::DIM,false)?))
++    pub fn raw(self) -> [f64; 3] {
++        self.raw
+     }
+-    pub fn norm(self)->Result<f64>{finite(self.raw[0].hypot(self.raw[1]).hypot(self.raw[2]))}
+-    pub fn normalized(self)->Result<Vec3<Ratio>>{let n=self.norm()?;require(n>0.,"E_RANGE","vector","zero norm")?;Vec3::new(self.raw.map(|x|x/n))}
++    pub fn checked_add(self, rhs: Self) -> Result<Self> {
++        Self::new(std::array::from_fn(|i| self.raw[i] + rhs.raw[i]))
++    }
++    pub fn checked_sub(self, rhs: Self) -> Result<Self> {
++        Self::new(std::array::from_fn(|i| self.raw[i] - rhs.raw[i]))
++    }
++    pub fn scale(self, n: f64) -> Result<Self> {
++        finite(n)?;
++        Self::new(self.raw.map(|x| x * n))
++    }
++    pub fn dot<T: Semantic>(self, rhs: Vec3<T>) -> Result<Derived> {
++        Ok(Derived {
++            value: finite(
++                self.raw
++                    .iter()
++                    .zip(rhs.raw)
++                    .try_fold(0., |a, (x, y)| finite(a + finite(x * y)?))?,
++            )?,
++            dimension: S::DIM.combine(T::DIM, false)?,
++        })
++    }
++    pub fn cross<T: Semantic>(self, rhs: Vec3<T>) -> Result<([f64; 3], Dimension)> {
++        let a = self.raw;
++        let b = rhs.raw;
++        let out = [
++            a[1] * b[2] - a[2] * b[1],
++            a[2] * b[0] - a[0] * b[2],
++            a[0] * b[1] - a[1] * b[0],
++        ];
++        for x in out {
++            finite(x)?;
++        }
++        Ok((out, S::DIM.combine(T::DIM, false)?))
++    }
++    pub fn norm(self) -> Result<f64> {
++        finite(self.raw[0].hypot(self.raw[1]).hypot(self.raw[2]))
++    }
++    pub fn normalized(self) -> Result<Vec3<Ratio>> {
++        let n = self.norm()?;
++        require(n > 0., "E_RANGE", "vector", "zero norm")?;
++        Vec3::new(self.raw.map(|x| x / n))
++    }
+ }
+-#[derive(Debug,Clone,PartialEq)] pub struct Position {pub coordinates:Vec3<Length>,pub frame:String,pub time:crate::time::ScientificTime}
+-#[derive(Debug,Clone,PartialEq)] pub struct Displacement {pub vector:Vec3<Length>,pub frame:String,pub time:crate::time::ScientificTime}
++#[derive(Debug, Clone, PartialEq)]
++pub struct Position {
++    pub coordinates: Vec3<Length>,
++    pub frame: String,
++    pub time: crate::time::ScientificTime,
++}
++#[derive(Debug, Clone, PartialEq)]
++pub struct Displacement {
++    pub vector: Vec3<Length>,
++    pub frame: String,
++    pub time: crate::time::ScientificTime,
++}
+ impl Position {
+-    pub fn difference(&self,other:&Self)->Result<Displacement>{
+-        require(self.frame==other.frame,"E_FRAME","position","frame mismatch")?;
++    pub fn difference(&self, other: &Self) -> Result<Displacement> {
++        require(
++            self.frame == other.frame,
++            "E_FRAME",
++            "position",
++            "frame mismatch",
++        )?;
+         self.time.compatible(&other.time)?;
+-        require(self.time==other.time,"E_TIME","position","timestamp mismatch")?;
+-        Ok(Displacement{vector:self.coordinates.checked_sub(other.coordinates)?,frame:self.frame.clone(),time:self.time.clone()})
++        require(
++            self.time == other.time,
++            "E_TIME",
++            "position",
++            "timestamp mismatch",
++        )?;
++        Ok(Displacement {
++            vector: self.coordinates.checked_sub(other.coordinates)?,
++            frame: self.frame.clone(),
++            time: self.time.clone(),
++        })
+     }
+-    pub fn displaced(&self,d:&Displacement)->Result<Self>{
+-        require(self.frame==d.frame,"E_FRAME","displacement","frame mismatch")?;
+-        require(self.time==d.time,"E_TIME","displacement","timestamp mismatch")?;
+-        Ok(Self{coordinates:self.coordinates.checked_add(d.vector)?,..self.clone()})
++    pub fn displaced(&self, d: &Displacement) -> Result<Self> {
++        require(
++            self.frame == d.frame,
++            "E_FRAME",
++            "displacement",
++            "frame mismatch",
++        )?;
++        require(
++            self.time == d.time,
++            "E_TIME",
++            "displacement",
++            "timestamp mismatch",
++        )?;
++        Ok(Self {
++            coordinates: self.coordinates.checked_add(d.vector)?,
++            ..self.clone()
++        })
+     }
+ }
+ /// Static translation only: global = origin + local; do not cast before subtraction.
+Diff in <repo>/prototypes/science-platform/foundation/src/math.rs:117:
+-pub fn translate(point:[f64;3],from:[f64;3],to:[f64;3])->Result<[f64;3]>{
+-    for x in point.into_iter().chain(from).chain(to) {finite(x)?;}
+-    let out=std::array::from_fn(|i|(point[i]-to[i])+from[i]);for x in out {finite(x)?;}Ok(out)
++pub fn translate(point: [f64; 3], from: [f64; 3], to: [f64; 3]) -> Result<[f64; 3]> {
++    for x in point.into_iter().chain(from).chain(to) {
++        finite(x)?;
++    }
++    let out = std::array::from_fn(|i| (point[i] - to[i]) + from[i]);
++    for x in out {
++        finite(x)?;
++    }
++    Ok(out)
+ }
+-pub fn project(point:[f64;3],origin:[f64;3])->Result<[f32;3]>{
+-    let local=translate(point,[0.;3],origin)?;
+-    let out=local.map(|x|x as f32);
+-    require(out.iter().all(|x|x.is_finite()),"E_RANGE","projection","f32 display overflow")?;Ok(out)
++pub fn project(point: [f64; 3], origin: [f64; 3]) -> Result<[f32; 3]> {
++    let local = translate(point, [0.; 3], origin)?;
++    let out = local.map(|x| x as f32);
++    require(
++        out.iter().all(|x| x.is_finite()),
++        "E_RANGE",
++        "projection",
++        "f32 display overflow",
++    )?;
++    Ok(out)
+ }
+-pub fn compare(actual:f64,reference:f64,abs:f64,rel:f64)->Result<bool>{
+-    for x in [actual,reference,abs,rel] {finite(x)?;}
+-    require(abs>=0.&&rel>=0.,"E_RANGE","tolerance","nonnegative tolerance required")?;
+-    let bound=finite(abs+finite(rel*reference.abs())?)?;
+-    Ok(finite(actual-reference)?.abs()<=bound)
++pub fn compare(actual: f64, reference: f64, abs: f64, rel: f64) -> Result<bool> {
++    for x in [actual, reference, abs, rel] {
++        finite(x)?;
++    }
++    require(
++        abs >= 0. && rel >= 0.,
++        "E_RANGE",
++        "tolerance",
++        "nonnegative tolerance required",
++    )?;
++    let bound = finite(abs + finite(rel * reference.abs())?)?;
++    Ok(finite(actual - reference)?.abs() <= bound)
+ }
+ 
+-#[cfg(test)] mod tests {
++#[cfg(test)]
++mod tests {
+     use super::*;
+-    #[test] fn conversions_and_semantics(){assert_eq!(Quantity::<Length>::from_unit(1.,"km").unwrap().value(),1000.);assert_eq!(convert(0.,"degC","absolute_temperature").unwrap(),273.15);assert_eq!(convert(10.,"delta_degC","delta_temperature").unwrap(),10.);assert!(convert(1.,"J","torque").is_err());assert!(convert(1.,"kg","force").is_err());assert!(convert(1.,"rad","ratio").is_err());assert!(Quantity::<Mass>::new(0.).is_err());assert!(Quantity::<AbsoluteTemperature>::new(-1.).is_err());}
+-    #[test] fn dimensions_checked(){let v=Quantity::<Length>::new(6.).unwrap().divide(Quantity::<Duration>::new(2.).unwrap()).unwrap();assert_eq!(v.dimension,Velocity::DIM);assert_eq!(v.value,3.);assert!(Dimension([16;7]).combine(Dimension([1;7]),false).is_err());assert!(Quantity::<Length>::new(1.).unwrap().divide(Quantity::<Duration>::new(0.).unwrap()).is_err());}
+-    #[test] fn vector_checks(){let v=Vec3::<Length>::new([3.,4.,0.]).unwrap();assert_eq!(v.norm().unwrap(),5.);assert_eq!(Vec3::<Length>::new([1.,0.,0.]).unwrap().cross(Vec3::<Length>::new([0.,1.,0.]).unwrap()).unwrap().0,[0.,0.,1.]);assert!(Vec3::<Length>::new([0.;3]).unwrap().normalized().is_err());assert!(Vec3::<Length>::new([f64::MAX;3]).unwrap().scale(2.).is_err());assert!(finite(f64::NAN).is_err());assert!(finite(f64::INFINITY).is_err());}
+-    #[test] fn projection_preserves_detail(){let p=[1e12+0.25,2.,-3.];let saved=p;assert_eq!(project(p,[1e12,0.,0.]).unwrap(),[0.25,2.,-3.]);assert_eq!((p[0] as f32)-(1e12 as f32),0.);assert_eq!(p,saved);assert_eq!(translate(translate([2.,3.,4.],[10.,0.,0.],[0.;3]).unwrap(),[0.;3],[10.,0.,0.]).unwrap(),[2.,3.,4.]);}
+-    #[test] fn comparison_boundaries(){assert!(compare(1e-13,0.,1e-12,1e-9).unwrap());assert!(!compare(2.,1.,1e-12,1e-9).unwrap());assert!(compare(1.,1.,-1.,0.).is_err());assert!(compare(f64::MAX,-f64::MAX,0.,0.).is_err());assert!(compare(1.,f64::MAX,1.,f64::MAX).is_err());}
+-    #[test] fn point_displacement(){let t=crate::time::ScientificTime::new(0,0).unwrap();let a=Position{coordinates:Vec3::new([3.,4.,0.]).unwrap(),frame:"root".into(),time:t.clone()};let b=Position{coordinates:Vec3::new([0.;3]).unwrap(),..a.clone()};assert_eq!(b.displaced(&a.difference(&b).unwrap()).unwrap(),a);let other=Position{frame:"other".into(),..b.clone()};assert!(a.difference(&other).is_err());let later=Position{time:t.add_nanos(1).unwrap(),..b};assert!(a.difference(&later).is_err());}
++    #[test]
++    fn conversions_and_semantics() {
++        assert_eq!(
++            Quantity::<Length>::from_unit(1., "km").unwrap().value(),
++            1000.
++        );
++        assert_eq!(convert(0., "degC", "absolute_temperature").unwrap(), 273.15);
++        assert_eq!(
++            convert(10., "delta_degC", "delta_temperature").unwrap(),
++            10.
++        );
++        assert!(convert(1., "J", "torque").is_err());
++        assert!(convert(1., "kg", "force").is_err());
++        assert!(convert(1., "rad", "ratio").is_err());
++        assert!(Quantity::<Mass>::new(0.).is_err());
++        assert!(Quantity::<AbsoluteTemperature>::new(-1.).is_err());
++    }
++    #[test]
++    fn dimensions_checked() {
++        let v = Quantity::<Length>::new(6.)
++            .unwrap()
++            .divide(Quantity::<Duration>::new(2.).unwrap())
++            .unwrap();
++        assert_eq!(v.dimension, Velocity::DIM);
++        assert_eq!(v.value, 3.);
++        assert!(Dimension([16; 7])
++            .combine(Dimension([1; 7]), false)
++            .is_err());
++        assert!(Quantity::<Length>::new(1.)
++            .unwrap()
++            .divide(Quantity::<Duration>::new(0.).unwrap())
++            .is_err());
++    }
++    #[test]
++    fn vector_checks() {
++        let v = Vec3::<Length>::new([3., 4., 0.]).unwrap();
++        assert_eq!(v.norm().unwrap(), 5.);
++        assert_eq!(
++            Vec3::<Length>::new([1., 0., 0.])
++                .unwrap()
++                .cross(Vec3::<Length>::new([0., 1., 0.]).unwrap())
++                .unwrap()
++                .0,
++            [0., 0., 1.]
++        );
++        assert!(Vec3::<Length>::new([0.; 3]).unwrap().normalized().is_err());
++        assert!(Vec3::<Length>::new([f64::MAX; 3])
++            .unwrap()
++            .scale(2.)
++            .is_err());
++        assert!(finite(f64::NAN).is_err());
++        assert!(finite(f64::INFINITY).is_err());
++    }
++    #[test]
++    fn projection_preserves_detail() {
++        let p = [1e12 + 0.25, 2., -3.];
++        let saved = p;
++        assert_eq!(project(p, [1e12, 0., 0.]).unwrap(), [0.25, 2., -3.]);
++        assert_eq!((p[0] as f32) - (1e12 as f32), 0.);
++        assert_eq!(p, saved);
++        assert_eq!(
++            translate(
++                translate([2., 3., 4.], [10., 0., 0.], [0.; 3]).unwrap(),
++                [0.; 3],
++                [10., 0., 0.]
++            )
++            .unwrap(),
++            [2., 3., 4.]
++        );
++    }
++    #[test]
++    fn comparison_boundaries() {
++        assert!(compare(1e-13, 0., 1e-12, 1e-9).unwrap());
++        assert!(!compare(2., 1., 1e-12, 1e-9).unwrap());
++        assert!(compare(1., 1., -1., 0.).is_err());
++        assert!(compare(f64::MAX, -f64::MAX, 0., 0.).is_err());
++        assert!(compare(1., f64::MAX, 1., f64::MAX).is_err());
++    }
++    #[test]
++    fn point_displacement() {
++        let t = crate::time::ScientificTime::new(0, 0).unwrap();
++        let a = Position {
++            coordinates: Vec3::new([3., 4., 0.]).unwrap(),
++            frame: "root".into(),
++            time: t.clone(),
++        };
++        let b = Position {
++            coordinates: Vec3::new([0.; 3]).unwrap(),
++            ..a.clone()
++        };
++        assert_eq!(b.displaced(&a.difference(&b).unwrap()).unwrap(), a);
++        let other = Position {
++            frame: "other".into(),
++            ..b.clone()
++        };
++        assert!(a.difference(&other).is_err());
++        let later = Position {
++            time: t.add_nanos(1).unwrap(),
++            ..b
++        };
++        assert!(a.difference(&later).is_err());
++    }
+ }
+ 
+Diff in <repo>/prototypes/science-platform/foundation/src/time.rs:1:
+-use crate::{error,require,Result};
+-use serde::{Deserialize,Serialize};
+-#[derive(Debug,Clone,PartialEq,Eq,Serialize,Deserialize)]
++use crate::{error, require, Result};
++use serde::{Deserialize, Serialize};
++#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(deny_unknown_fields)]
+-pub struct ScientificTime {pub seconds:String,pub nanos:u32,pub epoch:String,pub scale:String}
++pub struct ScientificTime {
++    pub seconds: String,
++    pub nanos: u32,
++    pub epoch: String,
++    pub scale: String,
++}
+ impl ScientificTime {
+-    pub fn new(seconds:i64,nanos:u32)->Result<Self>{let out=Self{seconds:seconds.to_string(),nanos,epoch:"genesis-epoch".into(),scale:"coordinate".into()};out.ticks()?;Ok(out)}
+-    pub fn ticks(&self)->Result<i128>{
+-        let n=self.seconds.parse::<i64>().map_err(|_|error("E_CANONICAL_INTEGER","time.seconds","canonical signed i64 string required"))?;
+-        require(n.to_string()==self.seconds,"E_CANONICAL_INTEGER","time.seconds","noncanonical seconds")?;
+-        require(self.nanos<1_000_000_000,"E_RANGE","time.nanos","fraction must be normalized")?;
+-        require(self.epoch=="genesis-epoch"&&self.scale=="coordinate","E_TIME","time","unsupported epoch or scale")?;
+-        Ok(i128::from(n)*1_000_000_000+i128::from(self.nanos))
++    pub fn new(seconds: i64, nanos: u32) -> Result<Self> {
++        let out = Self {
++            seconds: seconds.to_string(),
++            nanos,
++            epoch: "genesis-epoch".into(),
++            scale: "coordinate".into(),
++        };
++        out.ticks()?;
++        Ok(out)
+     }
+-    pub fn compatible(&self,other:&Self)->Result<()>{self.ticks()?;other.ticks()?;require(self.epoch==other.epoch&&self.scale==other.scale,"E_TIME","time","epoch/scale mismatch")}
+-    pub fn difference(&self,other:&Self)->Result<i128>{self.compatible(other)?;Ok(self.ticks()?-other.ticks()?)}
+-    pub fn add_nanos(&self,delta:i128)->Result<Self>{
+-        let n=self.ticks()?.checked_add(delta).ok_or_else(||error("E_OVERFLOW","time","duration overflow"))?;
+-        let seconds=i64::try_from(n.div_euclid(1_000_000_000)).map_err(|_|error("E_OVERFLOW","time","i64 second overflow"))?;
+-        Self::new(seconds,n.rem_euclid(1_000_000_000) as u32)
++    pub fn ticks(&self) -> Result<i128> {
++        let n = self.seconds.parse::<i64>().map_err(|_| {
++            error(
++                "E_CANONICAL_INTEGER",
++                "time.seconds",
++                "canonical signed i64 string required",
++            )
++        })?;
++        require(
++            n.to_string() == self.seconds,
++            "E_CANONICAL_INTEGER",
++            "time.seconds",
++            "noncanonical seconds",
++        )?;
++        require(
++            self.nanos < 1_000_000_000,
++            "E_RANGE",
++            "time.nanos",
++            "fraction must be normalized",
++        )?;
++        require(
++            self.epoch == "genesis-epoch" && self.scale == "coordinate",
++            "E_TIME",
++            "time",
++            "unsupported epoch or scale",
++        )?;
++        Ok(i128::from(n) * 1_000_000_000 + i128::from(self.nanos))
+     }
+-    pub fn local_seconds(&self,other:&Self)->Result<f64>{let n=self.difference(other)?;require(n.abs()<=(1i128<<20)*1_000_000_000,"E_RANGE","duration","local f64 interval exceeds 2^20 seconds")?;Ok(n as f64/1e9)}
++    pub fn compatible(&self, other: &Self) -> Result<()> {
++        self.ticks()?;
++        other.ticks()?;
++        require(
++            self.epoch == other.epoch && self.scale == other.scale,
++            "E_TIME",
++            "time",
++            "epoch/scale mismatch",
++        )
++    }
++    pub fn difference(&self, other: &Self) -> Result<i128> {
++        self.compatible(other)?;
++        Ok(self.ticks()? - other.ticks()?)
++    }
++    pub fn add_nanos(&self, delta: i128) -> Result<Self> {
++        let n = self
++            .ticks()?
++            .checked_add(delta)
++            .ok_or_else(|| error("E_OVERFLOW", "time", "duration overflow"))?;
++        let seconds = i64::try_from(n.div_euclid(1_000_000_000))
++            .map_err(|_| error("E_OVERFLOW", "time", "i64 second overflow"))?;
++        Self::new(seconds, n.rem_euclid(1_000_000_000) as u32)
++    }
++    pub fn local_seconds(&self, other: &Self) -> Result<f64> {
++        let n = self.difference(other)?;
++        require(
++            n.abs() <= (1i128 << 20) * 1_000_000_000,
++            "E_RANGE",
++            "duration",
++            "local f64 interval exceeds 2^20 seconds",
++        )?;
++        Ok(n as f64 / 1e9)
++    }
+ }
+-#[cfg(test)] mod tests {
++#[cfg(test)]
++mod tests {
+     use super::*;
+-    #[test] fn huge_age_fine_steps(){let a=ScientificTime::new(31_557_600_000_000_000,0).unwrap();for n in [1,1_000_000]{let b=a.add_nanos(n).unwrap();let c:ScientificTime=serde_json::from_str(&serde_json::to_string(&b).unwrap()).unwrap();assert_eq!(c.difference(&a).unwrap(),n);}assert!(a.local_seconds(&ScientificTime::new(0,0).unwrap()).is_err());}
+-    #[test] fn normalization_and_limits(){let zero=ScientificTime::new(0,0).unwrap();let minus=zero.add_nanos(-1).unwrap();assert_eq!(minus.seconds,"-1");assert_eq!(minus.nanos,999_999_999);assert_eq!(minus.add_nanos(1).unwrap(),zero);assert!(ScientificTime::new(i64::MAX,999_999_999).unwrap().add_nanos(1).is_err());assert!(ScientificTime::new(i64::MIN,0).unwrap().add_nanos(-1).is_err());assert!(zero.add_nanos(i128::MAX).unwrap_err().code=="E_OVERFLOW");assert!(ScientificTime::new(0,1_000_000_000).is_err());}
+-    #[test] fn canonical_strings(){for text in ["+1","01","-0"," 1","1.0","9223372036854775808",""]{let mut t=ScientificTime::new(0,0).unwrap();t.seconds=text.into();assert!(t.ticks().is_err(),"{text}");}let mut t=ScientificTime::new(0,0).unwrap();t.scale="UTC".into();assert!(t.ticks().is_err());}
++    #[test]
++    fn huge_age_fine_steps() {
++        let a = ScientificTime::new(31_557_600_000_000_000, 0).unwrap();
++        for n in [1, 1_000_000] {
++            let b = a.add_nanos(n).unwrap();
++            let c: ScientificTime =
++                serde_json::from_str(&serde_json::to_string(&b).unwrap()).unwrap();
++            assert_eq!(c.difference(&a).unwrap(), n);
++        }
++        assert!(a
++            .local_seconds(&ScientificTime::new(0, 0).unwrap())
++            .is_err());
++    }
++    #[test]
++    fn normalization_and_limits() {
++        let zero = ScientificTime::new(0, 0).unwrap();
++        let minus = zero.add_nanos(-1).unwrap();
++        assert_eq!(minus.seconds, "-1");
++        assert_eq!(minus.nanos, 999_999_999);
++        assert_eq!(minus.add_nanos(1).unwrap(), zero);
++        assert!(ScientificTime::new(i64::MAX, 999_999_999)
++            .unwrap()
++            .add_nanos(1)
++            .is_err());
++        assert!(ScientificTime::new(i64::MIN, 0)
++            .unwrap()
++            .add_nanos(-1)
++            .is_err());
++        assert!(zero.add_nanos(i128::MAX).unwrap_err().code == "E_OVERFLOW");
++        assert!(ScientificTime::new(0, 1_000_000_000).is_err());
++    }
++    #[test]
++    fn canonical_strings() {
++        for text in ["+1", "01", "-0", " 1", "1.0", "9223372036854775808", ""] {
++            let mut t = ScientificTime::new(0, 0).unwrap();
++            t.seconds = text.into();
++            assert!(t.ticks().is_err(), "{text}");
++        }
++        let mut t = ScientificTime::new(0, 0).unwrap();
++        t.scale = "UTC".into();
++        assert!(t.ticks().is_err());
++    }
+ }
+ 
+Diff in <repo>/prototypes/science-platform/foundation/src/main.rs:1:
+-use genesis_foundation::{contracts::*,error,require,Result};
++use genesis_foundation::{contracts::*, error, require, Result};
+ use serde_json::json;
+-use std::{io::{Read,Write},path::Path};
+-fn read(path:&Path)->Result<Vec<u8>>{
+-    let f=std::fs::File::open(path).map_err(|e|error("E_IO","file",&e.to_string()))?;
+-    let mut bytes=Vec::new();f.take(1_048_577).read_to_end(&mut bytes).map_err(|e|error("E_IO","file",&e.to_string()))?;
+-    require(bytes.len()<=1_048_576,"E_BUDGET","file","maximum 1 MiB")?;Ok(bytes)
++use std::{
++    io::{Read, Write},
++    path::Path,
++};
++fn read(path: &Path) -> Result<Vec<u8>> {
++    let f = std::fs::File::open(path).map_err(|e| error("E_IO", "file", &e.to_string()))?;
++    let mut bytes = Vec::new();
++    f.take(1_048_577)
++        .read_to_end(&mut bytes)
++        .map_err(|e| error("E_IO", "file", &e.to_string()))?;
++    require(
++        bytes.len() <= 1_048_576,
++        "E_BUDGET",
++        "file",
++        "maximum 1 MiB",
++    )?;
++    Ok(bytes)
+ }
+-fn execute()->Result<serde_json::Value>{
+-    let args:Vec<String>=std::env::args().collect();
+-    require(args.len()==3,"E_ARGUMENT","command","validate FILE or report FIXTURE_DIR")?;
+-    if args[1]=="validate"{
+-        let f=parse(&read(Path::new(&args[2]))?)?;let checks=validate(&f)?;
+-        require(checks.iter().all(|c|c.status=="PASS"),"E_COMPARE","checks","one or more fixture assertions failed")?;
+-        return Ok(json!({"status":"VALID","fixture_id":f.fixture_id,"checks":checks,"semantics":semantics(&f)?}));
++fn execute() -> Result<serde_json::Value> {
++    let args: Vec<String> = std::env::args().collect();
++    require(
++        args.len() == 3,
++        "E_ARGUMENT",
++        "command",
++        "validate FILE or report FIXTURE_DIR",
++    )?;
++    if args[1] == "validate" {
++        let f = parse(&read(Path::new(&args[2]))?)?;
++        let checks = validate(&f)?;
++        require(
++            checks.iter().all(|c| c.status == "PASS"),
++            "E_COMPARE",
++            "checks",
++            "one or more fixture assertions failed",
++        )?;
++        return Ok(
++            json!({"status":"VALID","fixture_id":f.fixture_id,"checks":checks,"semantics":semantics(&f)?}),
++        );
+     }
+-    require(args[1]=="report","E_ARGUMENT","command","unknown command")?;
+-    let dir=Path::new(&args[2]);let bytes=read(&dir.join("catalog.json"))?;
+-    let cat:Catalog=serde_json::from_slice(&bytes).map_err(|e|error("E_SCHEMA","catalog",&e.to_string()))?;
+-    require(cat.schema_version==1&&cat.files.0.len()==8,"E_VERSION","catalog","version 1, eight fixtures")?;
+-    let mut fixtures=Vec::new();let mut all=Vec::new();let mut ids=std::collections::BTreeSet::new();
+-    for name in cat.files.0{
+-        require(!name.contains('/')&&!name.contains('\\')&&!name.contains("..")&&name.ends_with(".json"),"E_ID","catalog.file","basename JSON only")?;
+-        let f=parse(&read(&dir.join(&name))?)?;require(ids.insert(f.fixture_id.clone()),"E_DUPLICATE","catalog","fixture ID repeated")?;
+-        let checks=validate(&f)?;all.extend(checks.clone());
++    require(
++        args[1] == "report",
++        "E_ARGUMENT",
++        "command",
++        "unknown command",
++    )?;
++    let dir = Path::new(&args[2]);
++    let bytes = read(&dir.join("catalog.json"))?;
++    let cat: Catalog =
++        serde_json::from_slice(&bytes).map_err(|e| error("E_SCHEMA", "catalog", &e.to_string()))?;
++    require(
++        cat.schema_version == 1 && cat.files.0.len() == 8,
++        "E_VERSION",
++        "catalog",
++        "version 1, eight fixtures",
++    )?;
++    let mut fixtures = Vec::new();
++    let mut all = Vec::new();
++    let mut ids = std::collections::BTreeSet::new();
++    for name in cat.files.0 {
++        require(
++            !name.contains('/')
++                && !name.contains('\\')
++                && !name.contains("..")
++                && name.ends_with(".json"),
++            "E_ID",
++            "catalog.file",
++            "basename JSON only",
++        )?;
++        let f = parse(&read(&dir.join(&name))?)?;
++        require(
++            ids.insert(f.fixture_id.clone()),
++            "E_DUPLICATE",
++            "catalog",
++            "fixture ID repeated",
++        )?;
++        let checks = validate(&f)?;
++        all.extend(checks.clone());
+         fixtures.push(json!({"file":name,"fixture_id":f.fixture_id,"evidence":f.evidence,"checks":checks,"semantics":semantics(&f)?}));
+     }
+-    let passed=all.iter().filter(|c|c.status=="PASS").count();
+-    Ok(json!({"schema_version":1,"status":if passed==all.len(){"PASS"}else{"FAIL"},"catalog_id":cat.catalog_id,"passed":passed,"failed":all.len()-passed,"fixtures":fixtures,"scope":"recorded R0 validation; no live physics"}))
++    let passed = all.iter().filter(|c| c.status == "PASS").count();
++    Ok(
++        json!({"schema_version":1,"status":if passed==all.len(){"PASS"}else{"FAIL"},"catalog_id":cat.catalog_id,"passed":passed,"failed":all.len()-passed,"fixtures":fixtures,"scope":"recorded R0 validation; no live physics"}),
++    )
+ }
+-fn semantics(f:&Fixture)->Result<serde_json::Value>{
+-    Ok(match &f.payload{
+-        Payload::Time(t)=>json!({"delta_ns":t.plus_ns.difference(&t.base)?.to_string(),"delta_ms":t.plus_ms.difference(&t.base)?.to_string(),"base_ticks":t.base.ticks()?.to_string()}),
+-        Payload::World(w)=>json!({"entities":w.entities.0.len(),"total_known_mass_kg":w.entities.0.iter().filter_map(|e|e.mass_kg).sum::<f64>(),"revision":w.revision}),
+-        Payload::Frames(x)=>json!({"relative_m":genesis_foundation::math::translate(x.point_m,[0.;3],x.camera_m)?}),
+-        Payload::Trajectory(x)=>json!({"sample_counts":x.trajectories.0.iter().map(|t|t.samples.0.len()).collect::<Vec<_>>()}),
+-        Payload::Context(x)=>json!({"cases":x.cases.0.len()}),
+-        Payload::Trials(x)=>json!({"cases":x.cases.0.len()}),
+-        Payload::Transfer(x)=>json!({"cases":x.proposals.0.len()}),
++fn semantics(f: &Fixture) -> Result<serde_json::Value> {
++    Ok(match &f.payload {
++        Payload::Time(t) => {
++            json!({"delta_ns":t.plus_ns.difference(&t.base)?.to_string(),"delta_ms":t.plus_ms.difference(&t.base)?.to_string(),"base_ticks":t.base.ticks()?.to_string()})
++        }
++        Payload::World(w) => {
++            json!({"entities":w.entities.0.len(),"total_known_mass_kg":w.entities.0.iter().filter_map(|e|e.mass_kg).sum::<f64>(),"revision":w.revision})
++        }
++        Payload::Frames(x) => {
++            json!({"relative_m":genesis_foundation::math::translate(x.point_m,[0.;3],x.camera_m)?})
++        }
++        Payload::Trajectory(x) => {
++            json!({"sample_counts":x.trajectories.0.iter().map(|t|t.samples.0.len()).collect::<Vec<_>>()})
++        }
++        Payload::Context(x) => json!({"cases":x.cases.0.len()}),
++        Payload::Trials(x) => json!({"cases":x.cases.0.len()}),
++        Payload::Transfer(x) => json!({"cases":x.proposals.0.len()}),
+     })
+ }
+-fn main(){
+-    let (out,code)=match execute(){Ok(v)=>{let fail=v.get("status").and_then(|s|s.as_str())==Some("FAIL");(v,if fail{1}else{0})},Err(e)=>(json!({"status":"REJECTED","error":e}),1)};
+-    let mut stdout=std::io::stdout().lock();let _=writeln!(stdout,"{}",serde_json::to_string_pretty(&out).unwrap());std::process::exit(code);
++fn main() {
++    let (out, code) = match execute() {
++        Ok(v) => {
++            let fail = v.get("status").and_then(|s| s.as_str()) == Some("FAIL");
++            (v, if fail { 1 } else { 0 })
++        }
++        Err(e) => (json!({"status":"REJECTED","error":e}), 1),
++    };
++    let mut stdout = std::io::stdout().lock();
++    let _ = writeln!(stdout, "{}", serde_json::to_string_pretty(&out).unwrap());
++    std::process::exit(code);
+ }
+ 

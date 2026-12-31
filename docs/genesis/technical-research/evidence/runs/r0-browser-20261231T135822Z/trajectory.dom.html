@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source 3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21 | report SHA256 5e2a56a5b0dbb69c60bb145710bf00ce78db0d5002db1d18ee95a058caa1f361</small></header><nav><button data-panel="objects" aria-pressed="false">Objects</button><button data-panel="frames" aria-pressed="false">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="true">Reference playback</button><button data-panel="context" aria-pressed="false">Environment</button><button data-panel="systems" aria-pressed="false">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="circle">circle</option><option value="ellipse">ellipse</option></select><button>Play / pause</button><button>Step</button><input type="range" min="0" max="16" aria-label="Recorded sample"></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "evidence": "analytical reference; no integration",
+  "trajectory": "circle",
+  "sample": 0,
+  "time": "0 s + 0 ns [genesis-epoch/coordinate]",
+  "position_m": [
+    1000,
+    0,
+    0
+  ],
+  "velocity_m_s": [
+    0,
+    31.622776601683793,
+    0
+  ],
+  "valid_until": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+  "end_of_validity": false,
+  "display_scale": "4 m/pixel",
+  "playback_clock": "250 ms/sample; separate from science time"
+}</pre><section id="results"></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

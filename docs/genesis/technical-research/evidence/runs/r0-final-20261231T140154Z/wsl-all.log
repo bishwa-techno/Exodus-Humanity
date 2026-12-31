@@ -1,0 +1,293 @@
+test_controller.UnitTests.test_boot_identity_guard PASS
+test_controller.UnitTests.test_bounded_log_rotation PASS
+test_controller.UnitTests.test_command_identity_guard PASS
+test_controller.UnitTests.test_command_shell_string_rejected PASS
+test_controller.UnitTests.test_dependency_cycle_rejected PASS
+test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation PASS
+test_controller.UnitTests.test_duplicate_component_rejected PASS
+test_controller.UnitTests.test_fingerprint_order_independent PASS
+test_controller.UnitTests.test_foreign_manifest_rejected PASS
+test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers PASS
+test_controller.UnitTests.test_invalid_ports_rejected_without_binding PASS
+test_controller.UnitTests.test_missing_build_rejected PASS
+test_controller.UnitTests.test_missing_dependency_rejected PASS
+test_controller.UnitTests.test_names_reject_path_escape PASS
+test_controller.UnitTests.test_pid_reuse_guard_no_signal PASS
+test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen PASS
+test_controller.UnitTests.test_unavailable_profile_no_fallback PASS
+test_controller.UnitTests.test_unsupported_visual_never_starts PASS
+test_evidence.EvidenceTests.test_final_summary_failure_non_success_no_current_success_pointer PASS
+test_evidence.EvidenceTests.test_independent_temps_do_not_collide_or_overwrite_unrelated_file PASS
+test_evidence.EvidenceTests.test_initial_and_repeat_complete_json PASS
+test_evidence.EvidenceTests.test_nonretryable_and_nonwindows_fail_without_sleep PASS
+test_evidence.EvidenceTests.test_persistent_retry_bounded_old_target_and_complete_temp_retained PASS
+test_evidence.EvidenceTests.test_reference_evidence_failure_preserves_executed_checks_and_not_run PASS
+test_evidence.EvidenceTests.test_target_symlink_guard_rejects_before_publication PASS
+test_evidence.EvidenceTests.test_transient_replace_preserves_old_until_success PASS
+test_remediation.SuiteTests.test_bridge_export_failure_overrides_child_success PASS
+stub-synthetic FAIL
+stub-handler-exception ERROR
+stub-synthetic UNEXPECTED_SUCCESS
+test_remediation.SuiteTests.test_failure_and_exception_cannot_pass PASS
+test_remediation.SuiteTests.test_future_suites_remain_unavailable PASS
+test_remediation.SuiteTests.test_missing_declared_result_or_log_blocks_export PASS
+test_remediation.SuiteTests.test_missing_export_pointer_is_non_success PASS
+test_remediation.SuiteTests.test_missing_handler_rejected PASS
+test_remediation.SuiteTests.test_optional_skip_requires_justification PASS
+test_remediation.SuiteTests.test_profile_selection_no_cross_profile_claim PASS
+stub-synthetic SKIP
+stub-incomplete BLOCKED
+stub-synthetic BLOCKED
+stub-incomplete BLOCKED
+stub-synthetic EXPECTED_FAILURE
+stub-incomplete BLOCKED
+test_remediation.SuiteTests.test_required_skip_blocked_expected_failure_cannot_pass PASS
+stub-synthetic PASS
+stub-synthetic PASS
+test_remediation.SuiteTests.test_stub_direct_and_all_execute PASS
+test_remediation.SuiteTests.test_successful_child_without_current_evidence_cannot_pass PASS
+stub-incomplete BLOCKED
+test_remediation.SuiteTests.test_zero_assertions_cannot_pass PASS
+test_remediation.SnapshotTests.test_add_modify_delete_rename_and_untracked_removal PASS
+test_remediation.SnapshotTests.test_clean_rebuild_does_not_resurrect_baseline_deleted_source PASS
+test_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process PASS
+test_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification PASS
+test_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks PASS
+test_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved PASS
+test_remediation.SnapshotTests.test_policy_removed_root_cannot_hide_native_edit PASS
+test_remediation.SnapshotTests.test_rollback_refuses_user_edit PASS
+test_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected PASS
+test_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected PASS
+test_remediation.DoctorTests.test_controller_rejects_changed_captured_source_before_build PASS
+test_remediation.DoctorTests.test_missing_scientific_venv_is_blocked PASS
+test_remediation.DoctorTests.test_python_below_minimum_is_blocked PASS
+test_remediation.DoctorTests.test_wrong_sdk_is_blocked PASS
+test_remediation.KubernetesStaticTests.test_blocked_profile_cannot_claim_runtime_suite PASS
+test_remediation.KubernetesStaticTests.test_kind_configuration_is_single_node_loopback PASS
+test_remediation.KubernetesStaticTests.test_template_preserves_single_replica_and_security PASS
+unit-rust-fmt PASS
+unit-rust-clippy PASS
+unit-rust-tests PASS
+unit-host-terminal-state PASS
+reference-pip-check PASS
+reference-independent-pytest PASS
+reference-orbit PASS
+test_controller.IntegrationTests.test_dead_service_record_can_stop_and_restart_safely PASS
+test_controller.IntegrationTests.test_failed_start_rolls_back_only_new_service PASS
+test_controller.IntegrationTests.test_failure_rollback_preserves_other_instance PASS
+test_controller.IntegrationTests.test_forged_child_parent_rejected PASS
+test_controller.IntegrationTests.test_isolated_integration_keeps_user_instance PASS
+test_controller.IntegrationTests.test_occupied_port_preserves_foreign_listener PASS
+test_controller.IntegrationTests.test_output_logs_bounded_and_locatable PASS
+test_controller.IntegrationTests.test_profiles_fail_explicitly PASS
+test_controller.IntegrationTests.test_readiness_timeout_rolls_back PASS
+test_controller.IntegrationTests.test_real_health_calculation_identity_and_clean_stop PASS
+test_controller.IntegrationTests.test_repeat_start_reuses_pid_and_build PASS
+test_controller.IntegrationTests.test_repeat_stop_idempotent PASS
+test_controller.IntegrationTests.test_source_mismatch_not_silent_reuse PASS
+test_controller.IntegrationTests.test_stale_start_identity_no_kill PASS
+test_controller.IntegrationTests.test_stop_cleans_active_legacy_worker_subtree PASS
+test_controller.IntegrationTests.test_synthetic_capability_and_ui_route_registration PASS
+test_remediation.LifecycleTests.test_capture_failure_after_creation_rolls_back PASS
+test_remediation.LifecycleTests.test_interrupt_before_authorization_rolls_back PASS
+test_remediation.LifecycleTests.test_pending_operation_visible_to_new_controller PASS
+test_remediation.LifecycleTests.test_ready_state_write_failure_rolls_back PASS
+test_remediation.LifecycleTests.test_second_component_failure_cleans_first PASS
+test_remediation.LifecycleTests.test_start_stop_does_not_abandon_popen_handles PASS
+test_remediation.LifecycleTests.test_supervisor_death_refuses_unproven_cleanup PASS
+regression-01b-host PASS
+regression-01b-jobs PASS
+foundation-rust-tests PASS
+foundation-rust-fmt PASS
+foundation-rust-clippy PASS
+r0-contract PASS
+codec-parity-s01-solar.json PASS
+codec-parity-s02-frames.json PASS
+codec-parity-s03-time.json PASS
+codec-parity-s04-composite.json PASS
+codec-parity-s05-trajectories.json PASS
+codec-parity-s06-context.json PASS
+codec-parity-s07-trials.json PASS
+codec-parity-s08-transfer.json PASS
+reject-unknown-top-field PASS
+reject-version PASS
+reject-duplicate-entity PASS
+reject-missing-relationship PASS
+reject-expired-component PASS
+reject-future-component PASS
+reject-frame-mismatch PASS
+reject-time-mismatch PASS
+reject-negative-mass PASS
+reject-codec-summary-overflow PASS
+reject-unknown-nested-field PASS
+reject-missing-nullable-field PASS
+reject-unknown-request-field PASS
+reject-rotating-frame PASS
+reject-time-canonical PASS
+reject-time-overflow PASS
+reject-time-nanos PASS
+reject-nonmonotonic PASS
+reject-expired-field PASS
+document-byte-bound PASS
+collection-bound PASS
+r0-foundation-reference PASS
+reference-reproduction-catalog.json PASS
+reference-reproduction-s01-solar.json PASS
+reference-reproduction-s02-frames.json PASS
+reference-reproduction-s03-time.json PASS
+reference-reproduction-s04-composite.json PASS
+reference-reproduction-s05-trajectories.json PASS
+reference-reproduction-s06-context.json PASS
+reference-reproduction-s07-trials.json PASS
+reference-reproduction-s08-transfer.json PASS
+wire-schema-reproduction PASS
+s01-solar/s01-solar PASS
+s02-frames/s02-frames PASS
+s02-frames/translated-frame PASS
+s02-frames/relative-before-f32 PASS
+s03-time/s03-time PASS
+s03-time/reject-seconds-+1 PASS
+s03-time/reject-seconds-01 PASS
+s03-time/reject-seconds--0 PASS
+s03-time/reject-seconds-9223372036854775808 PASS
+s04-composite/s04-composite PASS
+s05-trajectories/s05-trajectories PASS
+s05-trajectories/circle-ellipse-0 PASS
+s05-trajectories/circle-ellipse-1 PASS
+s05-trajectories/circle-ellipse-2 PASS
+s05-trajectories/circle-ellipse-3 PASS
+s05-trajectories/circle-ellipse-4 PASS
+s05-trajectories/circle-ellipse-5 PASS
+s05-trajectories/circle-ellipse-6 PASS
+s05-trajectories/circle-ellipse-7 PASS
+s05-trajectories/circle-ellipse-8 PASS
+s05-trajectories/circle-ellipse-9 PASS
+s05-trajectories/circle-ellipse-10 PASS
+s05-trajectories/circle-ellipse-11 PASS
+s05-trajectories/circle-ellipse-12 PASS
+s05-trajectories/circle-ellipse-13 PASS
+s05-trajectories/circle-ellipse-14 PASS
+s05-trajectories/circle-ellipse-15 PASS
+s05-trajectories/circle-ellipse-16 PASS
+s05-trajectories/ellipse-ellipse-0 PASS
+s05-trajectories/ellipse-ellipse-1 PASS
+s05-trajectories/ellipse-ellipse-2 PASS
+s05-trajectories/ellipse-ellipse-3 PASS
+s05-trajectories/ellipse-ellipse-4 PASS
+s05-trajectories/ellipse-ellipse-5 PASS
+s05-trajectories/ellipse-ellipse-6 PASS
+s05-trajectories/ellipse-ellipse-7 PASS
+s05-trajectories/ellipse-ellipse-8 PASS
+s05-trajectories/ellipse-ellipse-9 PASS
+s05-trajectories/ellipse-ellipse-10 PASS
+s05-trajectories/ellipse-ellipse-11 PASS
+s05-trajectories/ellipse-ellipse-12 PASS
+s05-trajectories/ellipse-ellipse-13 PASS
+s05-trajectories/ellipse-ellipse-14 PASS
+s05-trajectories/ellipse-ellipse-15 PASS
+s05-trajectories/ellipse-ellipse-16 PASS
+s05-trajectories/analytical-acceleration PASS
+s06-context/s06-context PASS
+s06-context/explicit PASS
+s06-context/automatic PASS
+s06-context/hybrid PASS
+s06-context/duplicate PASS
+s06-context/double-count PASS
+s06-context/aggregate-child PASS
+s06-context/missing-source PASS
+s06-context/unknown-required PASS
+s06-context/ambiguous-hybrid PASS
+s06-context/excluded PASS
+s07-trials/s07-trials PASS
+s07-trials/kilogram-not-force PASS
+s07-trials/unknown-unit PASS
+s07-trials/negative-mass PASS
+s07-trials/deliberate-mismatch PASS
+s07-trials/near-zero PASS
+s07-trials/unit-mismatch PASS
+s07-trials/invalid-tolerance PASS
+s07-trials/bad-epoch PASS
+s07-trials/unavailable-model PASS
+s07-trials/bad-budget PASS
+s07-trials/valid-contract-unavailable-science PASS
+s08-transfer/s08-transfer PASS
+s08-transfer/balanced PASS
+s08-transfer/imbalanced PASS
+deliberate-mismatch-observed PASS
+windows-node/eight canonical files PASS
+windows-node/exact huge age fine increments PASS
+windows-node/invalid timestamps PASS
+windows-node/precision before projection PASS
+windows-node/immutable finite projection PASS
+windows-node/recorded playback end PASS
+windows-node/nonmonotonic expired playback PASS
+windows-node/mismatch remains red diagnostic PASS
+windows-node/canonical mapping and unknown PASS
+node-nonempty PASS
+identity-mutation-foundation/fixtures/s01-solar.json PASS
+identity-mutation-visual-foundation/app.mjs PASS
+managed-readonly-http-assets PASS
+idempotent-inspector-start PASS
+managed-stop-no-survivors PASS
+actual-isolated-fixture-mutation-immutable-serving-stale-restart PASS
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T140156Z-b59e2b",
+  "selection": "all",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 220,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "303f507953ce1869dc036db5cacefd6a35be0e58258c213083b598cf4f55e376",
+    "commit": "15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd",
+    "dirty": true
+  },
+  "duration_s": 61.79265694799983,
+  "suite_results": {
+    "unit": "unit-result.json",
+    "reference": "reference-result.json",
+    "integration": "integration-result.json",
+    "regression": "regression-result.json",
+    "contract": "contract-result.json",
+    "foundation-reference": "foundation-reference-result.json",
+    "visual-fixture": "visual-fixture-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "/home/genesis/projects/Exodus-Humanity-science-15c8ca7d4edc/.local/science/evidence/prep-20261231T140156Z-b59e2b"
+}
+Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T140156Z-b59e2b

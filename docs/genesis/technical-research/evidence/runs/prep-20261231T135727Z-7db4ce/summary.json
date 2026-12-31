@@ -1,0 +1,223 @@
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T135727Z-7db4ce",
+  "selection": "regression",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21",
+    "commit": "15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd",
+    "files": {
+      "prototypes/platform-feasibility/host/HostSmoke.csproj": "66c22b16a1b26d824fc2177bf8fb698ceba809727ee4fc2c5600f6ee4656cbb1",
+      "prototypes/platform-feasibility/host/JobQueue.cs": "591bd1d2f583b0522f912f2f270d7ed13706cd9af040af66d97b77eacce596d9",
+      "prototypes/platform-feasibility/host/Program.cs": "acc26a8bc964f137ee276f17c440c80389ad11fa57cf72368f5c74afb0326968",
+      "prototypes/platform-feasibility/host/WorkerRunner.cs": "80d3c7f05bb27b1f93a569822fb46896e7b6513479b5f4bf747ef3e538e1e183",
+      "prototypes/platform-feasibility/host/fixture_worker.py": "701d8d5b726a5ae7e32acadbd34ec0a87e9b51e234f6dc09e89eb050e65dc122",
+      "prototypes/platform-feasibility/host/global.json": "e0c0882461e712f6c2c66241bf2f175c60832e3ff077dc26091ff8c661d4193e",
+      "prototypes/platform-feasibility/host/packages.lock.json": "a4364d81a6de2707d66fbced18fbbc926c882ab96e1d1aebbb17e871285b9d75",
+      "prototypes/platform-feasibility/host/test_host.py": "157b7dbb951e2d791118b1f5662a2294dd1ccfc78966548de6b676c7a6daff7e",
+      "prototypes/platform-feasibility/science/Cargo.lock": "ec0756dfb68ec4e857cbd9ff56ad0c3d65b798380842290013eeb5c2fe099a03",
+      "prototypes/platform-feasibility/science/Cargo.toml": "57f49a8a9d9b5d2046c165e081a2927d0904e09c2120d79bb07caf70309490b9",
+      "prototypes/platform-feasibility/science/reference.py": "31dc47764e92364632565e45adb9af2b6574d7507e9dadc15d2c2d9cd8455a97",
+      "prototypes/platform-feasibility/science/requirements-lock.txt": "a18644880b9ede179c517b71380f33c1062213d15fcaf492bc2721d36ea00d7d",
+      "prototypes/platform-feasibility/science/requirements.txt": "2f68fee7fec385a1335daf0d3f857299a9c38d7811adf25d8e4066396e168da0",
+      "prototypes/platform-feasibility/science/src/main.rs": "8f5ec2dde20cdd49a61a8f981fc5a07cc8f79a2ed38a29c4c873f465d9346219",
+      "prototypes/platform-feasibility/science/test_reference.py": "19d72e6bbf299a016c6c5cd47c7b2dba38bca706c0238cce2e4d89c5426aec25",
+      "prototypes/rust-toolchain.toml": "fe7d83f64ab8ba776e426a5bf0e6037c6a1f6feedfcde1d6f0b6cf5d7d3da25a",
+      "prototypes/science-platform/container/Dockerfile": "ea5cba9fc04b9f92cc54d650b7e16f9f824fb57a9817779c1053c56cffaf61c0",
+      "prototypes/science-platform/container/profile.json": "7fda0357a7854cbda098d91512cdfa1aad8e9f34bb523a74d06392f9ee316a6d",
+      "prototypes/science-platform/fixtures/registration.json": "7880969359215dea0bd88bb1c736dd977a641e41894e7d5059c778d311067775",
+      "prototypes/science-platform/fixtures/synthetic_server.py": "53bdd844627b8f3708c3c90b818473a1ed4e448db50c2050239202fc6c80adef",
+      "prototypes/science-platform/foundation/Cargo.lock": "17f5ff12a1bb33b8ad14ba26e60647e2bafc6d58714c5839468fff0a411d5d3c",
+      "prototypes/science-platform/foundation/Cargo.toml": "38e09182f8042e193969ff23d792b823fb358db51eff5a2a550f14606d908514",
+      "prototypes/science-platform/foundation/codec.py": "aeacf52477caee8750a953ceca04411c094845cd23fb788958912a70e5452b19",
+      "prototypes/science-platform/foundation/dotnet/FoundationCodec.csproj": "84c61ca0b33af00e17427197976d9f38762dd9982bec5917576e032dfc5e89b2",
+      "prototypes/science-platform/foundation/dotnet/Program.cs": "efa0486ee1c9662c8789935a5d8210a23e38c25cf52ab949609f43f968de1958",
+      "prototypes/science-platform/foundation/dotnet/global.json": "289e45aafd6eb59adcc4b7dda4d6fe5f1924065345aa8ab75be4a0c2b9cb00db",
+      "prototypes/science-platform/foundation/dotnet/packages.lock.json": "bdaeccbd86381ffc70bc6d43ad43b115a28a366ee469900e5e23953c33a7cc91",
+      "prototypes/science-platform/foundation/fixtures/catalog.json": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7",
+      "prototypes/science-platform/foundation/fixtures/s01-solar.json": "9b23f85050e23a19005581c3f2fe60a3af313b8362efff8fcea5ad30e062db16",
+      "prototypes/science-platform/foundation/fixtures/s02-frames.json": "8f6108b0581efc82c9ca2ffc3311930f825a0f0f8c86f34d67284fbb5d70899d",
+      "prototypes/science-platform/foundation/fixtures/s03-time.json": "8ce2672b2e2bf69a663056b08bf0e5171fb8b079dbf459f6f9e4dbf701522f6f",
+      "prototypes/science-platform/foundation/fixtures/s04-composite.json": "08e419b5731cb3b20da5e8ea1d26dd69ebecbf88d645796ae5d73de2601b9a3a",
+      "prototypes/science-platform/foundation/fixtures/s05-trajectories.json": "8364e52649a588ead38e027f1fcdf6e3eb2eb1a179898fd9b8229eed24e97d88",
+      "prototypes/science-platform/foundation/fixtures/s06-context.json": "bfd54cdc4bf99796942f5518f45353762d53d4cdcd5f7b0ba5434f068328dded",
+      "prototypes/science-platform/foundation/fixtures/s07-trials.json": "a3d5a9666209b1e63fed1f7810d4e2a07362d02e0d25cefc130d09ef8d195c86",
+      "prototypes/science-platform/foundation/fixtures/s08-transfer.json": "079185fa7d5bfc031b69d4c2277c3dd950f66afccfe59dff656f08a8e1eeac9b",
+      "prototypes/science-platform/foundation/reference_generate.py": "b9013d9fdc0f31e26a05b2e61c1e9df0980398edcbfc1641328579c042c33595",
+      "prototypes/science-platform/foundation/schema_generate.py": "ca8dc3f7094e97d49c637ec7550486313c13c241fc7f7149977f6223cd68f273",
+      "prototypes/science-platform/foundation/schemas/foundation-v1.schema.json": "4ac6cc240d32be29c1ad89ffb2c29fdc6c915dfba7956d613b42203d3d6d6cf6",
+      "prototypes/science-platform/foundation/src/contracts.rs": "25f8cf63e099ea41148f8a80f6525cece56eef2c180509b30bea2f5aa409d834",
+      "prototypes/science-platform/foundation/src/lib.rs": "80c36977ca3b849b805938ded970d86d88d258da43bd3722687a0ba9810ed356",
+      "prototypes/science-platform/foundation/src/main.rs": "1900f5844988184d68a61603b603f14765038148dfe51852f0d289c98b23ff14",
+      "prototypes/science-platform/foundation/src/math.rs": "9e720ad2647c3ff4eaee6bdd56c73ea39960932718eb2f677c760fd0a5a545b3",
+      "prototypes/science-platform/foundation/src/time.rs": "996d013da790a0321f761cdc26897bfd69edfd8335e4167fc67f55f788119796",
+      "prototypes/science-platform/foundation/tests/contracts.rs": "eee5238a30c79c8fdb14b7ecd02765da4ebd7da817c217d76d88b331d8289e64",
+      "prototypes/science-platform/kubernetes/deployment.template.json": "07354950ee7a07342c5cfaf7386ecc71308958f88a3c5713daaf63c0e176eaf5",
+      "prototypes/science-platform/kubernetes/kind.json": "5c2bb3db0a337baa048ba482eaf68a5330e4fb40209ba715ddbb0ef4e69a8715",
+      "prototypes/science-platform/kubernetes/pins.json": "afc69b806c9c0fe802f3487a8a6c4a35a849b93f3e027c03232b2d1fd7c0c952",
+      "prototypes/science-platform/manifest.json": "ea13d6f581dfab9f76028a71d8f8d3d7b266ea5323f959b932b999fcfbfa89f5",
+      "prototypes/science-platform/visual-foundation/adapter.mjs": "37c1063eb078194341a27ce2817350a701288870928f0310ed041c6691fe49b1",
+      "prototypes/science-platform/visual-foundation/app.mjs": "ca4569efcd8b0ea60f231be974cd7e23f2ce3f348cbe9ddc44f13dce3dbc3356",
+      "prototypes/science-platform/visual-foundation/index.html": "2df8c25314fe97147049cadc8131eaa6d206ed72d259f10749588d59a39eae62",
+      "prototypes/science-platform/visual-foundation/style.css": "598656e237d311ae5a6daa1af0e8e84ac2fe643b6aa64abe2a513fc422dad32c",
+      "prototypes/science-platform/visual-foundation/test-adapter.mjs": "571d531c2ab0b00bf8aed1db549f0c1d69f2ae4d05a527384514eef210d018d5",
+      "scripts/feasibility/linux_server.py": "cffc8c473882aec875df8dc995fa9b6dafec7b7c02a4526a49fb2dc7b5b7514b",
+      "scripts/feasibility/science/bridge.py": "f9156517de5624b22cedca346f0e6a07bc971a1510ba5e296e6d813e1f5cf4ed",
+      "scripts/feasibility/science/controller.py": "486c6b0b7fafff70c39255ddcf7e2257d28fb2692f1742599119bbe7f3e538d6",
+      "scripts/feasibility/science/docker_backend.py": "42d2ade1d673aa7fcd8f4e917e5570b9a7439b57672163c566aad39459cb41a2",
+      "scripts/feasibility/science/docker_reference.py": "5d29c2678f09c8dfa1661f10eff541bd7390d0250325467308b597909ce0157c",
+      "scripts/feasibility/science/docker_tests.py": "424b41ee3b508dec68a3f394a6982f6f97efd53980d38fa0669ae81cda9f4e38",
+      "scripts/feasibility/science/evidence.py": "1b6feec27f8720ff8f6bd1de4cc4afa4f348f2f2796d9c7dfbdb866c26e23269",
+      "scripts/feasibility/science/export_results.py": "ebf33c98d1c7f2e15a3f196f37020160e98e74d9c70bb82353b24fabbce08fc6",
+      "scripts/feasibility/science/kubernetes_backend.py": "57986a764e82d3a98f25bdac55c4f3db6c20e869082e6a24c4d2e8f2b45fca98",
+      "scripts/feasibility/science/kubernetes_reference.py": "49b413e8912d90f3e5d4a353989b24b18f74d2845b6a8e01367bbe102673678a",
+      "scripts/feasibility/science/kubernetes_tests.py": "1dbf1e3359e1dc7755e62e7a64f45367ebe997c62a1cb1260492834a0f8cd005",
+      "scripts/feasibility/science/profile_launcher.py": "687c98b0cf8892d5e0e7a155dc418d239b405aefc7413ef979f8da76207890a4",
+      "scripts/feasibility/science/r0.py": "1971a750e8249d7d7fa98607e6588ab5fa4ccd0131090b961283a9d411ce761f",
+      "scripts/feasibility/science/r0_docker.py": "43ed056d8d9f80412ee6e659dbf61db5deea2b58407448333963c90c6805b4b3",
+      "scripts/feasibility/science/r0_server.py": "741784d3131875d014f778f15bd85cf21aee3b5ede27e407d3751fede6a7a8b4",
+      "scripts/feasibility/science/runtime.py": "bee7c6ae19913f53003419e0817a7e216bfac2baee677bcd1048271f4726ba60",
+      "scripts/feasibility/science/science-docker.bat": "abeacb9972e5a69afc1344f9514d995ca38f0d97e3c78f1fa0c7764ddb4375bd",
+      "scripts/feasibility/science/science-doctor.bat": "a6d273e2d3a4ae4b4daf7fe5d6aed31392229ce51a353d3446f0cd6dd1733d47",
+      "scripts/feasibility/science/science-kubernetes.bat": "55e53829c007fcd80d91a0a0094c43ffdb6e58a52858b5ef783e97d00b4541be",
+      "scripts/feasibility/science/science-logs.bat": "a7c133a0382d3e358dc643f502f02feb5ee97ea4c0c0b07b5826091143e9c53f",
+      "scripts/feasibility/science/science-run.bat": "36eb5988ee8d5de442219c7cdecfb0a5ea0a82bd012536eaa76214f89e482ca0",
+      "scripts/feasibility/science/science-start.bat": "9faf914c879a0ef620693eca18845f7115845e5dc811b0af32db970c1eb3f6fe",
+      "scripts/feasibility/science/science-status.bat": "96abcfad34dbae3cd41e4e1b2f62fb6cf17d97b2ce91e7ed5a2d0c64269b4959",
+      "scripts/feasibility/science/science-stop.bat": "1ce9c1f0debc821a7bc7ae4c7f76edece89ace597653e2193bf61bfa5190deeb",
+      "scripts/feasibility/science/science-test.bat": "ac3f008f636baa1366ced1dd5b3ce0d464e93ca086fd39174e7a24894a6b8301",
+      "scripts/feasibility/science/science-visual.bat": "87e01e2246a0cab710a39a73033d85c85b35fd24c5a0a0161a41c4c8e41b4c02",
+      "scripts/feasibility/science/science-wsl.bat": "6bb2d52ad95a928dc783c0489c480d24948b27200917c3de53b79f98c1db2b21",
+      "scripts/feasibility/science/snapshot.py": "98b2673d46c875fd652a50e4f2dab80c071576e72eac36682748f6faafbc5ea3",
+      "scripts/feasibility/science/snapshot_recover.py": "29fc3915445bd3b6f8d84088fe0ef334fb3f0d1b2bdc50cdfa1793d27f311ecb",
+      "scripts/feasibility/science/spawn_detached.py": "7c2de8cdb5a219aeadd7b7326403813b139843dc9b3084c483c659fdc71cfbb4",
+      "scripts/feasibility/science/stage_container_context.py": "218877ba35436e0154f7733daccfb6e3813d6820f77bb216b880ce5b3797abd5",
+      "scripts/feasibility/science/suite_registry.py": "184abafc1b94b521e85e831a0dbe42f0e81a25284b72a30235cb5b36095ca0f0",
+      "scripts/feasibility/science/suites.py": "5eed2a250178195a29971a8d7f5ba1571ff726fe2c8e2d43771bf972d8dd23cc",
+      "scripts/feasibility/science/supervise.py": "1cc2c75fd185e8d64a55147f928a07f21c26acc570c9a8c5218f33d1738fba83",
+      "scripts/feasibility/science/sync_native.py": "6f564d5202dcbb6cf967c8a91abf16f6c560c83c6a1f473bc46f0cf2d9faef72",
+      "scripts/feasibility/science/test_controller.py": "2a4a3f7465a2c771c55ccafe8a38a8c29f04bf5cecd23719f5409fae90c97060",
+      "scripts/feasibility/science/test_docker_recovery.py": "4ec1477a8726fa86add4faf752dca9f4384bebe191bfa99ff77751ab2b72dbae",
+      "scripts/feasibility/science/test_evidence.py": "d0a4c31c9cabc454c42e9c4c810af0e0266481a780289fb3bfd2ffb6577462cc",
+      "scripts/feasibility/science/test_r0_snapshot.py": "61c53bebddc31e64db1dc2894376c55bc98ecab9c0a28bc6a061921503980606",
+      "scripts/feasibility/science/test_remediation.py": "870b4219ff247ae04a5866bf1065324d4a519a7280e9b295051f1391889a2367",
+      "scripts/feasibility/science/windows_process.py": "d6f2ee3e82c72b85780898634bed971a0a0ac7e0364c1a788c30260367925509"
+    },
+    "dirty": true
+  },
+  "duration_s": 18.466427317000125,
+  "checks": [
+    {
+      "id": "regression-01b-host",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/linux_server.py",
+          "--suite",
+          "host",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce/legacy-host"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 0,
+        "elapsed_s": 10.24533337899993,
+        "output": "regression-01b-host.log"
+      },
+      "required": true
+    },
+    {
+      "id": "regression-01b-jobs",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/linux_server.py",
+          "--suite",
+          "jobs",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce/legacy-jobs"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 0,
+        "elapsed_s": 7.949222854000027,
+        "output": "regression-01b-jobs.log"
+      },
+      "required": true
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python3",
+        "<repo>/scripts/feasibility/linux_server.py",
+        "--suite",
+        "host",
+        "--output",
+        "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce/legacy-host"
+      ],
+      "cwd": "<repo>",
+      "exit_code": 0,
+      "elapsed_s": 10.24533337899993,
+      "output": "regression-01b-host.log"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "<repo>/scripts/feasibility/linux_server.py",
+        "--suite",
+        "jobs",
+        "--output",
+        "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce/legacy-jobs"
+      ],
+      "cwd": "<repo>",
+      "exit_code": 0,
+      "elapsed_s": 7.949222854000027,
+      "output": "regression-01b-jobs.log"
+    }
+  ],
+  "suite_results": {
+    "regression": "regression-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "<repo>/.local/science/evidence/prep-20261231T135727Z-7db4ce"
+}

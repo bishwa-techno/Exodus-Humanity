@@ -1,0 +1,89 @@
+{
+  "suite": "contract",
+  "handler": "contract",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "foundation-rust-tests",
+      "status": "PASS",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "test",
+          "--offline",
+          "--locked"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 0,
+        "elapsed_s": 2.8940662689999783,
+        "output": "foundation-rust-tests.log"
+      },
+      "required": true
+    },
+    {
+      "id": "foundation-rust-fmt",
+      "status": "FAIL",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "fmt",
+          "--check"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 1,
+        "elapsed_s": 0.1202243420000002,
+        "output": "foundation-rust-fmt.log"
+      },
+      "required": true
+    },
+    {
+      "id": "foundation-rust-clippy",
+      "status": "FAIL",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "<user>/.cargo/bin/cargo",
+          "+1.91.1",
+          "clippy",
+          "--offline",
+          "--locked",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "<repo>/prototypes/science-platform/foundation",
+        "exit_code": 101,
+        "elapsed_s": 1.737765295999992,
+        "output": "foundation-rust-clippy.log"
+      },
+      "required": true
+    },
+    {
+      "id": "r0-contract",
+      "status": "FAIL",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/science/r0.py",
+          "contract",
+          "--root",
+          "<repo>",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T133548Z-cb53ad/r0-contract.json"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 1,
+        "elapsed_s": 2.2229756849999944,
+        "output": "r0-contract.log"
+      },
+      "required": true
+    }
+  ],
+  "elapsed_s": 6.975617295000006
+}

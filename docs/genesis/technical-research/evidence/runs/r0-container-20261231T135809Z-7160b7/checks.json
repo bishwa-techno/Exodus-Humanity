@@ -1,0 +1,2278 @@
+[
+  {
+    "id": "source-bound-container",
+    "status": "PASS",
+    "observed": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21",
+    "expected": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21"
+  },
+  {
+    "id": "container-artifact-foundation",
+    "status": "PASS",
+    "observed": "d43799dc32b6236a55c51531d28c11b0d337e25836687d4b2f18999f580f47f9",
+    "expected": "d43799dc32b6236a55c51531d28c11b0d337e25836687d4b2f18999f580f47f9"
+  },
+  {
+    "id": "container-artifact-foundation-codec/FoundationCodec.dll",
+    "status": "PASS",
+    "observed": "9c327a894f54ec9cb9a1fa08796d775668f7a89663108ca3c77851732e012c6d",
+    "expected": "9c327a894f54ec9cb9a1fa08796d775668f7a89663108ca3c77851732e012c6d"
+  },
+  {
+    "id": "container-artifact-fixtures/catalog.json",
+    "status": "PASS",
+    "observed": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7",
+    "expected": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7"
+  },
+  {
+    "id": "fixture-byte-parity-catalog.json",
+    "status": "PASS",
+    "observed": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7",
+    "expected": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7"
+  },
+  {
+    "id": "fixture-byte-parity-s01-solar.json",
+    "status": "PASS",
+    "observed": "9b23f85050e23a19005581c3f2fe60a3af313b8362efff8fcea5ad30e062db16",
+    "expected": "9b23f85050e23a19005581c3f2fe60a3af313b8362efff8fcea5ad30e062db16"
+  },
+  {
+    "id": "fixture-byte-parity-s02-frames.json",
+    "status": "PASS",
+    "observed": "8f6108b0581efc82c9ca2ffc3311930f825a0f0f8c86f34d67284fbb5d70899d",
+    "expected": "8f6108b0581efc82c9ca2ffc3311930f825a0f0f8c86f34d67284fbb5d70899d"
+  },
+  {
+    "id": "fixture-byte-parity-s03-time.json",
+    "status": "PASS",
+    "observed": "8ce2672b2e2bf69a663056b08bf0e5171fb8b079dbf459f6f9e4dbf701522f6f",
+    "expected": "8ce2672b2e2bf69a663056b08bf0e5171fb8b079dbf459f6f9e4dbf701522f6f"
+  },
+  {
+    "id": "fixture-byte-parity-s04-composite.json",
+    "status": "PASS",
+    "observed": "08e419b5731cb3b20da5e8ea1d26dd69ebecbf88d645796ae5d73de2601b9a3a",
+    "expected": "08e419b5731cb3b20da5e8ea1d26dd69ebecbf88d645796ae5d73de2601b9a3a"
+  },
+  {
+    "id": "fixture-byte-parity-s05-trajectories.json",
+    "status": "PASS",
+    "observed": "8364e52649a588ead38e027f1fcdf6e3eb2eb1a179898fd9b8229eed24e97d88",
+    "expected": "8364e52649a588ead38e027f1fcdf6e3eb2eb1a179898fd9b8229eed24e97d88"
+  },
+  {
+    "id": "fixture-byte-parity-s06-context.json",
+    "status": "PASS",
+    "observed": "bfd54cdc4bf99796942f5518f45353762d53d4cdcd5f7b0ba5434f068328dded",
+    "expected": "bfd54cdc4bf99796942f5518f45353762d53d4cdcd5f7b0ba5434f068328dded"
+  },
+  {
+    "id": "fixture-byte-parity-s07-trials.json",
+    "status": "PASS",
+    "observed": "a3d5a9666209b1e63fed1f7810d4e2a07362d02e0d25cefc130d09ef8d195c86",
+    "expected": "a3d5a9666209b1e63fed1f7810d4e2a07362d02e0d25cefc130d09ef8d195c86"
+  },
+  {
+    "id": "fixture-byte-parity-s08-transfer.json",
+    "status": "PASS",
+    "observed": "079185fa7d5bfc031b69d4c2277c3dd950f66afccfe59dff656f08a8e1eeac9b",
+    "expected": "079185fa7d5bfc031b69d4c2277c3dd950f66afccfe59dff656f08a8e1eeac9b"
+  },
+  {
+    "id": "direct-rust-report",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s01-solar/s01-solar",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s02-frames/s02-frames",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s02-frames/translated-frame",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s02-frames/relative-before-f32",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s03-time/s03-time",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s03-time/reject-seconds-+1",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s03-time/reject-seconds-01",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s03-time/reject-seconds--0",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s03-time/reject-seconds-9223372036854775808",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s04-composite/s04-composite",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/s05-trajectories",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-0",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-1",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-2",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-3",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-4",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-5",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-6",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-7",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-8",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-9",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-10",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-11",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-12",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-13",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-14",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-15",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/circle-ellipse-16",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-0",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-1",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-2",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-3",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-4",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-5",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-6",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-7",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-8",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-9",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-10",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-11",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-12",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-13",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-14",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-15",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/ellipse-ellipse-16",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s05-trajectories/analytical-acceleration",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/s06-context",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/explicit",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/automatic",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/hybrid",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/duplicate",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/double-count",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/aggregate-child",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/missing-source",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/unknown-required",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/ambiguous-hybrid",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s06-context/excluded",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/s07-trials",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/kilogram-not-force",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/unknown-unit",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/negative-mass",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/deliberate-mismatch",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/near-zero",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/unit-mismatch",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/invalid-tolerance",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/bad-epoch",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/unavailable-model",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/bad-budget",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s07-trials/valid-contract-unavailable-science",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s08-transfer/s08-transfer",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s08-transfer/balanced",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "s08-transfer/imbalanced",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "native-container-report-semantic-parity",
+    "status": "PASS",
+    "observed": {
+      "catalog_id": "genesis-r0-v1",
+      "failed": 0,
+      "fixtures": [
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s01-solar",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s01-solar.json",
+          "fixture_id": "s01-solar",
+          "semantics": {
+            "entities": 6,
+            "revision": "r1",
+            "total_known_mass_kg": 1.0000000006000011e+20
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s02-frames",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "translated-frame",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "relative-before-f32",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s02-frames.json",
+          "fixture_id": "s02-frames",
+          "semantics": {
+            "relative_m": [
+              0.25,
+              4.0,
+              -3.0
+            ]
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s03-time",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-+1",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-01",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds--0",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "canonical signed i64 string required",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-9223372036854775808",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s03-time.json",
+          "fixture_id": "s03-time",
+          "semantics": {
+            "base_ticks": "31557600000000000000000000",
+            "delta_ms": "1000000",
+            "delta_ns": "1"
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s04-composite",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s04-composite.json",
+          "fixture_id": "s04-composite",
+          "semantics": {
+            "entities": 14,
+            "revision": "r1",
+            "total_known_mass_kg": 10810.0
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s05-trajectories",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-0",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-1",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-2",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-3",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-4",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-5",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-6",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-7",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-8",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-9",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-10",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-11",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-12",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-13",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-14",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-15",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-16",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-0",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-1",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-2",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-3",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-4",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-5",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-6",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-7",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-8",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-9",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-10",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-11",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-12",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-13",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-14",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-15",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-16",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "analytical-acceleration",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "analytical-reference",
+          "file": "s05-trajectories.json",
+          "fixture_id": "s05-trajectories",
+          "semantics": {
+            "sample_counts": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s06-context",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "explicit",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "not selected by explicit context",
+                  "star-field": "not selected by explicit context",
+                  "unknown-field": "not selected by explicit context"
+                },
+                "sources": [
+                  "star"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "automatic",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "aggregate/component mass counted once",
+                  "star-field": "one physical source; hybrid/automatic precedence"
+                },
+                "sources": [
+                  "star",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "hybrid",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "aggregate/component mass counted once",
+                  "star": "one physical source; hybrid/automatic precedence"
+                },
+                "sources": [
+                  "star-field",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DUPLICATE",
+                "context": "duplicate source",
+                "path": "context.explicit"
+              },
+              "expected": "E_DUPLICATE",
+              "id": "duplicate",
+              "observed": "E_DUPLICATE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DOUBLE_COUNT",
+                "context": "entity and field share physical source",
+                "path": "context"
+              },
+              "expected": "E_DOUBLE_COUNT",
+              "id": "double-count",
+              "observed": "E_DOUBLE_COUNT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DOUBLE_COUNT",
+                "context": "aggregate and component both selected",
+                "path": "context"
+              },
+              "expected": "E_DOUBLE_COUNT",
+              "id": "aggregate-child",
+              "observed": "E_DOUBLE_COUNT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_MISSING",
+                "context": "source unavailable",
+                "path": "context.source"
+              },
+              "expected": "E_MISSING",
+              "id": "missing-source",
+              "observed": "E_MISSING",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNKNOWN",
+                "context": "required field is unknown, not zero",
+                "path": "context.required"
+              },
+              "expected": "E_UNKNOWN",
+              "id": "unknown-required",
+              "observed": "E_UNKNOWN",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CONTEXT",
+                "context": "hybrid precedence must be explicit",
+                "path": "context.override_policy"
+              },
+              "expected": "E_CONTEXT",
+              "id": "ambiguous-hybrid",
+              "observed": "E_CONTEXT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "excluded",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "star": "explicit exclusion",
+                  "star-field": "explicit exclusion"
+                },
+                "sources": [
+                  "moon",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s06-context.json",
+          "fixture_id": "s06-context",
+          "semantics": {
+            "cases": 10
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s07-trials",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_SEMANTIC",
+                "context": "unit semantic mismatch",
+                "path": "semantic"
+              },
+              "expected": "E_SEMANTIC",
+              "id": "kilogram-not-force",
+              "observed": "E_SEMANTIC",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNIT",
+                "context": "unsupported unit",
+                "path": "unit"
+              },
+              "expected": "E_UNIT",
+              "id": "unknown-unit",
+              "observed": "E_UNIT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_RANGE",
+                "context": "positive mass required",
+                "path": "mass"
+              },
+              "expected": "E_RANGE",
+              "id": "negative-mass",
+              "observed": "E_RANGE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": false,
+              "error": null,
+              "expected": "VALID",
+              "id": "deliberate-mismatch",
+              "observed": "MISMATCH (expected rejection/test success is not scientific agreement)",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "near-zero",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNIT",
+                "context": "unit mismatch",
+                "path": "comparison"
+              },
+              "expected": "E_UNIT",
+              "id": "unit-mismatch",
+              "observed": "E_UNIT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_RANGE",
+                "context": "nonnegative tolerance required",
+                "path": "tolerance"
+              },
+              "expected": "E_RANGE",
+              "id": "invalid-tolerance",
+              "observed": "E_RANGE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_TIME",
+                "context": "unsupported epoch or scale",
+                "path": "time"
+              },
+              "expected": "E_TIME",
+              "id": "bad-epoch",
+              "observed": "E_TIME",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_MODEL",
+                "context": "unknown model/version",
+                "path": "request.model"
+              },
+              "expected": "E_MODEL",
+              "id": "unavailable-model",
+              "observed": "E_MODEL",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_BUDGET",
+                "context": "bounded positive work descriptors required",
+                "path": "budget"
+              },
+              "expected": "E_BUDGET",
+              "id": "bad-budget",
+              "observed": "E_BUDGET",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "valid-contract-unavailable-science",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s07-trials.json",
+          "fixture_id": "s07-trials",
+          "semantics": {
+            "cases": 11
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s08-transfer",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "balanced",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_BALANCE",
+                "context": "proposal is not balanced",
+                "path": "transfer"
+              },
+              "expected": "E_BALANCE",
+              "id": "imbalanced",
+              "observed": "E_BALANCE",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s08-transfer.json",
+          "fixture_id": "s08-transfer",
+          "semantics": {
+            "cases": 2
+          }
+        }
+      ],
+      "passed": 72,
+      "schema_version": 1,
+      "scope": "recorded R0 validation; no live physics",
+      "status": "PASS"
+    },
+    "expected": {
+      "catalog_id": "genesis-r0-v1",
+      "failed": 0,
+      "fixtures": [
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s01-solar",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s01-solar.json",
+          "fixture_id": "s01-solar",
+          "semantics": {
+            "entities": 6,
+            "revision": "r1",
+            "total_known_mass_kg": 1.0000000006000011e+20
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s02-frames",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "translated-frame",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "relative-before-f32",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s02-frames.json",
+          "fixture_id": "s02-frames",
+          "semantics": {
+            "relative_m": [
+              0.25,
+              4.0,
+              -3.0
+            ]
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s03-time",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-+1",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-01",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "noncanonical seconds",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds--0",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CANONICAL_INTEGER",
+                "context": "canonical signed i64 string required",
+                "path": "time.seconds"
+              },
+              "expected": "E_CANONICAL_INTEGER",
+              "id": "reject-seconds-9223372036854775808",
+              "observed": "E_CANONICAL_INTEGER",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s03-time.json",
+          "fixture_id": "s03-time",
+          "semantics": {
+            "base_ticks": "31557600000000000000000000",
+            "delta_ms": "1000000",
+            "delta_ns": "1"
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s04-composite",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s04-composite.json",
+          "fixture_id": "s04-composite",
+          "semantics": {
+            "entities": 14,
+            "revision": "r1",
+            "total_known_mass_kg": 10810.0
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s05-trajectories",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-0",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-1",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-2",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-3",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-4",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-5",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-6",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-7",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-8",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-9",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-10",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-11",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-12",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-13",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-14",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-15",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "circle-ellipse-16",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-0",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-1",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-2",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-3",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-4",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-5",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-6",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-7",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-8",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-9",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-10",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-11",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-12",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-13",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-14",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-15",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "ellipse-ellipse-16",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "analytical-acceleration",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "analytical-reference",
+          "file": "s05-trajectories.json",
+          "fixture_id": "s05-trajectories",
+          "semantics": {
+            "sample_counts": [
+              17,
+              17
+            ]
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s06-context",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "explicit",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "not selected by explicit context",
+                  "star-field": "not selected by explicit context",
+                  "unknown-field": "not selected by explicit context"
+                },
+                "sources": [
+                  "star"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "automatic",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "aggregate/component mass counted once",
+                  "star-field": "one physical source; hybrid/automatic precedence"
+                },
+                "sources": [
+                  "star",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "hybrid",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "moon": "aggregate/component mass counted once",
+                  "star": "one physical source; hybrid/automatic precedence"
+                },
+                "sources": [
+                  "star-field",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DUPLICATE",
+                "context": "duplicate source",
+                "path": "context.explicit"
+              },
+              "expected": "E_DUPLICATE",
+              "id": "duplicate",
+              "observed": "E_DUPLICATE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DOUBLE_COUNT",
+                "context": "entity and field share physical source",
+                "path": "context"
+              },
+              "expected": "E_DOUBLE_COUNT",
+              "id": "double-count",
+              "observed": "E_DOUBLE_COUNT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_DOUBLE_COUNT",
+                "context": "aggregate and component both selected",
+                "path": "context"
+              },
+              "expected": "E_DOUBLE_COUNT",
+              "id": "aggregate-child",
+              "observed": "E_DOUBLE_COUNT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_MISSING",
+                "context": "source unavailable",
+                "path": "context.source"
+              },
+              "expected": "E_MISSING",
+              "id": "missing-source",
+              "observed": "E_MISSING",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNKNOWN",
+                "context": "required field is unknown, not zero",
+                "path": "context.required"
+              },
+              "expected": "E_UNKNOWN",
+              "id": "unknown-required",
+              "observed": "E_UNKNOWN",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_CONTEXT",
+                "context": "hybrid precedence must be explicit",
+                "path": "context.override_policy"
+              },
+              "expected": "E_CONTEXT",
+              "id": "ambiguous-hybrid",
+              "observed": "E_CONTEXT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "excluded",
+              "observed": "VALID",
+              "resolved": {
+                "excluded": {
+                  "star": "explicit exclusion",
+                  "star-field": "explicit exclusion"
+                },
+                "sources": [
+                  "moon",
+                  "unknown-field"
+                ],
+                "unknown": [
+                  "unknown-field"
+                ]
+              },
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s06-context.json",
+          "fixture_id": "s06-context",
+          "semantics": {
+            "cases": 10
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s07-trials",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_SEMANTIC",
+                "context": "unit semantic mismatch",
+                "path": "semantic"
+              },
+              "expected": "E_SEMANTIC",
+              "id": "kilogram-not-force",
+              "observed": "E_SEMANTIC",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNIT",
+                "context": "unsupported unit",
+                "path": "unit"
+              },
+              "expected": "E_UNIT",
+              "id": "unknown-unit",
+              "observed": "E_UNIT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_RANGE",
+                "context": "positive mass required",
+                "path": "mass"
+              },
+              "expected": "E_RANGE",
+              "id": "negative-mass",
+              "observed": "E_RANGE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": false,
+              "error": null,
+              "expected": "VALID",
+              "id": "deliberate-mismatch",
+              "observed": "MISMATCH (expected rejection/test success is not scientific agreement)",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": true,
+              "error": null,
+              "expected": "VALID",
+              "id": "near-zero",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_UNIT",
+                "context": "unit mismatch",
+                "path": "comparison"
+              },
+              "expected": "E_UNIT",
+              "id": "unit-mismatch",
+              "observed": "E_UNIT",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_RANGE",
+                "context": "nonnegative tolerance required",
+                "path": "tolerance"
+              },
+              "expected": "E_RANGE",
+              "id": "invalid-tolerance",
+              "observed": "E_RANGE",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_TIME",
+                "context": "unsupported epoch or scale",
+                "path": "time"
+              },
+              "expected": "E_TIME",
+              "id": "bad-epoch",
+              "observed": "E_TIME",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_MODEL",
+                "context": "unknown model/version",
+                "path": "request.model"
+              },
+              "expected": "E_MODEL",
+              "id": "unavailable-model",
+              "observed": "E_MODEL",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_BUDGET",
+                "context": "bounded positive work descriptors required",
+                "path": "budget"
+              },
+              "expected": "E_BUDGET",
+              "id": "bad-budget",
+              "observed": "E_BUDGET",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "valid-contract-unavailable-science",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "boundary-fixture",
+          "file": "s07-trials.json",
+          "fixture_id": "s07-trials",
+          "semantics": {
+            "cases": 11
+          }
+        },
+        {
+          "checks": [
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "s08-transfer",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": null,
+              "expected": "VALID",
+              "id": "balanced",
+              "observed": "VALID",
+              "resolved": null,
+              "status": "PASS"
+            },
+            {
+              "comparison_match": null,
+              "error": {
+                "code": "E_BALANCE",
+                "context": "proposal is not balanced",
+                "path": "transfer"
+              },
+              "expected": "E_BALANCE",
+              "id": "imbalanced",
+              "observed": "E_BALANCE",
+              "resolved": null,
+              "status": "PASS"
+            }
+          ],
+          "evidence": "synthetic-fixture",
+          "file": "s08-transfer.json",
+          "fixture_id": "s08-transfer",
+          "semantics": {
+            "cases": 2
+          }
+        }
+      ],
+      "passed": 72,
+      "schema_version": 1,
+      "scope": "recorded R0 validation; no live physics",
+      "status": "PASS"
+    }
+  },
+  {
+    "id": "owned-container-stopped",
+    "status": "PASS",
+    "observed": "STOPPED",
+    "expected": "STOPPED"
+  }
+]

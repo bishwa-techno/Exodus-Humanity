@@ -1,0 +1,13 @@
+test_final_summary_failure_non_success_no_current_success_pointer (test_evidence.EvidenceTests.test_final_summary_failure_non_success_no_current_success_pointer) ... ok
+test_independent_temps_do_not_collide_or_overwrite_unrelated_file (test_evidence.EvidenceTests.test_independent_temps_do_not_collide_or_overwrite_unrelated_file) ... ok
+test_initial_and_repeat_complete_json (test_evidence.EvidenceTests.test_initial_and_repeat_complete_json) ... ok
+test_nonretryable_and_nonwindows_fail_without_sleep (test_evidence.EvidenceTests.test_nonretryable_and_nonwindows_fail_without_sleep) ... ok
+test_persistent_retry_bounded_old_target_and_complete_temp_retained (test_evidence.EvidenceTests.test_persistent_retry_bounded_old_target_and_complete_temp_retained) ... ok
+test_reference_evidence_failure_preserves_executed_checks_and_not_run (test_evidence.EvidenceTests.test_reference_evidence_failure_preserves_executed_checks_and_not_run) ... ok
+test_target_symlink_guard_rejects_before_publication (test_evidence.EvidenceTests.test_target_symlink_guard_rejects_before_publication) ... ok
+test_transient_replace_preserves_old_until_success (test_evidence.EvidenceTests.test_transient_replace_preserves_old_until_success) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.115s
+
+OK

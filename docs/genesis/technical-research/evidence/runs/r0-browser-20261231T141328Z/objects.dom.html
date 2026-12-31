@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b | report SHA256 df9a0daa2eaf05ced7139df8071a3ff34b965f092c7834a29fb900749bc164ad</small></header><nav><button data-panel="objects" aria-pressed="true">Objects</button><button data-panel="frames" aria-pressed="false">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="false">Reference playback</button><button data-panel="context" aria-pressed="false">Environment</button><button data-panel="systems" aria-pressed="false">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="star">star</option><option value="planet-a">planet-a</option><option value="planet-b">planet-b</option><option value="planet-c">planet-c</option><option value="moon">moon</option><option value="asteroid">asteroid</option></select></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "fixture": "s01-solar",
+  "evidence": "synthetic, not ephemeris",
+  "scale": "110000 m/pixel; marker radius exaggerated to 6 plot units",
+  "entity": {
+    "id": "star",
+    "kind": "body",
+    "state_id": "star-state-r1",
+    "mass_kg": 100000000000000000000,
+    "kinematics": {
+      "position_m": [
+        0,
+        0,
+        0
+      ],
+      "velocity_m_s": [
+        0,
+        1,
+        0
+      ],
+      "frame": "root",
+      "time": {
+        "seconds": "0",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      }
+    },
+    "geometry": {
+      "shape": "sphere",
+      "radius_m": 1
+    },
+    "materials": [],
+    "representation": {
+      "type": "lumped"
+    },
+    "validity": {
+      "from": {
+        "seconds": "0",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "until": {
+        "seconds": "100000",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      }
+    },
+    "provenance": "synthetic fixture, not a prediction"
+  },
+  "frame": {
+    "id": "root",
+    "origin_m": [
+      0,
+      0,
+      0
+    ],
+    "orientation": "right-handed-inertial",
+    "dynamic": false
+  },
+  "epoch": "0 s + 0 ns [genesis-epoch/coordinate]"
+}</pre><section id="results"></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

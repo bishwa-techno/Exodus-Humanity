@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "<repo>/scripts/feasibility/science/runtime.py", line 112, in instance_lock
+    try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<repo>/scripts/feasibility/science/r0.py", line 128, in <module>
+    result=prepare(a.root) if a.mode=='prepare' else run(a.root,a.mode,a.output);print(json.dumps({k:v for k,v in result.items() if k!='checks'}));sys.exit(0 if result['status']=='PASS' else 1)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/r0.py", line 112, in run
+    result=c.visual(instance);port=result['components'][0]['port']
+           ^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/controller.py", line 212, in visual
+    result=self.start(instance,profile,component_ids=[visual['component']]);component=next(c for c in result['components'] if c['id']==visual['component']);return result|{'url':component['endpoint']+visual['route'],'source':source,'description':visual.get('description','')}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/controller.py", line 110, in start
+    with source_lock(self.root),instance_lock(directory):
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/snapshot.py", line 38, in source_lock
+    with instance_lock(root/'.local/science/source-lock'):
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/runtime.py", line 113, in instance_lock
+    except BlockingIOError:raise ProbeError('Another lifecycle command owns this instance lock')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+runtime.ProbeError: Another lifecycle command owns this instance lock

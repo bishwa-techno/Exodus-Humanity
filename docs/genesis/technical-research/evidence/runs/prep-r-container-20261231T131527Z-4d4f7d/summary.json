@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "run_id": "prep-r-container-20261231T131527Z-4d4f7d",
+  "profile": "container",
+  "selection": "all",
+  "source_id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+  "suites": [
+    {
+      "suite": "shared-unit-via-wsl",
+      "handler": "unit",
+      "elapsed_s": 6.952999999979511,
+      "status": "PASS",
+      "exit": 0,
+      "output": "\ntest_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process PASS\ntest_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification PASS\ntest_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks PASS\ntest_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved PASS\ntest_remediation.SnapshotTests.test_policy_removed_root_cannot_hide_native_edit PASS\ntest_remediation.SnapshotTests.test_rollback_refuses_user_edit PASS\ntest_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected PASS\ntest_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected PASS\ntest_remediation.DoctorTests.test_controller_rejects_changed_captured_source_before_build PASS\ntest_remediation.DoctorTests.test_missing_scientific_venv_is_blocked PASS\ntest_remediation.DoctorTests.test_python_below_minimum_is_blocked PASS\ntest_remediation.DoctorTests.test_wrong_sdk_is_blocked PASS\ntest_remediation.KubernetesStaticTests.test_blocked_profile_cannot_claim_runtime_suite PASS\ntest_remediation.KubernetesStaticTests.test_kind_configuration_is_single_node_loopback PASS\ntest_remediation.KubernetesStaticTests.test_template_preserves_single_replica_and_security PASS\nunit-rust-fmt PASS\nunit-rust-clippy PASS\nunit-rust-tests PASS\nunit-host-terminal-state PASS\nunit-no-service-instance-created PASS\n{\n  \"status\": \"PASS\",\n  \"run_id\": \"prep-20261231T131529Z-8824e0\",\n  \"selection\": \"unit\",\n  \"profile\": \"wsl\",\n  \"counts\": {\n    \"PASS\": 60,\n    \"FAIL\": 0,\n    \"ERROR\": 0,\n    \"BLOCKED\": 0,\n    \"SKIP\": 0,\n    \"EXPECTED_FAILURE\": 0,\n    \"UNEXPECTED_SUCCESS\": 0,\n    \"NOT RUN\": 0\n  },\n  \"source\": {\n    \"id\": \"f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76\",\n    \"commit\": \"15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd\",\n    \"dirty\": true\n  },\n  \"duration_s\": 4.652392095000039,\n  \"suite_results\": {\n    \"unit\": \"unit-result.json\"\n  },\n  \"deferred\": [\n    {\n      \"suite\": \"contract\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    {\n      \"suite\": \"visual\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    {\n      \"suite\": \"scenario\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R5 not implemented\"\n    },\n    {\n      \"suite\": \"agent\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R9 not implemented\"\n    },\n    {\n      \"suite\": \"docker-recovery\",\n      \"status\": \"NOT APPLICABLE\",\n      \"profile\": \"wsl\"\n    },\n    {\n      \"suite\": \"kubernetes-runtime\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS\"\n    }\n  ],\n  \"container\": \"Separate explicit Docker profile; this native suite does not execute or claim container parity\",\n  \"results\": \"/home/genesis/projects/Exodus-Humanity-science-15c8ca7d4edc/.local/science/evidence/prep-20261231T131529Z-8824e0\"\n}\n",
+      "executed": 60,
+      "native_run": "prep-20261231T131529Z-8824e0",
+      "scope": "Explicit native unit delegation"
+    },
+    {
+      "suite": "reference",
+      "handler": "reference",
+      "elapsed_s": 33.5,
+      "status": "PASS",
+      "run_id": "prep-docker-20261231T131534Z-83471f",
+      "source_id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+      "reference_execution": "PASS",
+      "publication_failure": null,
+      "not_run": [],
+      "scope": "local PREP container; legacy fixture only; no R0 or production qualification",
+      "passed": 22,
+      "failed": 0
+    },
+    {
+      "suite": "integration",
+      "handler": "integration",
+      "elapsed_s": 30.280999999959022,
+      "status": "PASS",
+      "run_id": "prep-docker-20261231T131608Z-f62a3b",
+      "source_id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+      "reference_execution": "NOT RUN",
+      "publication_failure": null,
+      "not_run": [],
+      "scope": "local PREP container; legacy fixture only; no R0 or production qualification",
+      "passed": 21,
+      "failed": 0
+    },
+    {
+      "suite": "shared-regression-via-wsl",
+      "handler": "regression",
+      "elapsed_s": 20.719000000040978,
+      "status": "PASS",
+      "exit": 0,
+      "output": "Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T131639Z-d1f0de\nregression-01b-host PASS\nregression-01b-jobs PASS\n{\n  \"status\": \"PASS\",\n  \"run_id\": \"prep-20261231T131639Z-d1f0de\",\n  \"selection\": \"regression\",\n  \"profile\": \"wsl\",\n  \"counts\": {\n    \"PASS\": 2,\n    \"FAIL\": 0,\n    \"ERROR\": 0,\n    \"BLOCKED\": 0,\n    \"SKIP\": 0,\n    \"EXPECTED_FAILURE\": 0,\n    \"UNEXPECTED_SUCCESS\": 0,\n    \"NOT RUN\": 0\n  },\n  \"source\": {\n    \"id\": \"f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76\",\n    \"commit\": \"15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd\",\n    \"dirty\": true\n  },\n  \"duration_s\": 18.54730878099997,\n  \"suite_results\": {\n    \"regression\": \"regression-result.json\"\n  },\n  \"deferred\": [\n    {\n      \"suite\": \"contract\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R0 scientific contracts not implemented\"\n    },\n    {\n      \"suite\": \"visual\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately\"\n    },\n    {\n      \"suite\": \"scenario\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R5 not implemented\"\n    },\n    {\n      \"suite\": \"agent\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"R9 not implemented\"\n    },\n    {\n      \"suite\": \"docker-recovery\",\n      \"status\": \"NOT APPLICABLE\",\n      \"profile\": \"wsl\"\n    },\n    {\n      \"suite\": \"kubernetes-runtime\",\n      \"status\": \"NOT AVAILABLE\",\n      \"reason\": \"Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS\"\n    }\n  ],\n  \"container\": \"Separate explicit Docker profile; this native suite does not execute or claim container parity\",\n  \"results\": \"/home/genesis/projects/Exodus-Humanity-science-15c8ca7d4edc/.local/science/evidence/prep-20261231T131639Z-d1f0de\"\n}\n",
+      "executed": 2,
+      "native_run": "prep-20261231T131639Z-d1f0de",
+      "scope": "Explicit native regression delegation"
+    },
+    {
+      "suite": "docker-recovery",
+      "handler": "docker-recovery",
+      "elapsed_s": 14.64000000001397,
+      "status": "PASS",
+      "executed": 8,
+      "checks": [
+        {
+          "name": "create-return",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "inspect",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "state-write",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "interrupt",
+          "status": "PASS",
+          "cleanup": "Pending transaction recovered; no owned container remains"
+        },
+        {
+          "name": "remote-context-refused-before-engine",
+          "status": "PASS"
+        },
+        {
+          "name": "forged-pending-label-refused-kept-container-survives",
+          "status": "PASS"
+        },
+        {
+          "name": "doctor-active-runtime-policy-mismatch-blocked",
+          "status": "PASS"
+        },
+        {
+          "name": "doctor-missing-actual-image-blocked-despite-receipt",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "executed_by_suite": {
+    "shared-unit-via-wsl": 60,
+    "reference": 22,
+    "integration": 21,
+    "shared-regression-via-wsl": 2,
+    "docker-recovery": 8
+  }
+}

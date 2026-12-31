@@ -1,0 +1,29 @@
+{
+  "suite": "visual-fixture",
+  "handler": "visual-fixture",
+  "status": "FAIL",
+  "checks": [
+    {
+      "id": "r0-visual-fixture",
+      "status": "FAIL",
+      "expected": "exit0",
+      "observed": {
+        "command": [
+          "/usr/bin/python3",
+          "<repo>/scripts/feasibility/science/r0.py",
+          "visual-fixture",
+          "--root",
+          "<repo>",
+          "--output",
+          "<repo>/.local/science/evidence/prep-20261231T133837Z-e706dc/r0-visual-fixture.json"
+        ],
+        "cwd": "<repo>",
+        "exit_code": 1,
+        "elapsed_s": 0.5028463049999914,
+        "output": "r0-visual-fixture.log"
+      },
+      "required": true
+    }
+  ],
+  "elapsed_s": 0.503044009000007
+}

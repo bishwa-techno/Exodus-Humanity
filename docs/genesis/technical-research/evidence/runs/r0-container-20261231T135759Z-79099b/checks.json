@@ -1,0 +1,262 @@
+[
+  {
+    "id": "source-bound-container",
+    "status": "PASS",
+    "observed": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21",
+    "expected": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21"
+  },
+  {
+    "id": "container-artifact-foundation",
+    "status": "PASS",
+    "observed": "d43799dc32b6236a55c51531d28c11b0d337e25836687d4b2f18999f580f47f9",
+    "expected": "d43799dc32b6236a55c51531d28c11b0d337e25836687d4b2f18999f580f47f9"
+  },
+  {
+    "id": "container-artifact-foundation-codec/FoundationCodec.dll",
+    "status": "PASS",
+    "observed": "9c327a894f54ec9cb9a1fa08796d775668f7a89663108ca3c77851732e012c6d",
+    "expected": "9c327a894f54ec9cb9a1fa08796d775668f7a89663108ca3c77851732e012c6d"
+  },
+  {
+    "id": "container-artifact-fixtures/catalog.json",
+    "status": "PASS",
+    "observed": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7",
+    "expected": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7"
+  },
+  {
+    "id": "fixture-byte-parity-catalog.json",
+    "status": "PASS",
+    "observed": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7",
+    "expected": "52cac818ab502373e1764ba51c41e6779a9509b071c2099a7945667c5f9791a7"
+  },
+  {
+    "id": "fixture-byte-parity-s01-solar.json",
+    "status": "PASS",
+    "observed": "9b23f85050e23a19005581c3f2fe60a3af313b8362efff8fcea5ad30e062db16",
+    "expected": "9b23f85050e23a19005581c3f2fe60a3af313b8362efff8fcea5ad30e062db16"
+  },
+  {
+    "id": "fixture-byte-parity-s02-frames.json",
+    "status": "PASS",
+    "observed": "8f6108b0581efc82c9ca2ffc3311930f825a0f0f8c86f34d67284fbb5d70899d",
+    "expected": "8f6108b0581efc82c9ca2ffc3311930f825a0f0f8c86f34d67284fbb5d70899d"
+  },
+  {
+    "id": "fixture-byte-parity-s03-time.json",
+    "status": "PASS",
+    "observed": "8ce2672b2e2bf69a663056b08bf0e5171fb8b079dbf459f6f9e4dbf701522f6f",
+    "expected": "8ce2672b2e2bf69a663056b08bf0e5171fb8b079dbf459f6f9e4dbf701522f6f"
+  },
+  {
+    "id": "fixture-byte-parity-s04-composite.json",
+    "status": "PASS",
+    "observed": "08e419b5731cb3b20da5e8ea1d26dd69ebecbf88d645796ae5d73de2601b9a3a",
+    "expected": "08e419b5731cb3b20da5e8ea1d26dd69ebecbf88d645796ae5d73de2601b9a3a"
+  },
+  {
+    "id": "fixture-byte-parity-s05-trajectories.json",
+    "status": "PASS",
+    "observed": "8364e52649a588ead38e027f1fcdf6e3eb2eb1a179898fd9b8229eed24e97d88",
+    "expected": "8364e52649a588ead38e027f1fcdf6e3eb2eb1a179898fd9b8229eed24e97d88"
+  },
+  {
+    "id": "fixture-byte-parity-s06-context.json",
+    "status": "PASS",
+    "observed": "bfd54cdc4bf99796942f5518f45353762d53d4cdcd5f7b0ba5434f068328dded",
+    "expected": "bfd54cdc4bf99796942f5518f45353762d53d4cdcd5f7b0ba5434f068328dded"
+  },
+  {
+    "id": "fixture-byte-parity-s07-trials.json",
+    "status": "PASS",
+    "observed": "a3d5a9666209b1e63fed1f7810d4e2a07362d02e0d25cefc130d09ef8d195c86",
+    "expected": "a3d5a9666209b1e63fed1f7810d4e2a07362d02e0d25cefc130d09ef8d195c86"
+  },
+  {
+    "id": "fixture-byte-parity-s08-transfer.json",
+    "status": "PASS",
+    "observed": "079185fa7d5bfc031b69d4c2277c3dd950f66afccfe59dff656f08a8e1eeac9b",
+    "expected": "079185fa7d5bfc031b69d4c2277c3dd950f66afccfe59dff656f08a8e1eeac9b"
+  },
+  {
+    "id": "direct-rust-report",
+    "status": "PASS",
+    "observed": "PASS",
+    "expected": "PASS"
+  },
+  {
+    "id": "direct-rust-dotnet-s01-solar.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s01-solar",
+      "semantics": {
+        "entities": 6,
+        "total_known_mass_kg": 1.0000000006000011e+20,
+        "revision": "r1"
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s01-solar",
+      "semantics": {
+        "entities": 6,
+        "revision": "r1",
+        "total_known_mass_kg": 1.0000000006000011e+20
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s02-frames.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s02-frames",
+      "semantics": {
+        "relative_m": [
+          0.25,
+          4,
+          -3
+        ]
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s02-frames",
+      "semantics": {
+        "relative_m": [
+          0.25,
+          4.0,
+          -3.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s03-time.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s03-time",
+      "semantics": {
+        "delta_ns": "1",
+        "delta_ms": "1000000",
+        "base_ticks": "31557600000000000000000000"
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s03-time",
+      "semantics": {
+        "base_ticks": "31557600000000000000000000",
+        "delta_ms": "1000000",
+        "delta_ns": "1"
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s04-composite.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s04-composite",
+      "semantics": {
+        "entities": 14,
+        "total_known_mass_kg": 10810,
+        "revision": "r1"
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s04-composite",
+      "semantics": {
+        "entities": 14,
+        "revision": "r1",
+        "total_known_mass_kg": 10810.0
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s05-trajectories.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s05-trajectories",
+      "semantics": {
+        "sample_counts": [
+          17,
+          17
+        ]
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s05-trajectories",
+      "semantics": {
+        "sample_counts": [
+          17,
+          17
+        ]
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s06-context.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s06-context",
+      "semantics": {
+        "cases": 10
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s06-context",
+      "semantics": {
+        "cases": 10
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s07-trials.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s07-trials",
+      "semantics": {
+        "cases": 11
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s07-trials",
+      "semantics": {
+        "cases": 11
+      }
+    }
+  },
+  {
+    "id": "direct-rust-dotnet-s08-transfer.json",
+    "status": "PASS",
+    "observed": {
+      "status": "VALID",
+      "id": "s08-transfer",
+      "semantics": {
+        "cases": 2
+      }
+    },
+    "expected": {
+      "status": "VALID",
+      "id": "s08-transfer",
+      "semantics": {
+        "cases": 2
+      }
+    }
+  },
+  {
+    "id": "owned-container-stopped",
+    "status": "PASS",
+    "observed": "STOPPED",
+    "expected": "STOPPED"
+  }
+]

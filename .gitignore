@@ -7,6 +7,7 @@
 **/__pycache__/
 **/.pytest_cache/
 prototypes/platform-feasibility/host/bin/
+prototypes/science-platform/foundation/dotnet/bin/
 **/obj/
 **/build/
 **/.gradle/

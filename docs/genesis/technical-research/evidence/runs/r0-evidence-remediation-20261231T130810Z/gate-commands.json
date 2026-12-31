@@ -1,0 +1,124 @@
+[
+  {
+    "name": "windows-unit",
+    "command": [
+      "C:\\Users\\Bishwaroop Mukherjee\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/feasibility/science",
+      "-p",
+      "test_evidence.py",
+      "-v"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.5,
+    "output": "windows-unit.log"
+  },
+  {
+    "name": "wsl-unit",
+    "command": [
+      "wsl",
+      "-d",
+      "ExodusFeasibility",
+      "-u",
+      "genesis",
+      "--",
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "<native-user>/projects/Exodus-Humanity-science-15c8ca7d4edc/scripts/feasibility/science",
+      "-p",
+      "test_evidence.py",
+      "-v"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 0.40600000007543713,
+    "output": "wsl-unit.log"
+  },
+  {
+    "name": "reference-1",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "reference"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 41.21899999992456,
+    "output": "reference-1.log"
+  },
+  {
+    "name": "reference-2",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "reference"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 36.56200000003446,
+    "output": "reference-2.log"
+  },
+  {
+    "name": "reference-3",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "reference"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 35.17200000002049,
+    "output": "reference-3.log"
+  },
+  {
+    "name": "wsl-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-wsl.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 52.46900000004098,
+    "output": "wsl-all.log"
+  },
+  {
+    "name": "docker-all",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-docker.bat",
+      "test",
+      "--suite",
+      "all"
+    ],
+    "exit": 0,
+    "status": "PASS",
+    "elapsed_s": 107.21899999992456,
+    "output": "docker-all.log"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "panel": "objects",
+      "exit": 0,
+      "status": "FAIL",
+      "screenshot": "objects.png",
+      "dom": "objects.dom.html"
+    },
+    {
+      "panel": "frames",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "frames.png",
+      "dom": "frames.dom.html"
+    },
+    {
+      "panel": "trajectory",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "trajectory.png",
+      "dom": "trajectory.dom.html"
+    },
+    {
+      "panel": "context",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "context.png",
+      "dom": "context.dom.html"
+    },
+    {
+      "panel": "systems",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "systems.png",
+      "dom": "systems.dom.html"
+    },
+    {
+      "panel": "validation",
+      "exit": 0,
+      "status": "PASS",
+      "screenshot": "validation.png",
+      "dom": "validation.dom.html"
+    }
+  ],
+  "manual_acceptance": "NOT RUN",
+  "scope": "installed Chrome headless screenshots; visual review pending"
+}

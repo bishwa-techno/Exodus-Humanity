@@ -1,0 +1,20 @@
+{
+  "status": "RUNNING",
+  "instance": "r0-browser-9d7ff7",
+  "components": [
+    {
+      "id": "foundation-inspector",
+      "status": "RUNNING",
+      "port": 35105,
+      "endpoint": "http://127.0.0.1:35105",
+      "pid": 14138,
+      "maturity": "r0-recorded-fixture",
+      "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/r0-browser-9d7ff7/8ca90bbec86f4962b1287f0b5b713211/foundation-inspector",
+      "source_id": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21",
+      "build_id": "e4d146cc3c368a7ad86d30f092eb826e418d33fe78ada64d6839152ad7dc60d9"
+    }
+  ],
+  "stage": "R0",
+  "manifest": "prototypes/science-platform/manifest.json",
+  "windows_source_id": "3b3a743f20758877be6b8bd1c31267a868202c24551a57b0ccff7815f511cb21"
+}

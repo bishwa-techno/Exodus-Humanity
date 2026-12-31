@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+  "review_instance": {
+    "status": "STOPPED",
+    "instance": "r0-browser-9e84dc",
+    "components": [],
+    "stage": "R0"
+  },
+  "historical_user_status": "ATTENTION",
+  "historical_user_components": [
+    {
+      "id": "legacy-orbit-host",
+      "status": "STALE_IDENTITY",
+      "pid": 400,
+      "port": 5091
+    }
+  ],
+  "remaining_owned_docker_containers": 0,
+  "remaining_r0_state_files": [],
+  "unrelated_arcadedb_state": {
+    "Status": "exited",
+    "Running": false,
+    "ExitCode": 143,
+    "FinishedAt": "2026-12-23T04:12:50.626172651Z"
+  },
+  "legacy_and_production_diff_empty": true,
+  "installed_chrome_version": "159.0.8154.113"
+}

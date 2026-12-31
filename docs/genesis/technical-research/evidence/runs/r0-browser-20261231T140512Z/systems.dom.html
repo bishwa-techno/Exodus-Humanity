@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Genesis R0 Foundation Inspector</title><link rel="stylesheet" href="/style.css"></head><body><header><h1>Genesis · Scientific Foundation Inspector</h1><p>R0 recorded fixtures / analytical references · Read only · No live physics</p><small id="identity">Catalog genesis-r0-v1 | source 303f507953ce1869dc036db5cacefd6a35be0e58258c213083b598cf4f55e376 | report SHA256 5d0a5fde8e25873e7eda527777f65a01328d607f41d8d34306a451e05e747d60</small></header><nav><button data-panel="objects" aria-pressed="false">Objects</button><button data-panel="frames" aria-pressed="false">Frames &amp; exact time</button><button data-panel="trajectory" aria-pressed="false">Reference playback</button><button data-panel="context" aria-pressed="false">Environment</button><button data-panel="systems" aria-pressed="true">Composite systems</button><button data-panel="validation" aria-pressed="false">Validation</button></nav><main><p id="error" role="alert"></p><section id="controls"><select><option value="planet">planet</option><option value="atmosphere">atmosphere</option><option value="ocean">ocean</option><option value="ocean-1">ocean-1</option><option value="ocean-2">ocean-2</option><option value="land-1">land-1</option><option value="land-2">land-2</option><option value="land-3">land-3</option><option value="land-4">land-4</option><option value="land-5">land-5</option><option value="land-6">land-6</option><option value="surface-field">surface-field</option><option value="hypothetical-ecology">hypothetical-ecology</option><option value="material-network">material-network</option></select></section><canvas id="scene" width="1000" height="460" aria-label="XY fixture projection"></canvas><pre id="details">{
+  "fixture": "s04-composite",
+  "evidence": "synthetic schematic, not physical geometry",
+  "entity": {
+    "id": "planet",
+    "kind": "body",
+    "state_id": "planet-state-r1",
+    "mass_kg": 10000,
+    "kinematics": null,
+    "geometry": {
+      "shape": "sphere",
+      "radius_m": 1
+    },
+    "materials": [],
+    "representation": {
+      "type": "layered",
+      "layer_ids": [
+        "atmosphere",
+        "ocean",
+        "land-1",
+        "land-2",
+        "land-3",
+        "land-4",
+        "land-5",
+        "land-6"
+      ]
+    },
+    "validity": {
+      "from": {
+        "seconds": "0",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      },
+      "until": {
+        "seconds": "100000",
+        "nanos": 0,
+        "epoch": "genesis-epoch",
+        "scale": "coordinate"
+      }
+    },
+    "provenance": "synthetic fixture, not a prediction"
+  },
+  "relationships": [
+    {
+      "from": "atmosphere",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "ocean",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-1",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-2",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-3",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-4",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-5",
+      "to": "planet",
+      "relation": "component_of"
+    },
+    {
+      "from": "land-6",
+      "to": "planet",
+      "relation": "component_of"
+    }
+  ],
+  "ecology": "hypothetical descriptor only"
+}</pre><section id="results"><table><tr><th>Entity</th><th>Representation</th><th>Mass kg</th><th>Parent / material</th></tr><tr><td>planet</td><td>layered</td><td>10000</td><td>; </td></tr><tr><td>atmosphere</td><td>lumped</td><td>10</td><td>component_of planet; nitrogen: 8</td></tr><tr><td>ocean</td><td>layered</td><td>100</td><td>component_of planet; </td></tr><tr><td>ocean-1</td><td>lumped</td><td>40</td><td>component_of ocean; </td></tr><tr><td>ocean-2</td><td>lumped</td><td>60</td><td>component_of ocean; </td></tr><tr><td>land-1</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>land-2</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>land-3</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>land-4</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>land-5</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>land-6</td><td>lumped</td><td>100</td><td>component_of planet; silicate: UNKNOWN</td></tr><tr><td>surface-field</td><td>spatial_field</td><td>UNKNOWN</td><td>; </td></tr><tr><td>hypothetical-ecology</td><td>population</td><td>UNKNOWN</td><td>; </td></tr><tr><td>material-network</td><td>network</td><td>UNKNOWN</td><td>; </td></tr></table></section></main><footer>Distance axes use SI coordinates; marker radii are exaggerated. Visual appearance is not scientific validation. Manual acceptance is separate.</footer><script type="module" src="/app.mjs"></script>
+</body></html>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "explicit-wsl-windows-adapter-delegation",
+    "status": "PASS",
+    "observed": {
+      "exit": 0,
+      "status": "PASS",
+      "source": "d248ec9d8d65092f00775508f890a8c9f49286dda42a4aae746e4277c2adfa01"
+    },
+    "expected": {
+      "exit": 0,
+      "status": "PASS",
+      "source": "d248ec9d8d65092f00775508f890a8c9f49286dda42a4aae746e4277c2adfa01"
+    }
+  }
+]

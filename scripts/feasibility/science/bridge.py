@@ -69,6 +69,21 @@ def main():
         current=__import__('runtime').source_identity(ROOT,json.loads((ROOT/'prototypes/science-platform/manifest.json').read_text()))['id']
         if exported.returncode or current!=expected_source:
             print(json.dumps({'status':'BLOCKED','tests_exit':code,'evidence_export_exit':exported.returncode,'source_changed':current!=expected_source,'original_evidence':data['checkout']+'/.local/science/evidence','reason':'Required current-run evidence/source validation failed; test success does not imply qualification'}));return 2
+    elif action=='visual':
+        result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True);code=result.returncode
+        if code:sys.stdout.write(result.stdout);sys.stderr.write(result.stderr);return code
+        value=json.loads(result.stdout)
+        try:
+            from visual_readiness import wait_identity
+            value['windows_loopback']=wait_identity(value['identity_url'],value['identity'])
+            current=__import__('runtime').source_identity(ROOT,json.loads((ROOT/'prototypes/science-platform/manifest.json').read_text()))['id']
+            if current!=value['identity']['source']:raise ProbeError('Source changed while waiting for visual readiness')
+        except (ProbeError,OSError,ValueError) as error:
+            cleanup=None
+            if not value.get('reused'):
+                stopped=subprocess.run(['wsl','-d','ExodusFeasibility','-u','genesis','--','python3',data['checkout']+'/scripts/feasibility/science/controller.py','stop','--workspace',data['workspace'],'--instance',value['instance'],'--expected-run',value['identity']['instance']],capture_output=True,text=True,timeout=20);cleanup={'exit':stopped.returncode,'output':stopped.stdout[-2000:]}
+            print(json.dumps({'status':'BLOCKED','reason':str(error),'instance':value['instance'],'cleanup':cleanup,'preexisting_reused_instance_preserved':bool(value.get('reused'))}));return 2
+        print(json.dumps(value,indent=2))
     else:code=subprocess.call(command,cwd=ROOT)
 
     return code

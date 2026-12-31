@@ -1,0 +1,10 @@
+   Compiling genesis-science-smoke v0.0.0 (<repo>/prototypes/platform-feasibility/science)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
+     Running unittests src/main.rs (<repo>/.local/target-science/debug/deps/genesis_science_smoke-1925d135005d6b60)
+
+running 2 tests
+test tests::invalid_requests ... ok
+test tests::convergence_conservation_repeatability ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

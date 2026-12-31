@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "run_id": "prep-r-container-20261231T134710Z-38932b",
+  "profile": "container",
+  "selection": "contract",
+  "source_id": "a92539d5dc124073c5f34baa6e1966b694fbb39caf3cc4ec18e9e326823f7bc6",
+  "suites": [
+    {
+      "suite": "contract",
+      "handler": "contract",
+      "elapsed_s": 24.54700000002049,
+      "status": "FAIL",
+      "reason": "Docker command failed: sha256sum: /opt/genesis/foundation-codec/FoundationCodec.dll: Permission denied\n",
+      "executed": 0
+    }
+  ],
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "executed_by_suite": {
+    "contract": 0
+  }
+}

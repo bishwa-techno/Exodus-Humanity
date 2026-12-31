@@ -2,6 +2,8 @@
 
 A game project about space travel, exploration, and terraforming.
 
+Genesis scientific foundation work is now at R0 experimental implementation and review. See the [R0 foundation and visual inspector runbook](prototypes/science-platform/foundation/README.md) and [31 December progress/review handoff](docs/genesis/development-plan/handoffs/R0_Progress_and_Review_2026-12-31.md). This adds bounded contracts, mathematical primitives and reference/fixture inspection; production science, R1 graphics and R2 solvers remain separate approvals.
+
 ## Project references
 
 - [Master vision](docs/exodus/Master_Vision.md)

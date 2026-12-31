@@ -1,0 +1,41 @@
+   Compiling genesis-foundation v0.1.0 (<repo>/prototypes/science-platform/foundation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.87s
+     Running unittests src/lib.rs (<repo>/.local/target-science/debug/deps/genesis_foundation-c915ffa950e58d61)
+
+running 9 tests
+test math::tests::comparison_boundaries ... ok
+test math::tests::conversions_and_semantics ... ok
+test math::tests::dimensions_checked ... ok
+test math::tests::point_displacement ... ok
+test math::tests::projection_preserves_detail ... ok
+test math::tests::vector_checks ... ok
+test time::tests::canonical_strings ... ok
+test time::tests::huge_age_fine_steps ... ok
+test time::tests::normalization_and_limits ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (<repo>/.local/target-science/debug/deps/genesis_foundation-8e4150bf4b10df33)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/contracts.rs (<repo>/.local/target-science/debug/deps/contracts-b82714035ed10d26)
+
+running 6 tests
+test deterministic_time_properties ... ok
+test dimensional_properties_and_finite_ranges ... ok
+test transfer_proposals_do_not_commit ... ok
+test source_frames_and_unknown_state_reject ... ok
+test immutable_context_and_explicit_sources ... ok
+test immutable_registry_and_contract_requests ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests genesis_foundation
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

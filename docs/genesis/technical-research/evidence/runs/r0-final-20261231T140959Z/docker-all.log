@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "run_id": "prep-r-container-20261231T141106Z-e758b5",
+  "profile": "container",
+  "selection": "all",
+  "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "executed_by_suite": {
+    "shared-unit-via-wsl": 64,
+    "reference": 22,
+    "integration": 21,
+    "shared-regression-via-wsl": 2,
+    "docker-recovery": 8,
+    "contract": 23,
+    "foundation-reference": 88,
+    "visual-fixture": 16
+  }
+}

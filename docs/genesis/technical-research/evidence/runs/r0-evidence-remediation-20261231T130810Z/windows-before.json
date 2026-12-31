@@ -1,0 +1,403 @@
+{
+  "mode": "before",
+  "scope": "Fresh owned files, same Windows Python and D: volume; no real target ACL changes or external handle manipulation",
+  "original_files": [
+    {
+      "file": "checks.json",
+      "sha256": "f3a7aa9dcb788d64b678c2890c5e88d2425669ec540c0b7d584a1b9a73354b09",
+      "bytes": 456,
+      "mtime_ns": 1798721494345075000,
+      "attributes": 32,
+      "readable": true,
+      "writable_observation": true
+    },
+    {
+      "file": "checks.json.tmp-42380",
+      "sha256": "2a96dded795325531f9d889e33f17d09a71984a55cae1ab2bbf658f9ac0a73e2",
+      "bytes": 547,
+      "mtime_ns": 1798721494346439300,
+      "attributes": 32,
+      "readable": true,
+      "writable_observation": true
+    }
+  ],
+  "operations": [
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-0.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-1.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-2.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-3.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-4.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-5.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-6.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-7.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-8.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-9.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-10.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-11.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-12.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-13.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-14.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-15.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-16.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-17.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-18.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "normal-existing-target",
+      "file": "normal-19.json",
+      "status": "SUCCESS",
+      "error": null,
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": []
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-0.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-0.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-1.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-1.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-2.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-2.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-3.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-3.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-4.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-4.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-5.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.015999999945051968,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-5.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-6.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-6.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-7.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-7.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-8.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-8.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "concurrent-read-only-access",
+      "file": "reader-9.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "reader-9.json.tmp-32920"
+      ]
+    },
+    {
+      "operation": "controlled-deny-delete-180ms",
+      "file": "controlled-share.json",
+      "status": "ERROR",
+      "error": {
+        "type": "PermissionError",
+        "errno": 13,
+        "winerror": 5
+      },
+      "elapsed_s": 0.0,
+      "target_exists": true,
+      "attributes": 32,
+      "temps": [
+        "controlled-share.json.tmp-32920"
+      ]
+    }
+  ],
+  "retry_audit": null
+}

@@ -1,0 +1,26 @@
+{
+  "source_id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+  "image_id": "sha256:a648c6cc18aeebd6c727817efff5f18a2cfaa49c965bde351ff91c1d6f0caef0",
+  "artifacts": [
+    {
+      "file": "worker",
+      "bytes": 629328,
+      "sha256": "d7c8f765735bb52ba078e8aed4b94e22c47c832214e12144aa16505a0592c1f2"
+    },
+    {
+      "file": "host/HostSmoke.dll",
+      "bytes": 52736,
+      "sha256": "8d995cae9fb1f96a73b4c37f0f1b47b3dd5ba2fa7b405bb75c2793f197355db6"
+    },
+    {
+      "file": "host/HostSmoke.runtimeconfig.json",
+      "bytes": 472,
+      "sha256": "f71b4c67b5233a19be9131b5fe4b45fe7829997cf2b42e762d6baa037da93863"
+    },
+    {
+      "file": "host/HostSmoke.deps.json",
+      "bytes": 399,
+      "sha256": "7b2b701a91cea7d450b1414117f49eabf3cd1d5406e563b582ec3b4df3d1c663"
+    }
+  ]
+}

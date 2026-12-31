@@ -1,0 +1,39 @@
+{
+  "status": "RUNNING",
+  "instance": "r0-browser-2262ed",
+  "components": [
+    {
+      "id": "foundation-inspector",
+      "status": "RUNNING",
+      "port": 53233,
+      "endpoint": "http://127.0.0.1:53233",
+      "pid": 21035,
+      "maturity": "r0-recorded-fixture",
+      "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/r0-browser-2262ed/c8d51fcf4a184ff6a6c0e08916dc67b4/foundation-inspector",
+      "source_id": "303f507953ce1869dc036db5cacefd6a35be0e58258c213083b598cf4f55e376",
+      "build_id": "1501b8e385a2b10816204af954aa31e5eed10ca5e6097baefe9e1b68d9e6143d"
+    }
+  ],
+  "stage": "R0",
+  "manifest": "prototypes/science-platform/manifest.json",
+  "reused": false,
+  "builds": [
+    {
+      "task": "foundation-release",
+      "status": "CACHED"
+    },
+    {
+      "task": "foundation-codec",
+      "status": "CACHED"
+    },
+    {
+      "task": "foundation-recorded",
+      "status": "CACHED"
+    }
+  ],
+  "stop_command": "scripts\\feasibility\\science\\science-stop.bat --instance r0-browser-2262ed",
+  "linux_stop_command": "python3 scripts/feasibility/science/controller.py stop --instance r0-browser-2262ed",
+  "url": "http://127.0.0.1:53233/",
+  "source": "fixture",
+  "description": "R0 recorded fixture inspector only; R1 live/full graphics unavailable"
+}

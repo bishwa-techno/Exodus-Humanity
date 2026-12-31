@@ -1,0 +1,51 @@
+{
+  "status": "RUNNING",
+  "instance": "r0-browser-9e84dc",
+  "components": [
+    {
+      "id": "foundation-inspector",
+      "status": "RUNNING",
+      "port": 47259,
+      "endpoint": "http://127.0.0.1:47259",
+      "pid": 25051,
+      "maturity": "r0-recorded-fixture",
+      "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/r0-browser-9e84dc/b5a95c424c4e4356a552b6f0e3f595f0/foundation-inspector",
+      "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+      "build_id": "7206a0544bdfd87214848d28b1fad06518f107b57937d14ad3a8c7b023da5080"
+    }
+  ],
+  "stage": "R0",
+  "manifest": "prototypes/science-platform/manifest.json",
+  "reused": false,
+  "builds": [
+    {
+      "task": "foundation-release",
+      "status": "CACHED"
+    },
+    {
+      "task": "foundation-codec",
+      "status": "CACHED"
+    },
+    {
+      "task": "foundation-recorded",
+      "status": "CACHED"
+    }
+  ],
+  "stop_command": "scripts\\feasibility\\science\\science-stop.bat --instance r0-browser-9e84dc",
+  "linux_stop_command": "python3 scripts/feasibility/science/controller.py stop --instance r0-browser-9e84dc",
+  "url": "http://127.0.0.1:47259/",
+  "identity_url": "http://127.0.0.1:47259/identity",
+  "identity": {
+    "instance": "b5a95c424c4e4356a552b6f0e3f595f0",
+    "source": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+    "config": "a069f70d8c781fa1a3985c65f8f41faf2fcfa086fd53cf90f54c2ae1eb558501",
+    "component": "foundation-inspector"
+  },
+  "source": "fixture",
+  "description": "R0 recorded fixture inspector only; R1 live/full graphics unavailable",
+  "windows_loopback": {
+    "status": "READY",
+    "attempts": 3,
+    "identity_verified": true
+  }
+}

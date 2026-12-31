@@ -1,4 +1,10 @@
-# Science feasibility launcher runbook - PREP / PREP-R
+# Science feasibility launcher runbook — PREP / PREP-R / R0
+
+## R0 implementation — 31 December 2026
+
+See the [R0 foundation runbook](../../../prototypes/science-platform/foundation/README.md) for the implemented finite SI/vector/frame/time library, strict typed fixture contracts, independent reference catalog and read-only inspector. New required suites are `contract`, `foundation-reference` and `visual-fixture`; the old `reference` suite remains unchanged. `science-visual.bat --source fixture --instance r0-visual` starts only the owned loopback inspector and prints its URL; `science-status.bat --instance r0-visual` and `science-stop.bat --instance r0-visual` inspect/stop it safely. No persistent Node development server is needed.
+
+Docker directly executes the new Rust/.NET artifact/fixture checks. Its visual adapter suite explicitly delegates to WSL/Windows Node; container UI and full R1 graphics remain unavailable. Manual visual acceptance is tracked separately from automated adapter/headless-browser evidence. The following PREP/PREP-R sections are historical context, not the current R0 feature list. Current approval and outstanding gates are in the dated R0 progress/review handoff.
 
 ## PREP-R review update — 28 December 2026
 

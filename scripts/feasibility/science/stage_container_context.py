@@ -5,8 +5,12 @@ from controller import Controller
 from snapshot import source_lock,verify
 p=argparse.ArgumentParser();p.add_argument('--destination',type=Path,required=True);a=p.parse_args();c=Controller();
 with source_lock(c.root):
- c.builds(['science-release','host-release']);dest=a.destination;dest.mkdir(parents=True,exist_ok=True);records=[]
+ c.builds(['science-release','host-release','foundation-release','foundation-codec','foundation-recorded']);dest=a.destination;dest.mkdir(parents=True,exist_ok=True);records=[]
  files=[(Path(c.values['worker']),'worker')]+[(Path(c.expand(value)),'host/'+Path(c.expand(value)).name) for value in c.manifest['builds']['host-release']['outputs']]
+ files += [(c.root/'.local/target-science/release/genesis-foundation','foundation')]
+ files += [(Path(c.expand(value)),'foundation-codec/'+Path(c.expand(value)).name) for value in c.manifest['builds']['foundation-codec']['outputs']]
+ files += [(p,'fixtures/'+p.name) for p in sorted((c.root/'prototypes/science-platform/foundation/fixtures').glob('*.json'))]
+ files += [(p,'schemas/'+p.name) for p in sorted((c.root/'prototypes/science-platform/foundation/schemas').glob('*.json'))]
  allowed={name for _,name in files}|{'artifacts.json','Dockerfile','.dockerignore','image-id.txt'}
  for item in dest.rglob('*'):
   if item.is_symlink() or item.is_file() and item.relative_to(dest).as_posix() not in allowed:raise RuntimeError('Unexpected artifact context content; refusing overwrite')

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "catalog_id": "genesis-r0-v1",
+  "files": [
+    "s01-solar.json",
+    "s02-frames.json",
+    "s03-time.json",
+    "s04-composite.json",
+    "s05-trajectories.json",
+    "s06-context.json",
+    "s07-trials.json",
+    "s08-transfer.json"
+  ]
+}

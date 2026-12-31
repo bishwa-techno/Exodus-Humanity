@@ -1,0 +1,11 @@
+{
+  "suite": "contract",
+  "handler": "contract",
+  "elapsed_s": 9.608999999938533,
+  "status": "PASS",
+  "executed": 23,
+  "passed": 23,
+  "run_id": "r0-container-20261231T141304Z-adf6d9",
+  "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+  "scope": "Direct immutable Linux container Rust/.NET R0 fixtures; no SDK, UI or scientific solver"
+}

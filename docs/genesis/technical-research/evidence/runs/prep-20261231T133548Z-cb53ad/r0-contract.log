@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<repo>/scripts/feasibility/science/r0.py", line 128, in <module>
+    result=prepare(a.root) if a.mode=='prepare' else run(a.root,a.mode,a.output);print(json.dumps({k:v for k,v in result.items() if k!='checks'}));sys.exit(0 if result['status']=='PASS' else 1)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/scripts/feasibility/science/r0.py", line 125, in run
+    result={'suite':mode,'status':'PASS' if checks and all(x['status']=='PASS' for x in checks) else 'FAIL','passed':sum(x['status']=='PASS' for x in checks),'failed':sum(x['status']=='FAIL' for x in checks),'elapsed_s':time.monotonic()-started,'checks':checks,'source_id':source_identity(root,read_json(root/'prototypes/science-platform/manifest.json'))['id']};write_json(out,result);return result
+                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'source_identity' where it is not associated with a value

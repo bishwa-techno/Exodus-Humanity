@@ -1,0 +1,8 @@
+{
+  "suite": "contract",
+  "handler": "contract",
+  "elapsed_s": 24.54700000002049,
+  "status": "FAIL",
+  "reason": "Docker command failed: sha256sum: /opt/genesis/foundation-codec/FoundationCodec.dll: Permission denied\n",
+  "executed": 0
+}

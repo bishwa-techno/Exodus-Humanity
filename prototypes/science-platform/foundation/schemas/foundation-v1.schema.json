@@ -1,0 +1,1626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:genesis:r0:foundation:v1",
+  "title": "Genesis R0 structural fixture contracts v1",
+  "description": "Strict structural schema; 1 MiB transport limit and semantic constraints enforced separately. Negative trials intentionally contain invalid semantic input. No scientific model execution.",
+  "allOf": [
+    {
+      "$ref": "#/$defs/Fixture"
+    }
+  ],
+  "$defs": {
+    "WorldDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "universe_id",
+        "world_id",
+        "entity_ids",
+        "model_ids"
+      ],
+      "properties": {
+        "universe_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "world_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "entity_ids": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "model_ids": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        }
+      }
+    },
+    "ScientificSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_id",
+        "timeline_id",
+        "revision",
+        "time",
+        "frame",
+        "state_refs"
+      ],
+      "properties": {
+        "world_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "timeline_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "state_refs": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        }
+      }
+    },
+    "ScenarioRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "base_revision",
+        "model_id",
+        "model_version",
+        "validity",
+        "budget",
+        "evidence"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "model_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "model_version": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity"
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "Catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "catalog_id",
+        "files"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "catalog_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "files": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        }
+      }
+    },
+    "Fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "fixture_id",
+        "evidence",
+        "provenance",
+        "payload"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "fixture_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_.-]{1,64}$"
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "provenance": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "payload": {
+          "$ref": "#/$defs/Payload"
+        }
+      }
+    },
+    "Frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "origin_m",
+        "orientation",
+        "dynamic"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "origin_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "orientation": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "dynamic": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "until"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "until": {
+          "$ref": "#/$defs/ScientificTime"
+        }
+      }
+    },
+    "World": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "universe_id",
+        "world_id",
+        "timeline_id",
+        "revision",
+        "time",
+        "frame",
+        "entities",
+        "relationships",
+        "model"
+      ],
+      "properties": {
+        "universe_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "world_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "timeline_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "frame": {
+          "$ref": "#/$defs/Frame"
+        },
+        "entities": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Entity"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Relationship"
+          }
+        },
+        "model": {
+          "$ref": "#/$defs/Model"
+        }
+      }
+    },
+    "Entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "state_id",
+        "mass_kg",
+        "kinematics",
+        "geometry",
+        "materials",
+        "representation",
+        "validity",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "state_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "mass_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinematics": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Kinematics"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "geometry": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Geometry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "materials": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Material"
+          }
+        },
+        "representation": {
+          "$ref": "#/$defs/Representation"
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity"
+        },
+        "provenance": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "Kinematics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position_m",
+        "velocity_m_s",
+        "frame",
+        "time"
+      ],
+      "properties": {
+        "position_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "velocity_m_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        }
+      }
+    },
+    "Geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shape",
+        "radius_m"
+      ],
+      "properties": {
+        "shape": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "radius_m": {
+          "type": "number"
+        }
+      }
+    },
+    "Material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "species",
+        "mass_kg",
+        "basis",
+        "phase",
+        "unknown_remainder"
+      ],
+      "properties": {
+        "species": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "mass_kg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "phase": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "unknown_remainder": {
+          "type": "boolean"
+        }
+      }
+    },
+    "Relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "relation"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "relation": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "Model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "assumptions",
+        "regime",
+        "fidelity",
+        "units",
+        "frame",
+        "error_budget",
+        "provenance",
+        "available"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "assumptions": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "regime": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "fidelity": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "units": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "error_budget": {
+          "type": "number"
+        },
+        "provenance": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "available": {
+          "type": "boolean"
+        }
+      }
+    },
+    "FrameFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frames",
+        "point_m",
+        "from",
+        "to",
+        "expected_m",
+        "camera_m",
+        "expected_relative_m"
+      ],
+      "properties": {
+        "frames": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Frame"
+          }
+        },
+        "point_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "expected_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "camera_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "expected_relative_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "TimeFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base",
+        "plus_ns",
+        "plus_ms",
+        "expected_ns",
+        "expected_ms",
+        "invalid_seconds"
+      ],
+      "properties": {
+        "base": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "plus_ns": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "plus_ms": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "expected_ns": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "expected_ms": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "invalid_seconds": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        }
+      }
+    },
+    "Sample": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "position_m",
+        "velocity_m_s"
+      ],
+      "properties": {
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "position_m": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "velocity_m_s": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "Trajectory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "frame",
+        "base_revision",
+        "validity",
+        "mu_m3_s2",
+        "semi_major_m",
+        "eccentricity",
+        "samples"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity"
+        },
+        "mu_m3_s2": {
+          "type": "number"
+        },
+        "semi_major_m": {
+          "type": "number"
+        },
+        "eccentricity": {
+          "type": "number"
+        },
+        "samples": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Sample"
+          }
+        }
+      }
+    },
+    "AccelerationReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mass_kg",
+        "distance_m",
+        "g_m3_kg_s2",
+        "expected_m_s2",
+        "abs_tolerance",
+        "rel_tolerance"
+      ],
+      "properties": {
+        "mass_kg": {
+          "type": "number"
+        },
+        "distance_m": {
+          "type": "number"
+        },
+        "g_m3_kg_s2": {
+          "type": "number"
+        },
+        "expected_m_s2": {
+          "type": "number"
+        },
+        "abs_tolerance": {
+          "type": "number"
+        },
+        "rel_tolerance": {
+          "type": "number"
+        }
+      }
+    },
+    "Trajectories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trajectories",
+        "acceleration"
+      ],
+      "properties": {
+        "trajectories": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Trajectory"
+          }
+        },
+        "acceleration": {
+          "$ref": "#/$defs/AccelerationReference"
+        }
+      }
+    },
+    "Field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_id",
+        "acceleration_m_s2",
+        "frame",
+        "validity",
+        "coverage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "source_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "acceleration_m_s2": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "validity": {
+          "$ref": "#/$defs/Validity"
+        },
+        "coverage": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "ContextFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world",
+        "fields",
+        "cases"
+      ],
+      "properties": {
+        "world": {
+          "$ref": "#/$defs/World"
+        },
+        "fields": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Field"
+          }
+        },
+        "cases": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/ContextCase"
+          }
+        }
+      }
+    },
+    "ContextCase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "request",
+        "expected_sources",
+        "expected_error"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "request": {
+          "$ref": "#/$defs/ContextRequest"
+        },
+        "expected_sources": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "expected_error": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "ContextRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "mode",
+        "explicit",
+        "excluded",
+        "override_policy",
+        "required",
+        "time",
+        "frame",
+        "budget"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "mode": {
+          "$ref": "#/$defs/ContextMode"
+        },
+        "explicit": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "override_policy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "required": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "string",
+            "maxLength": 1048576
+          }
+        },
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "frame": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        }
+      }
+    },
+    "Budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_sources",
+        "max_samples",
+        "max_work"
+      ],
+      "properties": {
+        "max_sources": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "max_samples": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "max_work": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "CalculationRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "base_revision",
+        "model_id",
+        "model_version",
+        "operation",
+        "context"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "model_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "model_version": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "operation": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "context": {
+          "$ref": "#/$defs/ContextRequest"
+        }
+      }
+    },
+    "CalculationResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "request_id",
+        "base_revision",
+        "status",
+        "evidence",
+        "diagnostic"
+      ],
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "diagnostic": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "EventCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "base_revision",
+        "time",
+        "kind",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "time": {
+          "$ref": "#/$defs/ScientificTime"
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 1048576
+        }
+      }
+    },
+    "TransferFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_revision",
+        "proposals"
+      ],
+      "properties": {
+        "base_revision": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "proposals": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/TransferProposal"
+          }
+        }
+      }
+    },
+    "TransferProposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "species",
+        "unit",
+        "before",
+        "after",
+        "amount",
+        "expected_error"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "from": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "to": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "species": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 1048576
+        },
+        "before": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "amount": {
+          "type": "number"
+        },
+        "expected_error": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "Trials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cases"
+      ],
+      "properties": {
+        "cases": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "$ref": "#/$defs/Trial"
+          }
+        }
+      }
+    },
+    "ScientificTime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seconds",
+        "nanos",
+        "epoch",
+        "scale"
+      ],
+      "properties": {
+        "seconds": {
+          "type": "string",
+          "pattern": "^(0|-?[1-9][0-9]*)$",
+          "maxLength": 20
+        },
+        "nanos": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999999
+        },
+        "epoch": {
+          "const": "genesis-epoch"
+        },
+        "scale": {
+          "const": "coordinate"
+        }
+      }
+    },
+    "ContextMode": {
+      "enum": [
+        "explicit",
+        "automatic",
+        "hybrid"
+      ]
+    },
+    "Payload": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "world"
+            },
+            "data": {
+              "$ref": "#/$defs/World"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "frames"
+            },
+            "data": {
+              "$ref": "#/$defs/FrameFixture"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "time"
+            },
+            "data": {
+              "$ref": "#/$defs/TimeFixture"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "trajectory"
+            },
+            "data": {
+              "$ref": "#/$defs/Trajectories"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "context"
+            },
+            "data": {
+              "$ref": "#/$defs/ContextFixture"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "trials"
+            },
+            "data": {
+              "$ref": "#/$defs/Trials"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "data"
+          ],
+          "properties": {
+            "kind": {
+              "const": "transfer"
+            },
+            "data": {
+              "$ref": "#/$defs/TransferFixture"
+            }
+          }
+        }
+      ]
+    },
+    "Representation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "lumped"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "layer_ids"
+          ],
+          "properties": {
+            "type": {
+              "const": "layered"
+            },
+            "layer_ids": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "maxLength": 1048576
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "unit",
+            "values",
+            "coverage"
+          ],
+          "properties": {
+            "type": {
+              "const": "spatial_field"
+            },
+            "unit": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "values": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "number"
+              }
+            },
+            "coverage": {
+              "type": "string",
+              "maxLength": 1048576
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "count",
+            "hypothetical"
+          ],
+          "properties": {
+            "type": {
+              "const": "population"
+            },
+            "count": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 18446744073709551615
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "hypothetical": {
+              "type": "boolean"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "node_ids"
+          ],
+          "properties": {
+            "type": {
+              "const": "network"
+            },
+            "node_ids": {
+              "type": "array",
+              "maxItems": 256,
+              "items": {
+                "type": "string",
+                "maxLength": 1048576
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Trial": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "value",
+            "unit",
+            "semantic",
+            "expected_error"
+          ],
+          "properties": {
+            "type": {
+              "const": "quantity"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "value": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "semantic": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "expected_error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "actual",
+            "reference",
+            "unit",
+            "reference_unit",
+            "abs",
+            "rel",
+            "expected_match",
+            "expected_error"
+          ],
+          "properties": {
+            "type": {
+              "const": "compare"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "actual": {
+              "type": "number"
+            },
+            "reference": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "reference_unit": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "abs": {
+              "type": "number"
+            },
+            "rel": {
+              "type": "number"
+            },
+            "expected_match": {
+              "type": "boolean"
+            },
+            "expected_error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "value",
+            "expected_error"
+          ],
+          "properties": {
+            "type": {
+              "const": "timestamp"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "value": {
+              "$ref": "#/$defs/ScientificTime"
+            },
+            "expected_error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id",
+            "value",
+            "expected_error"
+          ],
+          "properties": {
+            "type": {
+              "const": "request"
+            },
+            "id": {
+              "type": "string",
+              "maxLength": 1048576
+            },
+            "value": {
+              "$ref": "#/$defs/CalculationRequest"
+            },
+            "expected_error": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 1048576
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

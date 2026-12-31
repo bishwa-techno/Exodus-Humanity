@@ -1,0 +1,11 @@
+# R0 implementation addendum — 31 December 2026
+
+This supplements, rather than replaces, the v0.3 package. Working numerical/wire defaults are recorded in `docs/genesis/decisions/R0_Working_Decisions_DEC01-05.md`. Implementation and actual acceptance evidence are in the dated R0 progress handoff. These are R0 experimental defaults, not production approval or a new architecture version.
+
+The newer user-authorized R0 execution prompt explicitly adds a small read-only scientific foundation inspector before R1. It consumes the same versioned synthetic/analytical fixtures and recorded Rust validation reports as the headless checks. Plain HTML/Canvas/JavaScript requires no new GPU/framework. Browser projection and playback do not execute scientific calculation. R1's full live visualization/animation bench and R2's elementary gravity implementation remain separate review gates.
+
+Canonical primitives live in `prototypes/science-platform/foundation/`; immutable typed contracts and structural schema remain independent of the renderer in `visual-foundation/`. Rust owns checked SI/vector/frame/time semantics and canonical validation. Python independently generates analytical references and reads the boundary; .NET independently reads API-boundary data; browser BigInt preserves exact chronology. Codec agreement is semantic; canonical bytes/source/build receipts are independently hashed. Reference regeneration permits declared fixture tolerances for platform libm rounding while IDs and integer timestamps remain exact.
+
+The existing PREP controller owns the fixture host's loopback readiness, process identity, source/build receipts, bounded logs and stop. Docker stages Linux Rust/.NET artifacts, canonical JSON and schema, without SDKs or writable source mounts. Direct container execution and delegated WSL/Windows checks are reported separately. Kubernetes remains unavailable under its existing TLS blocker. No database, scientific HTTP endpoint, scenario scheduler, state commit or agent was introduced. Models and work budgets are bounded descriptors; unimplemented scientific operations remain unavailable.
+
+Exodus and Genesis remain distinct. No Genesis product caps are generalized into a universal scientific runtime. Domain solvers and later persistent worlds are not implemented by the fixture schema.

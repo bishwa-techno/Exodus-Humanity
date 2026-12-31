@@ -1,0 +1,20 @@
+{
+  "runtime_ms": 0.38493499999999997,
+  "state": {
+    "max_angular_momentum_drift_relative": 7.181769384128766e-15,
+    "max_energy_drift_relative": 1.3757483572776113e-12,
+    "period_error_relative": 7.84365585371205e-07,
+    "period_s": 31558196.018241078,
+    "position_error_relative": 4.928310453043971e-06,
+    "position_m": [
+      -2203532765.15878,
+      149581641123.92334
+    ],
+    "seed": 42,
+    "steps": 4096,
+    "velocity_m_s": [
+      -29781.46054959575,
+      -438.71977620677353
+    ]
+  }
+}

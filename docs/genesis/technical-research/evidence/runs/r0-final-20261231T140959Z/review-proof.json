@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+  "branch": "feasibility/science-r0",
+  "head": "15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd",
+  "native_run": "prep-20261231T141002Z-694fbb",
+  "container_run": "prep-r-container-20261231T141106Z-e758b5",
+  "native_counts": {
+    "PASS": 224,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "container_counts": {
+    "shared-unit-via-wsl": 64,
+    "reference": 22,
+    "integration": 21,
+    "shared-regression-via-wsl": 2,
+    "docker-recovery": 8,
+    "contract": 23,
+    "foundation-reference": 88,
+    "visual-fixture": 16
+  },
+  "manual_visual_acceptance": "NOT RUN",
+  "old_failed_evidence_preserved": [
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/prep-docker-20261231T125126Z-e009ee/checks.json",
+      "sha256": "f3a7aa9dcb788d64b678c2890c5e88d2425669ec540c0b7d584a1b9a73354b09",
+      "unchanged": true
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/prep-docker-20261231T125126Z-e009ee/checks.json.tmp-42380",
+      "sha256": "2a96dded795325531f9d889e33f17d09a71984a55cae1ab2bbf658f9ac0a73e2",
+      "unchanged": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/objects.png",
+      "sha256": "a90ec254fa7877f713f0155e140722ad330d0390daaa6daf4722c43ba48cc17f"
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/frames.png",
+      "sha256": "cbee5fdb9ca325cb43620873255d00c9596a3f98e4f6af3f9a8d9dd5ee14c549"
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/trajectory.png",
+      "sha256": "43fe22c7523a5a496425a9e28b3bfaa3138a7165043a1e01b2faab980fd008e1"
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/context.png",
+      "sha256": "8a8fa81240d01542aae8bbf36c6422dfb72772171d7cc6e72c6278e7405ddeef"
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/systems.png",
+      "sha256": "e07226942fe8d8fd681903415bab507f33d3e49726941484cd1d23e169b2612f"
+    },
+    {
+      "file": "docs/genesis/technical-research/evidence/runs/r0-browser-20261231T141328Z/validation.png",
+      "sha256": "698de95d1d4b8607c2b360ca5290747973ceab9ec32aa967d22f1d202c5834cc"
+    }
+  ]
+}

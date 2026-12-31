@@ -1,0 +1,162 @@
+test_controller.UnitTests.test_boot_identity_guard PASS
+test_controller.UnitTests.test_bounded_log_rotation PASS
+test_controller.UnitTests.test_command_identity_guard PASS
+test_controller.UnitTests.test_command_shell_string_rejected PASS
+test_controller.UnitTests.test_dependency_cycle_rejected PASS
+test_controller.UnitTests.test_doctor_has_no_runtime_or_source_mutation PASS
+test_controller.UnitTests.test_duplicate_component_rejected PASS
+test_controller.UnitTests.test_fingerprint_order_independent PASS
+test_controller.UnitTests.test_foreign_manifest_rejected PASS
+test_controller.UnitTests.test_inheritance_registers_synthetic_without_wrappers PASS
+test_controller.UnitTests.test_invalid_ports_rejected_without_binding PASS
+test_controller.UnitTests.test_missing_build_rejected PASS
+test_controller.UnitTests.test_missing_dependency_rejected PASS
+test_controller.UnitTests.test_names_reject_path_escape PASS
+test_controller.UnitTests.test_pid_reuse_guard_no_signal PASS
+test_controller.UnitTests.test_transient_empty_exec_command_is_not_frozen PASS
+test_controller.UnitTests.test_unavailable_profile_no_fallback PASS
+test_controller.UnitTests.test_unsupported_visual_never_starts PASS
+test_evidence.EvidenceTests.test_final_summary_failure_non_success_no_current_success_pointer PASS
+test_evidence.EvidenceTests.test_independent_temps_do_not_collide_or_overwrite_unrelated_file PASS
+test_evidence.EvidenceTests.test_initial_and_repeat_complete_json PASS
+test_evidence.EvidenceTests.test_nonretryable_and_nonwindows_fail_without_sleep PASS
+test_evidence.EvidenceTests.test_persistent_retry_bounded_old_target_and_complete_temp_retained PASS
+test_evidence.EvidenceTests.test_reference_evidence_failure_preserves_executed_checks_and_not_run PASS
+test_evidence.EvidenceTests.test_target_symlink_guard_rejects_before_publication PASS
+test_evidence.EvidenceTests.test_transient_replace_preserves_old_until_success PASS
+test_remediation.SuiteTests.test_bridge_export_failure_overrides_child_success PASS
+stub-synthetic FAIL
+stub-handler-exception ERROR
+stub-synthetic UNEXPECTED_SUCCESS
+test_remediation.SuiteTests.test_failure_and_exception_cannot_pass PASS
+test_remediation.SuiteTests.test_future_suites_remain_unavailable PASS
+test_remediation.SuiteTests.test_missing_declared_result_or_log_blocks_export PASS
+test_remediation.SuiteTests.test_missing_export_pointer_is_non_success PASS
+test_remediation.SuiteTests.test_missing_handler_rejected PASS
+test_remediation.SuiteTests.test_optional_skip_requires_justification PASS
+test_remediation.SuiteTests.test_profile_selection_no_cross_profile_claim PASS
+stub-synthetic SKIP
+stub-incomplete BLOCKED
+stub-synthetic BLOCKED
+stub-incomplete BLOCKED
+stub-synthetic EXPECTED_FAILURE
+stub-incomplete BLOCKED
+test_remediation.SuiteTests.test_required_skip_blocked_expected_failure_cannot_pass PASS
+stub-synthetic PASS
+stub-synthetic PASS
+test_remediation.SuiteTests.test_stub_direct_and_all_execute PASS
+test_remediation.SuiteTests.test_successful_child_without_current_evidence_cannot_pass PASS
+stub-incomplete BLOCKED
+test_remediation.SuiteTests.test_zero_assertions_cannot_pass PASS
+test_remediation.SnapshotTests.test_add_modify_delete_rename_and_untracked_removal PASS
+test_remediation.SnapshotTests.test_clean_rebuild_does_not_resurrect_baseline_deleted_source PASS
+test_remediation.SnapshotTests.test_concurrent_sync_lock_refuses_second_process PASS
+test_remediation.SnapshotTests.test_extra_managed_file_blocks_build_verification PASS
+test_remediation.SnapshotTests.test_interrupted_apply_retains_backups_and_blocks PASS
+test_remediation.SnapshotTests.test_native_conflict_and_unrelated_file_preserved PASS
+test_remediation.SnapshotTests.test_policy_removed_root_cannot_hide_native_edit PASS
+test_remediation.SnapshotTests.test_rollback_refuses_user_edit PASS
+test_remediation.SnapshotTests.test_symlink_parent_and_extra_entries_rejected PASS
+test_remediation.SnapshotTests.test_tampered_and_partial_transfer_rejected PASS
+test_remediation.DoctorTests.test_controller_rejects_changed_captured_source_before_build PASS
+test_remediation.DoctorTests.test_missing_scientific_venv_is_blocked PASS
+test_remediation.DoctorTests.test_python_below_minimum_is_blocked PASS
+test_remediation.DoctorTests.test_wrong_sdk_is_blocked PASS
+test_remediation.KubernetesStaticTests.test_blocked_profile_cannot_claim_runtime_suite PASS
+test_remediation.KubernetesStaticTests.test_kind_configuration_is_single_node_loopback PASS
+test_remediation.KubernetesStaticTests.test_template_preserves_single_replica_and_security PASS
+unit-rust-fmt PASS
+unit-rust-clippy PASS
+unit-rust-tests PASS
+unit-host-terminal-state PASS
+reference-pip-check PASS
+reference-independent-pytest PASS
+reference-orbit PASS
+test_controller.IntegrationTests.test_dead_service_record_can_stop_and_restart_safely PASS
+test_controller.IntegrationTests.test_failed_start_rolls_back_only_new_service PASS
+test_controller.IntegrationTests.test_failure_rollback_preserves_other_instance PASS
+test_controller.IntegrationTests.test_forged_child_parent_rejected PASS
+test_controller.IntegrationTests.test_isolated_integration_keeps_user_instance PASS
+test_controller.IntegrationTests.test_occupied_port_preserves_foreign_listener PASS
+test_controller.IntegrationTests.test_output_logs_bounded_and_locatable PASS
+test_controller.IntegrationTests.test_profiles_fail_explicitly PASS
+test_controller.IntegrationTests.test_readiness_timeout_rolls_back PASS
+test_controller.IntegrationTests.test_real_health_calculation_identity_and_clean_stop PASS
+test_controller.IntegrationTests.test_repeat_start_reuses_pid_and_build PASS
+test_controller.IntegrationTests.test_repeat_stop_idempotent PASS
+test_controller.IntegrationTests.test_source_mismatch_not_silent_reuse PASS
+test_controller.IntegrationTests.test_stale_start_identity_no_kill PASS
+test_controller.IntegrationTests.test_stop_cleans_active_legacy_worker_subtree PASS
+test_controller.IntegrationTests.test_synthetic_capability_and_ui_route_registration PASS
+test_remediation.LifecycleTests.test_capture_failure_after_creation_rolls_back PASS
+test_remediation.LifecycleTests.test_interrupt_before_authorization_rolls_back PASS
+test_remediation.LifecycleTests.test_pending_operation_visible_to_new_controller PASS
+test_remediation.LifecycleTests.test_ready_state_write_failure_rolls_back PASS
+test_remediation.LifecycleTests.test_second_component_failure_cleans_first PASS
+test_remediation.LifecycleTests.test_start_stop_does_not_abandon_popen_handles PASS
+test_remediation.LifecycleTests.test_supervisor_death_refuses_unproven_cleanup PASS
+regression-01b-host PASS
+regression-01b-jobs PASS
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T131436Z-0bcec0",
+  "selection": "all",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 87,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "f248f047a4a60b3e80ded9c6699394ff0537c7adbb35a04629a181b9a2ef4e76",
+    "commit": "15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd",
+    "dirty": true
+  },
+  "duration_s": 50.63970084800002,
+  "suite_results": {
+    "unit": "unit-result.json",
+    "reference": "reference-result.json",
+    "integration": "integration-result.json",
+    "regression": "regression-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "contract",
+      "status": "NOT AVAILABLE",
+      "reason": "R0 scientific contracts not implemented"
+    },
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "Science Test Bench/recorded trajectory playback is R1; old renderer remains available separately"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "<native-user>/projects/Exodus-Humanity-science-15c8ca7d4edc/.local/science/evidence/prep-20261231T131436Z-0bcec0"
+}
+Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T131436Z-0bcec0

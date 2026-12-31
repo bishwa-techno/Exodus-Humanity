@@ -1,0 +1,571 @@
+{
+  "suite": "foundation-reference",
+  "status": "PASS",
+  "passed": 83,
+  "failed": 0,
+  "elapsed_s": 0.019685996000134764,
+  "checks": [
+    {
+      "id": "reference-reproduction-catalog.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "catalog.json",
+        "bytes": 269,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s01-solar.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s01-solar.json",
+        "bytes": 9076,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s02-frames.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s02-frames.json",
+        "bytes": 1043,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s03-time.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s03-time.json",
+        "bytes": 854,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s04-composite.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s04-composite.json",
+        "bytes": 16005,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s05-trajectories.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s05-trajectories.json",
+        "bytes": 18574,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s06-context.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s06-context.json",
+        "bytes": 12762,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s07-trials.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s07-trials.json",
+        "bytes": 5207,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "reference-reproduction-s08-transfer.json",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": {
+        "file": "s08-transfer.json",
+        "bytes": 1021,
+        "semantic_reproduction": true,
+        "float_abs_tol": 1e-12,
+        "float_rel_tol": 1e-12,
+        "integers_ids_exact": true
+      }
+    },
+    {
+      "id": "wire-schema-reproduction",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": true
+    },
+    {
+      "id": "s01-solar/s01-solar",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s02-frames/s02-frames",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s02-frames/translated-frame",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s02-frames/relative-before-f32",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s03-time/s03-time",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s03-time/reject-seconds-+1",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS"
+    },
+    {
+      "id": "s03-time/reject-seconds-01",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS"
+    },
+    {
+      "id": "s03-time/reject-seconds--0",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS"
+    },
+    {
+      "id": "s03-time/reject-seconds-9223372036854775808",
+      "status": "PASS",
+      "expected": "E_CANONICAL_INTEGER",
+      "observed": "PASS"
+    },
+    {
+      "id": "s04-composite/s04-composite",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/s05-trajectories",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-0",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-1",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-2",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-3",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-4",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-5",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-6",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-7",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-8",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-9",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-10",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-11",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-12",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-13",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-14",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-15",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/circle-ellipse-16",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-0",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-1",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-2",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-3",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-4",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-5",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-6",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-7",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-8",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-9",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-10",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-11",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-12",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-13",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-14",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-15",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/ellipse-ellipse-16",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s05-trajectories/analytical-acceleration",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/s06-context",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/explicit",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/automatic",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/hybrid",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/duplicate",
+      "status": "PASS",
+      "expected": "E_DUPLICATE",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/double-count",
+      "status": "PASS",
+      "expected": "E_DOUBLE_COUNT",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/aggregate-child",
+      "status": "PASS",
+      "expected": "E_DOUBLE_COUNT",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/missing-source",
+      "status": "PASS",
+      "expected": "E_MISSING",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/unknown-required",
+      "status": "PASS",
+      "expected": "E_UNKNOWN",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/ambiguous-hybrid",
+      "status": "PASS",
+      "expected": "E_CONTEXT",
+      "observed": "PASS"
+    },
+    {
+      "id": "s06-context/excluded",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/s07-trials",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/kilogram-not-force",
+      "status": "PASS",
+      "expected": "E_SEMANTIC",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/unknown-unit",
+      "status": "PASS",
+      "expected": "E_UNIT",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/negative-mass",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/deliberate-mismatch",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/near-zero",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/unit-mismatch",
+      "status": "PASS",
+      "expected": "E_UNIT",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/invalid-tolerance",
+      "status": "PASS",
+      "expected": "E_RANGE",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/bad-epoch",
+      "status": "PASS",
+      "expected": "E_TIME",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/unavailable-model",
+      "status": "PASS",
+      "expected": "E_MODEL",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/bad-budget",
+      "status": "PASS",
+      "expected": "E_BUDGET",
+      "observed": "PASS"
+    },
+    {
+      "id": "s07-trials/valid-contract-unavailable-science",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s08-transfer/s08-transfer",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s08-transfer/balanced",
+      "status": "PASS",
+      "expected": "VALID",
+      "observed": "PASS"
+    },
+    {
+      "id": "s08-transfer/imbalanced",
+      "status": "PASS",
+      "expected": "E_BALANCE",
+      "observed": "PASS"
+    },
+    {
+      "id": "deliberate-mismatch-observed",
+      "status": "PASS",
+      "expected": "assertions satisfied",
+      "observed": false
+    }
+  ],
+  "source_id": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b"
+}

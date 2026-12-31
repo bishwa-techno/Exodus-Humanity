@@ -1,0 +1,70 @@
+Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T135033Z-9e9cba
+windows-node/eight canonical files PASS
+windows-node/exact huge age fine increments PASS
+windows-node/invalid timestamps PASS
+windows-node/precision before projection PASS
+windows-node/immutable finite projection PASS
+windows-node/recorded playback end PASS
+windows-node/nonmonotonic expired playback PASS
+windows-node/mismatch remains red diagnostic PASS
+windows-node/canonical mapping and unknown PASS
+node-nonempty PASS
+identity-mutation-foundation/fixtures/s01-solar.json PASS
+identity-mutation-visual-foundation/app.mjs PASS
+managed-readonly-http-assets PASS
+idempotent-inspector-start PASS
+managed-stop-no-survivors PASS
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T135033Z-9e9cba",
+  "selection": "visual-fixture",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 15,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "d248ec9d8d65092f00775508f890a8c9f49286dda42a4aae746e4277c2adfa01",
+    "commit": "15c8ca7d4edc530014ecf6d3c6e9fb80e9ae69fd",
+    "dirty": true
+  },
+  "duration_s": 1.3017293809998591,
+  "suite_results": {
+    "visual-fixture": "visual-fixture-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "/home/genesis/projects/Exodus-Humanity-science-15c8ca7d4edc/.local/science/evidence/prep-20261231T135033Z-9e9cba"
+}

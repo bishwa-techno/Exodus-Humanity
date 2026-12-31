@@ -1,0 +1,11 @@
+{
+  "BlockIO": "0B / 0B",
+  "CPUPerc": "3.62%",
+  "Container": "3076e149cc9b9f1e0336c440d0177b339ee8cf87416eaf1cf2707b8697824793",
+  "ID": "3076e149cc9b",
+  "MemPerc": "4.67%",
+  "MemUsage": "23.93MiB / 512MiB",
+  "Name": "genesis-science-exodus-644fdcdfbdf1-test-e2922a0f-fbb695a2c397",
+  "NetIO": "14.3kB / 10.2kB",
+  "PIDs": "16"
+}

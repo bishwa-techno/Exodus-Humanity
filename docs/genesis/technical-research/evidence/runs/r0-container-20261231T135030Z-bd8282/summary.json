@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "executed": 15,
+  "scope": "Explicit WSL/Windows Node delegation; no Docker UI, Node or GPU claim",
+  "native_run": "prep-20261231T135033Z-9e9cba",
+  "run_id": "r0-container-20261231T135030Z-bd8282"
+}
