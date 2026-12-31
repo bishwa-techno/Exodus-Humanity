@@ -1,5 +1,7 @@
 # Next session — R0-R acceptance review
 
+Later documentation checkpoint: read [R0_R_Visual_Documentation_2026-12-31.md](R0_R_Visual_Documentation_2026-12-31.md). The user subsequently committed R0-R as `1523dd2e8f3eb3f265cac2e995017eba0aa5eea9`; current source is `fb0f1426947663030e89c44ad4c974da0dc7b7481399e2de4d254e9ce92b005d`. The offline atlas captures that source; the dirty-source qualification described below remains historical and is not post-commit proof. Manual acceptance remains pending.
+
 Saved 31 December 2026, Asia/Calcutta. Repository `D:\Exodus\Exodus-Humanity`; branch `feasibility/science-r0-r`, base HEAD `74254de6794b9065f1083c4d0cd2044a49431437`, substantial uncommitted/untracked changes. Tested dirty managed source `65b0f922a97fce70f95d7264ecf59cd6cf1beeda60111fb2f731275a8a997ba3`. No commit/merge/push authorized or performed. Preserve all source and historic failed evidence; never reset/clean to force sync.
 
 Read root AGENTS/README, then prior PREP/R0 handoffs in chronological order and latest `R0_R_Progress_and_Acceptance_2026-12-31.md`. Read the common execution contract and `01A_R0_R_Scientific_Foundation_Hardening_and_Acceptance.md`, scoped `R0_R_Hardening_Decisions.md`, architecture v0.3 hardening addendum, plan v0.2 execution addendum, foundation README and proposed `R0_Foundation_Promotion_Plan.md`. Keep Genesis separate from Exodus. Documentation proposals do not authorize further implementation.

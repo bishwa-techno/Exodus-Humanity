@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "archive": "R0_R_Visual_Review_2026-12-31.zip",
+  "bytes": 13206562,
+  "sha256": "ce16082d11fa060dadf2fee190dd05878ca0bf865167898a97f84c2a3395a367",
+  "source_id": "fb0f1426947663030e89c44ad4c974da0dc7b7481399e2de4d254e9ce92b005d",
+  "views": 225,
+  "original_screenshots": 300,
+  "pdf_pages": 22,
+  "scope": "Document/package integrity; raw capture favicon404 and user manual gate remain separate"
+}

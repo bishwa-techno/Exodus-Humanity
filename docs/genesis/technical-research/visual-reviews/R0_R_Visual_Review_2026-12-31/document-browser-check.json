@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_id": "fb0f1426947663030e89c44ad4c974da0dc7b7481399e2de4d254e9ce92b005d",
+  "case_count": 225,
+  "search_expand": [
+    {
+      "id": "context-v2-distinct-effects",
+      "open": true
+    },
+    {
+      "id": "validation-s09-effect-context-v2-distinct-effects",
+      "open": true
+    }
+  ],
+  "overview_images_complete": true,
+  "pdf_bytes": 1366728,
+  "document_exceptions": [],
+  "scope": "Offline document rendering/search/images and PDF export; not scientific/manual acceptance"
+}

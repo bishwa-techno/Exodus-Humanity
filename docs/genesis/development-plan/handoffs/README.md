@@ -1,5 +1,7 @@
 # Session handoffs
 
+- [31 December R0-R visual documentation](R0_R_Visual_Documentation_2026-12-31.md): complete offline screenshot atlas, trajectory animations, worked examples, current committed-source capture and remaining visual acceptance boundaries. Read after the earlier R0-R acceptance handoff.
+
 - [31 December R0-R hardening and acceptance](R0_R_Progress_and_Acceptance_2026-12-31.md): current review findings, changes, environment commands, exact evidence, manual gates and promotion proposal. Read this after earlier PREP/R0 handoffs; their source identities remain historical.
 - [R0-R next-session resume](R0_R_Next_Session_Resume_2026-12-31.md): current source, review instance, reproduction commands and outstanding gates.
 

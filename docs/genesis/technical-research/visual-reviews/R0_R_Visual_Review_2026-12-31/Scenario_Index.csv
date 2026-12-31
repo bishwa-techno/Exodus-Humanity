@@ -1,0 +1,226 @@
+﻿Group,ID,Label,Expected,Observed,Capture / harness status,Images
+objects,star,star,Selected ID matches raw entity,star,CAPTURED,screenshots/objects-star.png; screenshots/objects-star-details.png
+objects,planet-a,planet-a,Selected ID matches raw entity,planet-a,CAPTURED,screenshots/objects-planet-a.png; screenshots/objects-planet-a-details.png
+objects,planet-b,planet-b,Selected ID matches raw entity,planet-b,CAPTURED,screenshots/objects-planet-b.png; screenshots/objects-planet-b-details.png
+objects,planet-c,planet-c,Selected ID matches raw entity,planet-c,CAPTURED,screenshots/objects-planet-c.png; screenshots/objects-planet-c-details.png
+objects,moon,moon,Selected ID matches raw entity,moon,CAPTURED,screenshots/objects-moon.png; screenshots/objects-moon-details.png
+objects,asteroid,asteroid,Selected ID matches raw entity,asteroid,CAPTURED,screenshots/objects-asteroid.png; screenshots/objects-asteroid-details.png
+frames,camera,Camera-relative precision,"Keep physical coordinates; relative offset [0.25,4,-3] m","[0.25, 4, -3]",CAPTURED,screenshots/frames-camera.png; screenshots/frames-camera-details.png
+frames,root,Root coordinates and exact time,"Keep physical coordinates; relative offset [0.25,4,-3] m","[1000000000000.25, 4, -3]",CAPTURED,screenshots/frames-root.png; screenshots/frames-root-details.png
+trajectory,circle-0,circle / sample 0,"Saved sample {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample0; 0 s + 0 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-00.png
+trajectory,circle-1,circle / sample 1,"Saved sample {'seconds': '12', 'nanos': 418235332, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample1; 12 s + 418235332 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-01.png
+trajectory,circle-2,circle / sample 2,"Saved sample {'seconds': '24', 'nanos': 836470664, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample2; 24 s + 836470664 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-02.png
+trajectory,circle-3,circle / sample 3,"Saved sample {'seconds': '37', 'nanos': 254705997, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample3; 37 s + 254705997 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-03.png
+trajectory,circle-4,circle / sample 4,"Saved sample {'seconds': '49', 'nanos': 672941329, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample4; 49 s + 672941329 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-04.png
+trajectory,circle-5,circle / sample 5,"Saved sample {'seconds': '62', 'nanos': 91176661, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample5; 62 s + 91176661 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-05.png
+trajectory,circle-6,circle / sample 6,"Saved sample {'seconds': '74', 'nanos': 509411993, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample6; 74 s + 509411993 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-06.png
+trajectory,circle-7,circle / sample 7,"Saved sample {'seconds': '86', 'nanos': 927647326, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample7; 86 s + 927647326 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-07.png
+trajectory,circle-8,circle / sample 8,"Saved sample {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample8; 99 s + 345882658 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-08.png
+trajectory,circle-9,circle / sample 9,"Saved sample {'seconds': '111', 'nanos': 764117990, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample9; 111 s + 764117990 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-09.png
+trajectory,circle-10,circle / sample 10,"Saved sample {'seconds': '124', 'nanos': 182353322, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample10; 124 s + 182353322 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-10.png
+trajectory,circle-11,circle / sample 11,"Saved sample {'seconds': '136', 'nanos': 600588655, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample11; 136 s + 600588655 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-11.png
+trajectory,circle-12,circle / sample 12,"Saved sample {'seconds': '149', 'nanos': 18823987, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample12; 149 s + 18823987 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-12.png
+trajectory,circle-13,circle / sample 13,"Saved sample {'seconds': '161', 'nanos': 437059319, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample13; 161 s + 437059319 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-13.png
+trajectory,circle-14,circle / sample 14,"Saved sample {'seconds': '173', 'nanos': 855294651, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample14; 173 s + 855294651 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-14.png
+trajectory,circle-15,circle / sample 15,"Saved sample {'seconds': '186', 'nanos': 273529984, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample15; 186 s + 273529984 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-15.png
+trajectory,circle-16,circle / sample 16,"Saved sample {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",circle sample16; 198 s + 691765316 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-circle-16.png
+trajectory,ellipse-0,ellipse / sample 0,"Saved sample {'seconds': '0', 'nanos': 0, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample0; 0 s + 0 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-00.png
+trajectory,ellipse-1,ellipse / sample 1,"Saved sample {'seconds': '8', 'nanos': 787781525, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample1; 8 s + 787781525 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-01.png
+trajectory,ellipse-2,ellipse / sample 2,"Saved sample {'seconds': '18', 'nanos': 128266732, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample2; 18 s + 128266732 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-02.png
+trajectory,ellipse-3,ellipse / sample 3,"Saved sample {'seconds': '28', 'nanos': 490015178, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample3; 28 s + 490015178 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-03.png
+trajectory,ellipse-4,ellipse / sample 4,"Saved sample {'seconds': '40', 'nanos': 186108348, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample4; 40 s + 186108348 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-04.png
+trajectory,ellipse-5,ellipse / sample 5,"Saved sample {'seconds': '53', 'nanos': 326485842, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample5; 53 s + 326485842 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-05.png
+trajectory,ellipse-6,ellipse / sample 6,"Saved sample {'seconds': '67', 'nanos': 801208061, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample6; 67 s + 801208061 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-06.png
+trajectory,ellipse-7,ellipse / sample 7,"Saved sample {'seconds': '83', 'nanos': 297193518, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample7; 83 s + 297193518 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-07.png
+trajectory,ellipse-8,ellipse / sample 8,"Saved sample {'seconds': '99', 'nanos': 345882658, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample8; 99 s + 345882658 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-08.png
+trajectory,ellipse-9,ellipse / sample 9,"Saved sample {'seconds': '115', 'nanos': 394571797, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample9; 115 s + 394571797 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-09.png
+trajectory,ellipse-10,ellipse / sample 10,"Saved sample {'seconds': '130', 'nanos': 890557255, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample10; 130 s + 890557255 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-10.png
+trajectory,ellipse-11,ellipse / sample 11,"Saved sample {'seconds': '145', 'nanos': 365279474, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample11; 145 s + 365279474 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-11.png
+trajectory,ellipse-12,ellipse / sample 12,"Saved sample {'seconds': '158', 'nanos': 505656967, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample12; 158 s + 505656967 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-12.png
+trajectory,ellipse-13,ellipse / sample 13,"Saved sample {'seconds': '170', 'nanos': 201750138, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample13; 170 s + 201750138 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-13.png
+trajectory,ellipse-14,ellipse / sample 14,"Saved sample {'seconds': '180', 'nanos': 563498584, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample14; 180 s + 563498584 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-14.png
+trajectory,ellipse-15,ellipse / sample 15,"Saved sample {'seconds': '189', 'nanos': 903983791, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample15; 189 s + 903983791 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-15.png
+trajectory,ellipse-16,ellipse / sample 16,"Saved sample {'seconds': '198', 'nanos': 691765316, 'epoch': 'genesis-epoch', 'scale': 'coordinate'}",ellipse sample16; 198 s + 691765316 ns [genesis-epoch/coordinate],CAPTURED,screenshots/trajectory-ellipse-16.png
+controls,play-pause-step-end,Actual playback controls,"Step one, play, freeze on pause, stop at16",All scripted control assertions satisfied,PASS,screenshots/playback-controls-end.png
+context,v2-same-effect-duplicate,v2 / explicit / same-effect-duplicate,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/context-v2-same-effect-duplicate.png; screenshots/context-v2-same-effect-duplicate-table.png
+context,v2-distinct-effects,v2 / explicit / distinct-effects,"valid descriptor context; sources ['star-gravity', 'star-magnetic']","included ['star-gravity', 'star-magnetic']",PASS,screenshots/context-v2-distinct-effects.png; screenshots/context-v2-distinct-effects-table.png
+context,v2-different-bodies-effects,v2 / explicit / different-bodies-effects,"valid descriptor context; sources ['moon-magnetic', 'star-gravity']","included ['moon-magnetic', 'star-gravity']",PASS,screenshots/context-v2-different-bodies-effects.png; screenshots/context-v2-different-bodies-effects-table.png
+context,v2-transitive-same-effect-overlap,v2 / explicit / transitive-same-effect-overlap,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/context-v2-transitive-same-effect-overlap.png; screenshots/context-v2-transitive-same-effect-overlap-table.png
+context,v2-transitive-unrelated-effect,v2 / explicit / transitive-unrelated-effect,"valid descriptor context; sources ['star-gravity', 'submoon-magnetic']","included ['star-gravity', 'submoon-magnetic']",PASS,screenshots/context-v2-transitive-unrelated-effect.png; screenshots/context-v2-transitive-unrelated-effect-table.png
+context,v2-parent-child-unrelated-effect,v2 / explicit / parent-child-unrelated-effect,"valid descriptor context; sources ['moon-magnetic', 'star-gravity']","included ['moon-magnetic', 'star-gravity']",PASS,screenshots/context-v2-parent-child-unrelated-effect.png; screenshots/context-v2-parent-child-unrelated-effect-table.png
+context,v2-declared-nonaggregate-coverage,v2 / explicit / declared-nonaggregate-coverage,"valid descriptor context; sources ['moon-gravity', 'star-gravity']","included ['moon-gravity', 'star-gravity']",PASS,screenshots/context-v2-declared-nonaggregate-coverage.png; screenshots/context-v2-declared-nonaggregate-coverage-table.png
+context,v2-collision-planet,v2 / explicit / collision-planet,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/context-v2-collision-planet.png; screenshots/context-v2-collision-planet-table.png
+context,v2-collision-star,v2 / explicit / collision-star,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/context-v2-collision-star.png; screenshots/context-v2-collision-star-table.png
+context,v2-collision-massless-anchor,v2 / explicit / collision-massless-anchor,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/context-v2-collision-massless-anchor.png; screenshots/context-v2-collision-massless-anchor-table.png
+context,v2-duplicate-contribution-key,v2 / explicit / duplicate-contribution-key,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v2-duplicate-contribution-key.png; screenshots/context-v2-duplicate-contribution-key-table.png
+context,v2-known-required,v2 / explicit / known-required,valid descriptor context; sources ['star-gravity'],included ['star-gravity'],PASS,screenshots/context-v2-known-required.png; screenshots/context-v2-known-required-table.png
+context,v2-unknown-required,v2 / explicit / unknown-required,E_UNKNOWN,E_UNKNOWN,PASS,screenshots/context-v2-unknown-required.png; screenshots/context-v2-unknown-required-table.png
+context,v2-unknown-is-not-zero,v2 / explicit / unknown-is-not-zero,valid descriptor context; sources ['unknown-thermal'],included ['unknown-thermal'],PASS,screenshots/context-v2-unknown-is-not-zero.png; screenshots/context-v2-unknown-is-not-zero-table.png
+context,v2-known-zero,v2 / explicit / known-zero,valid descriptor context; sources ['star-gravity'],included ['star-gravity'],PASS,screenshots/context-v2-known-zero.png; screenshots/context-v2-known-zero-table.png
+context,v2-automatic,v2 / automatic / automatic,"valid descriptor context; sources ['moon-magnetic', 'star-gravity', 'star-magnetic', 'unknown-thermal']","included ['moon-magnetic', 'star-gravity', 'star-magnetic', 'unknown-thermal']",PASS,screenshots/context-v2-automatic.png; screenshots/context-v2-automatic-table.png
+context,v2-hybrid,v2 / hybrid / hybrid,"valid descriptor context; sources ['moon-magnetic', 'star-gravity-copy', 'star-magnetic', 'unknown-thermal']","included ['moon-magnetic', 'star-gravity-copy', 'star-magnetic', 'unknown-thermal']",PASS,screenshots/context-v2-hybrid.png; screenshots/context-v2-hybrid-table.png
+context,v2-ambiguous-inclusion-exclusion,v2 / explicit / ambiguous-inclusion-exclusion,E_CONTEXT,E_CONTEXT,PASS,screenshots/context-v2-ambiguous-inclusion-exclusion.png; screenshots/context-v2-ambiguous-inclusion-exclusion-table.png
+context,v2-duplicate-exclusions,v2 / explicit / duplicate-exclusions,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v2-duplicate-exclusions.png; screenshots/context-v2-duplicate-exclusions-table.png
+context,v2-duplicate-required,v2 / explicit / duplicate-required,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v2-duplicate-required.png; screenshots/context-v2-duplicate-required-table.png
+context,v2-duplicate-inclusion,v2 / explicit / duplicate-inclusion,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v2-duplicate-inclusion.png; screenshots/context-v2-duplicate-inclusion-table.png
+context,v2-missing-required,v2 / explicit / missing-required,E_MISSING,E_MISSING,PASS,screenshots/context-v2-missing-required.png; screenshots/context-v2-missing-required-table.png
+context,v2-required-source-budget,v2 / explicit / required-source-budget,E_BUDGET,E_BUDGET,PASS,screenshots/context-v2-required-source-budget.png; screenshots/context-v2-required-source-budget-table.png
+context,v2-invalid-request-frame,v2 / explicit / invalid-request-frame,E_FRAME,E_FRAME,PASS,screenshots/context-v2-invalid-request-frame.png; screenshots/context-v2-invalid-request-frame-table.png
+context,v2-invalid-request-time,v2 / explicit / invalid-request-time,E_TIME,E_TIME,PASS,screenshots/context-v2-invalid-request-time.png; screenshots/context-v2-invalid-request-time-table.png
+context,v2-invalid-contributor-frame,v2 / explicit / invalid-contributor-frame,E_FRAME,E_FRAME,PASS,screenshots/context-v2-invalid-contributor-frame.png; screenshots/context-v2-invalid-contributor-frame-table.png
+context,v2-expired-contributor,v2 / explicit / expired-contributor,E_EXPIRED,E_EXPIRED,PASS,screenshots/context-v2-expired-contributor.png; screenshots/context-v2-expired-contributor-table.png
+context,v2-unavailable-effect,v2 / explicit / unavailable-effect,E_EFFECT,E_EFFECT,PASS,screenshots/context-v2-unavailable-effect.png; screenshots/context-v2-unavailable-effect-table.png
+context,v2-wrong-quantity-unit,v2 / explicit / wrong-quantity-unit,E_UNIT,E_UNIT,PASS,screenshots/context-v2-wrong-quantity-unit.png; screenshots/context-v2-wrong-quantity-unit-table.png
+context,v2-missing-physical-entity,v2 / explicit / missing-physical-entity,E_MISSING,E_MISSING,PASS,screenshots/context-v2-missing-physical-entity.png; screenshots/context-v2-missing-physical-entity-table.png
+context,v2-unavailable-coverage,v2 / explicit / unavailable-coverage,E_COVERAGE,E_COVERAGE,PASS,screenshots/context-v2-unavailable-coverage.png; screenshots/context-v2-unavailable-coverage-table.png
+context,v2-scope-world-mismatch,v2 / explicit / scope-world-mismatch,E_CONTEXT,E_CONTEXT,PASS,screenshots/context-v2-scope-world-mismatch.png; screenshots/context-v2-scope-world-mismatch-table.png
+context,v2-external-gravity-excludes-self,v2 / explicit / external-gravity-excludes-self,E_SELF_SOURCE,E_SELF_SOURCE,PASS,screenshots/context-v2-external-gravity-excludes-self.png; screenshots/context-v2-external-gravity-excludes-self-table.png
+context,v2-declared-subject-input,v2 / explicit / declared-subject-input,valid descriptor context; sources ['subject-magnetic'],included ['subject-magnetic'],PASS,screenshots/context-v2-declared-subject-input.png; screenshots/context-v2-declared-subject-input-table.png
+context,v2-undeclared-subject-policy,v2 / explicit / undeclared-subject-policy,E_ROLE,E_ROLE,PASS,screenshots/context-v2-undeclared-subject-policy.png; screenshots/context-v2-undeclared-subject-policy-table.png
+context,v2-wrong-subject-role,v2 / explicit / wrong-subject-role,E_ROLE,E_ROLE,PASS,screenshots/context-v2-wrong-subject-role.png; screenshots/context-v2-wrong-subject-role-table.png
+context,v2-wrong-background-role,v2 / explicit / wrong-background-role,E_ROLE,E_ROLE,PASS,screenshots/context-v2-wrong-background-role.png; screenshots/context-v2-wrong-background-role-table.png
+context,v2-unknown-model-version,v2 / explicit / unknown-model-version,E_MODEL,E_MODEL,PASS,screenshots/context-v2-unknown-model-version.png; screenshots/context-v2-unknown-model-version-table.png
+context,v2-no-scientific-operation,v2 / explicit / no-scientific-operation,E_UNSUPPORTED,E_UNSUPPORTED,PASS,screenshots/context-v2-no-scientific-operation.png; screenshots/context-v2-no-scientific-operation-table.png
+context,v2-incompatible-inventory,v2 / explicit / incompatible-inventory,E_COVERAGE,E_COVERAGE,PASS,screenshots/context-v2-incompatible-inventory.png; screenshots/context-v2-incompatible-inventory-table.png
+context,v2-ambiguous-representation-id,v2 / explicit / ambiguous-representation-id,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v2-ambiguous-representation-id.png; screenshots/context-v2-ambiguous-representation-id-table.png
+context,v1-explicit,v1 / explicit / explicit,valid descriptor context; sources ['star'],included ['star'],PASS,screenshots/context-v1-explicit.png; screenshots/context-v1-explicit-table.png
+context,v1-automatic,v1 / automatic / automatic,"valid descriptor context; sources ['star', 'unknown-field']","included ['star', 'unknown-field']",PASS,screenshots/context-v1-automatic.png; screenshots/context-v1-automatic-table.png
+context,v1-hybrid,v1 / hybrid / hybrid,"valid descriptor context; sources ['star-field', 'unknown-field']","included ['star-field', 'unknown-field']",PASS,screenshots/context-v1-hybrid.png; screenshots/context-v1-hybrid-table.png
+context,v1-duplicate,v1 / explicit / duplicate,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/context-v1-duplicate.png; screenshots/context-v1-duplicate-table.png
+context,v1-double-count,v1 / explicit / double-count,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/context-v1-double-count.png; screenshots/context-v1-double-count-table.png
+context,v1-aggregate-child,v1 / explicit / aggregate-child,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/context-v1-aggregate-child.png; screenshots/context-v1-aggregate-child-table.png
+context,v1-missing-source,v1 / explicit / missing-source,E_MISSING,E_MISSING,PASS,screenshots/context-v1-missing-source.png; screenshots/context-v1-missing-source-table.png
+context,v1-unknown-required,v1 / explicit / unknown-required,E_UNKNOWN,E_UNKNOWN,PASS,screenshots/context-v1-unknown-required.png; screenshots/context-v1-unknown-required-table.png
+context,v1-ambiguous-hybrid,v1 / hybrid / ambiguous-hybrid,E_CONTEXT,E_CONTEXT,PASS,screenshots/context-v1-ambiguous-hybrid.png; screenshots/context-v1-ambiguous-hybrid-table.png
+context,v1-excluded,v1 / automatic / excluded,"valid descriptor context; sources ['moon', 'unknown-field']","included ['moon', 'unknown-field']",PASS,screenshots/context-v1-excluded.png; screenshots/context-v1-excluded-table.png
+systems,planet,planet,Selected ID matches raw entity,planet,CAPTURED,screenshots/systems-planet.png; screenshots/systems-planet-details.png
+systems,atmosphere,atmosphere,Selected ID matches raw entity,atmosphere,CAPTURED,screenshots/systems-atmosphere.png; screenshots/systems-atmosphere-details.png
+systems,ocean,ocean,Selected ID matches raw entity,ocean,CAPTURED,screenshots/systems-ocean.png; screenshots/systems-ocean-details.png
+systems,ocean-1,ocean-1,Selected ID matches raw entity,ocean-1,CAPTURED,screenshots/systems-ocean-1.png; screenshots/systems-ocean-1-details.png
+systems,ocean-2,ocean-2,Selected ID matches raw entity,ocean-2,CAPTURED,screenshots/systems-ocean-2.png; screenshots/systems-ocean-2-details.png
+systems,land-1,land-1,Selected ID matches raw entity,land-1,CAPTURED,screenshots/systems-land-1.png; screenshots/systems-land-1-details.png
+systems,land-2,land-2,Selected ID matches raw entity,land-2,CAPTURED,screenshots/systems-land-2.png; screenshots/systems-land-2-details.png
+systems,land-3,land-3,Selected ID matches raw entity,land-3,CAPTURED,screenshots/systems-land-3.png; screenshots/systems-land-3-details.png
+systems,land-4,land-4,Selected ID matches raw entity,land-4,CAPTURED,screenshots/systems-land-4.png; screenshots/systems-land-4-details.png
+systems,land-5,land-5,Selected ID matches raw entity,land-5,CAPTURED,screenshots/systems-land-5.png; screenshots/systems-land-5-details.png
+systems,land-6,land-6,Selected ID matches raw entity,land-6,CAPTURED,screenshots/systems-land-6.png; screenshots/systems-land-6-details.png
+systems,surface-field,surface-field,Selected ID matches raw entity,surface-field,CAPTURED,screenshots/systems-surface-field.png; screenshots/systems-surface-field-details.png
+systems,hypothetical-ecology,hypothetical-ecology,Selected ID matches raw entity,hypothetical-ecology,CAPTURED,screenshots/systems-hypothetical-ecology.png; screenshots/systems-hypothetical-ecology-details.png
+systems,material-network,material-network,Selected ID matches raw entity,material-network,CAPTURED,screenshots/systems-material-network.png; screenshots/systems-material-network-details.png
+validation-overview,numeric,Canonical numerical and semantic diagnostics,Display recorded evidence / viewport,"{'status': 'PASS', 'cases': 80, 'passed': 376, 'failed': 0}",CAPTURED,screenshots/validation-numeric.png
+validation,s01-solar/s01-solar,s01-solar / s01-solar,VALID,VALID,PASS,screenshots/validation-s01-solar-s01-solar.png
+validation,s02-frames/s02-frames,s02-frames / s02-frames,VALID,VALID,PASS,screenshots/validation-s02-frames-s02-frames.png
+validation,s02-frames/translated-frame,s02-frames / translated-frame,VALID,VALID,PASS,screenshots/validation-s02-frames-translated-frame.png
+validation,s02-frames/relative-before-f32,s02-frames / relative-before-f32,VALID,VALID,PASS,screenshots/validation-s02-frames-relative-before-f32.png
+validation,s03-time/s03-time,s03-time / s03-time,VALID,VALID,PASS,screenshots/validation-s03-time-s03-time.png
+validation,s03-time/reject-seconds-+1,s03-time / reject-seconds-+1,E_CANONICAL_INTEGER,E_CANONICAL_INTEGER,PASS,screenshots/validation-s03-time-reject-seconds-_1.png
+validation,s03-time/reject-seconds-01,s03-time / reject-seconds-01,E_CANONICAL_INTEGER,E_CANONICAL_INTEGER,PASS,screenshots/validation-s03-time-reject-seconds-01.png
+validation,s03-time/reject-seconds--0,s03-time / reject-seconds--0,E_CANONICAL_INTEGER,E_CANONICAL_INTEGER,PASS,screenshots/validation-s03-time-reject-seconds--0.png
+validation,s03-time/reject-seconds-9223372036854775808,s03-time / reject-seconds-9223372036854775808,E_CANONICAL_INTEGER,E_CANONICAL_INTEGER,PASS,screenshots/validation-s03-time-reject-seconds-9223372036854775808.png
+validation,s04-composite/s04-composite,s04-composite / s04-composite,VALID,VALID,PASS,screenshots/validation-s04-composite-s04-composite.png
+validation,s05-trajectories/s05-trajectories,s05-trajectories / s05-trajectories,VALID,VALID,PASS,screenshots/validation-s05-trajectories-s05-trajectories.png
+validation,s05-trajectories/circle-ellipse-0,s05-trajectories / circle-ellipse-0,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-0.png
+validation,s05-trajectories/circle-ellipse-1,s05-trajectories / circle-ellipse-1,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-1.png
+validation,s05-trajectories/circle-ellipse-2,s05-trajectories / circle-ellipse-2,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-2.png
+validation,s05-trajectories/circle-ellipse-3,s05-trajectories / circle-ellipse-3,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-3.png
+validation,s05-trajectories/circle-ellipse-4,s05-trajectories / circle-ellipse-4,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-4.png
+validation,s05-trajectories/circle-ellipse-5,s05-trajectories / circle-ellipse-5,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-5.png
+validation,s05-trajectories/circle-ellipse-6,s05-trajectories / circle-ellipse-6,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-6.png
+validation,s05-trajectories/circle-ellipse-7,s05-trajectories / circle-ellipse-7,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-7.png
+validation,s05-trajectories/circle-ellipse-8,s05-trajectories / circle-ellipse-8,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-8.png
+validation,s05-trajectories/circle-ellipse-9,s05-trajectories / circle-ellipse-9,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-9.png
+validation,s05-trajectories/circle-ellipse-10,s05-trajectories / circle-ellipse-10,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-10.png
+validation,s05-trajectories/circle-ellipse-11,s05-trajectories / circle-ellipse-11,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-11.png
+validation,s05-trajectories/circle-ellipse-12,s05-trajectories / circle-ellipse-12,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-12.png
+validation,s05-trajectories/circle-ellipse-13,s05-trajectories / circle-ellipse-13,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-13.png
+validation,s05-trajectories/circle-ellipse-14,s05-trajectories / circle-ellipse-14,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-14.png
+validation,s05-trajectories/circle-ellipse-15,s05-trajectories / circle-ellipse-15,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-15.png
+validation,s05-trajectories/circle-ellipse-16,s05-trajectories / circle-ellipse-16,VALID,VALID,PASS,screenshots/validation-s05-trajectories-circle-ellipse-16.png
+validation,s05-trajectories/ellipse-ellipse-0,s05-trajectories / ellipse-ellipse-0,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-0.png
+validation,s05-trajectories/ellipse-ellipse-1,s05-trajectories / ellipse-ellipse-1,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-1.png
+validation,s05-trajectories/ellipse-ellipse-2,s05-trajectories / ellipse-ellipse-2,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-2.png
+validation,s05-trajectories/ellipse-ellipse-3,s05-trajectories / ellipse-ellipse-3,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-3.png
+validation,s05-trajectories/ellipse-ellipse-4,s05-trajectories / ellipse-ellipse-4,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-4.png
+validation,s05-trajectories/ellipse-ellipse-5,s05-trajectories / ellipse-ellipse-5,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-5.png
+validation,s05-trajectories/ellipse-ellipse-6,s05-trajectories / ellipse-ellipse-6,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-6.png
+validation,s05-trajectories/ellipse-ellipse-7,s05-trajectories / ellipse-ellipse-7,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-7.png
+validation,s05-trajectories/ellipse-ellipse-8,s05-trajectories / ellipse-ellipse-8,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-8.png
+validation,s05-trajectories/ellipse-ellipse-9,s05-trajectories / ellipse-ellipse-9,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-9.png
+validation,s05-trajectories/ellipse-ellipse-10,s05-trajectories / ellipse-ellipse-10,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-10.png
+validation,s05-trajectories/ellipse-ellipse-11,s05-trajectories / ellipse-ellipse-11,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-11.png
+validation,s05-trajectories/ellipse-ellipse-12,s05-trajectories / ellipse-ellipse-12,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-12.png
+validation,s05-trajectories/ellipse-ellipse-13,s05-trajectories / ellipse-ellipse-13,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-13.png
+validation,s05-trajectories/ellipse-ellipse-14,s05-trajectories / ellipse-ellipse-14,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-14.png
+validation,s05-trajectories/ellipse-ellipse-15,s05-trajectories / ellipse-ellipse-15,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-15.png
+validation,s05-trajectories/ellipse-ellipse-16,s05-trajectories / ellipse-ellipse-16,VALID,VALID,PASS,screenshots/validation-s05-trajectories-ellipse-ellipse-16.png
+validation,s05-trajectories/analytical-acceleration,s05-trajectories / analytical-acceleration,VALID,VALID,PASS,screenshots/validation-s05-trajectories-analytical-acceleration.png
+validation,s06-context/s06-context,s06-context / s06-context,VALID,VALID,PASS,screenshots/validation-s06-context-s06-context.png
+validation,s06-context/explicit,s06-context / explicit,VALID,VALID,PASS,screenshots/validation-s06-context-explicit.png
+validation,s06-context/automatic,s06-context / automatic,VALID,VALID,PASS,screenshots/validation-s06-context-automatic.png
+validation,s06-context/hybrid,s06-context / hybrid,VALID,VALID,PASS,screenshots/validation-s06-context-hybrid.png
+validation,s06-context/duplicate,s06-context / duplicate,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s06-context-duplicate.png
+validation,s06-context/double-count,s06-context / double-count,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/validation-s06-context-double-count.png
+validation,s06-context/aggregate-child,s06-context / aggregate-child,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/validation-s06-context-aggregate-child.png
+validation,s06-context/missing-source,s06-context / missing-source,E_MISSING,E_MISSING,PASS,screenshots/validation-s06-context-missing-source.png
+validation,s06-context/unknown-required,s06-context / unknown-required,E_UNKNOWN,E_UNKNOWN,PASS,screenshots/validation-s06-context-unknown-required.png
+validation,s06-context/ambiguous-hybrid,s06-context / ambiguous-hybrid,E_CONTEXT,E_CONTEXT,PASS,screenshots/validation-s06-context-ambiguous-hybrid.png
+validation,s06-context/excluded,s06-context / excluded,VALID,VALID,PASS,screenshots/validation-s06-context-excluded.png
+validation,s07-trials/s07-trials,s07-trials / s07-trials,VALID,VALID,PASS,screenshots/validation-s07-trials-s07-trials.png
+validation,s07-trials/kilogram-not-force,s07-trials / kilogram-not-force,E_SEMANTIC,E_SEMANTIC,PASS,screenshots/validation-s07-trials-kilogram-not-force.png
+validation,s07-trials/unknown-unit,s07-trials / unknown-unit,E_UNIT,E_UNIT,PASS,screenshots/validation-s07-trials-unknown-unit.png
+validation,s07-trials/negative-mass,s07-trials / negative-mass,E_RANGE,E_RANGE,PASS,screenshots/validation-s07-trials-negative-mass.png
+validation,s07-trials/deliberate-mismatch,s07-trials / deliberate-mismatch,VALID,MISMATCH (expected rejection/test success is not scientific agreement),PASS,screenshots/validation-s07-trials-deliberate-mismatch.png
+validation,s07-trials/near-zero,s07-trials / near-zero,VALID,VALID,PASS,screenshots/validation-s07-trials-near-zero.png
+validation,s07-trials/unit-mismatch,s07-trials / unit-mismatch,E_UNIT,E_UNIT,PASS,screenshots/validation-s07-trials-unit-mismatch.png
+validation,s07-trials/invalid-tolerance,s07-trials / invalid-tolerance,E_RANGE,E_RANGE,PASS,screenshots/validation-s07-trials-invalid-tolerance.png
+validation,s07-trials/bad-epoch,s07-trials / bad-epoch,E_TIME,E_TIME,PASS,screenshots/validation-s07-trials-bad-epoch.png
+validation,s07-trials/unavailable-model,s07-trials / unavailable-model,E_MODEL,E_MODEL,PASS,screenshots/validation-s07-trials-unavailable-model.png
+validation,s07-trials/bad-budget,s07-trials / bad-budget,E_BUDGET,E_BUDGET,PASS,screenshots/validation-s07-trials-bad-budget.png
+validation,s07-trials/valid-contract-unavailable-science,s07-trials / valid-contract-unavailable-science,VALID,VALID,PASS,screenshots/validation-s07-trials-valid-contract-unavailable-science.png
+validation,s08-transfer/s08-transfer,s08-transfer / s08-transfer,VALID,VALID,PASS,screenshots/validation-s08-transfer-s08-transfer.png
+validation,s08-transfer/balanced,s08-transfer / balanced,VALID,VALID,PASS,screenshots/validation-s08-transfer-balanced.png
+validation,s08-transfer/imbalanced,s08-transfer / imbalanced,E_BALANCE,E_BALANCE,PASS,screenshots/validation-s08-transfer-imbalanced.png
+validation,s09-effect-context-v2/same-effect-duplicate,s09-effect-context-v2 / same-effect-duplicate,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/validation-s09-effect-context-v2-same-effect-duplicate.png
+validation,s09-effect-context-v2/distinct-effects,s09-effect-context-v2 / distinct-effects,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-distinct-effects.png
+validation,s09-effect-context-v2/different-bodies-effects,s09-effect-context-v2 / different-bodies-effects,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-different-bodies-effects.png
+validation,s09-effect-context-v2/transitive-same-effect-overlap,s09-effect-context-v2 / transitive-same-effect-overlap,E_DOUBLE_COUNT,E_DOUBLE_COUNT,PASS,screenshots/validation-s09-effect-context-v2-transitive-same-effect-overlap.png
+validation,s09-effect-context-v2/transitive-unrelated-effect,s09-effect-context-v2 / transitive-unrelated-effect,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-transitive-unrelated-effect.png
+validation,s09-effect-context-v2/parent-child-unrelated-effect,s09-effect-context-v2 / parent-child-unrelated-effect,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-parent-child-unrelated-effect.png
+validation,s09-effect-context-v2/declared-nonaggregate-coverage,s09-effect-context-v2 / declared-nonaggregate-coverage,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-declared-nonaggregate-coverage.png
+validation,s09-effect-context-v2/collision-planet,s09-effect-context-v2 / collision-planet,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/validation-s09-effect-context-v2-collision-planet.png
+validation,s09-effect-context-v2/collision-star,s09-effect-context-v2 / collision-star,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/validation-s09-effect-context-v2-collision-star.png
+validation,s09-effect-context-v2/collision-massless-anchor,s09-effect-context-v2 / collision-massless-anchor,E_ID_COLLISION,E_ID_COLLISION,PASS,screenshots/validation-s09-effect-context-v2-collision-massless-anchor.png
+validation,s09-effect-context-v2/duplicate-contribution-key,s09-effect-context-v2 / duplicate-contribution-key,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s09-effect-context-v2-duplicate-contribution-key.png
+validation,s09-effect-context-v2/known-required,s09-effect-context-v2 / known-required,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-known-required.png
+validation,s09-effect-context-v2/unknown-required,s09-effect-context-v2 / unknown-required,E_UNKNOWN,E_UNKNOWN,PASS,screenshots/validation-s09-effect-context-v2-unknown-required.png
+validation,s09-effect-context-v2/unknown-is-not-zero,s09-effect-context-v2 / unknown-is-not-zero,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-unknown-is-not-zero.png
+validation,s09-effect-context-v2/known-zero,s09-effect-context-v2 / known-zero,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-known-zero.png
+validation,s09-effect-context-v2/automatic,s09-effect-context-v2 / automatic,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-automatic.png
+validation,s09-effect-context-v2/hybrid,s09-effect-context-v2 / hybrid,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-hybrid.png
+validation,s09-effect-context-v2/ambiguous-inclusion-exclusion,s09-effect-context-v2 / ambiguous-inclusion-exclusion,E_CONTEXT,E_CONTEXT,PASS,screenshots/validation-s09-effect-context-v2-ambiguous-inclusion-exclusion.png
+validation,s09-effect-context-v2/duplicate-exclusions,s09-effect-context-v2 / duplicate-exclusions,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s09-effect-context-v2-duplicate-exclusions.png
+validation,s09-effect-context-v2/duplicate-required,s09-effect-context-v2 / duplicate-required,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s09-effect-context-v2-duplicate-required.png
+validation,s09-effect-context-v2/duplicate-inclusion,s09-effect-context-v2 / duplicate-inclusion,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s09-effect-context-v2-duplicate-inclusion.png
+validation,s09-effect-context-v2/missing-required,s09-effect-context-v2 / missing-required,E_MISSING,E_MISSING,PASS,screenshots/validation-s09-effect-context-v2-missing-required.png
+validation,s09-effect-context-v2/required-source-budget,s09-effect-context-v2 / required-source-budget,E_BUDGET,E_BUDGET,PASS,screenshots/validation-s09-effect-context-v2-required-source-budget.png
+validation,s09-effect-context-v2/invalid-request-frame,s09-effect-context-v2 / invalid-request-frame,E_FRAME,E_FRAME,PASS,screenshots/validation-s09-effect-context-v2-invalid-request-frame.png
+validation,s09-effect-context-v2/invalid-request-time,s09-effect-context-v2 / invalid-request-time,E_TIME,E_TIME,PASS,screenshots/validation-s09-effect-context-v2-invalid-request-time.png
+validation,s09-effect-context-v2/invalid-contributor-frame,s09-effect-context-v2 / invalid-contributor-frame,E_FRAME,E_FRAME,PASS,screenshots/validation-s09-effect-context-v2-invalid-contributor-frame.png
+validation,s09-effect-context-v2/expired-contributor,s09-effect-context-v2 / expired-contributor,E_EXPIRED,E_EXPIRED,PASS,screenshots/validation-s09-effect-context-v2-expired-contributor.png
+validation,s09-effect-context-v2/unavailable-effect,s09-effect-context-v2 / unavailable-effect,E_EFFECT,E_EFFECT,PASS,screenshots/validation-s09-effect-context-v2-unavailable-effect.png
+validation,s09-effect-context-v2/wrong-quantity-unit,s09-effect-context-v2 / wrong-quantity-unit,E_UNIT,E_UNIT,PASS,screenshots/validation-s09-effect-context-v2-wrong-quantity-unit.png
+validation,s09-effect-context-v2/missing-physical-entity,s09-effect-context-v2 / missing-physical-entity,E_MISSING,E_MISSING,PASS,screenshots/validation-s09-effect-context-v2-missing-physical-entity.png
+validation,s09-effect-context-v2/unavailable-coverage,s09-effect-context-v2 / unavailable-coverage,E_COVERAGE,E_COVERAGE,PASS,screenshots/validation-s09-effect-context-v2-unavailable-coverage.png
+validation,s09-effect-context-v2/scope-world-mismatch,s09-effect-context-v2 / scope-world-mismatch,E_CONTEXT,E_CONTEXT,PASS,screenshots/validation-s09-effect-context-v2-scope-world-mismatch.png
+validation,s09-effect-context-v2/external-gravity-excludes-self,s09-effect-context-v2 / external-gravity-excludes-self,E_SELF_SOURCE,E_SELF_SOURCE,PASS,screenshots/validation-s09-effect-context-v2-external-gravity-excludes-self.png
+validation,s09-effect-context-v2/declared-subject-input,s09-effect-context-v2 / declared-subject-input,VALID,VALID,PASS,screenshots/validation-s09-effect-context-v2-declared-subject-input.png
+validation,s09-effect-context-v2/undeclared-subject-policy,s09-effect-context-v2 / undeclared-subject-policy,E_ROLE,E_ROLE,PASS,screenshots/validation-s09-effect-context-v2-undeclared-subject-policy.png
+validation,s09-effect-context-v2/wrong-subject-role,s09-effect-context-v2 / wrong-subject-role,E_ROLE,E_ROLE,PASS,screenshots/validation-s09-effect-context-v2-wrong-subject-role.png
+validation,s09-effect-context-v2/wrong-background-role,s09-effect-context-v2 / wrong-background-role,E_ROLE,E_ROLE,PASS,screenshots/validation-s09-effect-context-v2-wrong-background-role.png
+validation,s09-effect-context-v2/unknown-model-version,s09-effect-context-v2 / unknown-model-version,E_MODEL,E_MODEL,PASS,screenshots/validation-s09-effect-context-v2-unknown-model-version.png
+validation,s09-effect-context-v2/no-scientific-operation,s09-effect-context-v2 / no-scientific-operation,E_UNSUPPORTED,E_UNSUPPORTED,PASS,screenshots/validation-s09-effect-context-v2-no-scientific-operation.png
+validation,s09-effect-context-v2/incompatible-inventory,s09-effect-context-v2 / incompatible-inventory,E_COVERAGE,E_COVERAGE,PASS,screenshots/validation-s09-effect-context-v2-incompatible-inventory.png
+validation,s09-effect-context-v2/ambiguous-representation-id,s09-effect-context-v2 / ambiguous-representation-id,E_DUPLICATE,E_DUPLICATE,PASS,screenshots/validation-s09-effect-context-v2-ambiguous-representation-id.png
+validation-overview,authority,Four reported reader findings,Display recorded evidence / viewport,"{'status': 'PASS', 'cases': 80, 'passed': 376, 'failed': 0}",CAPTURED,screenshots/validation-authority.png
+resize,1024,1024 CSS px width,Display recorded evidence / viewport,"{'scrollWidth': 1009, 'innerWidth': 1024}",CAPTURED,screenshots/resize-1024.png
+resize,390,390 CSS px width,Display recorded evidence / viewport,"{'scrollWidth': 375, 'innerWidth': 390}",CAPTURED,screenshots/resize-390.png

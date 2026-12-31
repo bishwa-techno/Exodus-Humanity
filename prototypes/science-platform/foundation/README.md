@@ -50,6 +50,8 @@ Analytical trajectory references use chosen synthetic mu, semi-major axis and ec
 
 ## Manual visual review — pending until performed
 
+For graphical context before live testing, open the [complete offline visual atlas](../../../docs/genesis/technical-research/visual-reviews/R0_R_Visual_Review_2026-12-31/R0_R_Visual_Test_Atlas.html) or [22-page PDF overview](../../../docs/genesis/technical-research/visual-reviews/R0_R_Visual_Review_2026-12-31/R0_R_Visual_Overview.pdf). The atlas contains all 225 captured views, 300 original screenshots, recorded trajectory animations, accounting diagrams and worked examples. It requires no server. Human review checks display meaning/usability; numerical correctness relies on independent references and automated tests. Captures do not close V01–V07 manual acceptance.
+
 After launching the inspector, inspect all six panels and capture screenshots:
 
 1. Objects: select each body, inspect raw SI/frame/time, axes and the exaggerated marker legend.
