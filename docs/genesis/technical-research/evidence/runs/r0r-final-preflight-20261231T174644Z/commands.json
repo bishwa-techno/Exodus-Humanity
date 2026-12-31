@@ -1,0 +1,134 @@
+[
+  {
+    "name": "git-state",
+    "command": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.06300000008195639
+  },
+  {
+    "name": "git-head",
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.046999999904073775
+  },
+  {
+    "name": "git-upstream",
+    "command": [
+      "git",
+      "rev-parse",
+      "@{upstream}"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.0470000000204891
+  },
+  {
+    "name": "doctor",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-doctor.bat",
+      "--sync"
+    ],
+    "exit": 0,
+    "elapsed_s": 11.859000000054948
+  },
+  {
+    "name": "docker-context",
+    "command": [
+      "docker",
+      "context",
+      "show"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.10899999993853271
+  },
+  {
+    "name": "docker-engine",
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "info",
+      "--format",
+      "{{json .ServerVersion}}"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.8130000000819564
+  },
+  {
+    "name": "docker-existing",
+    "command": [
+      "docker",
+      "--context",
+      "desktop-linux",
+      "ps",
+      "-a",
+      "--format",
+      "{{json .}}"
+    ],
+    "exit": 0,
+    "elapsed_s": 7.936999999918044
+  },
+  {
+    "name": "status-user",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "user"
+    ],
+    "exit": 2,
+    "elapsed_s": 1.125
+  },
+  {
+    "name": "status-r0-visual",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "r0-visual"
+    ],
+    "exit": 2,
+    "elapsed_s": 1.172000000020489
+  },
+  {
+    "name": "status-r0r-visual",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "r0r-visual"
+    ],
+    "exit": 2,
+    "elapsed_s": 1.187999999965541
+  },
+  {
+    "name": "status-r0r-final-visual",
+    "command": [
+      "cmd",
+      "/d",
+      "/c",
+      "<repo>\\scripts\\feasibility\\science\\science-status.bat",
+      "--instance",
+      "r0r-final-visual"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.4690000000409782
+  }
+]

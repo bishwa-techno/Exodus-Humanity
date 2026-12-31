@@ -1,0 +1,68 @@
+[
+  {
+    "name": "status-before",
+    "command": [
+      "science-status.bat",
+      "--instance",
+      "r0r-final-visual"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.125
+  },
+  {
+    "name": "start",
+    "command": [
+      "science-visual.bat",
+      "--source",
+      "fixture",
+      "--instance",
+      "r0r-final-visual"
+    ],
+    "exit": 0,
+    "elapsed_s": 5.562000000034459
+  },
+  {
+    "name": "interactive-browser",
+    "command": [
+      "node",
+      "r0final_browser.mjs",
+      "<owned-loopback>",
+      "<evidence>/browser"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "repeat-start",
+    "command": [
+      "science-visual.bat",
+      "--source",
+      "fixture",
+      "--instance",
+      "r0r-final-visual"
+    ],
+    "exit": 0,
+    "elapsed_s": 4.188000000081956
+  },
+  {
+    "name": "owned-stop",
+    "command": [
+      "science-stop.bat",
+      "--instance",
+      "r0r-final-visual",
+      "--expected-run",
+      "315748389a174089ab77650f7f563861"
+    ],
+    "exit": 0,
+    "elapsed_s": 0.6719999999040738
+  },
+  {
+    "name": "status-after",
+    "command": [
+      "science-status.bat",
+      "--instance",
+      "r0r-final-visual"
+    ],
+    "exit": 0,
+    "elapsed_s": 1.1560000000754371
+  }
+]

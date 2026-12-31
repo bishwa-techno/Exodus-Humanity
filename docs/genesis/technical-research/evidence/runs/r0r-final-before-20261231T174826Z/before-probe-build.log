@@ -1,0 +1,15 @@
+     Locking 12 packages to latest compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.145
+   Compiling itoa v1.0.19
+   Compiling ryu v1.0.23
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling genesis-foundation v0.1.0 (<native>/prototypes/science-platform/foundation)
+   Compiling r0-final-probe v0.0.0 (<native>/.local/science/final-resolver-probe)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.46s

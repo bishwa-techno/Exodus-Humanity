@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "files_verified": 333,
+  "historical_source": "fb0f1426947663030e89c44ad4c974da0dc7b7481399e2de4d254e9ce92b005d",
+  "views": 225,
+  "original_images": 300,
+  "canonical_checks": 113,
+  "corpus_inputs": 80,
+  "gif_frames": {
+    "circle-time-proportional.gif": 17,
+    "circle-viewer-cadence.gif": 17,
+    "ellipse-time-proportional.gif": 17,
+    "ellipse-viewer-cadence.gif": 17
+  },
+  "pdf_pages": 22,
+  "scope": "Read-only historical artifact verification; not corrected-source qualification"
+}

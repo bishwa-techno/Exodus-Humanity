@@ -1,0 +1,45 @@
+{
+  "suite": "docker-recovery",
+  "handler": "docker-recovery",
+  "elapsed_s": 15.672000000020489,
+  "status": "PASS",
+  "executed": 8,
+  "checks": [
+    {
+      "name": "create-return",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "inspect",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "state-write",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "interrupt",
+      "status": "PASS",
+      "cleanup": "Pending transaction recovered; no owned container remains"
+    },
+    {
+      "name": "remote-context-refused-before-engine",
+      "status": "PASS"
+    },
+    {
+      "name": "forged-pending-label-refused-kept-container-survives",
+      "status": "PASS"
+    },
+    {
+      "name": "doctor-active-runtime-policy-mismatch-blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "doctor-missing-actual-image-blocked-despite-receipt",
+      "status": "PASS"
+    }
+  ]
+}

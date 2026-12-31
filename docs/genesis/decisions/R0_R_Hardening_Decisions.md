@@ -1,4 +1,4 @@
-# R0-R working decisions R0R-DEC01 to R0R-DEC03
+# R0-R working decisions R0R-DEC01 to R0R-DEC04
 
 31 December 2026. Authorized bounded hardening defaults; subject to Ari/user review. R1/R2 and production promotion are not authorized.
 
@@ -25,5 +25,11 @@ V1 source IDs now reject collisions with any world entity, including subject and
 Same-effect equivalent physical contribution/coverage cannot be counted twice; distinct effects are not automatically duplicates. Containment implies overlap only for declared subtree accounting of the same effect/inventory coverage. Unknown or ambiguous coverage fails conservatively. Source IDs cannot collide with any entity, including massless entities or the subject. External gravity excludes self contribution. Other self-generated descriptors require an explicit supported subject-input role/policy. Explicit/automatic/hybrid selection stays deterministic and immutable; missing required data is unknown, never zero.
 
 Manual V01–V07 remains NOT RUN until real user evidence; automated screenshots do not close that gate. Promotion is a separate reviewed plan, not a move into production paths during R0-R.
+
+## R0R-DEC04 — supplied-reference membership before selection
+
+The final-correction prompt authorizes the narrow working default: every supplied contribution must identify an entity in the selected immutable snapshot, even if excluded or not selected. Validate ID/membership before coverage comparisons or preparation of sorting keys. Other model/effect/unit/role/frame/validity evaluation retains the existing selected-source policy; this does not turn an excluded descriptor into a calculated result or a second semantic authority. World/snapshot scope validation still precedes contributor preparation.
+
+Checked lookups return E_MISSING with source/entity context, never a default ancestry or caught panic. Fallible sort-key preparation retains the prior aggregate/ancestry/resolved-entity/stable-ID order. Original S01–S08, all41 S09 cases and the original80 corpus inputs/expectations remain immutable; the separate S10 extension and distinguishable corpus additions provide direct and CLI layer regressions. See [final correction handoff](../development-plan/handoffs/R0_R_Final_Correction_and_Verification_2026-12-31.md). The supplied-reference policy is explicit for Ari/user review; no physics, force sum, promotion or new stage is approved.
 
 These identifiers are scoped to R0-R; stage-plan DEC-06 through DEC-11 remain reserved for later solver/state/model/deployment decisions.

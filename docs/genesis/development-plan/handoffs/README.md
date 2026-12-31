@@ -1,5 +1,7 @@
 # Session handoffs
 
+- [31 December R0-R final correction and verification](R0_R_Final_Correction_and_Verification_2026-12-31.md): latest missing-reference panic fix, before/after evidence, exact-source WSL/Docker/browser qualification, original manual checklist and proposed R1–R4 graphical verification. Technical PASS is distinct from pending manual/Ari acceptance.
+
 - [31 December R0-R visual documentation](R0_R_Visual_Documentation_2026-12-31.md): complete offline screenshot atlas, trajectory animations, worked examples, current committed-source capture and remaining visual acceptance boundaries. Read after the earlier R0-R acceptance handoff.
 
 - [31 December R0-R hardening and acceptance](R0_R_Progress_and_Acceptance_2026-12-31.md): current review findings, changes, environment commands, exact evidence, manual gates and promotion proposal. Read this after earlier PREP/R0 handoffs; their source identities remain historical.

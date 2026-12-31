@@ -25,6 +25,7 @@ def run(b,entry):
         data=ROOT/'prototypes/science-platform/foundation/fixtures';catalog=read_json(data/'catalog.json')
         for file in ['catalog.json']+catalog['files']:check('fixture-byte-parity-'+file,docker('exec',cid,'sha256sum','/opt/genesis/fixtures/'+file).split()[0],hashlib.sha256((data/file).read_bytes()).hexdigest())
         extra={'/opt/genesis/fixtures/extensions/s09-effect-context-v2.json':data/'extensions/s09-effect-context-v2.json'}
+        extra['/opt/genesis/fixtures/extensions/s10-missing-entity-v2.json']=data/'extensions/s10-missing-entity-v2.json'
         extra.update({'/opt/genesis/corpus/'+p.name:p for p in (data.parent/'corpus').glob('*.json')})
         extra.update({'/opt/genesis/foundation-codec/'+p.name:p for p in (data.parent/'schemas').glob('*.json')})
         observed={line.split()[1]:line.split()[0] for line in docker('exec',cid,'sha256sum',*sorted(extra)).splitlines()}

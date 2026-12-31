@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-12-31T18:17:08.166500+00:00",
+  "evidence_type": "USER_REPORTED_MANUAL_OBSERVATION",
+  "statement": "I do not see any console errors. The IDs are fairly readable (This is not the actual graphics we are going for so, I recon, that it will have some graphics text sizing issues). Play pause step controls are working. Root camera displays are understandable for the graphics style chosen.",
+  "association": "Reply to the four-group final-correction manual review question",
+  "requested_review_instance": "r0r-final-visual",
+  "requested_review_source": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+  "user_reported_source_id": null,
+  "browser": null,
+  "viewport": null,
+  "confirmed_aspects": {
+    "V01": "IDs fairly readable; prototype text sizing caveat",
+    "V02": "Root/camera displays understandable for the chosen graphics style",
+    "V03": "Play, pause and step controls working",
+    "V07": "No console errors observed"
+  },
+  "not_explicitly_confirmed": {
+    "V01": "Each celestial object and SI/raw-data match",
+    "V02": "Exact fine-time labels and immutable raw-coordinate comparison",
+    "V03": "Circle/ellipse switching, scrubbing and final-validity behavior",
+    "V04": "Missing-entity errors, inclusion/exclusion and unknown/zero presentation",
+    "V05": "Composite details and inventory/hierarchy review",
+    "V06": "Red deliberate mismatch versus harness PASS and structural/scientific rejection",
+    "V07": "Resize usability, network inspection and start/status/repeat/stop"
+  },
+  "technical_status": "TECHNICAL PASS; unchanged",
+  "manual_acceptance": "PARTIAL CONFIRMATION; remaining aspects MANUAL_PENDING",
+  "ari_user_final_acceptance": "PENDING; no explicit overall acceptance in this reply",
+  "numerical_accuracy": "No new numerical-validity assertion supplied or requested"
+}

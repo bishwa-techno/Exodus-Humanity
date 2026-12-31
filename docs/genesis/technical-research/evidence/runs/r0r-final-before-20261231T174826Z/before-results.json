@@ -1,0 +1,2760 @@
+{
+  "phase": "before",
+  "cases": [
+    {
+      "case": "final-a-explicit-single",
+      "input": "final-a-explicit-single.json",
+      "input_sha256": "65432b9a1ef8f559dd86a320dc8de3e48cd4559d9d617a904d8881b5365cb55e",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 1,
+          "elapsed_s": 0.008672791998833418,
+          "result": {
+            "error": {
+              "code": "E_MISSING",
+              "context": "missing physical entity",
+              "path": "contribution.entity_id"
+            },
+            "status": "REJECTED_SEMANTICS"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 0,
+          "elapsed_s": 0.009828542999457568,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": null,
+                "error": {
+                  "code": "E_MISSING",
+                  "context": "missing physical entity",
+                  "path": "contribution.entity_id"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "PASS",
+                "id": "final-a-explicit-single",
+                "observed": "E_MISSING",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "PASS",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "fixture_id": "s10-missing-entity-v2",
+            "harness_status": "PASS",
+            "projection": {
+              "evidence": "synthetic-fixture",
+              "fixture_id": "s10-missing-entity-v2",
+              "payload": {
+                "data": {
+                  "cases": [
+                    {
+                      "contributors": [
+                        {
+                          "coverage": {
+                            "inventory_id": "mass",
+                            "region_id": "local-fixture",
+                            "scope": "subtree"
+                          },
+                          "effect": "gravitational_acceleration",
+                          "entity_id": "absent-entity",
+                          "frame": "root",
+                          "id": "star-gravity",
+                          "model_id": "fixture-effects",
+                          "model_version": "2",
+                          "representation_id": "star-gravity-representation",
+                          "role": "aggregate",
+                          "validity": {
+                            "from": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "0"
+                            },
+                            "until": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "100000"
+                            }
+                          },
+                          "value": {
+                            "components": [
+                              0.0,
+                              -2.0,
+                              0.0
+                            ],
+                            "type": "vector",
+                            "unit": "m/s2"
+                          }
+                        }
+                      ],
+                      "expected_error": "E_MISSING",
+                      "expected_sources": [],
+                      "id": "final-a-explicit-single",
+                      "request": {
+                        "allow_subject_inputs": false,
+                        "base_revision": "r1",
+                        "budget": {
+                          "max_samples": 256,
+                          "max_sources": 64,
+                          "max_work": 10000
+                        },
+                        "excluded": [],
+                        "explicit": [
+                          "star-gravity"
+                        ],
+                        "frame": "root",
+                        "mode": "explicit",
+                        "operation": "inspect-effects",
+                        "required": [
+                          "star-gravity"
+                        ],
+                        "subject": "planet",
+                        "time": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "timeline_id": "single-timeline",
+                        "world_id": "fixture-world"
+                      }
+                    }
+                  ],
+                  "world": {
+                    "entities": [
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "planet",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 100.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "planet-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "star",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 1000.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "star-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "moon",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 1.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "moon-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "massless-anchor",
+                        "kind": "field-anchor",
+                        "kinematics": null,
+                        "mass_kg": null,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "massless-anchor-state",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "submoon",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 0.1,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "submoon-state",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      }
+                    ],
+                    "frame": {
+                      "dynamic": false,
+                      "id": "root",
+                      "orientation": "right-handed-inertial",
+                      "origin_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "model": {
+                      "assumptions": [
+                        "synthetic static SI descriptor; no solver"
+                      ],
+                      "available": false,
+                      "error_budget": 1e-12,
+                      "fidelity": "descriptor",
+                      "frame": "root",
+                      "id": "fixture-model",
+                      "provenance": "R0 prompt analytical definitions",
+                      "regime": "bounded fixtures only",
+                      "units": "SI",
+                      "version": "1"
+                    },
+                    "relationships": [
+                      {
+                        "from": "moon",
+                        "relation": "component_of",
+                        "to": "star"
+                      },
+                      {
+                        "from": "submoon",
+                        "relation": "component_of",
+                        "to": "moon"
+                      }
+                    ],
+                    "revision": "r1",
+                    "time": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "timeline_id": "single-timeline",
+                    "universe_id": "synthetic-universe",
+                    "world_id": "fixture-world"
+                  }
+                },
+                "kind": "effect_context"
+              },
+              "provenance": "missing_entity_generate.py v2 final correction; all supplied entity references must exist, including excluded/unselected; no force engine",
+              "schema_version": 2
+            },
+            "publication_performed": false,
+            "scientific_status": "NOT_EVALUATED",
+            "semantics": {
+              "cases": 1
+            },
+            "snapshot_accepted": false,
+            "status": "VALID",
+            "status_compatibility": "fixture-harness alias, not accepted scientific snapshot",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.009307949998401455,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": null,
+                "error": {
+                  "code": "E_MISSING",
+                  "context": "missing physical entity",
+                  "path": "contribution.entity_id"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-a-explicit-single",
+                "observed": "E_MISSING",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    },
+    {
+      "case": "final-b-explicit-later-pair",
+      "input": "final-b-explicit-later-pair.json",
+      "input_sha256": "c111e15430c0215371e72f41ed17d35392a76f77135ebf054d83948365d4c158",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.007709350000368431,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34834) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.008750453000175185,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34835) panicked at src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.009113129999605007,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34836) panicked at src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-c-automatic-candidate",
+      "input": "final-c-automatic-candidate.json",
+      "input_sha256": "eb82c9e61796018aace2866cf807e7f3d769309eaae5d75e38e725efc6bb39fb",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.007041436001600232,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34837) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.010144911999304895,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34838) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.009082988000955083,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34839) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-d-hybrid-automatic-candidate",
+      "input": "final-d-hybrid-automatic-candidate.json",
+      "input_sha256": "83f4691d9fc6902c7e784ce41b8d94a170289c834136796b4d52736ca20fb29a",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.007730917999651865,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34840) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.009556545999657828,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34841) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.00937758500003838,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34842) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-e-automatic-reversed",
+      "input": "final-e-automatic-reversed.json",
+      "input_sha256": "d569e67a1246b07ad0b3abadc3c65e8f07d4ed04f41a57048e6164cafd761b24",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.007813967000402045,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34843) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.009105832001296221,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34844) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.009482723999099107,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34845) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-e-explicit-earlier-key",
+      "input": "final-e-explicit-earlier-key.json",
+      "input_sha256": "9eb87b66793524e9164dcad286a8edce5f97f3da0ceb8d5803e06170fa50988a",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 1,
+          "elapsed_s": 0.007887690000643488,
+          "result": {
+            "error": {
+              "code": "E_MISSING",
+              "context": "missing physical entity",
+              "path": "contribution.entity_id"
+            },
+            "status": "REJECTED_SEMANTICS"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 0,
+          "elapsed_s": 0.009839405000093393,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": null,
+                "error": {
+                  "code": "E_MISSING",
+                  "context": "missing physical entity",
+                  "path": "contribution.entity_id"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "PASS",
+                "id": "final-e-explicit-earlier-key",
+                "observed": "E_MISSING",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "PASS",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "fixture_id": "s10-missing-entity-v2",
+            "harness_status": "PASS",
+            "projection": {
+              "evidence": "synthetic-fixture",
+              "fixture_id": "s10-missing-entity-v2",
+              "payload": {
+                "data": {
+                  "cases": [
+                    {
+                      "contributors": [
+                        {
+                          "coverage": {
+                            "inventory_id": "mass",
+                            "region_id": "local-fixture",
+                            "scope": "subtree"
+                          },
+                          "effect": "gravitational_acceleration",
+                          "entity_id": "star",
+                          "frame": "root",
+                          "id": "star-gravity",
+                          "model_id": "fixture-effects",
+                          "model_version": "2",
+                          "representation_id": "star-gravity-representation",
+                          "role": "aggregate",
+                          "validity": {
+                            "from": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "0"
+                            },
+                            "until": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "100000"
+                            }
+                          },
+                          "value": {
+                            "components": [
+                              0.0,
+                              -2.0,
+                              0.0
+                            ],
+                            "type": "vector",
+                            "unit": "m/s2"
+                          }
+                        },
+                        {
+                          "coverage": {
+                            "inventory_id": "mass",
+                            "region_id": "local-fixture",
+                            "scope": "subtree"
+                          },
+                          "effect": "gravitational_acceleration",
+                          "entity_id": "absent-entity",
+                          "frame": "root",
+                          "id": "aaa-invalid",
+                          "model_id": "fixture-effects",
+                          "model_version": "2",
+                          "representation_id": "aaa-invalid-representation",
+                          "role": "prescribed_field",
+                          "validity": {
+                            "from": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "0"
+                            },
+                            "until": {
+                              "epoch": "genesis-epoch",
+                              "nanos": 0,
+                              "scale": "coordinate",
+                              "seconds": "100000"
+                            }
+                          },
+                          "value": {
+                            "components": [
+                              0.0,
+                              -2.0,
+                              0.0
+                            ],
+                            "type": "vector",
+                            "unit": "m/s2"
+                          }
+                        }
+                      ],
+                      "expected_error": "E_MISSING",
+                      "expected_sources": [],
+                      "id": "final-e-explicit-earlier-key",
+                      "request": {
+                        "allow_subject_inputs": false,
+                        "base_revision": "r1",
+                        "budget": {
+                          "max_samples": 256,
+                          "max_sources": 64,
+                          "max_work": 10000
+                        },
+                        "excluded": [],
+                        "explicit": [
+                          "star-gravity",
+                          "aaa-invalid"
+                        ],
+                        "frame": "root",
+                        "mode": "explicit",
+                        "operation": "inspect-effects",
+                        "required": [],
+                        "subject": "planet",
+                        "time": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "timeline_id": "single-timeline",
+                        "world_id": "fixture-world"
+                      }
+                    }
+                  ],
+                  "world": {
+                    "entities": [
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "planet",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 100.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "planet-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "star",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 1000.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "star-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "moon",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 1.0,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "moon-state-r1",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "massless-anchor",
+                        "kind": "field-anchor",
+                        "kinematics": null,
+                        "mass_kg": null,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "massless-anchor-state",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      },
+                      {
+                        "geometry": {
+                          "radius_m": 1.0,
+                          "shape": "sphere"
+                        },
+                        "id": "submoon",
+                        "kind": "body",
+                        "kinematics": null,
+                        "mass_kg": 0.1,
+                        "materials": [],
+                        "provenance": "synthetic fixture, not a prediction",
+                        "representation": {
+                          "type": "lumped"
+                        },
+                        "state_id": "submoon-state",
+                        "validity": {
+                          "from": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "0"
+                          },
+                          "until": {
+                            "epoch": "genesis-epoch",
+                            "nanos": 0,
+                            "scale": "coordinate",
+                            "seconds": "100000"
+                          }
+                        }
+                      }
+                    ],
+                    "frame": {
+                      "dynamic": false,
+                      "id": "root",
+                      "orientation": "right-handed-inertial",
+                      "origin_m": [
+                        0.0,
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    "model": {
+                      "assumptions": [
+                        "synthetic static SI descriptor; no solver"
+                      ],
+                      "available": false,
+                      "error_budget": 1e-12,
+                      "fidelity": "descriptor",
+                      "frame": "root",
+                      "id": "fixture-model",
+                      "provenance": "R0 prompt analytical definitions",
+                      "regime": "bounded fixtures only",
+                      "units": "SI",
+                      "version": "1"
+                    },
+                    "relationships": [
+                      {
+                        "from": "moon",
+                        "relation": "component_of",
+                        "to": "star"
+                      },
+                      {
+                        "from": "submoon",
+                        "relation": "component_of",
+                        "to": "moon"
+                      }
+                    ],
+                    "revision": "r1",
+                    "time": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "timeline_id": "single-timeline",
+                    "universe_id": "synthetic-universe",
+                    "world_id": "fixture-world"
+                  }
+                },
+                "kind": "effect_context"
+              },
+              "provenance": "missing_entity_generate.py v2 final correction; all supplied entity references must exist, including excluded/unselected; no force engine",
+              "schema_version": 2
+            },
+            "publication_performed": false,
+            "scientific_status": "NOT_EVALUATED",
+            "semantics": {
+              "cases": 1
+            },
+            "snapshot_accepted": false,
+            "status": "VALID",
+            "status_compatibility": "fixture-harness alias, not accepted scientific snapshot",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.009686680999948294,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": null,
+                "error": {
+                  "code": "E_MISSING",
+                  "context": "missing physical entity",
+                  "path": "contribution.entity_id"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-e-explicit-earlier-key",
+                "observed": "E_MISSING",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    },
+    {
+      "case": "final-e-explicit-reversed",
+      "input": "final-e-explicit-reversed.json",
+      "input_sha256": "18faea7e1eac557836c36ca9333a50e132170b422a4fb451ae2879265473dd54",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.008284281999294762,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34849) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.008236306999606313,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34850) panicked at src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.00879394599905936,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34851) panicked at src/effects.rs:138:21:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-e-hybrid-reversed-late-key",
+      "input": "final-e-hybrid-reversed-late-key.json",
+      "input_sha256": "a3438d6607a569391d3f0211996e2f6666d42bda05021568210913c743631606",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 101,
+          "elapsed_s": 0.00796691799951077,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34852) panicked at <native>/prototypes/science-platform/foundation/src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 101,
+          "elapsed_s": 0.009881542000584886,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34853) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 101,
+          "elapsed_s": 0.00983722299861256,
+          "result": null,
+          "stdout": "",
+          "stderr": "\nthread 'main' (34854) panicked at src/effects.rs:387:24:\nno entry found for key\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n",
+          "panic": true
+        }
+      ]
+    },
+    {
+      "case": "final-f-excluded-automatic",
+      "input": "final-f-excluded-automatic.json",
+      "input_sha256": "6b498d3a2bb99ef81c33029087221a8a41634cfd676b7c118982ca347571d308",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 0,
+          "elapsed_s": 0.008477661000142689,
+          "result": {
+            "resolution": {
+              "excluded": {
+                "moon-gravity": "explicit exclusion",
+                "star-gravity-copy": "same-effect accounting overlap with star-gravity; explicit/aggregate precedence"
+              },
+              "included": [
+                {
+                  "coverage": {
+                    "inventory_id": "magnetic-source",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "magnetic_flux_density",
+                  "entity_id": "moon",
+                  "frame": "root",
+                  "id": "moon-magnetic",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "moon-magnetic-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      1e-06,
+                      0.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "T"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "mass",
+                    "region_id": "local-fixture",
+                    "scope": "subtree"
+                  },
+                  "effect": "gravitational_acceleration",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-gravity",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-gravity-representation",
+                  "role": "aggregate",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      0.0,
+                      -2.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "m/s2"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "magnetic-source",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "magnetic_flux_density",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-magnetic",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-magnetic-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      1e-06,
+                      0.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "T"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "luminosity",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "thermal_irradiance",
+                  "entity_id": "massless-anchor",
+                  "frame": "root",
+                  "id": "unknown-thermal",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "unknown-thermal-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "type": "unknown",
+                    "unit": "W/m2"
+                  }
+                }
+              ],
+              "revision": "r1",
+              "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+              "sources": [
+                "moon-magnetic",
+                "star-gravity",
+                "star-magnetic",
+                "unknown-thermal"
+              ],
+              "status": "DESCRIPTORS_ONLY",
+              "timeline_id": "single-timeline",
+              "unknown": [
+                "unknown-thermal"
+              ],
+              "world_id": "fixture-world"
+            },
+            "status": "RESOLVED"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 1,
+          "elapsed_s": 0.010323825999876135,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "moon-gravity": "explicit exclusion",
+                    "star-gravity-copy": "same-effect accounting overlap with star-gravity; explicit/aggregate precedence"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "moon",
+                      "frame": "root",
+                      "id": "moon-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "moon-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "luminosity",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "thermal_irradiance",
+                      "entity_id": "massless-anchor",
+                      "frame": "root",
+                      "id": "unknown-thermal",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "unknown-thermal-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "type": "unknown",
+                        "unit": "W/m2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "moon-magnetic",
+                    "star-gravity",
+                    "star-magnetic",
+                    "unknown-thermal"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [
+                    "unknown-thermal"
+                  ],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-automatic",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.009239021001121728,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "moon-gravity": "explicit exclusion",
+                    "star-gravity-copy": "same-effect accounting overlap with star-gravity; explicit/aggregate precedence"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "moon",
+                      "frame": "root",
+                      "id": "moon-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "moon-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "luminosity",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "thermal_irradiance",
+                      "entity_id": "massless-anchor",
+                      "frame": "root",
+                      "id": "unknown-thermal",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "unknown-thermal-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "type": "unknown",
+                        "unit": "W/m2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "moon-magnetic",
+                    "star-gravity",
+                    "star-magnetic",
+                    "unknown-thermal"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [
+                    "unknown-thermal"
+                  ],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-automatic",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    },
+    {
+      "case": "final-f-excluded-explicit",
+      "input": "final-f-excluded-explicit.json",
+      "input_sha256": "187de306121354058d2be40996630b4fa55dd5c5803955f0576d2cd40f1217e9",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 0,
+          "elapsed_s": 0.00817202200050815,
+          "result": {
+            "resolution": {
+              "excluded": {
+                "star-magnetic": "explicit exclusion"
+              },
+              "included": [
+                {
+                  "coverage": {
+                    "inventory_id": "mass",
+                    "region_id": "local-fixture",
+                    "scope": "subtree"
+                  },
+                  "effect": "gravitational_acceleration",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-gravity",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-gravity-representation",
+                  "role": "aggregate",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      0.0,
+                      -2.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "m/s2"
+                  }
+                }
+              ],
+              "revision": "r1",
+              "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+              "sources": [
+                "star-gravity"
+              ],
+              "status": "DESCRIPTORS_ONLY",
+              "timeline_id": "single-timeline",
+              "unknown": [],
+              "world_id": "fixture-world"
+            },
+            "status": "RESOLVED"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 1,
+          "elapsed_s": 0.009625460999814095,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "star-magnetic": "explicit exclusion"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "star-gravity"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-explicit",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.009935392999977921,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "star-magnetic": "explicit exclusion"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "star-gravity"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-explicit",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    },
+    {
+      "case": "final-f-excluded-hybrid",
+      "input": "final-f-excluded-hybrid.json",
+      "input_sha256": "372fae589816f59bf9f4a05b0c3808cc35484f57de25398b98a4148c24af1cba",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 0,
+          "elapsed_s": 0.015099455000381568,
+          "result": {
+            "resolution": {
+              "excluded": {
+                "moon-gravity": "explicit exclusion",
+                "star-gravity": "same-effect accounting overlap with star-gravity-copy; explicit/aggregate precedence"
+              },
+              "included": [
+                {
+                  "coverage": {
+                    "inventory_id": "magnetic-source",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "magnetic_flux_density",
+                  "entity_id": "moon",
+                  "frame": "root",
+                  "id": "moon-magnetic",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "moon-magnetic-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      1e-06,
+                      0.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "T"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "mass",
+                    "region_id": "local-fixture",
+                    "scope": "subtree"
+                  },
+                  "effect": "gravitational_acceleration",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-gravity-copy",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-gravity-copy-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      0.0,
+                      -2.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "m/s2"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "magnetic-source",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "magnetic_flux_density",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-magnetic",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-magnetic-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      1e-06,
+                      0.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "T"
+                  }
+                },
+                {
+                  "coverage": {
+                    "inventory_id": "luminosity",
+                    "region_id": "local-fixture",
+                    "scope": "entity"
+                  },
+                  "effect": "thermal_irradiance",
+                  "entity_id": "massless-anchor",
+                  "frame": "root",
+                  "id": "unknown-thermal",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "unknown-thermal-representation",
+                  "role": "prescribed_field",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "type": "unknown",
+                    "unit": "W/m2"
+                  }
+                }
+              ],
+              "revision": "r1",
+              "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+              "sources": [
+                "moon-magnetic",
+                "star-gravity-copy",
+                "star-magnetic",
+                "unknown-thermal"
+              ],
+              "status": "DESCRIPTORS_ONLY",
+              "timeline_id": "single-timeline",
+              "unknown": [
+                "unknown-thermal"
+              ],
+              "world_id": "fixture-world"
+            },
+            "status": "RESOLVED"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 1,
+          "elapsed_s": 0.013311730999703286,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "moon-gravity": "explicit exclusion",
+                    "star-gravity": "same-effect accounting overlap with star-gravity-copy; explicit/aggregate precedence"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "moon",
+                      "frame": "root",
+                      "id": "moon-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "moon-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity-copy",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-copy-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "luminosity",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "thermal_irradiance",
+                      "entity_id": "massless-anchor",
+                      "frame": "root",
+                      "id": "unknown-thermal",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "unknown-thermal-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "type": "unknown",
+                        "unit": "W/m2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "moon-magnetic",
+                    "star-gravity-copy",
+                    "star-magnetic",
+                    "unknown-thermal"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [
+                    "unknown-thermal"
+                  ],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-hybrid",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.012406539999574306,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "moon-gravity": "explicit exclusion",
+                    "star-gravity": "same-effect accounting overlap with star-gravity-copy; explicit/aggregate precedence"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "moon",
+                      "frame": "root",
+                      "id": "moon-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "moon-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity-copy",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-copy-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "magnetic-source",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "magnetic_flux_density",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-magnetic",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-magnetic-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          1e-06,
+                          0.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "T"
+                      }
+                    },
+                    {
+                      "coverage": {
+                        "inventory_id": "luminosity",
+                        "region_id": "local-fixture",
+                        "scope": "entity"
+                      },
+                      "effect": "thermal_irradiance",
+                      "entity_id": "massless-anchor",
+                      "frame": "root",
+                      "id": "unknown-thermal",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "unknown-thermal-representation",
+                      "role": "prescribed_field",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "type": "unknown",
+                        "unit": "W/m2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "moon-magnetic",
+                    "star-gravity-copy",
+                    "star-magnetic",
+                    "unknown-thermal"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [
+                    "unknown-thermal"
+                  ],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-f-excluded-hybrid",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    },
+    {
+      "case": "final-f-unselected-explicit",
+      "input": "final-f-unselected-explicit.json",
+      "input_sha256": "228dbb4061fe16d1e0b0b80a8b2df2e49ea3e36d49fc62a0d8e47141004eaf53",
+      "expected_underlying": "E_MISSING",
+      "operations": [
+        {
+          "operation": "direct",
+          "exit": 0,
+          "elapsed_s": 0.01173514900074224,
+          "result": {
+            "resolution": {
+              "excluded": {
+                "star-magnetic": "not selected by explicit context"
+              },
+              "included": [
+                {
+                  "coverage": {
+                    "inventory_id": "mass",
+                    "region_id": "local-fixture",
+                    "scope": "subtree"
+                  },
+                  "effect": "gravitational_acceleration",
+                  "entity_id": "star",
+                  "frame": "root",
+                  "id": "star-gravity",
+                  "model_id": "fixture-effects",
+                  "model_version": "2",
+                  "representation_id": "star-gravity-representation",
+                  "role": "aggregate",
+                  "validity": {
+                    "from": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "0"
+                    },
+                    "until": {
+                      "epoch": "genesis-epoch",
+                      "nanos": 0,
+                      "scale": "coordinate",
+                      "seconds": "100000"
+                    }
+                  },
+                  "value": {
+                    "components": [
+                      0.0,
+                      -2.0,
+                      0.0
+                    ],
+                    "type": "vector",
+                    "unit": "m/s2"
+                  }
+                }
+              ],
+              "revision": "r1",
+              "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+              "sources": [
+                "star-gravity"
+              ],
+              "status": "DESCRIPTORS_ONLY",
+              "timeline_id": "single-timeline",
+              "unknown": [],
+              "world_id": "fixture-world"
+            },
+            "status": "RESOLVED"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-negative",
+          "exit": 1,
+          "elapsed_s": 0.011166676000357256,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "star-magnetic": "not selected by explicit context"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "star-gravity"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "E_MISSING",
+                "harness_status": "FAIL",
+                "id": "final-f-unselected-explicit",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        },
+        {
+          "operation": "cli-unexpected-success",
+          "exit": 1,
+          "elapsed_s": 0.011194764998435858,
+          "result": {
+            "checks": [
+              {
+                "comparison_match": null,
+                "effect_resolution": {
+                  "excluded": {
+                    "star-magnetic": "not selected by explicit context"
+                  },
+                  "included": [
+                    {
+                      "coverage": {
+                        "inventory_id": "mass",
+                        "region_id": "local-fixture",
+                        "scope": "subtree"
+                      },
+                      "effect": "gravitational_acceleration",
+                      "entity_id": "star",
+                      "frame": "root",
+                      "id": "star-gravity",
+                      "model_id": "fixture-effects",
+                      "model_version": "2",
+                      "representation_id": "star-gravity-representation",
+                      "role": "aggregate",
+                      "validity": {
+                        "from": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "0"
+                        },
+                        "until": {
+                          "epoch": "genesis-epoch",
+                          "nanos": 0,
+                          "scale": "coordinate",
+                          "seconds": "100000"
+                        }
+                      },
+                      "value": {
+                        "components": [
+                          0.0,
+                          -2.0,
+                          0.0
+                        ],
+                        "type": "vector",
+                        "unit": "m/s2"
+                      }
+                    }
+                  ],
+                  "revision": "r1",
+                  "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+                  "sources": [
+                    "star-gravity"
+                  ],
+                  "status": "DESCRIPTORS_ONLY",
+                  "timeline_id": "single-timeline",
+                  "unknown": [],
+                  "world_id": "fixture-world"
+                },
+                "error": {
+                  "code": "E_COMPARE",
+                  "context": "source set mismatch",
+                  "path": "sources"
+                },
+                "expected": "VALID",
+                "harness_status": "FAIL",
+                "id": "final-f-unselected-explicit",
+                "observed": "E_COMPARE",
+                "resolved": null,
+                "scientific_status": "REJECTED_SEMANTICS",
+                "status": "FAIL",
+                "structural_status": "STRUCTURALLY_VALID"
+              }
+            ],
+            "error": {
+              "code": "E_COMPARE",
+              "context": "effect fixture expectations mismatch",
+              "path": "checks"
+            },
+            "harness_status": "FAIL",
+            "publication_performed": false,
+            "scientific_status": "REJECTED_SEMANTICS",
+            "snapshot_accepted": false,
+            "status": "REJECTED",
+            "structural_status": "STRUCTURALLY_VALID"
+          },
+          "stdout": null,
+          "stderr": "",
+          "panic": false
+        }
+      ]
+    }
+  ],
+  "panics": 18,
+  "scope": "Real Rust direct resolver and CLI; no catch_unwind or error suppression; expected-success fixture mismatch is distinct from underlying scientific error"
+}

@@ -1,0 +1,1572 @@
+{
+  "status": "PASS",
+  "captured_utc": "2026-12-31T18:06:41.701Z",
+  "source_id": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+  "browser": "Chrome/159.0.8154.113",
+  "viewport": [
+    1400,
+    1100
+  ],
+  "checks": [
+    {
+      "id": "historical-atlas-225-entries",
+      "status": "PASS",
+      "observed": 225
+    },
+    {
+      "id": "historical-overview-images",
+      "status": "PASS",
+      "observed": 19
+    },
+    {
+      "id": "current-source-visible",
+      "status": "PASS",
+      "observed": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525"
+    },
+    {
+      "id": "panel-objects",
+      "status": "PASS",
+      "observed": "objects"
+    },
+    {
+      "id": "panel-frames",
+      "status": "PASS",
+      "observed": "frames"
+    },
+    {
+      "id": "panel-trajectory",
+      "status": "PASS",
+      "observed": "trajectory"
+    },
+    {
+      "id": "panel-context",
+      "status": "PASS",
+      "observed": "context"
+    },
+    {
+      "id": "panel-systems",
+      "status": "PASS",
+      "observed": "systems"
+    },
+    {
+      "id": "panel-validation",
+      "status": "PASS",
+      "observed": "validation"
+    },
+    {
+      "id": "panel-objects",
+      "status": "PASS",
+      "observed": "objects"
+    },
+    {
+      "id": "object-selection-id-unit-frame",
+      "status": "PASS",
+      "observed": {
+        "fixture": "s01-solar",
+        "evidence": "synthetic, not ephemeris",
+        "scale": "110000 m/pixel; marker radius exaggerated to 6 plot units",
+        "entity": {
+          "id": "moon",
+          "kind": "body",
+          "state_id": "moon-state-r1",
+          "mass_kg": 100000,
+          "kinematics": {
+            "position_m": [
+              10100000,
+              0,
+              0
+            ],
+            "velocity_m_s": [
+              0,
+              1,
+              0
+            ],
+            "frame": "root",
+            "time": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1
+          },
+          "materials": [],
+          "representation": {
+            "type": "lumped"
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        "frame": {
+          "id": "root",
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "orientation": "right-handed-inertial",
+          "dynamic": false
+        },
+        "epoch": "0 s + 0 ns [genesis-epoch/coordinate]"
+      }
+    },
+    {
+      "id": "panel-frames",
+      "status": "PASS",
+      "observed": "frames"
+    },
+    {
+      "id": "relative-frame-and-exact-time",
+      "status": "PASS",
+      "observed": {
+        "camera": {
+          "fixture": "s02-frames",
+          "origin_m": [
+            1000000000000,
+            0,
+            0
+          ],
+          "point_m": [
+            1000000000000.25,
+            4,
+            -3
+          ],
+          "computed_m": [
+            0.25,
+            4,
+            -3
+          ],
+          "expected_camera_relative_m": [
+            0.25,
+            4,
+            -3
+          ],
+          "naive_f32_offset": 0,
+          "correct_before_f32": 0.25,
+          "exact_time": {
+            "base": "31557600000000000 s + 0 ns [genesis-epoch/coordinate]",
+            "plus_ns": "31557600000000000 s + 1 ns [genesis-epoch/coordinate]",
+            "plus_ms": "31557600000000000 s + 1000000 ns [genesis-epoch/coordinate]"
+          },
+          "immutable": true,
+          "display_scale": ".02 m/pixel"
+        },
+        "global": {
+          "fixture": "s02-frames",
+          "origin_m": [
+            0,
+            0,
+            0
+          ],
+          "point_m": [
+            1000000000000.25,
+            4,
+            -3
+          ],
+          "computed_m": [
+            1000000000000.25,
+            4,
+            -3
+          ],
+          "expected_camera_relative_m": [
+            0.25,
+            4,
+            -3
+          ],
+          "naive_f32_offset": 0,
+          "correct_before_f32": 0.25,
+          "exact_time": {
+            "base": "31557600000000000 s + 0 ns [genesis-epoch/coordinate]",
+            "plus_ns": "31557600000000000 s + 1 ns [genesis-epoch/coordinate]",
+            "plus_ms": "31557600000000000 s + 1000000 ns [genesis-epoch/coordinate]"
+          },
+          "immutable": true,
+          "display_scale": ".02 m/pixel"
+        },
+        "back": {
+          "fixture": "s02-frames",
+          "origin_m": [
+            1000000000000,
+            0,
+            0
+          ],
+          "point_m": [
+            1000000000000.25,
+            4,
+            -3
+          ],
+          "computed_m": [
+            0.25,
+            4,
+            -3
+          ],
+          "expected_camera_relative_m": [
+            0.25,
+            4,
+            -3
+          ],
+          "naive_f32_offset": 0,
+          "correct_before_f32": 0.25,
+          "exact_time": {
+            "base": "31557600000000000 s + 0 ns [genesis-epoch/coordinate]",
+            "plus_ns": "31557600000000000 s + 1 ns [genesis-epoch/coordinate]",
+            "plus_ms": "31557600000000000 s + 1000000 ns [genesis-epoch/coordinate]"
+          },
+          "immutable": true,
+          "display_scale": ".02 m/pixel"
+        }
+      }
+    },
+    {
+      "id": "panel-trajectory",
+      "status": "PASS",
+      "observed": "trajectory"
+    },
+    {
+      "id": "step-one-sample",
+      "status": "PASS",
+      "observed": {
+        "evidence": "analytical reference; no integration",
+        "trajectory": "ellipse",
+        "sample": 1,
+        "time": "8 s + 787781525 ns [genesis-epoch/coordinate]",
+        "position_m": [
+          623.8795325112867,
+          365.0567278658495,
+          0
+        ],
+        "velocity_m_s": [
+          -16.74170952038738,
+          38.556373960173765,
+          0
+        ],
+        "valid_until": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+        "end_of_validity": false,
+        "display_scale": "5 m/plot unit",
+        "playback_clock": "250 ms/sample; separate from science time"
+      }
+    },
+    {
+      "id": "play-and-pause",
+      "status": "PASS",
+      "observed": {
+        "pause": {
+          "evidence": "analytical reference; no integration",
+          "trajectory": "ellipse",
+          "sample": 3,
+          "time": "28 s + 490015178 ns [genesis-epoch/coordinate]",
+          "position_m": [
+            82.68343236508984,
+            881.324903449278,
+            0
+          ],
+          "velocity_m_s": [
+            -33.004747026392934,
+            13.041316026067435,
+            0
+          ],
+          "valid_until": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+          "end_of_validity": false,
+          "display_scale": "5 m/plot unit",
+          "playback_clock": "250 ms/sample; separate from science time"
+        },
+        "still": {
+          "evidence": "analytical reference; no integration",
+          "trajectory": "ellipse",
+          "sample": 3,
+          "time": "28 s + 490015178 ns [genesis-epoch/coordinate]",
+          "position_m": [
+            82.68343236508984,
+            881.324903449278,
+            0
+          ],
+          "velocity_m_s": [
+            -33.004747026392934,
+            13.041316026067435,
+            0
+          ],
+          "valid_until": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+          "end_of_validity": false,
+          "display_scale": "5 m/plot unit",
+          "playback_clock": "250 ms/sample; separate from science time"
+        }
+      }
+    },
+    {
+      "id": "end-no-extrapolation",
+      "status": "PASS",
+      "observed": {
+        "evidence": "analytical reference; no integration",
+        "trajectory": "ellipse",
+        "sample": 16,
+        "time": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+        "position_m": [
+          700,
+          -2.3364771791928894e-13,
+          0
+        ],
+        "velocity_m_s": [
+          1.1064780612972535e-14,
+          43.09458036856673,
+          0
+        ],
+        "valid_until": "198 s + 691765316 ns [genesis-epoch/coordinate]",
+        "end_of_validity": true,
+        "display_scale": "5 m/plot unit",
+        "playback_clock": "250 ms/sample; separate from science time"
+      }
+    },
+    {
+      "id": "panel-context",
+      "status": "PASS",
+      "observed": "context"
+    },
+    {
+      "id": "final-a-explicit-single",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity"
+          ],
+          "excluded": [],
+          "required": [
+            "star-gravity"
+          ],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-gravity references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-a-explicit-single",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-b-explicit-later-pair",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity",
+            "star-gravity-copy"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-gravity-copy references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-b-explicit-later-pair",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-c-automatic-candidate",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "automatic",
+          "explicit": [],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution moon-gravity references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-c-automatic-candidate",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-d-hybrid-automatic-candidate",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "hybrid",
+          "explicit": [
+            "star-gravity-copy"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-magnetic references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-d-hybrid-automatic-candidate",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-e-explicit-reversed",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity-copy",
+            "star-gravity"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-gravity-copy references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-e-explicit-reversed",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-e-explicit-earlier-key",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity",
+            "aaa-invalid"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution aaa-invalid references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-e-explicit-earlier-key",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-e-automatic-reversed",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "automatic",
+          "explicit": [],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution moon-gravity references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-e-automatic-reversed",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-e-hybrid-reversed-late-key",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "hybrid",
+          "explicit": [
+            "star-gravity-copy"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution zzz-invalid references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-e-hybrid-reversed-late-key",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-f-excluded-automatic",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "automatic",
+          "explicit": [],
+          "excluded": [
+            "moon-gravity"
+          ],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution moon-gravity references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-f-excluded-automatic",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-f-excluded-hybrid",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "hybrid",
+          "explicit": [
+            "star-gravity-copy"
+          ],
+          "excluded": [
+            "moon-gravity"
+          ],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution moon-gravity references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-f-excluded-hybrid",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-f-unselected-explicit",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-magnetic references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-f-unselected-explicit",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "final-f-excluded-explicit",
+      "status": "PASS",
+      "observed": {
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "star-gravity"
+          ],
+          "excluded": [
+            "star-magnetic"
+          ],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "recorded": {
+          "comparison_match": null,
+          "effect_resolution": null,
+          "error": {
+            "code": "E_MISSING",
+            "context": "contribution star-magnetic references absent entity absent-entity in the selected snapshot",
+            "path": "contribution.entity_id"
+          },
+          "expected": "E_MISSING",
+          "harness_status": "PASS",
+          "id": "final-f-excluded-explicit",
+          "observed": "E_MISSING",
+          "resolved": null,
+          "scientific_status": "REJECTED_SEMANTICS",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        }
+      }
+    },
+    {
+      "id": "distinct-effects-still-two",
+      "status": "PASS",
+      "observed": {
+        "comparison_match": null,
+        "effect_resolution": {
+          "excluded": {},
+          "included": [
+            {
+              "coverage": {
+                "inventory_id": "mass",
+                "region_id": "local-fixture",
+                "scope": "subtree"
+              },
+              "effect": "gravitational_acceleration",
+              "entity_id": "star",
+              "frame": "root",
+              "id": "star-gravity",
+              "model_id": "fixture-effects",
+              "model_version": "2",
+              "representation_id": "star-gravity-representation",
+              "role": "aggregate",
+              "validity": {
+                "from": {
+                  "epoch": "genesis-epoch",
+                  "nanos": 0,
+                  "scale": "coordinate",
+                  "seconds": "0"
+                },
+                "until": {
+                  "epoch": "genesis-epoch",
+                  "nanos": 0,
+                  "scale": "coordinate",
+                  "seconds": "100000"
+                }
+              },
+              "value": {
+                "components": [
+                  0,
+                  -2,
+                  0
+                ],
+                "type": "vector",
+                "unit": "m/s2"
+              }
+            },
+            {
+              "coverage": {
+                "inventory_id": "magnetic-source",
+                "region_id": "local-fixture",
+                "scope": "entity"
+              },
+              "effect": "magnetic_flux_density",
+              "entity_id": "star",
+              "frame": "root",
+              "id": "star-magnetic",
+              "model_id": "fixture-effects",
+              "model_version": "2",
+              "representation_id": "star-magnetic-representation",
+              "role": "prescribed_field",
+              "validity": {
+                "from": {
+                  "epoch": "genesis-epoch",
+                  "nanos": 0,
+                  "scale": "coordinate",
+                  "seconds": "0"
+                },
+                "until": {
+                  "epoch": "genesis-epoch",
+                  "nanos": 0,
+                  "scale": "coordinate",
+                  "seconds": "100000"
+                }
+              },
+              "value": {
+                "components": [
+                  0.000001,
+                  0,
+                  0
+                ],
+                "type": "vector",
+                "unit": "T"
+              }
+            }
+          ],
+          "revision": "r1",
+          "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+          "sources": [
+            "star-gravity",
+            "star-magnetic"
+          ],
+          "status": "DESCRIPTORS_ONLY",
+          "timeline_id": "single-timeline",
+          "unknown": [],
+          "world_id": "fixture-world"
+        },
+        "error": null,
+        "expected": "VALID",
+        "harness_status": "PASS",
+        "id": "distinct-effects",
+        "observed": "VALID",
+        "resolved": null,
+        "scientific_status": "NOT_EVALUATED",
+        "status": "PASS",
+        "structural_status": "STRUCTURALLY_VALID"
+      }
+    },
+    {
+      "id": "same-effect-still-double-count",
+      "status": "PASS",
+      "observed": {
+        "comparison_match": null,
+        "effect_resolution": null,
+        "error": {
+          "code": "E_DOUBLE_COUNT",
+          "context": "same effect and physical accounting contribution counted twice",
+          "path": "explicit"
+        },
+        "expected": "E_DOUBLE_COUNT",
+        "harness_status": "PASS",
+        "id": "same-effect-duplicate",
+        "observed": "E_DOUBLE_COUNT",
+        "resolved": null,
+        "scientific_status": "REJECTED_SEMANTICS",
+        "status": "PASS",
+        "structural_status": "STRUCTURALLY_VALID"
+      }
+    },
+    {
+      "id": "unknown-visible",
+      "status": "PASS",
+      "observed": {
+        "fixture": "s09-effect-context-v2",
+        "evidence": "SYNTHETIC DESCRIPTORS ONLY. Magnetic T and irradiation W/m2 are not force results. No vector sum or physics execution.",
+        "request": {
+          "world_id": "fixture-world",
+          "timeline_id": "single-timeline",
+          "base_revision": "r1",
+          "subject": "planet",
+          "operation": "inspect-effects",
+          "mode": "explicit",
+          "explicit": [
+            "unknown-thermal"
+          ],
+          "excluded": [],
+          "required": [],
+          "allow_subject_inputs": false,
+          "time": {
+            "seconds": "0",
+            "nanos": 0,
+            "epoch": "genesis-epoch",
+            "scale": "coordinate"
+          },
+          "frame": "root",
+          "budget": {
+            "max_sources": 64,
+            "max_samples": 256,
+            "max_work": 10000
+          }
+        },
+        "actual_recorded_validator": {
+          "comparison_match": null,
+          "effect_resolution": {
+            "excluded": {},
+            "included": [
+              {
+                "coverage": {
+                  "inventory_id": "luminosity",
+                  "region_id": "local-fixture",
+                  "scope": "entity"
+                },
+                "effect": "thermal_irradiance",
+                "entity_id": "massless-anchor",
+                "frame": "root",
+                "id": "unknown-thermal",
+                "model_id": "fixture-effects",
+                "model_version": "2",
+                "representation_id": "unknown-thermal-representation",
+                "role": "prescribed_field",
+                "validity": {
+                  "from": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "0"
+                  },
+                  "until": {
+                    "epoch": "genesis-epoch",
+                    "nanos": 0,
+                    "scale": "coordinate",
+                    "seconds": "100000"
+                  }
+                },
+                "value": {
+                  "type": "unknown",
+                  "unit": "W/m2"
+                }
+              }
+            ],
+            "revision": "r1",
+            "scientific_operation": "NOT IMPLEMENTED: no vector sum, force calculation or state update",
+            "sources": [
+              "unknown-thermal"
+            ],
+            "status": "DESCRIPTORS_ONLY",
+            "timeline_id": "single-timeline",
+            "unknown": [
+              "unknown-thermal"
+            ],
+            "world_id": "fixture-world"
+          },
+          "error": null,
+          "expected": "VALID",
+          "harness_status": "PASS",
+          "id": "unknown-is-not-zero",
+          "observed": "VALID",
+          "resolved": null,
+          "scientific_status": "NOT_EVALUATED",
+          "status": "PASS",
+          "structural_status": "STRUCTURALLY_VALID"
+        },
+        "authority": {
+          "wire": "STRUCTURALLY_VALID",
+          "science": "NOT_EVALUATED",
+          "harness": "PASS",
+          "css": "unknown"
+        },
+        "units": "Only provided gravity vectors plotted, 60 plot units per m/s2. UNKNOWN is never zero."
+      }
+    },
+    {
+      "id": "panel-systems",
+      "status": "PASS",
+      "observed": "systems"
+    },
+    {
+      "id": "composite-network-raw-selection",
+      "status": "PASS",
+      "observed": {
+        "fixture": "s04-composite",
+        "evidence": "synthetic schematic, not physical geometry",
+        "entity": {
+          "id": "material-network",
+          "kind": "network",
+          "state_id": "material-network-state-r1",
+          "mass_kg": null,
+          "kinematics": null,
+          "geometry": {
+            "shape": "sphere",
+            "radius_m": 1
+          },
+          "materials": [],
+          "representation": {
+            "type": "network",
+            "node_ids": [
+              "ocean",
+              "atmosphere"
+            ]
+          },
+          "validity": {
+            "from": {
+              "seconds": "0",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            },
+            "until": {
+              "seconds": "100000",
+              "nanos": 0,
+              "epoch": "genesis-epoch",
+              "scale": "coordinate"
+            }
+          },
+          "provenance": "synthetic fixture, not a prediction"
+        },
+        "relationships": [],
+        "ecology": "hypothetical descriptor only"
+      }
+    },
+    {
+      "id": "panel-validation",
+      "status": "PASS",
+      "observed": "validation"
+    },
+    {
+      "id": "mismatch-visible-separate-authority",
+      "status": "PASS",
+      "observed": "s07-trials / deliberate-mismatchPASSSTRUCTURALLY_VALIDREJECTED_COMPARISONMISMATCH"
+    },
+    {
+      "id": "resize-1024",
+      "status": "PASS",
+      "observed": {
+        "innerWidth": 1024,
+        "scrollWidth": 1009
+      }
+    },
+    {
+      "id": "resize-390",
+      "status": "PASS",
+      "observed": {
+        "innerWidth": 390,
+        "scrollWidth": 375
+      }
+    },
+    {
+      "id": "console-and-network",
+      "status": "PASS",
+      "observed": {
+        "bad": [],
+        "external": [],
+        "failed": [],
+        "exceptions": [],
+        "console_errors": [],
+        "favicon": [
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          },
+          {
+            "url": "http://127.0.0.1:53469/favicon.ico",
+            "status": 204
+          }
+        ]
+      }
+    }
+  ],
+  "pictures": [
+    {
+      "file": "historical-atlas-read-only.png",
+      "sha256": "64917a359cda58efebd77e1fbc97786ce2c0fca9f5118c9143900672f5987d8b",
+      "bytes": 97520
+    },
+    {
+      "file": "panel-objects.png",
+      "sha256": "b93b94ba2c194d68c99480066fd9903d070b1108158f967a50103731572019a9",
+      "bytes": 57025
+    },
+    {
+      "file": "panel-frames.png",
+      "sha256": "388f94c63f1ed16e885673d2a433a59bae7f59409a29240ae0fe416bb02287d2",
+      "bytes": 46153
+    },
+    {
+      "file": "panel-trajectory.png",
+      "sha256": "36ff9d94e503b87c5c07e056514b431588437745abb8ec7e8e197fc160ae44d8",
+      "bytes": 73032
+    },
+    {
+      "file": "panel-context.png",
+      "sha256": "d31556e0cd13257eb2d9228f4d2e3bf577ac340558be266b7d05dc41078e6a60",
+      "bytes": 60239
+    },
+    {
+      "file": "panel-systems.png",
+      "sha256": "8aa60971e01e5c641fc922d7f93354c750986d693cf10f64d4ada5e2b6e6d218",
+      "bytes": 69098
+    },
+    {
+      "file": "panel-validation.png",
+      "sha256": "d176bd46bb28b8acfc23970ca588d7c91968356b477aff54d0fc18a37115e66e",
+      "bytes": 106605
+    },
+    {
+      "file": "selected-moon.png",
+      "sha256": "8ef88e871762e15a369eb72223229d9d08ef1798005a6ee1f284a3a27af71b52",
+      "bytes": 57356
+    },
+    {
+      "file": "ellipse-end.png",
+      "sha256": "75a20cc3bca9c39cbd36daf45586cabe5b8f7b92a408a1cc03e32e40924be969",
+      "bytes": 74760
+    },
+    {
+      "file": "final-b-explicit-later-pair.png",
+      "sha256": "ae91256e40e937a882cdcc7bd729dcf5fdb343e85c01c54873380da5d4fd5437",
+      "bytes": 51781
+    },
+    {
+      "file": "final-b-explicit-later-pair-table.png",
+      "sha256": "aa6ae71faa0aad61d00ca63ce4edbfaa3f4ec7bcc2fc00ddf54425afa638b09d",
+      "bytes": 14311
+    },
+    {
+      "file": "final-c-automatic-candidate.png",
+      "sha256": "777924175e99f6e5e98ce82a78698c4794c1e4d07845a74e38b0ba07fc8a6a77",
+      "bytes": 51745
+    },
+    {
+      "file": "final-c-automatic-candidate-table.png",
+      "sha256": "c4e987adf056da8435fe776e3800fcc3472cd1ff8534036480bf7f06e97a4c23",
+      "bytes": 36699
+    },
+    {
+      "file": "final-d-hybrid-automatic-candidate.png",
+      "sha256": "5f5e3755125bcf98f54ff3cea49acc747aadb846ffd25680b9eeb79df321f615",
+      "bytes": 52089
+    },
+    {
+      "file": "final-d-hybrid-automatic-candidate-table.png",
+      "sha256": "e2eb67be1843106233dd8b8c3b3fc47a26f13382d77fc70f8fc9a85171c4b133",
+      "bytes": 36632
+    },
+    {
+      "file": "final-f-excluded-automatic.png",
+      "sha256": "0ae62e427ea0ced86d31f67dd67ed46a32c88c7b3a61a71357f70a10107afa3c",
+      "bytes": 51655
+    },
+    {
+      "file": "final-f-excluded-automatic-table.png",
+      "sha256": "c4e987adf056da8435fe776e3800fcc3472cd1ff8534036480bf7f06e97a4c23",
+      "bytes": 36699
+    },
+    {
+      "file": "authority-findings.png",
+      "sha256": "24bdc0d9bf6d3f996e6851ed127b47683846b50fbcd6738c72297c53e0f5e6e8",
+      "bytes": 157979
+    },
+    {
+      "file": "resize-1024.png",
+      "sha256": "3b64cefa891a679179d1ccbc4fef56022bbb8f3472d57f798920b73e77ce3331",
+      "bytes": 85425
+    },
+    {
+      "file": "resize-390.png",
+      "sha256": "209b0017b289886df238e7df51751a049a9e8690a166a593d334337ca0231c26",
+      "bytes": 42774
+    }
+  ],
+  "network": {
+    "requests": [
+      "http://127.0.0.1:53469/",
+      "http://127.0.0.1:53469/style.css",
+      "http://127.0.0.1:53469/app.mjs",
+      "http://127.0.0.1:53469/adapter.mjs",
+      "http://127.0.0.1:53469/data/catalog.json",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/data/s01-solar.json",
+      "http://127.0.0.1:53469/data/s02-frames.json",
+      "http://127.0.0.1:53469/data/s03-time.json",
+      "http://127.0.0.1:53469/data/s04-composite.json",
+      "http://127.0.0.1:53469/data/s05-trajectories.json",
+      "http://127.0.0.1:53469/data/s06-context.json",
+      "http://127.0.0.1:53469/data/s07-trials.json",
+      "http://127.0.0.1:53469/data/s08-transfer.json",
+      "http://127.0.0.1:53469/data/extensions/s09-effect-context-v2.json",
+      "http://127.0.0.1:53469/data/extensions/s10-missing-entity-v2.json",
+      "http://127.0.0.1:53469/report.json",
+      "http://127.0.0.1:53469/hardening-report.json",
+      "http://127.0.0.1:53469/meta.json",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico",
+      "http://127.0.0.1:53469/favicon.ico"
+    ],
+    "responses": [
+      {
+        "url": "http://127.0.0.1:53469/",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/style.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/app.mjs",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/adapter.mjs",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/catalog.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s01-solar.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s02-frames.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s03-time.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s04-composite.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s05-trajectories.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s06-context.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s07-trials.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/extensions/s09-effect-context-v2.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/extensions/s10-missing-entity-v2.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/data/s08-transfer.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/report.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/hardening-report.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/meta.json",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      },
+      {
+        "url": "http://127.0.0.1:53469/favicon.ico",
+        "status": 204
+      }
+    ],
+    "exceptions": [],
+    "console_errors": [],
+    "failed": []
+  },
+  "manual_acceptance": "MANUAL_PENDING",
+  "scope": "Actual scripted interactive Chrome and six panel smokes; historical atlas read-only; no numerical accuracy by-eye or manual sign-off claim"
+}

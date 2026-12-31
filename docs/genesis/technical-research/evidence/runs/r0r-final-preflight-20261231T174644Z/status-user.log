@@ -1,0 +1,20 @@
+{
+  "status": "ATTENTION",
+  "instance": "user",
+  "components": [
+    {
+      "id": "legacy-orbit-host",
+      "status": "OUTDATED_SOURCE",
+      "port": 5091,
+      "endpoint": "http://127.0.0.1:5091",
+      "pid": 400,
+      "maturity": "legacy-fixture",
+      "log_directory": "/home/genesis/.local/state/genesis-science/exodus-644fdcdfbdf1/instances/user/1a7baf0698f44f9aaa3477cc85f0e1ef/legacy-orbit-host",
+      "source_id": "e5929aafa678c3ea1222705a72f7150f85775a3a4d6de923cbcf667118c9705b",
+      "build_id": "e319cd3ebb3a345ec8b87a647a076e716079a82985559d24762779d77f7092fb"
+    }
+  ],
+  "stage": "R0-R",
+  "manifest": "prototypes/science-platform/manifest.json",
+  "windows_source_id": "eec0ce1fe93df7d04ad4867da4705d8a74e88b25278a1594f09944c14fbf08b2"
+}

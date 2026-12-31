@@ -642,6 +642,231 @@
       "scientific_expected": "REJECTED_SEMANTICS",
       "rust_code": "E_COMPARE",
       "provenance": "R0-R deterministic mutation"
+    },
+    {
+      "id": "final-missing-entity-extension",
+      "file": "final-missing-entity-extension.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "S10 final correction, separate from unchanged original 80 inputs",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-a-explicit-single-negative",
+      "file": "final-a-explicit-single-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-a-explicit-single-unexpected-success",
+      "file": "final-a-explicit-single-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-b-explicit-later-pair-negative",
+      "file": "final-b-explicit-later-pair-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-b-explicit-later-pair-unexpected-success",
+      "file": "final-b-explicit-later-pair-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-c-automatic-candidate-negative",
+      "file": "final-c-automatic-candidate-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-c-automatic-candidate-unexpected-success",
+      "file": "final-c-automatic-candidate-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-d-hybrid-automatic-candidate-negative",
+      "file": "final-d-hybrid-automatic-candidate-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-d-hybrid-automatic-candidate-unexpected-success",
+      "file": "final-d-hybrid-automatic-candidate-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-explicit-reversed-negative",
+      "file": "final-e-explicit-reversed-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-explicit-reversed-unexpected-success",
+      "file": "final-e-explicit-reversed-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-explicit-earlier-key-negative",
+      "file": "final-e-explicit-earlier-key-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-explicit-earlier-key-unexpected-success",
+      "file": "final-e-explicit-earlier-key-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-automatic-reversed-negative",
+      "file": "final-e-automatic-reversed-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-automatic-reversed-unexpected-success",
+      "file": "final-e-automatic-reversed-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-hybrid-reversed-late-key-negative",
+      "file": "final-e-hybrid-reversed-late-key-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-e-hybrid-reversed-late-key-unexpected-success",
+      "file": "final-e-hybrid-reversed-late-key-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-automatic-negative",
+      "file": "final-f-excluded-automatic-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-automatic-unexpected-success",
+      "file": "final-f-excluded-automatic-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-hybrid-negative",
+      "file": "final-f-excluded-hybrid-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-hybrid-unexpected-success",
+      "file": "final-f-excluded-hybrid-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-unselected-explicit-negative",
+      "file": "final-f-unselected-explicit-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-unselected-explicit-unexpected-success",
+      "file": "final-f-unselected-explicit-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-explicit-negative",
+      "file": "final-f-excluded-explicit-negative.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "NOT_EVALUATED",
+      "rust_code": null,
+      "provenance": "Expected rejection: harness PASS is not scientific acceptance",
+      "nested_code": "E_MISSING"
+    },
+    {
+      "id": "final-f-excluded-explicit-unexpected-success",
+      "file": "final-f-excluded-explicit-unexpected-success.json",
+      "structural_expected": "STRUCTURALLY_VALID",
+      "scientific_expected": "REJECTED_SEMANTICS",
+      "rust_code": "E_COMPARE",
+      "provenance": "Fixture mismatch wraps actual E_MISSING, never panic",
+      "nested_code": "E_MISSING"
     }
   ]
 }

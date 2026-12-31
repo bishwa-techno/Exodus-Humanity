@@ -131,12 +131,14 @@ fn overlap(
     b: &Contribution,
     parents: &BTreeMap<String, BTreeSet<String>>,
 ) -> Result<bool> {
+    let a_parents = entity_parents(parents, a)?;
+    let b_parents = entity_parents(parents, b)?;
     if a.effect != b.effect {
         return Ok(false);
     }
     let same = a.entity_id == b.entity_id;
-    let ap = parents[&b.entity_id].contains(&a.entity_id) && a.coverage.scope == Scope::Subtree;
-    let bp = parents[&a.entity_id].contains(&b.entity_id) && b.coverage.scope == Scope::Subtree;
+    let ap = b_parents.contains(&a.entity_id) && a.coverage.scope == Scope::Subtree;
+    let bp = a_parents.contains(&b.entity_id) && b.coverage.scope == Scope::Subtree;
     if !same && !ap && !bp {
         return Ok(false);
     }
@@ -148,6 +150,30 @@ fn overlap(
         "same-effect physical/aggregate coverage is ambiguous",
     )?;
     Ok(true)
+}
+fn entity_parents<'a>(
+    parents: &'a BTreeMap<String, BTreeSet<String>>,
+    c: &Contribution,
+) -> Result<&'a BTreeSet<String>> {
+    parents.get(&c.entity_id).ok_or_else(|| {
+        error(
+            "E_MISSING",
+            "contribution.entity_id",
+            &format!(
+                "contribution {} references absent entity {} in the selected snapshot",
+                c.id, c.entity_id
+            ),
+        )
+    })
+}
+fn source<'a>(map: &BTreeMap<String, &'a Contribution>, key: &str) -> Result<&'a Contribution> {
+    map.get(key).copied().ok_or_else(|| {
+        error(
+            "E_MISSING",
+            "source.key",
+            &format!("source {key} is unavailable"),
+        )
+    })
 }
 fn contributor(w: &World, c: &Contribution, q: &EffectRequest) -> Result<()> {
     for x in [
@@ -333,6 +359,15 @@ pub fn resolve(w: &World, items: &[Contribution], q: &EffectRequest) -> Result<R
             "ambiguous duplicate representation key",
         )?;
     }
+    let parents = ancestors(w);
+    // Every supplied entity reference belongs to this snapshot, even when the
+    // descriptor is excluded or unselected. Other contributor validation keeps
+    // its existing selection-dependent semantics. Preparation precedes every
+    // coverage comparison and priority-key calculation; iteration is ID-stable.
+    for c in map.values() {
+        id(&c.entity_id, "contribution.entity_id")?;
+        entity_parents(&parents, c)?;
+    }
     let explicit = unique(&q.explicit.0, "explicit")?;
     let exclusions = unique(&q.excluded.0, "excluded")?;
     let required = unique(&q.required.0, "required")?;
@@ -356,18 +391,17 @@ pub fn resolve(w: &World, items: &[Contribution], q: &EffectRequest) -> Result<R
         "context.mode",
         "automatic cannot override",
     )?;
-    let parents = ancestors(w);
     let mut selected = explicit.clone();
     let mut excluded: BTreeMap<String, String> = exclusions
         .iter()
         .map(|s| (s.clone(), "explicit exclusion".into()))
         .collect();
     for a in &explicit {
-        contributor(w, map[a], q)?;
+        contributor(w, source(&map, a)?, q)?;
         for b in &explicit {
             if a < b {
                 require(
-                    !overlap(map[a], map[b], &parents)?,
+                    !overlap(source(&map, a)?, source(&map, b)?, &parents)?,
                     "E_DOUBLE_COUNT",
                     "explicit",
                     "same effect and physical accounting contribution counted twice",
@@ -377,23 +411,23 @@ pub fn resolve(w: &World, items: &[Contribution], q: &EffectRequest) -> Result<R
     }
     if q.mode != ContextMode::Explicit {
         let mut ordered: Vec<_> = map
-            .keys()
-            .filter(|s| !explicit.contains(*s) && !exclusions.contains(*s))
-            .cloned()
-            .collect();
-        ordered.sort_by_key(|s| {
-            (
-                usize::from(map[s].role != Role::Aggregate),
-                parents[&map[s].entity_id].len(),
-                usize::from(map[s].role != Role::ResolvedEntity),
-                s.clone(),
-            )
-        });
-        for key in ordered {
-            contributor(w, map[&key], q)?;
+            .iter()
+            .filter(|(s, _)| !explicit.contains(*s) && !exclusions.contains(*s))
+            .map(|(key, c)| {
+                Ok((
+                    usize::from(c.role != Role::Aggregate),
+                    entity_parents(&parents, c)?.len(),
+                    usize::from(c.role != Role::ResolvedEntity),
+                    key.clone(),
+                ))
+            })
+            .collect::<Result<Vec<_>>>()?;
+        ordered.sort();
+        for (_, _, _, key) in ordered {
+            contributor(w, source(&map, &key)?, q)?;
             let mut reason = None;
             for old in &selected {
-                if overlap(map[&key], map[old], &parents)? {
+                if overlap(source(&map, &key)?, source(&map, old)?, &parents)? {
                     reason = Some(format!(
                         "same-effect accounting overlap with {old}; explicit/aggregate precedence"
                     ));
@@ -408,12 +442,14 @@ pub fn resolve(w: &World, items: &[Contribution], q: &EffectRequest) -> Result<R
         }
     }
     for key in &selected {
-        contributor(w, map[key], q)?;
+        contributor(w, source(&map, key)?, q)?;
     }
     let unknown: Vec<_> = selected
         .iter()
-        .filter(|s| !map[*s].value.known())
-        .cloned()
+        .map(|s| Ok((s.clone(), source(&map, s)?.value.known())))
+        .collect::<Result<Vec<_>>>()?
+        .into_iter()
+        .filter_map(|(key, known)| (!known).then_some(key))
         .collect();
     for key in &required {
         require(
@@ -448,7 +484,10 @@ pub fn resolve(w: &World, items: &[Contribution], q: &EffectRequest) -> Result<R
         timeline_id: w.timeline_id.clone(),
         revision: w.revision.clone(),
         sources: selected.iter().cloned().collect(),
-        included: selected.iter().map(|s| map[s].clone()).collect(),
+        included: selected
+            .iter()
+            .map(|s| source(&map, s).cloned())
+            .collect::<Result<Vec<_>>>()?,
         excluded,
         unknown,
         scientific_operation: "NOT IMPLEMENTED: no vector sum, force calculation or state update",

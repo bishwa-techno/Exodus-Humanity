@@ -79,6 +79,13 @@ def generate():
     mutation('v2-null-policy',extension,lambda x:x['payload']['data']['cases'][0]['request'].update(allow_subject_inputs=None))
     mutation('v2-standalone-no-world',extension,lambda x:x['payload']['data'].pop('world'))
     mutation('v2-duplicate-not-accepted',extension,lambda x:x['payload']['data']['cases'][0].update(expected_error=None),True,'REJECTED_SEMANTICS','E_COMPARE')
+    final=json.loads((ROOT/'fixtures/extensions/s10-missing-entity-v2.json').read_text())
+    add('final-missing-entity-extension',final,origin='S10 final correction, separate from unchanged original 80 inputs');cases[-1]['nested_code']='E_MISSING'
+    for case in final['payload']['data']['cases']:
+        single=copy.deepcopy(final);single['payload']['data']['cases']=[copy.deepcopy(case)]
+        add(case['id']+'-negative',single,origin='Expected rejection: harness PASS is not scientific acceptance');cases[-1]['nested_code']='E_MISSING'
+        single=copy.deepcopy(single);single['payload']['data']['cases'][0]['expected_error']=None
+        add(case['id']+'-unexpected-success',single,True,'REJECTED_SEMANTICS','E_COMPARE',origin='Fixture mismatch wraps actual E_MISSING, never panic');cases[-1]['nested_code']='E_MISSING'
     return files,dict(schema_version=1,corpus_id='r0r-structural-authority-v1',policy='Structural status common; Rust alone supplies scientific status. Full projection, exact integers/strings and at most four f64 ULP transport difference.',cases=cases)
 if __name__=='__main__':
     files,manifest=generate();out=ROOT/'corpus';out.mkdir(exist_ok=True)

@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "source_id": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+  "instance": "r0r-final-visual",
+  "browser_checks": 40,
+  "pictures": 20,
+  "manual_acceptance": "MANUAL_PENDING",
+  "owned_teardown": "PASS",
+  "instances": {
+    "existing-r0r-visual": {
+      "port": 37921,
+      "status": "RESPONDING",
+      "identity": {
+        "instance": "24ed78e1aaa849638e61996426db3452",
+        "source": "fb0f1426947663030e89c44ad4c974da0dc7b7481399e2de4d254e9ce92b005d",
+        "config": "363d83f47b932f6ef81c4efa1ba967b4e73221aef8ff32088846105c3958f79f",
+        "component": "foundation-inspector"
+      }
+    },
+    "existing-r0-visual": {
+      "port": 41299,
+      "status": "RESPONDING",
+      "identity": {
+        "instance": "90bb5e06bf754e46b547707f5e841efc",
+        "source": "d86da097b55b2057bdc2033880d4caf922be63346984f7363e630d9586ae186b",
+        "config": "029da37f8ba2996fb70964e30fc640f5a143dfba48454a3d0a22d5e91aac3b19",
+        "component": "foundation-inspector"
+      }
+    },
+    "historical-user": {
+      "port": 5091,
+      "status": "NOT RESPONDING"
+    },
+    "owned-final-viewer": {
+      "port": 53469,
+      "status": "NOT RESPONDING"
+    }
+  },
+  "commands": [
+    {
+      "name": "status-before",
+      "command": [
+        "science-status.bat",
+        "--instance",
+        "r0r-final-visual"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.125
+    },
+    {
+      "name": "start",
+      "command": [
+        "science-visual.bat",
+        "--source",
+        "fixture",
+        "--instance",
+        "r0r-final-visual"
+      ],
+      "exit": 0,
+      "elapsed_s": 5.562000000034459
+    },
+    {
+      "name": "interactive-browser",
+      "command": [
+        "node",
+        "r0final_browser.mjs",
+        "<owned-loopback>",
+        "<evidence>/browser"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "repeat-start",
+      "command": [
+        "science-visual.bat",
+        "--source",
+        "fixture",
+        "--instance",
+        "r0r-final-visual"
+      ],
+      "exit": 0,
+      "elapsed_s": 4.188000000081956
+    },
+    {
+      "name": "owned-stop",
+      "command": [
+        "science-stop.bat",
+        "--instance",
+        "r0r-final-visual",
+        "--expected-run",
+        "315748389a174089ab77650f7f563861"
+      ],
+      "exit": 0,
+      "elapsed_s": 0.6719999999040738
+    },
+    {
+      "name": "status-after",
+      "command": [
+        "science-status.bat",
+        "--instance",
+        "r0r-final-visual"
+      ],
+      "exit": 0,
+      "elapsed_s": 1.1560000000754371
+    }
+  ]
+}

@@ -102,6 +102,14 @@ def run(root,mode,out):
         for version in (1,2):check('wire-schema-reproduction-v'+str(version),lambda version=version:equal(read_json(base/f'schemas/foundation-v{version}.schema.json'),schema.generate(version)) is not None)
         effects=module(base/'effects_generate.py','r0r_effect_reference')
         check('v2-effect-fixture-reproduction',lambda:equal(read_json(data/'extensions/s09-effect-context-v2.json'),effects.generate()) is not None)
+        final=module(base/'missing_entity_generate.py','r0final_missing_entity')
+        check('final-missing-entity-fixture-reproduction',lambda:equal(read_json(data/'extensions/s10-missing-entity-v2.json'),final.generate()) is not None)
+        def history_preserved():
+            history=read_json(base/'history/r0r-before-final.json');current=read_json(base/'corpus/manifest.json')
+            equal(current['cases'][:len(history['original_cases'])],history['original_cases'])
+            for name,digest in history['file_hashes'].items():equal(hashlib.sha256((base/name).read_bytes()).hexdigest(),digest)
+            return 'original 80 inputs/expectations, S01-S08/catalog and all 41 S09 cases are unchanged'
+        check('historical-fixtures-and-corpus-preserved',history_preserved)
         corpus=module(base/'corpus_generate.py','r0r_shared_corpus');files,corpus_manifest=corpus.generate()
         def corpus_reproduces():
             equal(read_json(base/'corpus/manifest.json'),corpus_manifest);equal(all((base/'corpus'/n).read_bytes()==raw for n,raw in files.items()),True);return 'manifest and every raw corpus input reproduced exactly'
@@ -128,11 +136,11 @@ def run(root,mode,out):
         if p.returncode:raise ProbeError(p.stdout+p.stderr)
         rows=[json.loads(line) for line in p.stdout.splitlines() if line.startswith('{')]
         for row in rows[:-1]:check('windows-node/'+row['id'],lambda row=row:equal(row['status'],'PASS'))
-        check('node-nonempty',lambda:equal(rows[-1]['passed'],14))
+        check('node-nonempty',lambda:equal(rows[-1]['passed'],15))
         # Validate source-policy coverage without changing the actual approved checkout.
         from runtime import fingerprint
         m=read_json(root/'prototypes/science-platform/manifest.json');source=source_identity(root,m)
-        for suffix in ['foundation/fixtures/s01-solar.json','visual-foundation/app.mjs','foundation/src/wire.rs','foundation/schemas/foundation-v2.schema.json','foundation/corpus/manifest.json','foundation/fixtures/extensions/s09-effect-context-v2.json']:
+        for suffix in ['foundation/fixtures/s01-solar.json','visual-foundation/app.mjs','foundation/src/wire.rs','foundation/schemas/foundation-v2.schema.json','foundation/corpus/manifest.json','foundation/fixtures/extensions/s09-effect-context-v2.json','foundation/fixtures/extensions/s10-missing-entity-v2.json']:
             n='prototypes/science-platform/'+suffix
             def mutation(n=n):
                 hashes=dict(source['files']);old=hashes[n];hashes[n]=hashlib.sha256((root/n).read_bytes()+b'\n').hexdigest();new=fingerprint({'commit':source['commit'],'files':hashes});
@@ -146,13 +154,17 @@ def run(root,mode,out):
         try:
             result=c.visual(instance);port=result['components'][0]['port']
             def httpcheck():
-                for route in ['/','/app.mjs','/adapter.mjs','/style.css','/report.json','/hardening-report.json','/meta.json','/data/extensions/s09-effect-context-v2.json']+['/data/'+n for n in ['catalog.json']+read_json(data/'catalog.json')['files']]:
+                for route in ['/','/app.mjs','/adapter.mjs','/style.css','/report.json','/hardening-report.json','/meta.json','/data/extensions/s09-effect-context-v2.json','/data/extensions/s10-missing-entity-v2.json']+['/data/'+n for n in ['catalog.json']+read_json(data/'catalog.json')['files']]:
                     with urllib.request.urlopen(f'http://127.0.0.1:{port}'+route,timeout=3) as r:need=r.status==200 and bool(r.read());equal(need,True)
                 try:urllib.request.urlopen(f'http://127.0.0.1:{port}/../Cargo.toml',timeout=3)
                 except urllib.error.HTTPError as e:equal(e.code,404)
                 else:raise AssertionError('path exposed')
                 return 'all declared assets HTTP 200; traversal 404; loopback-owned inspector'
             check('managed-readonly-http-assets',httpcheck)
+            def iconcheck():
+                with urllib.request.urlopen(f'http://127.0.0.1:{port}/favicon.ico',timeout=3) as r:equal((r.status,r.read()),(204,b''))
+                return 'optional icon explicitly absent; required and unknown asset handling unchanged'
+            check('optional-icon-no-content',iconcheck)
             check('idempotent-inspector-start',lambda:equal(c.visual(instance)['reused'],True))
         finally:c.stop(instance)
         check('managed-stop-no-survivors',lambda:equal(c.status(instance)['status'],'STOPPED'))

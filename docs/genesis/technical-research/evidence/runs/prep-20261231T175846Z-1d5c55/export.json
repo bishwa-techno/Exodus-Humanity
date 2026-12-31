@@ -1,0 +1,29 @@
+{
+  "sanitization": "native repo and experimental home paths replaced; original logs retained in ignored Linux .local",
+  "files": [
+    {
+      "file": "hardening-result.json",
+      "original_sha256": "18f20a40a12207f3b47a33a9946b8cf13b38cdfe36aecd229a564f5cfd005535",
+      "sanitized_sha256": "18f20a40a12207f3b47a33a9946b8cf13b38cdfe36aecd229a564f5cfd005535",
+      "bytes": 268852
+    },
+    {
+      "file": "r0-hardening.json",
+      "original_sha256": "f754a323b9629eb6b29315aa2f4e690df2c2dfd2db6d8d6f790a11464cbd57f7",
+      "sanitized_sha256": "f754a323b9629eb6b29315aa2f4e690df2c2dfd2db6d8d6f790a11464cbd57f7",
+      "bytes": 256033
+    },
+    {
+      "file": "r0r-hardening.log",
+      "original_sha256": "2eb005463dc8c25b56fc0a671b656470de3b38e9b32f9c310ba5d6607e870942",
+      "sanitized_sha256": "2eb005463dc8c25b56fc0a671b656470de3b38e9b32f9c310ba5d6607e870942",
+      "bytes": 425
+    },
+    {
+      "file": "summary.json",
+      "original_sha256": "b540248df3bc7d50157f8b5a4b9879f1aade595e5762a501a70b893ce67a04c4",
+      "sanitized_sha256": "aa986cd6fab9f4ccbc0d4e44081de3d49158415ad7ecd264d3de0a4d8ff8d82b",
+      "bytes": 301355
+    }
+  ]
+}

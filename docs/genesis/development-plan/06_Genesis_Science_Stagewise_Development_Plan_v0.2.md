@@ -99,6 +99,8 @@ U/C/S/D IDs refer to matching companion documents. R6–R8 proposed scientific o
 
 ## 6. Reusable test platform and launcher progression
 
+Proposed graphical/quantitative addendum: [R0-R final correction handoff](handoffs/R0_R_Final_Correction_and_Verification_2026-12-31.md), section “Proposed R1–R4 graphical and quantitative verification.” It maps the existing stage names to prescribed two-object reference playback and analytic hit/miss/grazing/contact oracles (R1), actual approved elementary gravity/convergence (R2), multiple-contributor context and independent small-N references (R3), and actual encounter/event/intervention correctness (R4). Server results remain authoritative; renderer interpolation is display-only. This is a proposal for Ari/user review, not authorization to implement R1–R4 or to waive the current R0 manual/approval gate.
+
 | Component | Initial gate | Continuing behavior |
 |---|---|---|
 | TB-01 Graphics viewer | R1 | Existing React/WebGPU + Rust/WASM candidates, selectable bodies, local camera origin, diagnostics; no physics in renderer |

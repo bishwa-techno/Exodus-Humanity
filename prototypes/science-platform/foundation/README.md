@@ -2,6 +2,8 @@
 
 Experimental, read-only scientific primitives and fixture verification for Genesis Mode A. Architecture v0.3 and development plan v0.2 govern. This is separate from Exodus and from the legacy orbital feasibility endpoint. No production solver, state commit, scenario engine or R1 graphics bench is provided.
 
+Final correction: [technical verification and acceptance handoff](../../../docs/genesis/development-plan/handoffs/R0_R_Final_Correction_and_Verification_2026-12-31.md). Every supplied contributor entity reference is now checked before overlap/sorting, including excluded/unselected descriptors. The separate S10 v2 extension contains 12 negative cases; the corpus has 105 inputs (original 80 unchanged plus 25 additions). Environment → `v2 final correction` shows actual E_MISSING diagnostics. Full WSL/Docker and current-source browser checks pass; specific manual V01–V07 observations and Ari/user acceptance remain separate gates. Use a matching named instance; older user viewers may intentionally retain an outdated source.
+
 ## Launch and test from Windows
 
 Run in `D:\Exodus\Exodus-Humanity` with the existing `ExodusFeasibility` WSL distro and approved pinned tools. Launchers do not install SDKs.
@@ -14,10 +16,10 @@ Run in `D:\Exodus\Exodus-Humanity` with the existing `ExodusFeasibility` WSL dis
 .\scripts\feasibility\science\science-test.bat --suite visual-fixture
 .\scripts\feasibility\science\science-test.bat --suite hardening
 .\scripts\feasibility\science\science-docker.bat test --suite hardening
-.\scripts\feasibility\science\science-visual.bat --source fixture --instance r0r-visual
-.\scripts\feasibility\science\science-status.bat --instance r0r-visual
-.\scripts\feasibility\science\science-logs.bat --instance r0r-visual
-.\scripts\feasibility\science\science-stop.bat --instance r0r-visual
+.\scripts\feasibility\science\science-visual.bat --source fixture --instance r0r-final-visual
+.\scripts\feasibility\science\science-status.bat --instance r0r-final-visual
+.\scripts\feasibility\science\science-logs.bat --instance r0r-final-visual
+.\scripts\feasibility\science\science-stop.bat --instance r0r-final-visual
 .\scripts\feasibility\science\science-wsl.bat test --suite all
 .\scripts\feasibility\science\science-docker.bat test --suite all
 ```

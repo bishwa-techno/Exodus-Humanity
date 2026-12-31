@@ -1,0 +1,8 @@
+    Checking itoa v1.0.19
+    Checking ryu v1.0.23
+    Checking serde_core v1.0.228
+    Checking memchr v2.8.3
+    Checking serde v1.0.228
+    Checking serde_json v1.0.145
+    Checking genesis-foundation v0.1.0 (<repo>/prototypes/science-platform/foundation)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.08s

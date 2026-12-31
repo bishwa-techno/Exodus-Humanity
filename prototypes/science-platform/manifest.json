@@ -169,7 +169,8 @@
         "prototypes/science-platform/foundation/fixtures/extensions/*.json",
         "prototypes/science-platform/foundation/corpus/*.json",
         "prototypes/science-platform/foundation/schemas/*.json",
-        "scripts/feasibility/science/hardening.py"
+        "scripts/feasibility/science/hardening.py",
+        "prototypes/science-platform/foundation/history/*.json"
       ],
       "command": [
         "{python}",

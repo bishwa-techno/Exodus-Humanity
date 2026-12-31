@@ -155,16 +155,21 @@ fn execute() -> Result<Value> {
         "eight canonical v1 fixtures required",
     )?;
     let mut files = cat.files.0;
-    let extension = "extensions/s09-effect-context-v2.json";
-    if dir.join(extension).is_file() {
-        files.push(extension.into());
+    let extensions = [
+        "extensions/s09-effect-context-v2.json",
+        "extensions/s10-missing-entity-v2.json",
+    ];
+    for extension in extensions {
+        if dir.join(extension).is_file() {
+            files.push(extension.into());
+        }
     }
     let mut fixtures = Vec::new();
     let mut checks = Vec::new();
     let mut ids = std::collections::BTreeSet::new();
     for name in files {
         require(
-            (!name.contains('/') || name == extension)
+            (!name.contains('/') || extensions.contains(&name.as_str()))
                 && !name.contains('\\')
                 && !name.contains("..")
                 && name.ends_with(".json"),

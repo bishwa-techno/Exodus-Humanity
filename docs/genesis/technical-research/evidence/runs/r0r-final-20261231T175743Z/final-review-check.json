@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "source_id": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+  "managed_files": 218,
+  "documentation_links": "PASS",
+  "historical_fixtures_and_80_inputs": "UNCHANGED",
+  "owned_docker_containers": [],
+  "unrelated_containers": [
+    {
+      "name": "arcadedb-sandbox",
+      "state": "exited"
+    }
+  ],
+  "manual_acceptance": "MANUAL_PENDING",
+  "ari_user_acceptance": "PENDING",
+  "post_commit_qualification": "NOT RUN; correction uncommitted"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "source_id": "ab64017df85a183e44332ef1070d4af2129d1b782482d71b977013fd4431d4c2",
+  "cases": 12,
+  "direct_cli_operations": 36,
+  "panics": 0,
+  "commands": [
+    {
+      "name": "direct-regressions",
+      "exit": 0,
+      "elapsed_s": 5.672000000020489,
+      "command": [
+        "wsl",
+        "-d",
+        "ExodusFeasibility",
+        "-u",
+        "genesis",
+        "--",
+        "env",
+        "CARGO_TARGET_DIR=<native>/.local/target-science",
+        "/home/genesis/.cargo/bin/cargo",
+        "+1.91.1",
+        "test",
+        "--manifest-path",
+        "<native>/prototypes/science-platform/foundation/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--test",
+        "final_missing_entity"
+      ]
+    },
+    {
+      "name": "after-probe",
+      "exit": 0,
+      "elapsed_s": 15.312999999965541,
+      "command": [
+        "wsl",
+        "-d",
+        "ExodusFeasibility",
+        "-u",
+        "genesis",
+        "--",
+        "python3",
+        "/mnt/d/Exodus/Exodus-Humanity/.local/science/r0final_native_probe.py",
+        "<native>",
+        "/mnt/d/Exodus/Exodus-Humanity/docs/genesis/technical-research/evidence/runs/r0r-final-before-20261231T174826Z",
+        "after"
+      ]
+    }
+  ]
+}

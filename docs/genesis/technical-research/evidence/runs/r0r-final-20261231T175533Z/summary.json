@@ -1,0 +1,76 @@
+{
+  "status": "BLOCKED",
+  "failed": "foundation-reference",
+  "commands": [
+    {
+      "name": "doctor",
+      "command": [
+        "cmd",
+        "/d",
+        "/c",
+        "<repo>\\scripts\\feasibility\\science\\science-doctor.bat",
+        "--sync"
+      ],
+      "exit": 0,
+      "elapsed_s": 4.687000000034459,
+      "log": "doctor.log"
+    },
+    {
+      "name": "contract",
+      "command": [
+        "cmd",
+        "/d",
+        "/c",
+        "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+        "--suite",
+        "contract"
+      ],
+      "exit": 0,
+      "elapsed_s": 50.84400000004098,
+      "log": "contract.log",
+      "run_id": "prep-20261231T175543Z-a7550b",
+      "counts": {
+        "PASS": 33,
+        "FAIL": 0,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIP": 0,
+        "EXPECTED_FAILURE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "NOT RUN": 0
+      },
+      "source_id": "a8dc2b1ad63c0b8581c86e0a4131f08a2775857d7c02d299f47f135cb550c702"
+    },
+    {
+      "name": "foundation-reference",
+      "command": [
+        "cmd",
+        "/d",
+        "/c",
+        "<repo>\\scripts\\feasibility\\science\\science-test.bat",
+        "--suite",
+        "foundation-reference"
+      ],
+      "exit": 1,
+      "elapsed_s": 5.375,
+      "log": "foundation-reference.log",
+      "run_id": "prep-20261231T175633Z-8259d5",
+      "counts": {
+        "PASS": 140,
+        "FAIL": 2,
+        "ERROR": 0,
+        "BLOCKED": 0,
+        "SKIP": 0,
+        "EXPECTED_FAILURE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "NOT RUN": 0
+      },
+      "source_id": "a8dc2b1ad63c0b8581c86e0a4131f08a2775857d7c02d299f47f135cb550c702"
+    }
+  ],
+  "remaining": "NOT RUN",
+  "source_ids": [
+    "a8dc2b1ad63c0b8581c86e0a4131f08a2775857d7c02d299f47f135cb550c702",
+    "a8dc2b1ad63c0b8581c86e0a4131f08a2775857d7c02d299f47f135cb550c702"
+  ]
+}

@@ -43,6 +43,8 @@ The future Calculation lane remains bounded/read-only and LLM independent. The f
 
 ## Proposed migration order and gates
 
+Final-correction prerequisite: [R0-R final correction and verification](handoffs/R0_R_Final_Correction_and_Verification_2026-12-31.md) records the missing-contributor panic regression, total supplied-reference membership policy, checked lookup audit, exact corrected-source qualification and separate manual/Ari acceptance. Those gates must close before any promotion prompt. Historical visual viewing is not blanket manual sign-off, and recorded graphics do not validate a live integrator. The same handoff proposes R1–R4 graphical/quantitative requirements for review; it authorizes no migration or later-stage implementation.
+
 1. **Close R0-R acceptance.** Review findings, before/after corpus, private/verified type APIs, precision policy and v2 compatibility. Obtain actual manual evidence and Ari/user approval. Capture the current dirty source; after an authorized commit, rerun doctor/sync and complete WSL/Docker suites on that exact HEAD.
 2. **Introduce a small root Cargo workspace in a dedicated promotion prompt.** Reserve only the approved foundation packages; do not create twelve service projects. Choose package names/API ownership and license policy explicitly. Preserve pinned dependencies and reproducible offline builds.
 3. **Promote math/time first.** Keep known error vocabulary and semantic compile-fail tests. Convert old public-field call sites to fallible constructors/accessors; retain DTO-to-domain rejection tests. Prove exact time endpoints, frame boundaries, dimensional bounds and supported precision ranges unchanged.

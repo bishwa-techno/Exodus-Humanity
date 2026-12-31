@@ -47,7 +47,15 @@ def run(root,out,execute=None,languages=('rust','python','dotnet')):
             error=value.get('error',{}).get('code');ok=code==expected_exit and struct==case['structural_expected'] and science==expected and not value.get('publication_performed',False)
             if case['rust_code']:ok=ok and error==case['rust_code']
             if expected!='SCIENTIFICALLY_VALID':ok=ok and not value.get('snapshot_accepted',False)
+            if case.get('nested_code'):
+                nested=value.get('checks',[])
+                ok=ok and bool(nested) and all((c.get('error') or {}).get('code')==case['nested_code'] and c.get('scientific_status')=='REJECTED_SEMANTICS' for c in nested)
             check(case['id']+'/rust-authority',ok,dict(exit=code,structural=struct,scientific=science,code=error,snapshot_accepted=value.get('snapshot_accepted'),publication_performed=value.get('publication_performed'),elapsed_s=elapsed),dict(exit=expected_exit,structural=case['structural_expected'],scientific=expected,code=case['rust_code'],publication=False))
+            if case.get('nested_code'):
+                rows[-1]['observed']['underlying_codes']=[(c.get('error') or {}).get('code') for c in nested]
+                rows[-1]['observed']['check_scientific_statuses']=[c.get('scientific_status') for c in nested]
+                rows[-1]['expected']['each_underlying_code']=case['nested_code']
+                rows[-1]['expected']['each_check_scientific_status']='REJECTED_SEMANTICS'
         except Exception as error:check(case['id']+'/rust-authority',False,str(error),'actual Rust semantic result, no publication')
     result=dict(status='PASS' if rows and all(x['status']=='PASS' for x in rows) else 'FAIL',passed=sum(x['status']=='PASS' for x in rows),failed=sum(x['status']=='FAIL' for x in rows),cases=len(manifest['cases']),languages=list(languages),checks=rows,elapsed_s=time.monotonic()-begin,source_id=source_identity(root,read_json(root/'prototypes/science-platform/manifest.json'))['id'],scope='native subprocesses' if languages==('rust','python','dotnet') else 'direct container Rust/.NET; no Python runtime claim',transport_policy=manifest['policy'])
     write_json(Path(out),result);return result

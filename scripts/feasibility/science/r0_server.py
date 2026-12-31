@@ -17,11 +17,14 @@ files={'/':UI/'index.html',**{'/'+n:UI/n for n in ['app.mjs','adapter.mjs','styl
 catalog=json.loads((DATA/'catalog.json').read_text())
 files.update({'/data/'+n:DATA/n for n in ['catalog.json']+catalog['files']})
 files['/data/extensions/s09-effect-context-v2.json']=DATA/'extensions/s09-effect-context-v2.json'
+files['/data/extensions/s10-missing-entity-v2.json']=DATA/'extensions/s10-missing-entity-v2.json'
 files['/hardening-report.json']=GENERATED/'hardening-report.json'
 # Serve the validated immutable bytes, never a later edit under an old source ID.
 payloads={route:(p.read_bytes(),{'.json':'application/json','.mjs':'text/javascript','.css':'text/css','.html':'text/html'}[p.suffix]) for route,p in files.items()}
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
+        if self.path=='/favicon.ico':
+            self.send_response(204);self.send_header('Cache-Control','no-store');self.end_headers();return
         if self.path in ['/health','/identity']:
             body=json.dumps({'status':'ok'} if self.path=='/health' else identity).encode();mime='application/json'
         elif self.path in payloads:

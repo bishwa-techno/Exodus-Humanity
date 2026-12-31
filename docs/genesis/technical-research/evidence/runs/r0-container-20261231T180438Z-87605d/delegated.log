@@ -1,0 +1,83 @@
+Evidence: docs/genesis/technical-research/evidence/runs/prep-20261231T180442Z-f19e8b
+windows-node/eight canonical files PASS
+windows-node/exact huge age fine increments PASS
+windows-node/invalid timestamps PASS
+windows-node/precision before projection PASS
+windows-node/immutable finite projection PASS
+windows-node/recorded playback end PASS
+windows-node/nonmonotonic expired playback PASS
+windows-node/mismatch remains red diagnostic PASS
+windows-node/canonical mapping and unknown PASS
+windows-node/authority never inferred from harness PASS PASS
+windows-node/actual distinct effect contributions stay distinct PASS
+windows-node/actual same effect rejection is not accepted data PASS
+windows-node/required unknown and known zero remain distinct PASS
+windows-node/transitive accounting and descriptor immutability PASS
+windows-node/all final missing-entity contexts map to typed rejection PASS
+node-nonempty PASS
+identity-mutation-foundation/fixtures/s01-solar.json PASS
+identity-mutation-visual-foundation/app.mjs PASS
+identity-mutation-foundation/src/wire.rs PASS
+identity-mutation-foundation/schemas/foundation-v2.schema.json PASS
+identity-mutation-foundation/corpus/manifest.json PASS
+identity-mutation-foundation/fixtures/extensions/s09-effect-context-v2.json PASS
+identity-mutation-foundation/fixtures/extensions/s10-missing-entity-v2.json PASS
+managed-readonly-http-assets PASS
+optional-icon-no-content PASS
+idempotent-inspector-start PASS
+managed-stop-no-survivors PASS
+actual-isolated-fixture-mutation-immutable-serving-stale-restart PASS
+{
+  "status": "PASS",
+  "run_id": "prep-20261231T180442Z-f19e8b",
+  "selection": "visual-fixture",
+  "profile": "wsl",
+  "counts": {
+    "PASS": 28,
+    "FAIL": 0,
+    "ERROR": 0,
+    "BLOCKED": 0,
+    "SKIP": 0,
+    "EXPECTED_FAILURE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "NOT RUN": 0
+  },
+  "source": {
+    "id": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+    "commit": "175a7920a107ed91c6130e881756869745365fc9",
+    "dirty": true
+  },
+  "duration_s": 2.5128805490003288,
+  "suite_results": {
+    "visual-fixture": "visual-fixture-result.json"
+  },
+  "deferred": [
+    {
+      "suite": "visual",
+      "status": "NOT AVAILABLE",
+      "reason": "R1 full/live graphics unavailable; use R0 visual-fixture tests and fixture inspector"
+    },
+    {
+      "suite": "scenario",
+      "status": "NOT AVAILABLE",
+      "reason": "R5 not implemented"
+    },
+    {
+      "suite": "agent",
+      "status": "NOT AVAILABLE",
+      "reason": "R9 not implemented"
+    },
+    {
+      "suite": "docker-recovery",
+      "status": "NOT APPLICABLE",
+      "profile": "wsl"
+    },
+    {
+      "suite": "kubernetes-runtime",
+      "status": "NOT AVAILABLE",
+      "reason": "Live Kubernetes app/forwarding qualification blocked by intercepted local API TLS"
+    }
+  ],
+  "container": "Separate explicit Docker profile; this native suite does not execute or claim container parity",
+  "results": "/home/genesis/projects/Exodus-Humanity-science-175a7920a107/.local/science/evidence/prep-20261231T180442Z-f19e8b"
+}

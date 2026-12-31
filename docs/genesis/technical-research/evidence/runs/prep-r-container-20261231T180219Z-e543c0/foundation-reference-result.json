@@ -1,0 +1,11 @@
+{
+  "suite": "foundation-reference",
+  "handler": "foundation-reference",
+  "elapsed_s": 7.280999999959022,
+  "status": "PASS",
+  "executed": 142,
+  "passed": 142,
+  "run_id": "r0-container-20261231T180431Z-599df2",
+  "source_id": "67380e36af2563f61c78e3366e55805ad05bf50c9132dcafe68b132edd7d1525",
+  "scope": "Direct immutable Linux container Rust/.NET R0 fixtures; no SDK, UI or scientific solver"
+}

@@ -1,0 +1,17 @@
+
+running 9 tests
+test explicit_later_pair_rejects_before_overlap ... ok
+test automatic_candidate_rejects_before_sort ... ok
+test explicit_single_reference_rejects ... ok
+test excluded_and_unselected_references_always_belong_to_snapshot ... ok
+test adjacent_legacy_field_reference_is_checked ... ok
+test hybrid_nonexplicit_nonexcluded_candidate_rejects_before_sort ... ok
+test snapshot_scope_precedes_reference_membership ... ok
+test input_and_id_order_do_not_bypass_membership ... ok
+test original_effect_results_and_immutability_are_preserved ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling genesis-foundation v0.1.0 (<native>/prototypes/science-platform/foundation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.63s
+     Running tests/final_missing_entity.rs (<native>/.local/target-science/debug/deps/final_missing_entity-de01a035a88dc080)
